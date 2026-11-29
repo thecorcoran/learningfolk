@@ -1,0 +1,717 @@
+{
+ "stages": [
+  {
+   "n": 1,
+   "name": "Letters",
+   "ages": "about 4–5"
+  },
+  {
+   "n": 2,
+   "name": "First words",
+   "ages": "about 5–6"
+  },
+  {
+   "n": 3,
+   "name": "sh, ch, th and blends",
+   "ages": "about 6",
+   "soon": true
+  },
+  {
+   "n": 4,
+   "name": "Vowel teams",
+   "ages": "about 6–7",
+   "soon": true
+  },
+  {
+   "n": 5,
+   "name": "Long words",
+   "ages": "about 7–8",
+   "soon": true
+  }
+ ],
+ "order": {
+  "1": {
+   "fable": [
+    "lion_mouse",
+    "hare_tortoise",
+    "dog_shadow",
+    "crow_pitcher",
+    "wind_sun"
+   ],
+   "tale": [
+    "sweet_porridge",
+    "elves_shoemaker",
+    "straw_coal_bean"
+   ],
+   "poem": [
+    "hey_diddle",
+    "jack_jill",
+    "hickory",
+    "bo_peep",
+    "rain",
+    "bed_in_summer",
+    "what_is_pink"
+   ]
+  },
+  "2": {
+   "fable": [
+    "ant_grasshopper",
+    "fox_grapes",
+    "town_country_mouse",
+    "shepherd_boy",
+    "fox_crow"
+   ],
+   "tale": [
+    "bremen_musicians",
+    "wolf_seven_kids",
+    "golden_goose",
+    "star_money"
+   ],
+   "poem": [
+    "who_has_seen_wind",
+    "my_shadow",
+    "the_swing",
+    "the_cow",
+    "caterpillar",
+    "owl_pussycat"
+   ]
+  }
+ },
+ "pieces": {
+  "lion_mouse": {
+   "kind": "fable",
+   "title": "The Lion and the Mouse",
+   "stage": 1,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "Once when a Lion was asleep a little Mouse began running up and down upon him; this soon wakened the Lion, who placed his huge paw upon him, and opened his big jaws to swallow him. \"Pardon, O King,\" cried the little Mouse: \"forgive me this time, I shall never forget it: who knows but what I may be able to do you a turn some of these days?\" The Lion was so tickled at the idea of the Mouse being able to help him, that he lifted up his paw and let him go. Some time after the Lion was caught in a trap, and the hunters who desired to carry him alive to the King, tied him to a tree while they went in search of a wagon to carry him on. Just then the little Mouse happened to pass by, and seeing the sad plight in which the Lion was, went up to him and soon gnawed away the ropes that bound the King of the Beasts. \"Was I not right?\" said the little Mouse."
+    ]
+   ],
+   "moral": "Little friends may prove great friends.",
+   "question": "How did the little mouse help the big lion?",
+   "note": "Who was stronger in the end? Let your child say the lesson before you read it."
+  },
+  "hare_tortoise": {
+   "kind": "fable",
+   "title": "The Hare and the Tortoise",
+   "stage": 1,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "The Hare was once boasting of his speed before the other animals. \"I have never yet been beaten,\" said he, \"when I put forth my full speed. I challenge any one here to race with me.\"",
+     "The Tortoise said quietly, \"I accept your challenge.\"",
+     "\"That is a good joke,\" said the Hare; \"I could dance round you all the way.\"",
+     "\"Keep your boasting till you've beaten,\" answered the Tortoise. \"Shall we race?\"",
+     "So a course was fixed and a start was made. The Hare darted almost out of sight at once, but soon stopped and, to show his contempt for the Tortoise, lay down to have a nap. The Tortoise plodded on and plodded on, and when the Hare awoke from his nap, he saw the Tortoise just near the winning-post and could not run up in time to save the race. Then said the Tortoise:"
+    ]
+   ],
+   "moral": "Plodding wins the race.",
+   "question": "Why did the slow tortoise win?",
+   "note": "Act it out: one of you hops fast and naps, the other plods."
+  },
+  "dog_shadow": {
+   "kind": "fable",
+   "title": "The Dog and His Reflection",
+   "stage": 1,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "It happened that a Dog had got a piece of meat and was carrying it home in his mouth to eat it in peace. Now on his way home he had to cross a plank lying across a running brook. As he crossed, he looked down and saw his own shadow reflected in the water beneath. Thinking it was another dog with another piece of meat, he made up his mind to have that also. So he made a snap at the shadow in the water, but as he opened his mouth the piece of meat fell out, dropped into the water and was never seen more."
+    ]
+   ],
+   "moral": "Beware lest you lose the substance by grasping at the shadow.",
+   "question": "What did the dog see in the water?",
+   "note": "Jacobs says \"shadow\"; we would say reflection. Look in a puddle or a mirror together."
+  },
+  "crow_pitcher": {
+   "kind": "fable",
+   "title": "The Crow and the Pitcher",
+   "stage": 1,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "A Crow, half-dead with thirst, came upon a Pitcher which had once been full of water; but when the Crow put its beak into the mouth of the Pitcher he found that only very little water was left in it, and that he could not reach far enough down to get at it. He tried, and he tried, but at last had to give up in despair. Then a thought came to him, and he took a pebble and dropped it into the Pitcher. Then he took another pebble and dropped it into the Pitcher. Then he took another pebble and dropped that into the Pitcher. Then he took another pebble and dropped that into the Pitcher. Then he took another pebble and dropped that into the Pitcher. Then he took another pebble and dropped that into the Pitcher. At last, at last, he saw the water mount up near him, and after casting in a few more pebbles he was able to quench his thirst and save his life."
+    ]
+   ],
+   "moral": "Little by little does the trick.",
+   "question": "How did the crow get the water?",
+   "note": "Try it with a glass of water and pebbles."
+  },
+  "wind_sun": {
+   "kind": "fable",
+   "title": "The North Wind and the Sun",
+   "stage": 1,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "The Wind and the Sun were disputing which was the stronger. Suddenly they saw a traveller coming down the road, and the Sun said: \"I see a way to decide our dispute. Whichever of us can cause that traveller to take off his cloak shall be regarded as the stronger. You begin.\" So the Sun retired behind a cloud, and the Wind began to blow as hard as it could upon the traveller. But the harder he blew the more closely did the traveller wrap his cloak round him, till at last the Wind had to give up in despair. Then the Sun came out and shone in all his glory upon the traveller, who soon found it too hot to walk with his cloak on."
+    ]
+   ],
+   "moral": "Kindness effects more than severity.",
+   "question": "Why did the man take off his cloak?",
+   "note": "Talk about a time being kind worked better than being bossy."
+  },
+  "ant_grasshopper": {
+   "kind": "fable",
+   "title": "The Ant and the Grasshopper",
+   "stage": 2,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "In a field one summer's day a Grasshopper was hopping about, chirping and singing to its heart's content. An Ant passed by, bearing along with great toil an ear of corn he was taking to the nest.",
+     "\"Why not come and chat with me,\" said the Grasshopper, \"instead of toiling and moiling in that way?\"",
+     "\"I am helping to lay up food for the winter,\" said the Ant, \"and recommend you to do the same.\"",
+     "\"Why bother about winter?\" said the Grasshopper; \"we have got plenty of food at present.\" But the Ant went on its way and continued its toil. When the winter came the Grasshopper had no food and found itself dying of hunger, while it saw the ants distributing every day corn and grain from the stores they had collected in the summer. Then the Grasshopper knew:"
+    ]
+   ],
+   "moral": "It is best to prepare for the days of necessity.",
+   "question": "What did the ant do in summer? What did the grasshopper do?",
+   "note": "A good one for fall, when the garden is put away for winter."
+  },
+  "fox_grapes": {
+   "kind": "fable",
+   "title": "The Fox and the Grapes",
+   "stage": 2,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "One hot summer's day a Fox was strolling through an orchard till he came to a bunch of Grapes just ripening on a vine which had been trained over a lofty branch. \"Just the thing to quench my thirst,\" quoth he. Drawing back a few paces, he took a run and a jump, and just missed the bunch. Turning round again with a One, Two, Three, he jumped up, but with no greater success. Again and again he tried after the tempting morsel, but at last had to give it up, and walked away with his nose in the air, saying: \"I am sure they are sour.\""
+    ]
+   ],
+   "moral": "It is easy to despise what you cannot get.",
+   "question": "Were the grapes really sour?",
+   "note": "\"Sour grapes\" is still a saying. Listen for it."
+  },
+  "town_country_mouse": {
+   "kind": "fable",
+   "title": "The Town Mouse and the Country Mouse",
+   "stage": 2,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "Now you must know that a Town Mouse once upon a time went on a visit to his cousin in the country. He was rough and ready, this cousin, but he loved his town friend and made him heartily welcome. Beans and bacon, cheese and bread, were all he had to offer, but he offered them freely. The Town Mouse rather turned up his long nose at this country fare, and said: \"I cannot understand, Cousin, how you can put up with such poor food as this, but of course you cannot expect anything better in the country; come you with me and I will show you how to live. When you have been in town a week you will wonder how you could ever have stood a country life.\" No sooner said than done: the two mice set off for the town and arrived at the Town Mouse's residence late at night. \"You will want some refreshment after our long journey,\" said the polite Town Mouse, and took his friend into the grand dining-room. There they found the remains of a fine feast, and soon the two mice were eating up jellies and cakes and all that was nice. Suddenly they heard growling and barking. \"What is that?\" said the Country Mouse. \"It is only the dogs of the house,\" answered the other. \"Only!\" said the Country Mouse. \"I do not like that music at my dinner.\" Just at that moment the door flew open, in came two huge mastiffs, and the two mice had to scamper down and run off. \"Good-bye, Cousin,\" said the Country Mouse. \"What! going so soon?\" said the other. \"Yes,\" he replied;"
+    ]
+   ],
+   "moral": "Better beans and bacon in peace than cakes and ale in fear.",
+   "question": "Which house would you rather live in, and why?",
+   "note": "Old words: \"fare\" means food; \"mastiffs\" are big dogs."
+  },
+  "shepherd_boy": {
+   "kind": "fable",
+   "title": "The Shepherd's Boy",
+   "stage": 2,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    [
+     "There was once a young Shepherd Boy who tended his sheep at the foot of a mountain near a dark forest. It was rather lonely for him all day, so he thought upon a plan by which he could get a little company and some excitement. He rushed down towards the village calling out \"Wolf, Wolf,\" and the villagers came out to meet him, and some of them stopped with him for a considerable time. This pleased the boy so much that a few days afterwards he tried the same trick, and again the villagers came to his help. But shortly after this a Wolf actually did come out from the forest, and began to worry the sheep, and the boy of course cried out \"Wolf, Wolf,\" still louder than before. But this time the villagers, who had been fooled twice before, thought the boy was again deceiving them, and nobody stirred to come to his help. So the Wolf made a good meal off the boy's flock, and when the boy complained, the wise man of the village said:"
+    ]
+   ],
+   "moral": "A liar will not be believed, even when he speaks the truth.",
+   "question": "Why did no one come the last time?",
+   "note": "Often called \"The Boy Who Cried Wolf.\""
+  },
+  "fox_crow": {
+   "kind": "fable",
+   "title": "The Fox and the Crow",
+   "stage": 2,
+   "source": "Joseph Jacobs, The Fables of Aesop (1894)",
+   "parts": [
+    []
+   ],
+   "moral": "Do not trust flatterers.",
+   "question": "How did the fox trick the crow?",
+   "note": "\"Flatterers\" are people who say nice things to get something."
+  },
+  "sweet_porridge": {
+   "kind": "tale",
+   "title": "Sweet Porridge",
+   "stage": 1,
+   "source": "Margaret Hunt, Grimm's Household Tales (1884)",
+   "mark": "gentle",
+   "parts": [
+    [
+     "THERE was a poor but good little girl who lived alone with her mother, and they no longer had anything to eat. So the child went into the forest, and there an aged woman met her who was aware of her sorrow, and presented her with a little pot, which when she said, \"Cook, little pot, cook,\" would cook good, sweet porridge, and when she said, \"Stop, little pot,\" it ceased to cook. The girl took the pot home to her mother, and now they were freed from their poverty and hunger, and ate sweet porridge as often as they chose. Once on a time when the girl had gone out, her mother said, \"Cook, little pot, cook.\" And it did cook and she ate till she was satisfied, and then she wanted the pot to stop cooking, but did not know the word. So it went on cooking and the porridge rose over the edge, and still it cooked on until the kitchen and whole house were full, and then the next house, and then the whole street, just as if it wanted to satisfy the hunger of the whole world, and there was the greatest distress, but no one knew how to stop it. At last when only one single house remained, the child came home and just said, \"Stop, little pot,\" and it stopped and gave up cooking, and whosoever wished to return to the town had to eat his way back."
+    ]
+   ],
+   "question": "What words make the pot stop? Why did the whole town fill up?",
+   "note": "Say \"Cook, little pot, cook!\" and \"Stop, little pot!\" together."
+  },
+  "straw_coal_bean": {
+   "kind": "tale",
+   "title": "The Straw, the Coal, and the Bean",
+   "stage": 1,
+   "source": "Margaret Hunt, Grimm's Household Tales (1884)",
+   "mark": "gentle",
+   "parts": [
+    [
+     "In a village dwelt a poor old woman, who had gathered together a dish of beans and wanted to cook them. So she made a fire on her hearth, and that it might burn the quicker, she lighted it with a handful of straw. When she was emptying the beans into the pan, one dropped without her observing it, and lay on the ground beside a straw, and soon afterwards a burning coal from the fire leapt down to the two. Then the straw began and said, \"Dear friends, from whence do you come here?\" The coal replied, \"I fortunately sprang out of the fire, and if I had not escaped by main force, my death would have been certain,—I should have been burnt to ashes.\" The bean said, \"I too have escaped with a whole skin, but if the old woman had got me into the pan, I should have been made into broth without any mercy, like my comrades.\" \"And would a better fate have fallen to my lot?\" said the straw. \"The old woman has destroyed all my brethren in fire and smoke; she seized sixty of them at once, and took their lives. I luckily slipped through her fingers.\"",
+     "\"But what are we to do now?\" said the coal.",
+     "\"I think,\" answered the bean, \"that as we have so fortunately escaped death, we should keep together like good companions, and lest a new mischance should overtake us here, we should go away together, and repair to a foreign country.\"",
+     "The proposition pleased the two others, and they set out on their way in company. Soon, however, they came to a little brook, and as there was no bridge or foot-plank, they did not know how they were to get over it. The straw hit on a good idea, and said, \"I will lay myself straight across, and then you can walk over on me as on a bridge.\" The straw therefore stretched itself from one bank to the other, and the coal, who was of an impetuous disposition, tripped quite boldly on to the newly-built bridge. But when she had reached the middle, and heard the water rushing beneath her, she was, after all, afraid, and stood still, and ventured no farther. The straw, however, began to burn, broke in two pieces, and fell into the stream. The coal slipped after her, hissed when she got into the water, and breathed her last. The bean, who had prudently stayed behind on the shore, could not but laugh at the event, was unable to stop, and laughed so heartily that she burst. It would have been all over with her, likewise, if, by good fortune, a tailor who was traveling in search of work, had not sat down to rest by the brook. As he had a compassionate heart he pulled out his needle and thread, and sewed her together. The bean thanked him most prettily, but as the tailor used black thread, all beans since then have a black seam."
+    ]
+   ],
+   "question": "Why do beans have a black seam?",
+   "note": "A \"why\" story. Look at a dry bean, then make up your own why story."
+  },
+  "elves_shoemaker": {
+   "kind": "tale",
+   "title": "The Elves and the Shoemaker",
+   "stage": 1,
+   "source": "Lucy Crane, Household Stories (1882)",
+   "mark": "gentle",
+   "parts": [
+    [
+     "THERE was once a shoemaker, who, through no fault of his own, became so poor that at last he had nothing left but just enough leather to make one pair of shoes. He cut out the shoes at night, so as to set to work upon them next morning; and as he had a good conscience, he laid himself quietly down in his bed, committed himself to heaven, and fell asleep. In the morning, after he had said his prayers, and was going to get to work, he found the pair of shoes made and finished, and standing on his table. He was very much astonished, and could not tell what to think, and he took the shoes in his hand to examine them more nearly; and they were so well made that every stitch was in its right place, just as if they had come from the hand of a master-workman.",
+     "Soon after a purchaser entered, and as the shoes fitted him very well, he gave more than the usual price for them, so that the shoemaker had enough money to buy leather for two more pairs of shoes. He cut them out at night, and intended to set to work the next morning with fresh spirit; but that was not to be, for when he got up they were already finished, and a customer even was not lacking, who gave him so much money that he was able to buy leather enough for four new pairs. Early next morning he found the four pairs also finished, and so it always happened; whatever he cut out in the evening was worked up by the morning, so that he was soon in the way of making a good living, and in the end became very well to do.",
+     "One night, not long before Christmas, when the shoemaker had finished cutting out, and before he went to bed, he said to his wife,",
+     "\"How would it be if we were to sit up tonight and see who it is that does us this service?\"",
+     "His wife agreed, and set a light to burn. Then they both hid in a corner of the room, behind some coats that were hanging up, and then they began to watch. As soon as it was midnight they saw come in two neatly-formed naked little men, who seated themselves before the shoemaker's table, and took up the work that was already prepared, and began to stitch, to pierce, and to hammer so cleverly and quickly with their little fingers that the shoemaker's eyes could scarcely follow them, so full of wonder was he. And they never left off until everything was finished and was standing ready on the table, and then they jumped up and ran off.",
+     "The next morning the shoemaker's wife said to her husband, \"Those little men have made us rich, and we ought to show ourselves grateful. With all their running about, and having nothing to cover them, they must be very cold. I'll tell you what; I will make little shirts, coats, waistcoats, and breeches for them, and knit each of them a pair of stockings, and you shall make each of them a pair of shoes.\"",
+     "The husband consented willingly, and at night, when everything was finished, they laid the gifts together on the table, instead of the cut-out work, and placed themselves so that they could observe how the little men would behave. When midnight came, they rushed in, ready to set to work, but when they found, instead of the pieces of prepared leather, the neat little garments put ready for them, they stood a moment in surprise, and then they testified the greatest delight. With the greatest swiftness they took up the pretty garments and slipped them on, singing,",
+     "\"What spruce and dandy boys are we! No longer cobblers we will be.\"",
+     "Then they hopped and danced about, jumping over the chairs and tables, and at last they danced out at the door.",
+     "From that time they were never seen again; but it always went well with the shoemaker as long as he lived, and whatever he took in hand prospered."
+    ]
+   ],
+   "question": "How did the shoemaker and his wife thank the elves?",
+   "note": "Talk about a way to thank someone who has helped your family."
+  },
+  "wolf_seven_kids": {
+   "kind": "tale",
+   "title": "The Wolf and the Seven Little Kids",
+   "stage": 2,
+   "source": "Margaret Hunt, Grimm's Household Tales (1884)",
+   "mark": "some peril",
+   "parts": [
+    [
+     "There was once upon a time an old goat who had seven little kids, and loved them with all the love of a mother for her children. One day she wanted to go into the forest and fetch some food. So she called all seven to her and said, \"Dear children, I have to go into the forest, be on your guard against the wolf; if he come in, he will devour you all—skin, hair, and all. The wretch often disguises himself, but you will know him at once by his rough voice and his black feet.\" The kids said, \"Dear mother, we will take good care of ourselves; you may go away without any anxiety.\" Then the old one bleated, and went on her way with an easy mind.",
+     "It was not long before some one knocked at the house-door and called, \"Open the door, dear children; your mother is here, and has brought something back with her for each of you.\" But the little kids knew that it was the wolf, by the rough voice; \"We will not open the door,\" cried they, \"thou art not our mother. She has a soft, pleasant voice, but thy voice is rough; thou art the wolf!\" Then the wolf went away to a shopkeeper and bought himself a great lump of chalk, ate this and made his voice soft with it. Then he came back, knocked at the door of the house, and cried, \"Open the door, dear children, your mother is here and has brought something back with her for each of you.\" But the wolf had laid his black paws against the window, and the children saw them and cried, \"We will not open the door, our mother has not black feet like thee; thou art the wolf.\" Then the wolf ran to a baker and said, \"I have hurt my feet, rub some dough over them for me.\" And when the baker had rubbed his feet over, he ran to the miller and said, \"Strew some white meal over my feet for me.\" The miller thought to himself, \"The wolf wants to deceive someone,\" and refused; but the wolf said, \"If thou wilt not do it, I will devour thee.\" Then the miller was afraid, and made his paws white for him. Truly men are like that.",
+     "So now the wretch went for the third time to the house-door, knocked at it and said, \"Open the door for me, children, your dear little mother has come home, and has brought every one of you something back from the forest with her.\" The little kids cried, \"First show us thy paws that we may know if thou art our dear little mother.\" Then he put his paws in through the window, and when the kids saw that they were white, they believed that all he said was true, and opened the door. But who should come in but the wolf! They were terrified and wanted to hide themselves. One sprang under the table, the second into the bed, the third into the stove, the fourth into the kitchen, the fifth into the cupboard, the sixth under the washing-bowl, and the seventh into the clock-case. But the wolf found them all, and used no great ceremony; one after the other he swallowed them down his throat. The youngest, who was in the clock-case, was the only one he did not find. When the wolf had satisfied his appetite he took himself off, laid himself down under a tree in the green meadow outside, and began to sleep. Soon afterwards the old goat came home again from the forest. Ah! What a sight she saw there! The house-door stood wide open. The table, chairs, and benches were thrown down, the washing-bowl lay broken to pieces, and the quilts and pillows were pulled off the bed. She sought her children, but they were nowhere to be found. She called them one after another by name, but no one answered. At last, when she came to the youngest, a soft voice cried, \"Dear mother, I am in the clock-case.\" She took the kid out, and it told her that the wolf had come and had eaten all the others. Then you may imagine how she wept over her poor children."
+    ],
+    [
+     "At length in her grief she went out, and the youngest kid ran with her. When they came to the meadow, there lay the wolf by the tree and snored so loud that the branches shook. She looked at him on every side and saw that something was moving and struggling in his gorged belly. \"Ah, heavens,\" said she, \"is it possible that my poor children whom he has swallowed down for his supper, can be still alive?\" Then the kid had to run home and fetch scissors, and a needle and thread, and the goat cut open the monster's stomach, and hardly had she made one cut, than one little kid thrust its head out, and when she cut farther, all six sprang out one after another, and were all still alive, and had suffered no injury whatever, for in his greediness the monster had swallowed them down whole. What rejoicing there was! They embraced their dear mother, and jumped like a sailor at his wedding. The mother, however, said, \"Now go and look for some big stones, and we will fill the wicked beast's stomach with them while he is still asleep.\" Then the seven kids dragged the stones thither with all speed, and put as many of them into his stomach as they could get in; and the mother sewed him up again in the greatest haste, so that he was not aware of anything and never once stirred.",
+     "When the wolf at length had had his sleep out, he got on his legs, and as the stones in his stomach made him very thirsty, he wanted to go to a well to drink. But when he began to walk and move about, the stones in his stomach knocked against each other and rattled. Then cried he,",
+     "\"What rumbles and tumbles Against my poor bones? I thought 'twas six kids, But it's naught but big stones.\"",
+     "And when he got to the well and stooped over the water and was just about to drink, the heavy stones made him fall in, and there was no help, but he had to drown miserably. When the seven kids saw that, they came running to the spot and cried aloud, \"The wolf is dead! The wolf is dead!\" and danced for joy round about the well with their mother."
+    ]
+   ],
+   "question": "How did the youngest kid help save the others?",
+   "note": "The wolf swallows the kids, and the mother cuts him open and sews in stones. Most children cheer. Read it first if yours is sensitive. \"Kids\" here are baby goats."
+  },
+  "bremen_musicians": {
+   "kind": "tale",
+   "title": "The Bremen Town Musicians",
+   "stage": 2,
+   "source": "Lucy Crane, Household Stories (1882)",
+   "mark": "gentle",
+   "parts": [
+    [
+     "THERE was once an ass whose master had made him carry sacks to the mill for many a long year, but whose strength began at last to fail, so that each day as it came found him less capable of work. Then his master began to think of turning him out, but the ass, guessing that something was in the wind that boded him no good, ran away, taking the road to Bremen; for there he thought he might get an engagement as town musician. When he had gone a little way he found a hound lying by the side of the road panting, as if he had run a long way.",
+     "\"Now, Holdfast, what are you so out of breath about?\" said the ass.",
+     "\"Oh dear!\" said the dog, \"now I am old, I get weaker every day, and can do no good in the hunt, so, as my master was going to have me killed, I have made my escape; but now, how am I to gain a living?\"",
+     "\"I will tell you what,\" said the ass, \"I am going to Bremen to become town musician. You may as well go with me, and take up music too. I can play the lute, and you can beat the drum.\"",
+     "And the dog consented, and they walked on together. It was not long before they came to a cat sitting in the road, looking as dismal as three wet days.",
+     "\"Now then, what is the matter with you, old shaver?\" said the ass.",
+     "\"I should like to know who would be cheerful when his neck is in danger?\" answered the cat. \"Now that I am old my teeth are getting blunt, and I would rather sit by the oven and purr than run about after mice, and my mistress wanted to drown me; so I took myself off; but good advice is scarce, and I do not know what is to become of me.\"",
+     "\"Go with us to Bremen,\" said the ass, \"and become town musician. You understand serenading.\"",
+     "The cat thought well of the idea, and went with them accordingly. After that the three travellers passed by a yard, and a cock was perched on the gate crowing with all his might.",
+     "\"Your cries are enough to pierce bone and marrow,\" said the ass; \"what is the matter?\"",
+     "\"I have foretold good weather for Lady-day, so that all the shirts may be washed and dried; and now on Sunday morning company is coming, and the mistress has told the cook that I must be made into soup, and this evening my neck is to be wrung, so that I am crowing with all my might while I can.\"",
+     "\"You had much better go with us, Chanticleer,\" said the ass. \"We are going to Bremen. At any rate that will be better than dying. You have a powerful voice, and when we are all performing together it will have a very good effect.\""
+    ],
+    [
+     "So the cock consented, and they went on all four together.",
+     "But Bremen was too far off to be reached in one day, and towards evening they came to a wood, where they determined to pass the night. The ass and the dog lay down under a large tree; the cat got up among the branches, and the cock flew up to the top, as that was the safest place for him. Before he went to sleep he looked all round him to the four points of the compass, and perceived in the distance a little light shining, and he called out to his companions that there must be a house not far off, as he could see a light, so the ass said,",
+     "\"We had better get up and go there, for these are uncomfortable quarters.\" The dog began to fancy a few bones, not quite bare, would do him good. And they all set off in the direction of the light, and it grew larger and brighter, until at last it led them to a robber's house, all lighted up. The ass, being the biggest, went up to the window, and looked in.",
+     "\"Well, what do you see?\" asked the dog.",
+     "\"What do I see?\" answered the ass; \"here is a table set out with splendid eatables and drinkables, and robbers sitting at it and making themselves very comfortable.\"",
+     "\"That would just suit us,\" said the cock.",
+     "\"Yes, indeed, I wish we were there,\" said the ass. Then they consulted together how it should be managed so as to get the robbers out of the house, and at last they hit on a plan. The ass was to place his forefeet on the window-sill, the dog was to get on the ass's back, the cat on the top of the dog, and lastly the cock was to fly up and perch on the cat's head. When that was done, at a given signal they all began to perform their music. The ass brayed, the dog barked, the cat mewed, and the cock crowed; then they burst through into the room, breaking all the panes of glass. The robbers fled at the dreadful sound; they thought it was some goblin, and fled to the wood in the utmost terror. Then the four companions sat down to table, made free with the remains of the meal, and feasted as if they had been hungry for a month. And when they had finished they put out the lights, and each sought out a sleeping-place to suit his nature and habits. The ass laid himself down outside on the dunghill, the dog behind the door, the cat on the hearth by the warm ashes, and the cock settled himself in the cockloft, and as they were all tired with their long journey they soon fell fast asleep."
+    ],
+    [
+     "When midnight drew near, and the robbers from afar saw that no light was burning, and that everything appeared quiet, their captain said to them that he thought that they had run away without reason, telling one of them to go and reconnoitre. So one of them went, and found everything quite quiet; he went into the kitchen to strike a light, and taking the glowing fiery eyes of the cat for burning coals, he held a match to them in order to kindle it. But the cat, not seeing the joke, flew into his face, spitting and scratching. Then he cried out in terror, and ran to get out at the back door, but the dog, who was lying there, ran at him and bit his leg; and as he was rushing through the yard by the dunghill the ass struck out and gave him a great kick with his hindfoot; and the cock, who had been wakened with the noise, and felt quite brisk, cried out, \"Cock-a-doodle-doo!\"",
+     "Then the robber got back as well as he could to his captain, and said, \"Oh dear! in that house there is a grewsome witch, and I felt her breath and her long nails in my face; and by the door there stands a man who stabbed me in the leg with a knife; and in the yard there lies a black spectre, who beat me with his wooden club; and above, upon the roof, there sits the justice, who cried, 'Bring that rogue here!' And so I ran away from the place as fast as I could.\"",
+     "From that time forward the robbers never ventured to that house, and the four Bremen town musicians found themselves so well off where they were, that there they stayed. And the person who last related this tale is still living, as you see."
+    ]
+   ],
+   "question": "How did the four animals scare the robbers away?",
+   "note": "Make the four animal sounds together, all at once."
+  },
+  "golden_goose": {
+   "kind": "tale",
+   "title": "The Golden Goose",
+   "stage": 2,
+   "source": "Lucy Crane, Household Stories (1882)",
+   "mark": "gentle",
+   "parts": [
+    [
+     "THERE was a man who had three sons, the youngest of whom was called the Simpleton, and was despised, laughed at, and neglected, on every occasion. It happened one day that the eldest son wished to go into the forest to cut wood, and before he went his mother gave him a delicious pancake and a flask of wine, that he might not suffer from hunger or thirst. When he came into the forest a little old grey man met him, who wished him good day, and said,",
+     "\"Give me a bit of cake out of your pocket, and let me have a drink of your wine; I am so hungry and thirsty.\"",
+     "But the prudent youth answered,",
+     "\"Give you my cake and my wine? I haven't got any; be off with you.\"",
+     "And leaving the little man standing there, he went off. Then he began to fell a tree, but he had not been at it long before he made a wrong stroke, and the hatchet hit him in the arm, so that he was obliged to go home and get it bound up. That was what came of the little grey man.",
+     "Afterwards the second son went into the wood, and the mother gave to him, as to the eldest, a pancake and a flask of wine. The little old grey man met him also, and begged for a little bit of cake and a drink of wine. But the second son spoke out plainly, saying,",
+     "\"What I give you I lose myself, so be off with you.\"",
+     "And leaving the little man standing there, he went off. The punishment followed; as he was chopping away at the tree, he hit himself in the leg so severely that he had to be carried home.",
+     "Then said the Simpleton,",
+     "\"Father, let me go for once into the forest to cut wood;\" and the father answered, \"Your brothers have hurt themselves by so doing; give it up, you understand nothing about it.\"",
+     "But the Simpleton went on begging so long, that the father said at last,",
+     "\"Well, be off with you; you will only learn by experience.\"",
+     "The mother gave him a cake (it was only made with water, and baked in the ashes), and with it a flask of sour beer. When he came into the forest the little old grey man met him, and greeted him, saying,",
+     "\"Give me a bit of your cake, and a drink from your flask; I am so hungry and thirsty.\"",
+     "And the Simpleton answered, \"I have only a flour and water cake and sour beer; but if that is good enough for you, let us sit down together and eat.\" Then they sat down, and as the Simpleton took out his flour and water cake it became a rich pancake, and his sour beer became good wine; then they ate and drank, and afterwards the little man said,",
+     "\"As you have such a kind heart, and share what you have so willingly, I will bestow good luck upon you. Yonder stands an old tree; cut it down, and at its roots you will find some thing,\" and thereupon the little man took his departure.",
+     "The Simpleton went there, and hewed away at the tree, and when it fell he saw, sitting among the roots, a goose with feathers of pure gold. He lifted it out and took it with him to an inn where he intended to stay the night. The landlord had three daughters who, when they saw the goose, were curious to know what wonderful kind of bird it was, and ended by longing for one of its golden feathers. The eldest thought, \"I will wait for a good opportunity, and then I will pull out one of its feathers for myself;\" and so, when the Simpleton was gone out, she seized the goose by its wing—but there her finger and hand had to stay, held fast. Soon after came the second sister with the same idea of plucking out one of the golden feathers for herself; but scarcely had she touched her sister, than she also was obliged to stay, held fast. Lastly came the third with the same intentions; but the others screamed out,",
+     "\"Stay away! for heaven's sake stay away!\""
+    ],
+    [
+     "But she did not see why she should stay away, and thought, \"If they do so, why should not I?\" and went towards them. But when she reached her sisters there she stopped, hanging on with them. And so they had to stay, all night. The next morning the Simpleton took the goose under his arm and went away, unmindful of the three girls that hung on to it. The three had always to run after him, left and right, wherever his legs carried him. In the midst of the fields they met the parson, who, when he saw the procession, said,",
+     "\"Shame on you, girls, running after a young fellow through the fields like this,\" and forthwith he seized hold of the youngest by the hand to drag her away, but hardly had he touched her when he too was obliged to run after them himself. Not long after the sexton came that way, and seeing the respected parson following at the heels of the three girls, he called out,",
+     "\"Ho, your reverence, whither away so quickly? You forget that we have another christening today;\" and he seized hold of him by his gown; but no sooner had he touched him than he was obliged to follow on too. As the five tramped on, one after another, two peasants with their hoes came up from the fields, and the parson cried out to them, and begged them to come and set him and the sexton free, but no sooner had they touched the sexton than they had to follow on too; and now there were seven following the Simpleton and the goose.",
+     "By and by they came to a town where a king reigned, who had an only daughter who was so serious that no one could make her laugh; therefore the king had given out that whoever should make her laugh should have her in marriage. The Simpleton, when he heard this, went with his goose and his hangers-on into the presence of the king's daughter, and as soon as she saw the seven people following always one after the other, she burst out laughing, and seemed as if she could never stop. And so the Simpleton earned a right to her as his bride; but the king did not like him for a son-in-law and made all kinds of objections, and said he must first bring a man who could drink up a whole cellar of wine. The Simpleton thought that the little grey man would be able to help him, and went out into the forest, and there, on the very spot where he felled the tree, he saw a man sitting with a very sad countenance. The Simpleton asked him what was the matter, and he answered,",
+     "\"I have a great thirst, which I cannot quench: cold water does not agree with me; I have indeed drunk up a whole cask of wine, but what good is a drop like that?\""
+    ],
+    [
+     "Then said the Simpleton,",
+     "\"I can help you; only come with me, and you shall have enough.\"",
+     "He took him straight to the king's cellar, and the man sat himself down before the big vats, and drank, and drank, and before a day was over he had drunk up the whole cellar-full. The Simpleton again asked for his bride, but the king was annoyed that a wretched fellow, called the Simpleton by everybody, should carry off his daughter, and so he made new conditions. He was to produce a man who could eat up a mountain of bread. The Simpleton did not hesitate long, but ran quickly off to the forest, and there in the same place sat a man who had fastened a strap round his body, making a very piteous face, and saying,",
+     "\"I have eaten a whole bakehouse full of rolls, but what is the use of that when one is so hungry as I am? My stomach feels quite empty, and I am obliged to strap myself together, that I may not die of hunger.\"",
+     "The Simpleton was quite glad of this, and said,",
+     "\"Get up quickly, and come along with me, and you shall have enough to eat.\"",
+     "He led him straight to the king's courtyard, where all the meal in the kingdom had been collected and baked into a mountain of bread. The man out of the forest settled himself down before it and hastened to eat, and in one day the whole mountain had disappeared.",
+     "Then the Simpleton asked for his bride the third time. The king, however, found one more excuse, and said he must have a ship that should be able to sail on land or on water.",
+     "\"So soon,\" said he, \"as you come sailing along with it, you shall have my daughter for your wife.\"",
+     "The Simpleton went straight to the forest, and there sat the little old grey man with whom he had shared his cake, and he said,",
+     "\"I have eaten for you, and I have drunk for you, I will also give you the ship; and all because you were kind to me at the first.\"",
+     "Then he gave him the ship that could sail on land and on water, and when the king saw it he knew he could no longer withhold his daughter. The marriage took place immediately, and at the death of the king the Simpleton possessed the kingdom, and lived long and happily with his wife."
+    ]
+   ],
+   "question": "Why did the little grey man help the youngest son?",
+   "note": "\"Simpleton\" means a plain, simple fellow. In fairy tales the kind youngest one wins."
+  },
+  "star_money": {
+   "kind": "tale",
+   "title": "The Star-Money",
+   "stage": 2,
+   "source": "Margaret Hunt, Grimm's Household Tales (1884)",
+   "mark": "gentle",
+   "parts": [
+    [
+     "There was once on a time a little girl whose father and mother were dead, and she was so poor that she no longer had any little room to live in, or bed to sleep in, and at last she had nothing else but the clothes she was wearing and a little bit of bread in her hand which some charitable soul had given her. She was, however, good and pious. And as she was thus forsaken by all the world, she went forth into the open country, trusting in the good God. Then a poor man met her, who said, \"Ah, give me something to eat, I am so hungry!\" She reached him the whole of her piece of bread, and said, \"May God bless it to thy use,\" and went onwards. Then came a child who moaned and said, \"My head is so cold, give me something to cover it with.\" So she took off her hood and gave it to him; and when she had walked a little farther, she met another child who had no jacket and was frozen with cold. Then she gave it her own; and a little farther on one begged for a frock, and she gave away that also. At length she got into a forest and it had already become dark, and there came yet another child, and asked for a little shirt, and the good little girl thought to herself, \"It is a dark night and no one sees thee, thou canst very well give thy little shirt away,\" and took it off, and gave away that also. And as she so stood, and had not one single thing left, suddenly some stars from heaven fell down, and they were nothing else but hard smooth pieces of money, and although she had just given her little shirt away, she had a new one which was of the very finest linen. Then she gathered together the money into this, and was rich all the days of her life."
+    ]
+   ],
+   "question": "What did the girl give away, and what did she get?",
+   "note": "A story about giving. \"Pious\" means she loved God."
+  },
+  "hey_diddle": {
+   "kind": "poem",
+   "title": "Hey, Diddle, Diddle",
+   "stage": 1,
+   "source": "The Real Mother Goose (1916)",
+   "lines": [
+    "    Hey, diddle, diddle!",
+    "    The cat and the fiddle,",
+    "The cow jumped over the moon;",
+    "    The little dog laughed",
+    "    To see such sport,",
+    "And the dish ran away with the spoon."
+   ],
+   "question": "Which is the silliest thing in the rhyme?",
+   "note": "Clap the beat as you say it."
+  },
+  "jack_jill": {
+   "kind": "poem",
+   "title": "Jack and Jill",
+   "stage": 1,
+   "source": "The Real Mother Goose (1916)",
+   "lines": [
+    "Jack and Jill went up the hill,",
+    "  To fetch a pail of water;",
+    "Jack fell down, and broke his crown,",
+    "  And Jill came tumbling after.",
+    "",
+    "Then up Jack got and off did trot,",
+    "  As fast as he could caper,",
+    "To old Dame Dob, who patched his nob",
+    "  With vinegar and brown paper."
+   ],
+   "question": "What happened to Jack?",
+   "note": "Old words: \"crown\" is the top of the head; \"caper\" means to skip about."
+  },
+  "hickory": {
+   "kind": "poem",
+   "title": "Hickory, Dickory, Dock",
+   "stage": 1,
+   "source": "The Real Mother Goose (1916)",
+   "lines": [
+    "Hickory, dickory, dock!",
+    "The mouse ran up the clock;",
+    "  The clock struck one,",
+    "  And down he run,",
+    "Hickory, dickory, dock!"
+   ],
+   "question": "What made the mouse run down?",
+   "note": "Try \"The clock struck two.\" What could rhyme with two?"
+  },
+  "bo_peep": {
+   "kind": "poem",
+   "title": "Little Bo-Peep",
+   "stage": 1,
+   "source": "The Real Mother Goose (1916)",
+   "lines": [
+    "Little Bo-Peep has lost her sheep,",
+    "  And can't tell where to find them;",
+    "Leave them alone, and they'll come home,",
+    "  And bring their tails behind them.",
+    "",
+    "Little Bo-Peep fell fast asleep,",
+    "  And dreamt she heard them bleating;",
+    "But when she awoke, she found it a joke,",
+    "  For still they all were fleeting.",
+    "",
+    "Then up she took her little crook,",
+    "  Determined for to find them;",
+    "She found them indeed, but it made her heart bleed,",
+    "  For they'd left all their tails behind 'em!",
+    "",
+    "It happened one day, as Bo-peep did stray",
+    "  Unto a meadow hard by—",
+    "There she espied their tails, side by side,",
+    "  All hung on a tree to dry.",
+    "",
+    "She heaved a sigh and wiped her eye,",
+    "  And over the hillocks she raced;",
+    "And tried what she could, as a shepherdess should,",
+    "  That each tail should be properly placed."
+   ],
+   "question": "Where did Bo-Peep find the tails?",
+   "note": "Old words: \"fleeting\" means running off; \"espied\" means saw."
+  },
+  "rain": {
+   "kind": "poem",
+   "title": "Rain",
+   "stage": 1,
+   "source": "Robert Louis Stevenson, A Child's Garden of Verses (1885)",
+   "lines": [
+    "The rain is raining all around,",
+    "  It falls on field and tree,",
+    "It rains on the umbrellas here,",
+    "  And on the ships at sea."
+   ],
+   "question": "Where does the rain fall?",
+   "note": "Say it at the window on the next rainy day."
+  },
+  "bed_in_summer": {
+   "kind": "poem",
+   "title": "Bed in Summer",
+   "stage": 1,
+   "source": "Robert Louis Stevenson, A Child's Garden of Verses (1885)",
+   "lines": [
+    "In winter I get up at night",
+    "And dress by yellow candle-light.",
+    "In summer, quite the other way,",
+    "I have to go to bed by day.",
+    "",
+    "I have to go to bed and see",
+    "The birds still hopping on the tree,",
+    "Or hear the grown-up people's feet",
+    "Still going past me in the street.",
+    "",
+    "And does it not seem hard to you,",
+    "When all the sky is clear and blue,",
+    "And I should like so much to play,",
+    "To have to go to bed by day?"
+   ],
+   "question": "Why does the child go to bed while it is still light?",
+   "note": "Up north, summer nights stay light late. Notice it in June."
+  },
+  "what_is_pink": {
+   "kind": "poem",
+   "title": "What Is Pink?",
+   "stage": 1,
+   "source": "Christina Rossetti, Sing-Song (1872)",
+   "lines": [
+    "What is pink? a rose is pink",
+    "By the fountain's brink.",
+    "What is red? a poppy's red",
+    "In its barley bed.",
+    "What is blue? the sky is blue",
+    "Where the clouds float thro'.",
+    "What is white? a swan is white",
+    "Sailing in the light.",
+    "What is yellow? pears are yellow,",
+    "Rich and ripe and mellow.",
+    "What is green? the grass is green,",
+    "With small flowers between.",
+    "What is violet? clouds are violet",
+    "In the summer twilight.",
+    "What is orange? why, an orange,",
+    "Just an orange!"
+   ],
+   "question": "What is your favorite color, and what is that color like?",
+   "note": "Make up a new line together: \"What is brown? ...\""
+  },
+  "who_has_seen_wind": {
+   "kind": "poem",
+   "title": "Who Has Seen the Wind?",
+   "stage": 2,
+   "source": "Christina Rossetti, Sing-Song (1872)",
+   "lines": [
+    "Who has seen the wind?",
+    "  Neither I nor you:",
+    "But when the leaves hang trembling",
+    "  The wind is passing thro'.",
+    "",
+    "Who has seen the wind?",
+    "  Neither you nor I:",
+    "But when the trees bow down their heads",
+    "  The wind is passing by."
+   ],
+   "question": "How do we know the wind is there if we cannot see it?",
+   "note": "Watch the trees on a windy day and say it outside."
+  },
+  "my_shadow": {
+   "kind": "poem",
+   "title": "My Shadow",
+   "stage": 2,
+   "source": "Robert Louis Stevenson, A Child's Garden of Verses (1885)",
+   "lines": [
+    "I have a little shadow that goes in and out with me,",
+    "And what can be the use of him is more than I can see.",
+    "He is very, very like me from the heels up to the head;",
+    "And I see him jump before me, when I jump into my bed.",
+    "",
+    "The funniest thing about him is the way he likes to grow—",
+    "Not at all like proper children, which is always very slow;",
+    "For he sometimes shoots up taller like an india-rubber ball,",
+    "And he sometimes gets so little that there's none of him at all.",
+    "",
+    "He hasn't got a notion of how children ought to play,",
+    "And can only make a fool of me in every sort of way.",
+    "He stays so close beside me, he's a coward you can see;",
+    "I'd think shame to stick to nursie as that shadow sticks to me!",
+    "",
+    "One morning, very early, before the sun was up,",
+    "I rose and found the shining dew on every buttercup;",
+    "But my lazy little shadow, like an arrant sleepy-head,",
+    "Had stayed at home behind me and was fast asleep in bed."
+   ],
+   "question": "When is your shadow tall, and when is it small?",
+   "note": "Go out in the morning and at noon and look at your shadows."
+  },
+  "the_swing": {
+   "kind": "poem",
+   "title": "The Swing",
+   "stage": 2,
+   "source": "Robert Louis Stevenson, A Child's Garden of Verses (1885)",
+   "lines": [
+    "How do you like to go up in a swing,",
+    "  Up in the air so blue?",
+    "Oh, I do think it the pleasantest thing",
+    "  Ever a child can do!",
+    "",
+    "Up in the air and over the wall,",
+    "  Till I can see so wide,",
+    "Rivers and trees and cattle and all",
+    "  Over the countryside—",
+    "",
+    "Till I look down on the garden green,",
+    "  Down on the roof so brown—",
+    "Up in the air I go flying again,",
+    "  Up in the air and down!"
+   ],
+   "question": "What can the child see from up high?",
+   "note": "Say it on a real swing, one line per push."
+  },
+  "the_cow": {
+   "kind": "poem",
+   "title": "The Cow",
+   "stage": 2,
+   "source": "Robert Louis Stevenson, A Child's Garden of Verses (1885)",
+   "lines": [
+    "The friendly cow all red and white,",
+    "  I love with all my heart:",
+    "She gives me cream with all her might,",
+    "  To eat with apple-tart.",
+    "",
+    "She wanders lowing here and there,",
+    "  And yet she cannot stray,",
+    "All in the pleasant open air,",
+    "  The pleasant light of day;",
+    "",
+    "And blown by all the winds that pass",
+    "  And wet with all the showers,",
+    "She walks among the meadow grass",
+    "  And eats the meadow flowers."
+   ],
+   "question": "What does the cow give the child?",
+   "note": "\"Lowing\" is the soft sound a cow makes."
+  },
+  "caterpillar": {
+   "kind": "poem",
+   "title": "The Caterpillar",
+   "stage": 2,
+   "source": "Christina Rossetti, Sing-Song (1872)",
+   "lines": [
+    "Brown and furry",
+    "Caterpillar in a hurry,",
+    "Take your walk",
+    "To the shady leaf, or stalk,",
+    "Or what not,",
+    "Which may be the chosen spot.",
+    "No toad spy you,",
+    "Hovering bird of prey pass by you;",
+    "Spin and die,",
+    "To live again a butterfly."
+   ],
+   "question": "What will the caterpillar become?",
+   "note": "Look under leaves for a caterpillar. \"Spin and die\" means it makes a cocoon."
+  },
+  "owl_pussycat": {
+   "kind": "poem",
+   "title": "The Owl and the Pussy-Cat",
+   "stage": 2,
+   "source": "Edward Lear, Nonsense Songs (1871)",
+   "lines": [
+    " The Owl and the Pussy-Cat went to sea",
+    "   In a beautiful pea-green boat:",
+    " They took some honey, and plenty of money",
+    "   Wrapped up in a five-pound note.",
+    " The Owl looked up to the stars above,",
+    "   And sang to a small guitar,",
+    "\"O lovely Pussy, O Pussy, my love,",
+    "     What a beautiful Pussy you are,",
+    "       You are,",
+    "       You are!",
+    "   What a beautiful Pussy you are!\"",
+    "",
+    " Pussy said to the Owl, \"You elegant fowl,",
+    "   How charmingly sweet you sing!",
+    " Oh! let us be married; too long we have tarried:",
+    "   But what shall we do for a ring?\"",
+    " They sailed away, for a year and a day,",
+    "   To the land where the bong-tree grows;",
+    " And there in a wood a Piggy-wig stood,",
+    "   With a ring at the end of his nose,",
+    "       His nose,",
+    "       His nose,",
+    "   With a ring at the end of his nose.",
+    "",
+    " \"Dear Pig, are you willing to sell for one shilling",
+    "   Your ring?\" Said the Piggy, \"I will.\"",
+    " So they took it away, and were married next day",
+    "   By the Turkey who lives on the hill.",
+    " They dined on mince and slices of quince,",
+    "   Which they ate with a runcible spoon;",
+    " And hand in hand, on the edge of the sand,",
+    "   They danced by the light of the moon,",
+    "       The moon,",
+    "       The moon,",
+    " They danced by the light of the moon."
+   ],
+   "question": "What did they use to buy the ring?",
+   "note": "\"Runcible spoon\" is a made-up word. Ask what one looks like."
+  }
+ }
+}
