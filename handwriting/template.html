@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handwriting Sheets · Learning Folk</title>
+<meta name="description" content="Printable letter-formation sheets that follow the Sound Studio letter groups: say the sound while you write the letter.">
+<link rel="icon" href="../read-to-me/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#F6F1E7;--surface:#FFFFFF;--ink:#2B2B2B;--muted:#6B6B6B;--border:#DDD5C7;--green:#2F7D5B;--brick:#9C3D2F;--gold:#D9A21B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+.brand{font-family:Georgia,serif;font-size:21px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,44px);margin:6px 0 8px}
+h2{font-size:24px}
+.lead{color:var(--muted);margin:0 0 10px;max-width:62ch}
+.btn,button{font:inherit;border:2px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.sheet{background:#fff;border:2px solid var(--border);border-radius:18px;padding:22px 26px;margin-bottom:22px}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.name{color:var(--muted)}
+.lt{margin:2px 0 0}
+.say{font-size:14px;color:var(--muted)}
+.row{width:100%;height:auto;display:block}
+.g1{stroke:#9fb7c9;stroke-width:1.2}.gm{stroke:#9fb7c9;stroke-width:1.2;stroke-dasharray:7 6}.gb{stroke:#c0623f;stroke-width:1.6}
+.model{fill:none;stroke:#2B2B2B;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.trace{fill:none;stroke:#a9a39a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.5 8}
+.dot{fill:#2F7D5B}.num{fill:#fff;font:700 12px system-ui,sans-serif;text-anchor:middle}
+.arr{fill:none;stroke:#2F7D5B;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tips{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:12px 18px;margin:0 0 18px}
+.tips li{margin:4px 0}
+@media print{
+  @page{size:letter;margin:12mm}
+  body{background:#fff}.wrap{max-width:none;padding:0}
+  header.top,.lead,.nav,.tips,h1,.noprint{display:none!important}
+  .sheet{border:0;border-radius:0;padding:0;margin:0;break-after:page}
+  body.one .sheet{display:none}body.one .sheet.on{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="../"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning Folk</a>
+  <button onclick="document.body.classList.remove('one');window.print()">Print all the sheets</button>
+</header>
+<h1>Handwriting Sheets</h1>
+<p class="lead">One sheet for each Sound Studio letter group, so your child writes the letters they're learning to read that week. Saying the sound while forming the letter ties the two together in memory.</p>
+<ul class="tips">
+  <li><b>Say the sound as you write:</b> "/mmm/" while making <i>m</i>, not "em."</li>
+  <li><b>Start at the green dot</b> and follow the arrow. Number 2 means lift the pencil and start again there.</li>
+  <li><b>Letters sit on the red line.</b> Tall letters reach the top line; tails hang below.</li>
+  <li><b>A few good letters beat a page of rushed ones.</b> Five minutes is plenty.</li>
+</ul>
+<nav class="nav"><!--NAV--></nav>
+<!--SHEETS-->
+</div>
+<script>
+document.querySelectorAll('[data-print]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('on', s.id === b.dataset.print));
+  document.body.classList.add('one'); window.print(); setTimeout(() => document.body.classList.remove('one'), 500);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage Check · Learning Folk</title>
+<meta name="description" content="A short, gentle check at the end of each reading stage, with made-up words, so you know whether your child is ready to move on.">
+<link rel="icon" href="../read-to-me/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#6B6B6B,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--soft:light-dark(#EDE6D6,#33363A)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+.brand{font-family:Georgia,serif;font-size:21px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,44px);margin:6px 0 8px}
+h2{font-size:26px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 10px;max-width:62ch}
+button{font:inherit;border:2px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;min-height:48px}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stages{display:grid;gap:10px;margin:16px 0}
+.stage{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 18px}
+.stage small{color:var(--muted);display:block}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:24px;text-align:center}
+.word{font-family:"Andika","Atkinson Hyperlegible",system-ui,sans-serif;font-size:clamp(64px,16vw,120px);line-height:1.1;margin:18px 0 6px;letter-spacing:.02em}
+.word .v{color:var(--brick)}
+.kindtag{color:var(--muted);font-size:15px}
+.marks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.marks button{min-width:150px}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.dots span{width:12px;height:12px;border-radius:50%;background:var(--border)}
+.dots span.ok{background:var(--green)}.dots span.no{background:var(--brick)}
+.result{background:var(--green-soft);border-radius:20px;padding:18px 20px}
+.result.more{background:var(--soft)}
+.missed{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.missed span{background:var(--surface);border:2px solid var(--border);border-radius:10px;padding:2px 10px;font-size:20px}
+.history{color:var(--muted);font-size:15px}
+.grown{font-size:15px;color:var(--muted);margin-top:14px}
+footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid var(--border);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="../"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning Folk</a>
+</header>
+<main id="app"><p class="muted">Loading…</p></main>
+<footer>Why made-up words? A child can remember what a real word looks like, but a made-up word like <i>mip</i> or <i>shup</i> can only be read by sounding it out, so it shows honestly whether the sounds are secure. Every made-up word here has been checked against a dictionary of 126,000 English words.</footer>
+</div>
+<script>
+'use strict';
+const KEY = 'learningfolk.check.v1';
+let H = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const vow = w => esc(w).replace(/[aeiou]/g, m => `<span class="v">${m}</span>`);
+let C = null, run = null;
+const fmt = ms => new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
+function home() {
+  $('#app').innerHTML = `<h1>Stage Check</h1>
+    <p class="lead">A short, friendly check at the end of a stage, to see whether your child is ready to move on. It takes about three minutes. Sit side by side. Your child reads each word aloud, and you tap whether they read it.</p>
+    <p class="lead">It's not a test your child can fail. The answer is either "ready" or "a little more practice," and either one is good to know.</p>
+    <div class="stages">${Object.entries(C).map(([st, c]) => { const last = (H[st] || []).slice(-1)[0];
+      return `<div class="stage"><div><strong>End of stage ${st}: ${esc(c.title)}</strong><small>${esc(c.what)}</small>${last ? `<small>Last time: ${fmt(last.at)} · ${last.ready ? 'Ready' : 'A little more practice'}</small>` : ''}</div><button class="primary" data-st="${st}">Start</button></div>`; }).join('')}</div>`;
+  document.querySelectorAll('[data-st]').forEach(b => b.onclick = () => start(b.dataset.st));
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function start(st) {
+  const c = C[st];
+  const items = (c.letters || []).map(w => ({ w, kind: 'sound' }))
+    .concat(shuffle(c.real.map(w => ({ w, kind: 'real' })).concat(c.made.map(w => ({ w, kind: 'made' })))));
+  run = { st, items, i: 0, marks: [] };
+  intro();
+}
+function intro() {
+  const c = C[run.st];
+  $('#app').innerHTML = `<h1>End of stage ${run.st}</h1>
+    <div class="card" style="text-align:left">
+      <p><strong>Before you start, tell your child:</strong> "I'm going to show you some words. Some are real and some are silly made-up words. Just sound them out as best you can."</p>
+      ${c.letters ? '<p>First come the letters: your child says each letter\'s <b>sound</b> (not its name). Then five little words.</p>' : ''}
+      <p class="grown">For you: count a word as read if your child gets there, even slowly or after a second try. Don't help with the sounds, and keep your face neutral. If they miss three in a row, stop and say "That's enough for today, great work."</p>
+      <p class="grown">Ready means: ${esc(c.pass)}.</p>
+      <div class="marks"><button class="primary" id="go">Begin</button><button id="back">Back</button></div>
+    </div>`;
+  $('#go').onclick = next; $('#back').onclick = home;
+}
+function next() {
+  if (run.i >= run.items.length) return finish();
+  const it = run.items[run.i];
+  $('#app').innerHTML = `
+    <div class="card">
+      <div class="dots" aria-hidden="true">${run.items.map((_, i) => `<span class="${run.marks[i] === true ? 'ok' : run.marks[i] === false ? 'no' : ''}"></span>`).join('')}</div>
+      <div class="kindtag">${it.kind === 'sound' ? 'Say the sound' : 'Read the word'}</div>
+      <div class="word" aria-live="polite">${it.kind === 'sound' ? esc(it.w) : vow(it.w)}</div>
+      <div class="marks"><button class="primary" id="yes">✓ Read it</button><button id="no">Not yet</button></div>
+      <p class="grown">${run.i + 1} of ${run.items.length}${it.kind === 'made' ? ' · a made-up word' : ''} · <a href="#" id="stop">Stop here</a></p>
+    </div>`;
+  $('#yes').onclick = () => mark(true); $('#no').onclick = () => mark(false);
+  $('#stop').onclick = e => { e.preventDefault(); finish(); };
+}
+function mark(ok) { run.marks[run.i] = ok; run.i++; next(); }
+function finish() {
+  const c = C[run.st], it = run.items, m = run.marks;
+  const count = kind => it.filter((x, i) => x.kind === kind && m[i] === true).length;
+  const total = kind => it.filter(x => x.kind === kind).length;
+  const missed = it.filter((x, i) => m[i] !== true);
+  const done = m.length === it.length;
+  let ready;
+  if (run.st === '1') ready = done && count('sound') >= 23 && count('real') >= 4;
+  else ready = done && count('real') >= 9 && count('made') >= 8;
+  const r = { at: Date.now(), ready, real: [count('real'), total('real')], made: [count('made'), total('made')], sound: [count('sound'), total('sound')], missed: missed.map(x => x.w) };
+  if (m.length) { (H[run.st] = H[run.st] || []).push(r); save(); }
+  const nextName = { 1: 'stage 2: first words', 2: 'stage 3: sh, ch, th and blends', 3: 'stage 4: vowel teams', 4: 'stage 5: long words', 5: 'real books' }[run.st];
+  $('#app').innerHTML = `<h1>${ready ? 'Ready for the next step' : done ? 'A little more practice' : 'Stopped early'}</h1>
+    <div class="result ${ready ? '' : 'more'}">
+      ${run.st === '1' ? `<p>Letter sounds: <b>${r.sound[0]} of ${r.sound[1]}</b> · Words: <b>${r.real[0]} of ${r.real[1]}</b></p>` : `<p>Real words: <b>${r.real[0]} of ${r.real[1]}</b> · Made-up words: <b>${r.made[0]} of ${r.made[1]}</b></p>`}
+      ${ready ? `<p>Your child is ready for <b>${nextName}</b>. ${run.st === '5' ? 'See the list of first real books.' : 'Move them forward in Sound Studio under Grown-ups → Starting point, and in On The Frig.'}</p>`
+        : done ? `<p>Keep going with this stage for another week or two, then try again. Spend a few extra minutes on the ones below.</p>`
+        : `<p>That's fine. Try again another day when your child is fresh.</p>`}
+      ${missed.length ? `<p class="grown">Not yet:</p><div class="missed">${missed.map(x => `<span>${esc(x.w)}</span>`).join('')}</div>` : ''}
+      ${!ready && done && r.made[1] && r.made[0] < r.real[0] - 2 ? '<p class="grown">Real words went better than made-up ones. That usually means some words are remembered rather than sounded out. More blending practice in Sound Studio will help.</p>' : ''}
+    </div>
+    <p class="history">${(H[run.st] || []).length > 1 ? 'Earlier checks: ' + H[run.st].slice(0, -1).map(h => `${fmt(h.at)} ${h.ready ? '(ready)' : ''}`).join(' · ') : ''}</p>
+    <div class="marks" style="justify-content:flex-start"><button class="primary" id="home">Back to checks</button>${!done ? '<button id="resume">Keep going</button>' : ''}</div>`;
+  $('#home').onclick = home;
+  const rs = $('#resume'); if (rs) rs.onclick = () => { if (H[run.st]) H[run.st].pop(); save(); next(); };
+}
+fetch('checks.json').then(r => r.json()).then(j => { C = j; home(); }).catch(() => { $('#app').innerHTML = '<p>The checks could not be loaded.</p>'; });
+</script>
+</body>
+</html>
