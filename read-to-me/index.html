@@ -80,7 +80,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid va
   <nav class="noprint" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#/">This week</a><a class="btn" href="#/shelf">All stories</a><a class="btn" href="#/mine">Our keepsakes</a></nav>
 </header>
 <main id="app"><p class="muted">Opening the story shelf…</p></main>
-<footer>Every text is in the public domain, from the original editions: Joseph Jacobs's <i>Fables of Aesop</i> (1894), Lucy Crane's <i>Household Stories</i> (1882), Margaret Hunt's <i>Grimm's Household Tales</i> (1884), Stevenson's <i>A Child's Garden of Verses</i> (1885), Rossetti's <i>Sing-Song</i> (1872), Lear's <i>Nonsense Songs</i> (1871) and <i>The Real Mother Goose</i> (1916). Spelling is lightly modernized; the stories are not softened. Recordings and notes stay on this device.</footer>
+<footer>Every text is in the public domain, from the original editions: Joseph Jacobs's <i>Fables of Aesop</i> (1894), Lucy Crane's <i>Household Stories</i> (1882), Margaret Hunt's <i>Grimm's Household Tales</i> (1884), Stevenson's <i>A Child's Garden of Verses</i> (1885), Rossetti's <i>Sing-Song</i> (1872), Lear's <i>Nonsense Songs</i> (1871), Blake's <i>Songs of Innocence and of Experience</i>, Eugene Field's <i>Poems of Childhood</i>, de la Mare's <i>Peacock Pie</i> (1913), Tennyson, Longfellow and <i>The Real Mother Goose</i> (1916). Spelling is lightly modernized; the stories are not softened. Recordings and notes stay on this device.</footer>
 </div>
 <script>
 'use strict';
@@ -143,14 +143,14 @@ function viewWeek() {
 }
 
 function viewShelf() {
-  const groups = [1, 2].map(st => {
+  const groups = D.stages.map(s => s.n).map(st => {
     const ids = Object.keys(D.pieces).filter(id => D.pieces[id].stage === st);
     return `<h2>Stage ${st}: ${esc(D.stages[st - 1].name)}</h2>` + ['fable', 'tale', 'poem'].map(k => {
       const list = ids.filter(id => D.pieces[id].kind === k);
       return `<p class="kind" style="margin:14px 0 6px">${KIND[k]}s</p><div class="shelf">${list.map(id => { const p = D.pieces[id]; return `<a href="#/read/${id}/0"><span>${esc(p.title)}</span><br>${p.mark ? markHTML(p) : `<small class="muted">${p.kind === 'tale' && p.parts.length > 1 ? p.parts.length + ' parts' : ''}</small>`}</a>`; }).join('')}</div>`;
     }).join('');
   }).join('');
-  app.innerHTML = `<h1>All stories</h1><p class="lead">Every piece in stages 1 and 2. Stages 3 to 5 are on their way. Any story can be read again; children love the same story many times.</p>
+  app.innerHTML = `<h1>All stories</h1><p class="lead">Every fable, fairy tale and poem, stage by stage. Read ahead or go back; children love hearing the same story many times.</p>
     <p class="muted"><span class="mark gentle">Gentle</span> fine for any age · <span class="mark peril">Some peril</span> danger, but it ends well · <span class="mark strong">Strong</span> a harsh ending; read it yourself first</p>${groups}`;
 }
 
