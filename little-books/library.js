@@ -12,14 +12,14 @@
     { id: '3', n: 3, name: 'Blends and digraphs', ex: 'ship, chat, frog, stop', books: blendsAndSegmentsBooks,
       about: 'One book for each Sound Studio lesson, in the same order. Each uses only the patterns taught so far.',
       week: 'This week: print the book for today\'s Sound Studio lesson and the one before it.' },
-    { id: '4', n: 4, name: 'Silent e, vowel teams, bossy r', ex: 'cake, rain, boat, star, coin', books: advancedPhonicsBooks,
+    { id: '4', n: 4, name: 'Silent e, vowel teams, bossy r', ex: 'cake, rain, boat, star, coin', books: advancedPhonicsBooks, order: shelfOrder.advancedPhonicsBooks,
       about: 'One book per vowel pattern, then review books that use only the patterns taught so far.',
       week: 'This week: print the book for the pattern your child is learning, plus one review book.',
       split: k => /^lf_/.test(k) ? 'Review books' : 'Pattern books' },
     { id: '5', n: 5, name: 'Syllables and word parts', ex: 'rabbit, robot, jumping, unpack', books: tier5Books,
       about: 'Two-syllable words, endings like -ed and -ing, and the prefixes un- and re-.',
       week: 'This week: print three or four, in order.' },
-    { id: 'together', name: 'Tongue twisters to read together', short: 'Tongue twisters', books: readTogetherBooks,
+    { id: 'together', name: 'Tongue twisters to read together', short: 'Tongue twisters', books: readTogetherBooks, order: shelfOrder.readTogetherBooks,
       about: 'Silly stories full of blends and big words like gladiator. Read them aloud together and let your child spot the blends. They aren\'t for reading alone yet.',
       week: 'Read these to your child, not by them.', together: true },
     { id: 'draw', name: 'Find it, draw it', short: 'Find it, draw it', books: findItDrawItBooks,
@@ -101,7 +101,7 @@
     head.append(el('span', 'thisweek' + (s.together ? ' together' : ''), s.week));
     const howto = el('button', 'linkish foldlink', 'How to fold'); howto.type = 'button'; howto.addEventListener('click', () => $('#fold').showModal()); head.append(howto);
     shelf.append(head);
-    const keys = Object.keys(s.books);
+    const keys = s.order ? s.order.filter(k => k in s.books).concat(Object.keys(s.books).filter(k => !s.order.includes(k))) : Object.keys(s.books);
     const groups = s.split ? [...new Set(keys.map(s.split))] : [null];
     groups.forEach(g => {
       if (g) shelf.append(el('h3', 'group', g));
