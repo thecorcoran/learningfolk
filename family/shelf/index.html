@@ -167,7 +167,7 @@ async function render() {
 
   app.innerHTML = `<div class="kids">${kids.map(c => `<a href="?child=${encodeURIComponent(c.id)}" ${c.id === kid.id ? 'aria-current="page"' : ''}><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>${esc(c.name)}</a>`).join('')}</div>
     <h1>${esc(kid.name)}'s bookshelf</h1>
-    <p class="lead">Stage ${kid.stage} in Reading Folk. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
+    <p class="lead">${kid.stage >= 6 ? 'A Reader' : 'Stage ' + kid.stage} in Reading Folk. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
     ${parts.join('') || `<div class="note">Nothing on ${esc(kid.name)}'s shelf yet. Stories from <a href="/reading/story-desk/">Story Desk</a>, little books read in <a href="/reading/read-it-again/">Read It Again</a>, and sounds from <a href="/reading/sound-studio/">Sound Studio</a> will gather here.</div>`}`;
 }
 render();

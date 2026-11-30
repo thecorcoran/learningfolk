@@ -36,7 +36,7 @@
     save(child) {
       const f = load();
       const c = Object.assign({ id: uid(), name: 'Child', stage: 1, color: COLORS[f.children.length % COLORS.length] }, child);
-      c.stage = Math.min(5, Math.max(1, Number(c.stage) || 1));
+      c.stage = Math.min(6, Math.max(1, Number(c.stage) || 1)); // 6 = Reader: reads on their own, past stage 5
       const i = f.children.findIndex(x => x.id === c.id);
       if (i >= 0) f.children[i] = Object.assign(f.children[i], c); else f.children.push(c);
       if (!f.active) f.active = c.id;
@@ -44,6 +44,10 @@
     },
     remove(id) { const f = load(); f.children = f.children.filter(c => c.id !== id); if (f.active === id) f.active = f.children[0] ? f.children[0].id : null; store(f); },
     stage() { const a = F.active(); return a ? a.stage : null; },
+    // the phonics stage a tool should open at (Readers use stage 5 material)
+    toolStage() { const a = F.active(); return a ? Math.min(5, a.stage) : null; },
+    stageName(n) { return ({ 1: 'Letters and sounds', 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts', 6: 'Reader' })[n] || ''; },
+    stageLabel(n) { return n >= 6 ? 'Reader' : 'Stage ' + n; },
 
     // per-child storage: key "<base>@<childId>"; no family -> the plain key
     keyFor(base, id) { const c = id ? F.get(id) : F.active(); return c ? base + '@' + c.id : base; },

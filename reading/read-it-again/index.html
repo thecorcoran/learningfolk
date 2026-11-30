@@ -65,7 +65,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'learningfolk.readitagain.v1';
 const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's own record
-let S = (() => { try { return Object.assign({ stage: Math.max(2, (window.LFFamily && LFFamily.stage()) || 2) }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 2 }; } })();
+let S = (() => { try { return Object.assign({ stage: Math.max(2, (window.LFFamily && LFFamily.toolStage()) || 2) }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 2 }; } })();
 const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let B = null;
 const NAMES = { 2: 'First words', 3: 'sh, ch, th and blends', 4: 'Vowel teams', 5: 'Long words' };

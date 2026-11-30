@@ -47,7 +47,8 @@ footer{border-top:2px solid var(--border);margin-top:30px;padding-top:14px;color
 <script src="family.js"></script>
 <script>
 'use strict';
-const STAGES = { 1: 'Letters and sounds', 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts' };
+const STAGES = { 1: 'Letters and sounds', 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts', 6: 'Reads on their own' };
+const SLABEL = n => n >= 6 ? 'Reader' : 'Stage ' + n;
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let opened = false;
@@ -67,9 +68,10 @@ function render() {
   if (!opened && LFFamily.children().length) return gate();
   const kids = LFFamily.children(), act = LFFamily.active();
   app.innerHTML = `<h1>Our family</h1>
+    ${kids.length ? `<p><a class="btn" href="/reading/today/">See ${esc(kids.length === 1 ? kids[0].name + '\'s' : 'each child\'s')} day in Reading Folk</a></p>` : ''}
     <p class="lead">Add each child once. Every Learning Folk tool then knows who is using it and what reading stage they are on, and keeps each child's progress apart. Children tap their name in the bottom corner of any tool to say who's here.</p>
     ${kids.map(c => `<div class="card kid"><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>
-      <div><h2>${esc(c.name)}</h2><div class="meta">Stage ${c.stage} · ${STAGES[c.stage]}${act && act.id === c.id ? ' · using the tools now' : ''}</div></div>
+      <div><h2>${esc(c.name)}</h2><div class="meta">${SLABEL(c.stage)} · ${STAGES[c.stage]}${act && act.id === c.id ? ' · using the tools now' : ''}</div></div>
       <div class="acts"><a class="btn line" href="shelf/?child=${encodeURIComponent(c.id)}">Bookshelf</a><button class="btn line" data-edit="${esc(c.id)}">Change</button></div></div>`).join('')}
     <div class="card" id="form"></div>
     ${kids.length ? `<p class="note">Progress saved before you set up the family belongs to <b>${esc(kids[0].name)}</b>, the first child on the list.</p>` : ''}
@@ -89,8 +91,8 @@ function form(c) {
   const box = document.getElementById('form');
   box.innerHTML = `<h3 style="font-size:22px">${c ? 'Change ' + esc(c.name) : (LFFamily.children().length ? 'Add a child' : 'Add your first child')}</h3>
     <div class="row"><div class="field" style="flex:1 1 200px"><label for="nm">Name</label><input id="nm" value="${c ? esc(c.name) : ''}" autocomplete="off"></div>
-    <div class="field" style="flex:1 1 260px"><label for="st">Reading stage</label><select id="st">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${c && c.stage === n ? 'selected' : ''}>Stage ${n} · ${STAGES[n]}</option>`).join('')}</select></div></div>
-    <p class="lead" style="font-size:15px;margin:0 0 10px">Not sure of the stage? Sound Studio's <b>Grown-ups → Starting point</b> takes three minutes.</p>
+    <div class="field" style="flex:1 1 260px"><label for="st">Reading stage</label><select id="st">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${c && c.stage === n ? 'selected' : ''}>${SLABEL(n)} · ${STAGES[n]}</option>`).join('')}</select></div></div>
+    <p class="lead" style="font-size:15px;margin:0 0 10px">Not sure of the stage? Sound Studio's <b>Grown-ups → Starting point</b> takes three minutes. Choose <b>Reader</b> for a child who already reads chapter books on their own.</p>
     <div class="row"><button class="btn" id="save">${c ? 'Save' : 'Add'}</button>${c ? `<button class="quiet" id="cancel">Cancel</button><button class="quiet" id="del" style="margin-left:auto;color:#9C3D2F">Remove ${esc(c.name)}</button>` : ''}</div>`;
   const nm = document.getElementById('nm');
   document.getElementById('save').onclick = () => {

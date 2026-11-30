@@ -8,7 +8,7 @@
 'use strict';
 
 const STAGES = {
-  1: 'Letters and sounds', 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts'
+  1: 'Letters and sounds', 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts', 6: 'Reader'
 };
 const KINDS = {
   tell: { name: 'Draw and tell', panels: 1, blurb: 'Draw a picture, then tell your story out loud.' },
@@ -92,7 +92,7 @@ async function renderDesk() {
   const k = kid();
   if (!k) { app.append(h('div', { class: 'card hello' }, h('h1', {}, 'Welcome to Story Desk'), h('p', { class: 'muted' }, 'A grown-up sets things up first: who is writing, and their reading stage.'), h('button', { class: 'btn', onclick: () => gate(() => editKid(null)) }, 'Set up for a grown-up'))); return; }
   const kind = kindForStage(k.stage);
-  app.append(h('div', { class: 'hello' }, h('p', { class: 'eyebrow' }, 'Stage ' + k.stage + ' · ' + STAGES[k.stage]), h('h1', {}, 'Hello, ' + k.name + '.')));
+  app.append(h('div', { class: 'hello' }, h('p', { class: 'eyebrow' }, (k.stage >= 6 ? 'Reader' : 'Stage ' + k.stage + ' · ' + STAGES[k.stage])), h('h1', {}, 'Hello, ' + k.name + '.')));
   const starts = h('div', { class: 'starts' });
   starts.append(h('button', { class: 'start main', type: 'button', onclick: () => newStory(kind) }, h('h2', {}, KINDS[kind].name), h('p', {}, KINDS[kind].blurb), h('span', { class: 'btn big' }, 'Start a new story')));
   if (k.stage >= 3) starts.append(h('button', { class: 'start', type: 'button', onclick: () => newStory('label') }, h('h2', {}, 'One picture'), h('p', {}, 'Just one picture with words on it.'), h('span', { class: 'btn line' }, 'Start')));
@@ -402,7 +402,7 @@ function pickKid() {
   const d = $('#dlg'); d.textContent = '';
   d.append(h('h2', {}, "Who's writing?"));
   const ul = h('ul', { class: 'kids' });
-  S.kids.forEach(k => ul.append(h('li', {}, dot(k), h('span', { class: 'grow' }, k.name, h('br'), h('small', { class: 'muted' }, 'Stage ' + k.stage)), h('button', { class: 'btn' + (k.id === S.kidId ? '' : ' line'), type: 'button', onclick: async () => { d.close(); await leaveEditor(); chooseKid(k.id); renderWho(); renderDesk(); } }, k.id === S.kidId ? 'Writing now' : 'Me!'))));
+  S.kids.forEach(k => ul.append(h('li', {}, dot(k), h('span', { class: 'grow' }, k.name, h('br'), h('small', { class: 'muted' }, k.stage >= 6 ? 'Reader' : 'Stage ' + k.stage)), h('button', { class: 'btn' + (k.id === S.kidId ? '' : ' line'), type: 'button', onclick: async () => { d.close(); await leaveEditor(); chooseKid(k.id); renderWho(); renderDesk(); } }, k.id === S.kidId ? 'Writing now' : 'Me!'))));
   d.append(ul, h('div', { class: 'foot' }, h('button', { class: 'quiet', type: 'button', onclick: () => d.close() }, 'Close')));
   d.showModal();
 }
@@ -411,7 +411,7 @@ function editKid(k) {
   const name = h('input', { value: k ? k.name : '', 'aria-label': "Child's name", autocomplete: 'off' });
   const stage = k ? k.stage : 1;
   const sp = h('div', { class: 'stagepick', role: 'radiogroup', 'aria-label': 'Reading stage' });
-  for (const st of [1, 2, 3, 4, 5]) sp.append(h('label', {}, h('input', { type: 'radio', name: 'st', value: String(st), checked: st === stage }), h('span', {}, h('b', {}, 'Stage ' + st), ' · ' + STAGES[st] + ' — ' + KINDS[kindForStage(st)].name)));
+  for (const st of [1, 2, 3, 4, 5, 6]) sp.append(h('label', {}, h('input', { type: 'radio', name: 'st', value: String(st), checked: st === stage }), h('span', {}, h('b', {}, st >= 6 ? 'Reader' : 'Stage ' + st), ' · ' + STAGES[st] + ' — ' + KINDS[kindForStage(st)].name)));
   d.append(h('h2', {}, k ? 'Change ' + k.name : 'Who is writing?'),
     h('div', { class: 'field' }, h('label', {}, "Child's name"), name),
     h('div', { class: 'field' }, h('span', {}, 'Reading stage'), sp, h('small', { class: 'muted' }, "Use the stage from Sound Studio (Grown-ups → Starting point). The stage sets what kind of story they make.")),
@@ -446,7 +446,7 @@ async function openGrownups() {
   const g = h('div', { class: 'gp' }, h('div', { class: 'shelfhead' }, h('h1', {}, 'Grown-ups'), h('button', { class: 'btn line', type: 'button', onclick: renderDesk }, 'Back to the desk')));
   // children
   const ul = h('ul', { class: 'kids' });
-  S.kids.forEach(k => ul.append(h('li', {}, dot(k), h('span', { class: 'grow' }, h('b', {}, k.name), ' · Stage ' + k.stage + ': ' + KINDS[kindForStage(k.stage)].name), h('button', { class: 'btn line', type: 'button', onclick: () => editKid(k) }, 'Change'))));
+  S.kids.forEach(k => ul.append(h('li', {}, dot(k), h('span', { class: 'grow' }, h('b', {}, k.name), ' · ' + (k.stage >= 6 ? 'Reader' : 'Stage ' + k.stage) + ': ' + KINDS[kindForStage(k.stage)].name), h('button', { class: 'btn line', type: 'button', onclick: () => editKid(k) }, 'Change'))));
   g.append(h('section', { class: 'card' }, h('h3', {}, 'Children'), h('p', { class: 'muted' }, 'Each child has their own desk and bookshelf. Children and stages are shared by every Learning Folk tool; you can also change them on ', h('a', { href: '/family/' }, 'Our family'), '.'), ul, h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn', type: 'button', onclick: () => editKid(null) }, 'Add a child'))));
   // how it works
   g.append(h('section', { class: 'card' }, h('h3', {}, 'How Story Desk follows the path'),

@@ -1185,8 +1185,8 @@ document.addEventListener('DOMContentLoaded', function() {
             let m = state.children.find(c => c.familyId === k.id)
                 || state.children.find(c => !c.familyId && String(c.name).trim().toLowerCase() === k.name.trim().toLowerCase());
             if (!m) { m = { id: `child_${Date.now()}_${i}`, name: k.name }; state.children.push(m); changed = true; }
-            if (m.familyId !== k.id || m.name !== k.name || Number(m.readingStage) !== k.stage) {
-                m.familyId = k.id; m.name = k.name; m.readingStage = k.stage; changed = true;
+            if (m.familyId !== k.id || m.name !== k.name || Number(m.readingStage) !== Math.min(5, k.stage)) {
+                m.familyId = k.id; m.name = k.name; m.readingStage = Math.min(5, k.stage); changed = true;
             }
         });
         if (changed) saveState();

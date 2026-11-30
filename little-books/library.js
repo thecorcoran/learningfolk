@@ -32,7 +32,7 @@
   if (params.get('stage') || params.get('category')) document.body.classList.add('arrived');
 
   function initial() {
-    const s = params.get('stage') || LEGACY[params.get('category')] || store.get('lf-littlebooks-shelf') || String((window.LFFamily && LFFamily.stage()) || 1);
+    const s = params.get('stage') || LEGACY[params.get('category')] || store.get('lf-littlebooks-shelf') || String((window.LFFamily && LFFamily.toolStage()) || 1);
     return SHELVES.some(x => x.id === s) ? s : '1';
   }
 
@@ -51,7 +51,7 @@
   }
 
   function card(book, key, type) {
-    const li = el('li', 'book');
+    const li = el('li', 'book'); li.dataset.key = key;
     const f = focusLabel(book); if (f) li.append(el('span', 'num', f));
     li.append(el('h3', '', book.Cover));
     li.append(el('p', 'first', book.Draw1 ? 'Big letters to say, then draw' : (book.Story1 || '')));
@@ -112,6 +112,9 @@
   }
 
   show(initial(), false);
+  // ?book=key (from Today): bring that book into view and mark it
+  const wantBook = params.get('book');
+  if (wantBook) { const b = document.querySelector('.book[data-key="' + CSS.escape(wantBook) + '"]'); if (b) { b.classList.add('pick'); setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200); } }
   if (window.LFFamily) LFFamily.chip();
 
   // folding help

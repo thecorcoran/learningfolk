@@ -90,7 +90,7 @@ const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's 
 const DAYS = [['Monday','fable',0],['Tuesday','tale',0],['Wednesday','tale',1],['Thursday','tale',2],['Friday','fable',1]];
 let D = null;
 let S = load();
-function load() { try { return Object.assign({ stage: (window.LFFamily && LFFamily.stage()) || 1, week: {}, done: {}, notes: {}, poems: {} }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 1, week: {}, done: {}, notes: {}, poems: {} }; } }
+function load() { try { return Object.assign({ stage: (window.LFFamily && LFFamily.toolStage()) || 1, week: {}, done: {}, notes: {}, poems: {} }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 1, week: {}, done: {}, notes: {}, poems: {} }; } }
 function save() { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -63,7 +63,7 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid va
 'use strict';
 const KEY = 'learningfolk.soundgames.v1';
 const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's own record
-let S = (() => { try { return Object.assign({ stage: (window.LFFamily && LFFamily.stage()) || 1, day: {} }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 1, day: {} }; } })();
+let S = (() => { try { return Object.assign({ stage: (window.LFFamily && LFFamily.toolStage()) || 1, day: {} }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 1, day: {} }; } })();
 const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

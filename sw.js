@@ -2,9 +2,10 @@
 // without the internet. Tools with their own worker (Sound Studio, Word Castle, Story Desk, Read to Me,
 // Fact Garden, On The Frig) are looked after by theirs; a narrower scope always wins.
 // Network first, so updates arrive whenever you're online; the saved copy is used when you're not.
-const CACHE = 'lf-house-v1';
+const CACHE = 'lf-house-v2';
 const FILES = [
-  '/', '/reading/', '/reading/start/', '/family/', '/family/shelf/', '/family/family.js',
+  '/', '/reading/', '/reading/start/', '/reading/today/', '/reading/everything/', '/reading/try/',
+  '/reading/try/img/sound-studio.png', '/reading/try/img/little-book.png', '/reading/try/img/read-to-me.png', '/family/', '/family/shelf/', '/family/family.js',
   '/little-books/', '/little-books/lf.css', '/little-books/library.js', '/little-books/book-data.js', '/little-books/notes.js',
   '/little-books/print.js', '/little-books/icon.svg', '/little-books/editor.html', '/little-books/editor.js', '/little-books/style.css',
   '/little-books/script.js', '/little-books/tracker.html',
