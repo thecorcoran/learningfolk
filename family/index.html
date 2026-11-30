@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Family · Learning Folk</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/reading/story-desk/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#F6F1E7;--ink:#2B2B2B;--muted:#5E5E5E;--border:#DDD5C7;--green:#2F7D5B;--green-soft:#DCEBDF;--brick:#9C3D2F;--soft:#EDE6D6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px) 50px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 0}
+.brand{font-family:Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--green);font-weight:400}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--green)}
+h1{font-size:clamp(34px,5vw,44px);margin:6px 0 8px}
+.lead{color:var(--muted);max-width:40em;margin:0 0 20px}
+.card{background:#fff;border:2px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.kid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 22px Georgia,serif}
+.kid h2{font-size:26px}
+.kid .meta{color:var(--muted);font-size:16px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.line{background:transparent;color:var(--green);border:2px solid var(--green);padding:8px 14px}
+.quiet{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:16px;cursor:pointer}
+.field{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.field input,.field select{font:inherit;border:2px solid var(--border);border-radius:12px;padding:8px 12px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.note{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:16px}
+.gate{text-align:center}
+.gate input{font-size:24px;width:6rem;text-align:center;border:2px solid var(--border);border-radius:12px;padding:6px}
+footer{border-top:2px solid var(--border);margin-top:30px;padding-top:14px;color:var(--muted);font-size:14px}
+@media(max-width:600px){.kid{grid-template-columns:auto minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/">Learning <b>Folk</b></a><nav><a href="/reading/">Reading Folk</a><a href="shelf/">Bookshelf</a></nav></header>
+<main id="app"></main>
+<footer>Your family list stays on this device. Every tool in Learning Folk uses it: Sound Studio, Word Castle, Story Cave, Story Desk, Read to Me, Little Books, Fact Garden and On The Frig.</footer>
+</div>
+<script src="family.js"></script>
+<script>
+'use strict';
+const STAGES = { 1: 'Letters and sounds', 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts' };
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let opened = false;
+try { opened = sessionStorage.getItem('lf-family-open') === '1'; } catch (e) {}
+
+function gate() {
+  const a = 3 + Math.floor(Math.random() * 7), b = 4 + Math.floor(Math.random() * 6);
+  app.innerHTML = `<h1>Our family</h1><div class="card gate"><p><b>Grown-ups only.</b> What is ${a} + ${b}?</p>
+    <div class="row" style="justify-content:center"><input id="ans" inputmode="numeric" aria-label="Answer"><button class="btn" id="ok">Enter</button></div><p id="fb" class="lead" aria-live="polite"></p>
+    <p><a href="shelf/">Looking for the bookshelf? It's here.</a></p></div>`;
+  const ans = document.getElementById('ans'); ans.focus();
+  const go = () => { if (+ans.value === a + b) { opened = true; try { sessionStorage.setItem('lf-family-open', '1'); } catch (e) {} render(); } else { document.getElementById('fb').textContent = 'Not quite. Try again.'; ans.value = ''; ans.focus(); } };
+  document.getElementById('ok').onclick = go; ans.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+}
+
+function render() {
+  if (!opened && LFFamily.children().length) return gate();
+  const kids = LFFamily.children(), act = LFFamily.active();
+  app.innerHTML = `<h1>Our family</h1>
+    <p class="lead">Add each child once. Every Learning Folk tool then knows who is using it and what reading stage they are on, and keeps each child's progress apart. Children tap their name in the bottom corner of any tool to say who's here.</p>
+    ${kids.map(c => `<div class="card kid"><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>
+      <div><h2>${esc(c.name)}</h2><div class="meta">Stage ${c.stage} · ${STAGES[c.stage]}${act && act.id === c.id ? ' · using the tools now' : ''}</div></div>
+      <div class="acts"><a class="btn line" href="shelf/?child=${encodeURIComponent(c.id)}">Bookshelf</a><button class="btn line" data-edit="${esc(c.id)}">Change</button></div></div>`).join('')}
+    <div class="card" id="form"></div>
+    ${kids.length ? `<p class="note">Progress saved before you set up the family belongs to <b>${esc(kids[0].name)}</b>, the first child on the list.</p>` : ''}`;
+  app.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => form(LFFamily.get(b.dataset.edit)));
+  form(null);
+}
+
+function form(c) {
+  const box = document.getElementById('form');
+  box.innerHTML = `<h3 style="font-size:22px">${c ? 'Change ' + esc(c.name) : (LFFamily.children().length ? 'Add a child' : 'Add your first child')}</h3>
+    <div class="row"><div class="field" style="flex:1 1 200px"><label for="nm">Name</label><input id="nm" value="${c ? esc(c.name) : ''}" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 260px"><label for="st">Reading stage</label><select id="st">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${c && c.stage === n ? 'selected' : ''}>Stage ${n} · ${STAGES[n]}</option>`).join('')}</select></div></div>
+    <p class="lead" style="font-size:15px;margin:0 0 10px">Not sure of the stage? Sound Studio's <b>Grown-ups → Starting point</b> takes three minutes.</p>
+    <div class="row"><button class="btn" id="save">${c ? 'Save' : 'Add'}</button>${c ? `<button class="quiet" id="cancel">Cancel</button><button class="quiet" id="del" style="margin-left:auto;color:#9C3D2F">Remove ${esc(c.name)}</button>` : ''}</div>`;
+  const nm = document.getElementById('nm');
+  document.getElementById('save').onclick = () => {
+    const name = nm.value.trim(); if (!name) { nm.focus(); return; }
+    LFFamily.save(Object.assign(c ? { id: c.id } : {}, { name, stage: +document.getElementById('st').value }));
+    render();
+  };
+  nm.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('save').click(); } };
+  if (c) {
+    document.getElementById('cancel').onclick = render;
+    const del = document.getElementById('del');
+    del.onclick = () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'Tap again to remove ' + c.name + ' (their saved progress stays on this device)'; return; } LFFamily.remove(c.id); render(); };
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' }); nm.focus();
+  }
+}
+render();
+</script>
+</body>
+</html>

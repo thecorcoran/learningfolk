@@ -27,7 +27,8 @@ import { getStrategiesForFact, renderVisual } from './strategies.js';
 import { createStorage } from './storage.js';
 import { playCorrectChime, playGentleHint, playSessionCompleteChime } from './audio.js';
 
-const storage = createStorage();
+// Each child's garden is kept apart through the Learning Folk family.
+const storage = createStorage(window.LFFamily ? window.LFFamily.storage() : undefined);
 let state = storage.load();
 
 // Runtime UI state (non-persisted transient state)

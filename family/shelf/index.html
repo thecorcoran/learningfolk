@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Bookshelf · Learning Folk</title>
+<meta name="description" content="What each child has made and read in Learning Folk, on one shelf.">
+<link rel="icon" href="/reading/story-desk/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Andika;src:url(/little-books/vendor/Andika-Regular.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Andika;font-weight:700;src:url(/little-books/vendor/Andika-Bold.ttf) format('truetype');font-display:swap}
+:root{color-scheme:light;--bg:#F6F1E7;--ink:#2B2B2B;--muted:#5E5E5E;--border:#DDD5C7;--green:#2F7D5B;--green-soft:#DCEBDF;--brick:#9C3D2F;--gold:#D9A21B;--soft:#EDE6D6;--wood:#B98A5A;--wood-dark:#8A6340}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 0}
+.brand{font-family:Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--green);font-weight:400}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--green)}
+.kids{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.kids a{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--border);border-radius:999px;padding:5px 16px 5px 5px;text-decoration:none;color:var(--ink);font-weight:700}
+.kids a[aria-current=page]{border-color:var(--green);background:var(--green-soft)}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 17px Georgia,serif;flex:none}
+h1{font-size:clamp(34px,5vw,48px);margin:14px 0 4px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:44em}
+section.sh{margin:0 0 34px}
+section.sh h2{font-size:26px;margin:0 0 4px}
+section.sh .sub{color:var(--muted);font-size:16px;margin:0 0 12px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;padding:14px 16px 0;border-bottom:14px solid var(--wood);border-radius:0 0 4px 4px;box-shadow:0 10px 0 -4px var(--wood-dark);margin-bottom:10px;min-height:60px}
+.bk{width:140px;background:#fff;border:2px solid var(--border);border-left:8px solid var(--c,var(--green));border-radius:6px 12px 12px 6px;padding:7px;text-decoration:none;color:var(--ink);box-shadow:2px 3px 0 rgba(0,0,0,.08);display:flex;flex-direction:column}
+.bk img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:6px}
+.bk b{font:700 15px/1.2 Andika,sans-serif;padding:6px 2px 0}
+.bk small{color:var(--muted);font-size:13px;padding:2px}
+.spine{width:46px;height:150px;border-radius:5px;background:var(--c,var(--green));color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:space-between;padding:10px 0;font:700 14px/1.1 Andika,sans-serif;text-decoration:none;box-shadow:2px 0 0 rgba(0,0,0,.12)}
+.spine small{font-size:11px;opacity:.9}
+.spine:nth-child(3n+2){height:136px;background:color-mix(in srgb,var(--c,#2F7D5B) 80%,#000)}
+.spine:nth-child(3n){height:160px;background:color-mix(in srgb,var(--c,#2F7D5B) 75%,#fff)}
+.tiles{display:flex;gap:6px;flex-wrap:wrap}
+.tiles span{background:#fff;border:2px solid var(--border);border-radius:10px;min-width:44px;height:44px;padding:0 8px;display:grid;place-items:center;font:700 22px Andika,sans-serif}
+.tiles.words span{font-size:18px;height:38px}
+.facts{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;max-width:520px}
+.facts i{aspect-ratio:1;border-radius:4px;background:var(--soft)}
+.facts i.on{background:var(--green)}
+.facts i.some{background:#A9CDB7}
+.note{background:#fff;border:2px dashed var(--border);border-radius:18px;padding:22px;text-align:center;color:var(--muted)}
+.links{font-size:15px;margin-top:6px}
+footer{border-top:2px solid var(--border);margin-top:20px;padding-top:14px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/">Learning <b>Folk</b></a><nav><a href="/reading/">Reading Folk</a><a href="../">Our family</a></nav></header>
+<main id="app"></main>
+<footer>The bookshelf shows what is saved on this device. Nothing here is a score: it is a record of what has been made, read and learned.</footer>
+</div>
+<script src="../family.js"></script>
+<script>
+'use strict';
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CAVE = { 'big-red-hat': 'The Big Red Hat', 'chip-and-fish': 'Chip and the Fish', 'sleepy-dragon': 'The Sleepy Dragon', 'hen-got-out': 'The Hen Got Out', 'lighthouse-cat': 'The Lighthouse Cat', 'library-dark': 'The Library After Dark', 'lost-bell': 'The Lost Bell', 'snow-fort': 'The Snow Fort', 'clockwork-garden': 'The Clockwork Garden', 'map-bottle': 'The Map in the Bottle' };
+const ORDER = 'mstabcifnohdglepurjkwyvzxq'.split('');
+
+function idbAll(name, store) {
+  return new Promise(res => {
+    let fresh = false; const r = indexedDB.open(name);
+    r.onupgradeneeded = () => { fresh = true; };
+    r.onerror = () => res([]);
+    r.onsuccess = () => {
+      const db = r.result;
+      if (fresh || !db.objectStoreNames.contains(store)) { db.close(); if (fresh) indexedDB.deleteDatabase(name); return res([]); }
+      const g = db.transaction(store).objectStore(store).getAll();
+      g.onsuccess = () => { db.close(); res(g.result || []); }; g.onerror = () => { db.close(); res([]); };
+    };
+  });
+}
+const json = (st, k) => { try { return JSON.parse(st.getItem(k) || 'null'); } catch (e) { return null; } };
+const getJSON = async u => { try { const r = await fetch(u); return r.ok ? r.json() : null; } catch (e) { return null; } };
+
+async function render() {
+  const kids = LFFamily.children();
+  if (!kids.length) {
+    app.innerHTML = `<h1>Family Bookshelf</h1><div class="note">Add your children on <a href="../">Our family</a>, and their bookshelves appear here.</div>`;
+    return;
+  }
+  const want = new URLSearchParams(location.search).get('child');
+  const kid = kids.find(c => c.id === want) || LFFamily.active();
+  const first = LFFamily.first();
+  const st = LFFamily.storage(kid.id);
+  const mine = x => x.child === kid.id || (!x.child && first.id === kid.id);
+  const parts = [];
+
+  // 1. Stories they made (Story Desk)
+  const stories = (await idbAll('lf-story-desk', 'stories')).filter(s => s.kid === kid.id && s.finished)
+    .sort((a, b) => (a.finishedOn || a.updated).localeCompare(b.finishedOn || b.updated));
+  if (stories.length) {
+    const blobs = {};
+    for (const b of await idbAll('lf-story-desk', 'blobs')) blobs[b.id] = b.blob;
+    parts.push(`<section class="sh"><h2>Stories ${esc(kid.name)} made</h2><p class="sub">Drawn, told and written in Story Desk.</p>
+      <div class="row">${stories.map(s => { const b = blobs[s.panels[0] && s.panels[0].draw]; return `<a class="bk" style="--c:${esc(kid.color)}" href="/reading/story-desk/">${b ? `<img alt="" src="${URL.createObjectURL(b)}">` : ''}<b>${esc(s.title || 'Untitled')}</b><small>${s.kind === 'board' ? 'Story board' : s.kind === 'tell' ? 'Told aloud' : 'Picture and words'}</small></a>`; }).join('')}</div></section>`);
+  }
+
+  // 2. Little books read aloud (Read It Again)
+  const takes = (await idbAll('learningfolk-readitagain', 'takes')).filter(mine);
+  if (takes.length) {
+    const books = await getJSON('/reading/read-it-again/books.json') || {};
+    const title = {}; Object.values(books).flat().forEach(b => { title[b.id] = b.title; });
+    const n = {}; takes.forEach(t => { n[t.id] = (n[t.id] || 0) + 1; });
+    parts.push(`<section class="sh"><h2>Little books ${esc(kid.name)} has read aloud</h2><p class="sub">Recorded in Read It Again. Each book three times, a little smoother each time.</p>
+      <div class="row">${Object.keys(n).map(id => `<a class="spine" style="--c:${esc(kid.color)}" href="/reading/read-it-again/"><span>${esc(title[id] || id)}</span><small>${n[id] >= 3 ? '★★★' : '★'.repeat(n[id])}</small></a>`).join('')}</div></section>`);
+  }
+
+  // 3. Story Cave adventures
+  const fin = json(st, 'sd.finished') || {}, own = json(st, 'sd.stories') || {};
+  const done = Object.keys(fin).filter(k => fin[k]);
+  if (done.length || Object.keys(own).length) {
+    parts.push(`<section class="sh"><h2>Adventures</h2><p class="sub">${done.length ? 'Finished in Story Cave' : ''}${done.length && Object.keys(own).length ? ', and ' : ''}${Object.keys(own).length ? 'adventures ' + esc(kid.name) + ' wrote' : ''}.</p>
+      <div class="row">${done.map(id => `<a class="spine" style="--c:#5B7FA6" href="/reading/story-cave/"><span>${esc(CAVE[id] || own[id] && own[id].title || id)}</span><small>finished</small></a>`).join('')}${Object.values(own).map(s => `<a class="spine" style="--c:#7A5AA6" href="/reading/story-cave/"><span>${esc(s.title || 'My Story')}</span><small>by ${esc(kid.name)}</small></a>`).join('')}</div></section>`);
+  }
+
+  // 4. Read-alouds shared (Read to Me)
+  const rtm = json(st, 'learningfolk.readtome.v1');
+  const tellings = (await idbAll('learningfolk-readtome', 'tellings')).filter(mine);
+  const shared = rtm && rtm.done ? Object.keys(rtm.done).length : 0;
+  if (shared || tellings.length) {
+    const content = await getJSON('/reading/read-to-me/content.json');
+    const told = [...new Set(tellings.map(t => t.id))];
+    parts.push(`<section class="sh"><h2>Stories we've shared</h2><p class="sub">${shared ? `${shared} read-aloud${shared === 1 ? '' : 's'} together in Read to Me` : ''}${shared && told.length ? '. ' : ''}${told.length ? `${esc(kid.name)} told ${told.length === 1 ? 'one' : told.length} back in their own words.` : ''}</p>
+      ${told.length ? `<div class="row">${told.map(id => `<a class="spine" style="--c:#B7860F" href="/reading/read-to-me/"><span>${esc(content && content.pieces[id] ? content.pieces[id].title : id)}</span><small>told back</small></a>`).join('')}</div>` : ''}</section>`);
+  }
+
+  // 5. Sounds known (Sound Studio)
+  const ss = json(st, 'learningfolk.soundstudio.v1');
+  if (ss && ss.items) {
+    const strong = ORDER.filter(l => ss.items[l] && ss.items[l].box >= 4);
+    const growing = ORDER.filter(l => ss.items[l] && ss.items[l].box >= 2 && ss.items[l].box < 4);
+    const pats = Object.keys(ss.items).filter(k => k.startsWith('p:') && ss.items[k].box >= 4);
+    if (strong.length || growing.length || pats.length) {
+      parts.push(`<section class="sh"><h2>Sounds ${esc(kid.name)} knows</h2><p class="sub">Strong in Sound Studio${growing.length ? `, with ${growing.length} more growing` : ''}${pats.length ? `, plus ${pats.length} spelling pattern${pats.length === 1 ? '' : 's'} like ${pats.slice(0, 3).map(p => { const id = p.slice(2); return '<b>' + esc(/^[a-z]_e$/.test(id) ? id : id.split('_')[0]) + '</b>'; }).join(', ')}` : ''}.</p>
+        <div class="tiles">${strong.map(l => `<span>${l === 'q' ? 'qu' : l}</span>`).join('') || '<span style="font-size:15px;font-weight:400;padding:0 12px">Growing…</span>'}</div></section>`);
+    }
+  }
+
+  // 6. Words in the castle (Word Castle)
+  const wc = json(st, 'word-castle:state');
+  if (wc && wc.items) {
+    const words = Object.keys(wc.items).filter(k => wc.items[k].box >= 4).map(k => k.split(':').pop());
+    if (words.length) parts.push(`<section class="sh"><h2>Words in ${esc(kid.name)}'s castle</h2><p class="sub">${words.length} word${words.length === 1 ? '' : 's'} ${esc(kid.name)} can spell, from Word Castle.</p>
+      <div class="tiles words">${words.slice(0, 60).map(w => `<span>${esc(w)}</span>`).join('')}${words.length > 60 ? `<span style="font-size:15px">and ${words.length - 60} more</span>` : ''}</div></section>`);
+  }
+
+  // 7. Facts in the garden (Fact Garden)
+  const fg = json(st, 'factGarden_v1');
+  if (fg && fg.facts && Object.keys(fg.facts).length) {
+    const box = k => (fg.facts[k] && fg.facts[k].box) || 0;
+    let cells = '', bloom = 0;
+    for (let a = 0; a <= 12; a++) for (let b = 0; b <= 12; b++) { const k = `${Math.min(a, b)}x${Math.max(a, b)}`; const x = box(k); if (x >= 5 && a <= b) bloom++; cells += `<i class="${x >= 5 ? 'on' : x >= 2 ? 'some' : ''}" title="${a} × ${b}"></i>`; }
+    parts.push(`<section class="sh"><h2>${esc(kid.name)}'s garden</h2><p class="sub">${bloom} multiplication fact${bloom === 1 ? '' : 's'} in full bloom in Fact Garden. Dark squares are known; light ones are growing.</p><div class="facts" aria-label="Times table, 0 to 12">${cells}</div></section>`);
+  }
+
+  // 8. Stage checks
+  const ch = json(st, 'learningfolk.check.v1');
+  const ready = ch ? Object.keys(ch).filter(s => (ch[s] || []).some(r => r.ready)).sort() : [];
+  if (ready.length) parts.push(`<section class="sh"><h2>Stages finished</h2><p class="sub">Stage Checks that said "ready."</p><div class="tiles">${ready.map(s => `<span>${esc(s)}</span>`).join('')}</div></section>`);
+
+  app.innerHTML = `<div class="kids">${kids.map(c => `<a href="?child=${encodeURIComponent(c.id)}" ${c.id === kid.id ? 'aria-current="page"' : ''}><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>${esc(c.name)}</a>`).join('')}</div>
+    <h1>${esc(kid.name)}'s bookshelf</h1>
+    <p class="lead">Stage ${kid.stage} in Reading Folk. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
+    ${parts.join('') || `<div class="note">Nothing on ${esc(kid.name)}'s shelf yet. Stories from <a href="/reading/story-desk/">Story Desk</a>, little books read in <a href="/reading/read-it-again/">Read It Again</a>, and sounds from <a href="/reading/sound-studio/">Sound Studio</a> will gather here.</div>`}`;
+}
+render();
+</script>
+</body>
+</html>

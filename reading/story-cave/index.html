@@ -275,6 +275,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
  <div class="wrap" id="mk"></div>
 </main>
 
+<script src="/family/family.js"></script>
 <script>
 {
 const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',scene:'cave',
@@ -611,7 +612,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const clone=o=>JSON.parse(JSON.stringify(o));
 const newId=p=>p+Math.random().toString(36).slice(2,8);
 const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const LS=window.LFFamily?LFFamily.storage():localStorage,store={get(k){try{return JSON.parse(LS.getItem(k))}catch(e){return null}},set(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{LS.removeItem(k)}catch(e){}}};
 function lev(a,b){const m=a.length,n=b.length,D=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)D[0][j]=j;
  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])D[i][j]=Math.min(D[i][j],D[i-2][j-2]+1)}return D[m][n]}
 const close=(a,b)=>a===b||(a.length>2&&b.length>2&&lev(a,b)<=(b.length>5?2:1));
@@ -836,5 +837,6 @@ story=DRAGON;S=newState();
 show(/^#make/.test(location.hash)?'make':'play');
 }
 </script>
+<script>if(window.LFFamily)LFFamily.chip();</script>
 </body>
 </html>

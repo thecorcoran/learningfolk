@@ -24,14 +24,15 @@
 
   const $ = s => document.querySelector(s);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const LS = window.LFFamily ? LFFamily.storage() : localStorage; // remembers each child's shelf
+  const store = { get(k) { try { return LS.getItem(k); } catch (e) { return null; } }, set(k, v) { try { LS.setItem(k, v); } catch (e) {} } };
 
   const params = new URLSearchParams(location.search);
   if (params.get('from') === 'reading') $('#back').hidden = false;
   if (params.get('stage') || params.get('category')) document.body.classList.add('arrived');
 
   function initial() {
-    const s = params.get('stage') || LEGACY[params.get('category')] || store.get('lf-littlebooks-shelf') || '1';
+    const s = params.get('stage') || LEGACY[params.get('category')] || store.get('lf-littlebooks-shelf') || String((window.LFFamily && LFFamily.stage()) || 1);
     return SHELVES.some(x => x.id === s) ? s : '1';
   }
 
@@ -111,6 +112,7 @@
   }
 
   show(initial(), false);
+  if (window.LFFamily) LFFamily.chip();
 
   // folding help
   const fold = $('#fold');

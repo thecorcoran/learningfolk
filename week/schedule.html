@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>On The Frig - Weekly Schedule & Daily Routine</title>
+    <title>On The Frig · Learning Folk</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2F7D5B">
     <link rel="apple-touch-icon" href="icon-192.png">
@@ -16,81 +16,81 @@
     <div id="toastNotification" class="toast-notification no-print" role="alert" aria-live="polite"></div>
 
     <div class="container">
-        <!-- Controls & Planning Section (Hidden when printing) -->
-        <div class="controls no-print">
-            <div class="app-header">
-                <div class="header-branding">
-                    <h2>On The Frig <a class="lf-family-tag" href="/" title="Part of Learning Folk">Learning Folk</a></h2>
-                    <span class="header-tagline">Organize routines, chores & schedules for the whole family</span>
-                </div>
-                <div class="header-actions">
-                    <span id="offlineStatus" class="offline-badge" title="Works 100% offline — changes save automatically on this device">📶 Offline Ready</span>
-                    <button type="button" id="installPwaBtn" class="btn-secondary-sm" style="display: none;" title="Install On The Frig to your home screen or desktop">📲 Install App</button>
-                    <div class="backup-actions">
-                        <button type="button" id="exportDataBtn" class="btn-secondary-sm" title="Download a backup file of all family members and schedules">📥 Export Backup</button>
-                        <label class="btn-secondary-sm btn-file-label" title="Import schedule data from a backup file">
-                            📤 Import Backup
-                            <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        <header class="lf-top no-print">
+            <div class="brand"><a class="home" href="./"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="3" width="24" height="30" rx="4" fill="#2F7D5B"/><path d="M6 13h24" stroke="#F6F1E7" stroke-width="2"/><rect x="10" y="7" width="2.6" height="4" rx="1.3" fill="#F6F1E7"/><rect x="10" y="17" width="2.6" height="6" rx="1.3" fill="#F6F1E7"/><circle cx="24" cy="21" r="2.6" fill="#D9A21B"/></svg>On The <b>Frig</b></a> <a class="maker" href="/">from Learning Folk</a></div>
+            <div class="top-actions">
+                <button type="button" id="lfWeekBtn" class="btn-line" title="Add a starter week of short Reading Folk activities">Reading Folk Week</button>
+                <button type="button" id="openAddTaskBtn" class="btn-solid" aria-expanded="false" aria-controls="addPanel">Add a task</button>
+                <details class="more-menu">
+                    <summary>More</summary>
+                    <div class="more-list">
+                        <button type="button" id="copyPrevWeekBtn" title="Copy all tasks from the previous week into this week">Copy last week's plan</button>
+                        <button type="button" id="exportDataBtn" title="Download a backup file of everyone's schedules">Save a backup</button>
+                        <label class="btn-file-label" title="Bring back schedules from a backup file">Bring back a backup<input type="file" id="importFileInput" accept=".json" style="display: none;"></label>
+                        <button type="button" id="installPwaBtn" style="display: none;" title="Add On The Frig to your home screen">Add to home screen</button>
+                        <button type="button" id="clearWeekBtn" class="danger" title="Clear tasks for this week only">Clear this week</button>
+                        <span id="offlineStatus" class="offline-badge" title="Works offline; changes save on this device">Works offline</span>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <section id="firstRunPanel" class="first-run no-print" hidden>
+            <label for="firstRunName"><b>Whose week is this?</b> Write their name, and add the rest of the family under People.</label>
+            <div class="first-run-row"><input type="text" id="firstRunName" placeholder="Name" autocomplete="off"><button type="button" id="firstRunSave" class="btn-solid">Save</button></div>
+        </section>
+
+        <section class="week-bar no-print">
+            <div class="family-member-section">
+                <span class="section-label">Whose week</span>
+                <div class="family-chips-container" id="childTabsContainer"></div>
+                <details class="people-menu">
+                    <summary>People</summary>
+                    <div class="family-actions">
+                        <button type="button" id="addChildBtn" class="btn-link">Add someone</button>
+                        <button type="button" id="renameChildBtn" class="btn-link" title="Rename the person you're viewing">Rename</button>
+                        <label class="stage-select-wrap" title="Daily View shows which words this person can sound out">Reading stage
+                            <select id="readingStageSelect">
+                                <option value="0">Not set</option>
+                                <option value="1">1 · Letters and sounds</option>
+                                <option value="2">2 · First words</option>
+                                <option value="3">3 · Blends and digraphs</option>
+                                <option value="4">4 · Silent e, vowel teams, bossy r</option>
+                                <option value="5">5 · Syllables and word parts</option>
+                            </select>
                         </label>
+                        <button type="button" id="deleteChildBtn" class="btn-link text-danger" title="Remove the person you're viewing">Remove</button>
                     </div>
-                </div>
+                </details>
             </div>
-
-            <!-- 1. Week Navigation & History Controls -->
-            <div class="week-navigation-section">
+            <div class="week-row">
                 <div class="week-nav-controls">
-                    <button type="button" id="prevWeekBtn" class="btn-nav" title="View previous week">◀ Prev Week</button>
-                    
-                    <div class="week-picker-wrapper">
-                        <label for="weekDate" class="sr-only">Week of:</label>
-                        <input type="date" id="weekDate" title="Select any date to jump to that week">
-                    </div>
-
-                    <button type="button" id="nextWeekBtn" class="btn-nav" title="View next week">Next Week ▶</button>
-                    <button type="button" id="currentWeekBtn" class="btn-nav-outline" title="Jump to current week">Current Week</button>
+                    <button type="button" id="prevWeekBtn" class="btn-nav" title="Previous week" aria-label="Previous week">‹</button>
+                    <label for="weekDate" class="sr-only">Week of</label>
+                    <input type="date" id="weekDate" title="Pick any date to jump to that week">
+                    <button type="button" id="nextWeekBtn" class="btn-nav" title="Next week" aria-label="Next week">›</button>
+                    <button type="button" id="currentWeekBtn" class="btn-nav-outline" title="Jump to this week">This week</button>
                 </div>
-
-                <div class="week-tools">
-                    <button type="button" id="copyPrevWeekBtn" class="btn-tool" title="Copy all tasks from the previous week into this week">📋 Copy Last Week's Schedule</button>
-                    <button type="button" id="lfWeekBtn" class="btn-tool btn-tool-lf" title="Add a starter week of short Reading Folk activities">🌱 Reading Folk Week</button>
-                    <button type="button" id="clearWeekBtn" class="btn-tool btn-tool-danger" title="Clear tasks for this week only">Clear This Week</button>
+                <div class="view-mode-toggle" role="tablist" aria-label="Show the week or one day">
+                    <button type="button" id="viewWeeklyBtn" class="btn-mode active" title="The whole week">Week</button>
+                    <button type="button" id="viewDailyBtn" class="btn-mode" title="One day, as picture cards for your child">Today's cards</button>
+                </div>
+                <div class="calendar-date-mode-toggle" title="Show dates, or make a plan you reuse every week">
+                    <label class="date-mode-radio"><input type="radio" name="calendarDateMode" value="dated" checked><span>With dates</span></label>
+                    <label class="date-mode-radio"><input type="radio" name="calendarDateMode" value="general"><span>Every week</span></label>
+                </div>
+                <div id="printStatusBanner" class="print-status-banner" style="display: none;" title="Print activity status">
+                    <span id="printStatusText">Last printed: Today</span>
                 </div>
             </div>
+        </section>
 
-            <hr class="divider">
-
-            <!-- 2. Task Creation & Family Member Form -->
-            <div class="task-form">
-                <!-- Combined Family Member Selection & Assignment Row (Positioned right above Task Name) -->
-                <div class="family-member-section">
-                    <div class="section-header">
-                        <div class="family-label-group">
-                            <label class="section-label">Family Member(s):</label>
-                            <span class="family-hint">Click name to view schedule • Check box to assign tasks</span>
-                        </div>
-                        <div class="family-actions">
-                            <button type="button" class="btn-preset" id="presetActiveChildOnly" title="Assign task to currently viewed member only">Active Only</button>
-                            <button type="button" class="btn-preset" id="presetAllChildren" title="Assign task to all family members">👥 Whole Family</button>
-                            <button type="button" id="addChildBtn" class="btn-link">+ Add Member</button>
-                            <button type="button" id="renameChildBtn" class="btn-link" title="Rename currently selected family member">✏️ Rename</button>
-                            <label class="stage-select-wrap" title="Daily View shows which words this person can sound out">📖 Reading stage
-                                <select id="readingStageSelect">
-                                    <option value="0">Not set</option>
-                                    <option value="1">1 · Letters and sounds</option>
-                                    <option value="2">2 · First words</option>
-                                    <option value="3">3 · Blends and digraphs</option>
-                                    <option value="4">4 · Vowel patterns</option>
-                                    <option value="5">5 · Longer words</option>
-                                </select>
-                            </label>
-                            <button type="button" id="deleteChildBtn" class="btn-link text-danger" title="Remove currently selected family member">🗑️ Delete</button>
-                        </div>
-                    </div>
-                    <div class="family-chips-container" id="childTabsContainer">
-                        <!-- Dynamically populated family member chips -->
-                    </div>
-                </div>
-
+        <section class="task-form add-panel no-print" id="addPanel" hidden aria-labelledby="addPanelTitle">
+            <div class="add-head"><h2 id="addPanelTitle">Add a task</h2><button type="button" id="closeAddTaskBtn" class="btn-link">Close</button></div>
+            <div class="assign-row"><span class="section-label">For</span> <span class="family-hint">Tick names under “Whose week” above, or</span>
+                <button type="button" class="btn-preset" id="presetActiveChildOnly" title="Only the person you're viewing">Just this person</button>
+                <button type="button" class="btn-preset" id="presetAllChildren" title="Everyone in the family">Whole family</button>
+            </div>
                 <!-- Task Name Row -->
                 <div class="form-row-task-name">
                     <div class="form-group flex-full">
@@ -140,15 +140,6 @@
                     </div>
                 </div>
 
-                <!-- Priority Checkbox and + Add Task button to its right -->
-                <div class="priority-and-add-row">
-                    <label class="checkbox-label" for="isMustDo" title="Highlight this task as high priority">
-                        <input type="checkbox" id="isMustDo">
-                        <span>Must be done (High Priority ⭐)</span>
-                    </label>
-                    <button type="button" id="addTaskBtn" class="btn-primary">+ Add Task</button>
-                </div>
-
                 <!-- Visual Icon Selection -->
                 <div class="icon-selection-section">
                     <div class="icon-header">
@@ -191,37 +182,16 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- View Mode Switcher & Calendar Options directly above the schedule -->
-        <div class="schedule-top-bar no-print">
-            <div class="schedule-top-left">
-                <div class="view-mode-toggle" role="tablist" aria-label="Schedule View Modes">
-                    <button type="button" id="viewWeeklyBtn" class="btn-mode active" title="Switch to 7-Day Weekly Grid View">📅 Weekly Grid</button>
-                    <button type="button" id="viewDailyBtn" class="btn-mode" title="Switch to Daily View">📋 Daily View</button>
+                <!-- Priority Checkbox and + Add Task button to its right -->
+                <div class="priority-and-add-row">
+                    <label class="checkbox-label" for="isMustDo" title="Highlight this task as high priority">
+                        <input type="checkbox" id="isMustDo">
+                        <span>Must be done (High Priority ⭐)</span>
+                    </label>
+                    <button type="button" id="addTaskBtn" class="btn-primary">+ Add Task</button>
                 </div>
 
-                <!-- Radio buttons for numerical date vs general non-date schedule -->
-                <div class="calendar-date-mode-toggle" title="Choose whether calendar columns display specific dates or a reusable generic schedule">
-                    <span class="mode-label">Calendar Dates:</span>
-                    <label class="date-mode-radio">
-                        <input type="radio" name="calendarDateMode" value="dated" checked>
-                        <span>📅 Specific Dates</span>
-                    </label>
-                    <label class="date-mode-radio">
-                        <input type="radio" name="calendarDateMode" value="general">
-                        <span>🔄 General (No Dates)</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Print status banner -->
-            <div id="printStatusBanner" class="print-status-banner" style="display: none;" title="Print activity status">
-                <span class="print-status-icon">🖨️</span>
-                <span id="printStatusText">Last printed: Today</span>
-            </div>
-        </div>
+        </section>
 
         <!-- VIEW 1: Printable 7-Day Schedule Grid -->
         <div id="printableArea" class="schedule-view">
@@ -242,7 +212,7 @@
                     <p id="readerLegend" class="reader-legend no-print" hidden></p>
                     <div class="reader-subhead">
                         <span id="readerDisplayDate">Today's Routine</span>
-                        <span class="early-reader-badge">📋 Daily Routine View</span>
+                        
                     </div>
                 </div>
                 
@@ -260,7 +230,7 @@
         <!-- Print Action & Status Bar -->
         <div class="print-action-bar no-print">
             <div class="print-button-group">
-                <button id="printBtn" class="btn-print">🖨️ Print Schedule</button>
+                <button id="printBtn" class="btn-print">Print for the fridge</button>
                 <span class="print-hint" id="printHint">Fits cleanly onto landscape letter paper for your fridge</span>
             </div>
             <span id="lastPrintedHint" class="last-printed-hint"></span>
@@ -371,6 +341,7 @@
         </div>
     </div>
 
+    <script src="/family/family.js"></script>
     <script src="words.js"></script>
     <script src="script.js"></script>
 </body>

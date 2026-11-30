@@ -1167,6 +1167,29 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
 
+
+    // --- LEARNING FOLK FAMILY ---
+    // Children set up under learningfolk.com/family appear here as people, with their reading stage.
+    // Grown-ups and anyone else added here stay as they are.
+    function syncFamily() {
+        if (!window.LFFamily) return;
+        const kids = LFFamily.children();
+        if (!kids.length) return;
+        let changed = false;
+        if (state.children.length === 1 && state.children[0].name === 'Family Member' && !state.children[0].familyId) {
+            state.children[0].name = kids[0].name; state.children[0].familyId = kids[0].id; changed = true;
+        }
+        kids.forEach((k, i) => {
+            let m = state.children.find(c => c.familyId === k.id)
+                || state.children.find(c => !c.familyId && String(c.name).trim().toLowerCase() === k.name.trim().toLowerCase());
+            if (!m) { m = { id: `child_${Date.now()}_${i}`, name: k.name }; state.children.push(m); changed = true; }
+            if (m.familyId !== k.id || m.name !== k.name || Number(m.readingStage) !== k.stage) {
+                m.familyId = k.id; m.name = k.name; m.readingStage = k.stage; changed = true;
+            }
+        });
+        if (changed) saveState();
+    }
+
     // --- FIRST RUN AND THE ADD-A-TASK PANEL ---
     const firstRunPanel = document.getElementById('firstRunPanel');
     const firstRunName = document.getElementById('firstRunName');
@@ -1844,6 +1867,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // --- INITIAL STARTUP ---
     loadState();
+    syncFamily();
     setSelectedFormIcon('🪥', false);
     renderAll();
 });

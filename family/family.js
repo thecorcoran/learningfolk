@@ -1,0 +1,114 @@
+// The Learning Folk family: one list of children, shared by every tool in the house.
+//   LFFamily.children()          -> [{ id, name, stage, color }]
+//   LFFamily.active()            -> the child using the tools right now (or null if no family yet)
+//   LFFamily.setActive(id)
+//   LFFamily.save(child)         -> add or update a child
+//   LFFamily.remove(id)
+//   LFFamily.storage()           -> a localStorage look-alike that keeps each child's progress apart
+//   LFFamily.chip()              -> shows a small "who's here" button on the page (bottom left)
+// Progress saved before a family existed belongs to the first child; it is copied to them the first
+// time each tool asks for it. With no family set up, everything works exactly as before.
+(function () {
+  'use strict';
+  const KEY = 'lf-family';
+  const COLORS = ['#2F7D5B', '#9C3D2F', '#5B7FA6', '#B7860F', '#7A5AA6', '#8A6340'];
+  const ls = (() => { try { const t = '__lf'; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch (e) { return null; } })();
+  const mem = {};
+  const raw = {
+    get: k => (ls ? ls.getItem(k) : (k in mem ? mem[k] : null)),
+    set: (k, v) => { if (ls) { try { ls.setItem(k, v); } catch (e) {} } else mem[k] = String(v); },
+    del: k => { if (ls) ls.removeItem(k); else delete mem[k]; }
+  };
+
+  function load() { try { const f = JSON.parse(raw.get(KEY) || 'null'); if (f && Array.isArray(f.children)) return f; } catch (e) {} return { children: [], active: null }; }
+  function store(f) { raw.set(KEY, JSON.stringify(f)); }
+  const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  const F = {
+    children() { return load().children.slice(); },
+    get(id) { return load().children.find(c => c.id === id) || null; },
+    active() {
+      const f = load(); if (!f.children.length) return null;
+      return f.children.find(c => c.id === f.active) || f.children[0];
+    },
+    first() { return load().children[0] || null; },
+    setActive(id) { const f = load(); if (f.children.some(c => c.id === id)) { f.active = id; store(f); } },
+    save(child) {
+      const f = load();
+      const c = Object.assign({ id: uid(), name: 'Child', stage: 1, color: COLORS[f.children.length % COLORS.length] }, child);
+      c.stage = Math.min(5, Math.max(1, Number(c.stage) || 1));
+      const i = f.children.findIndex(x => x.id === c.id);
+      if (i >= 0) f.children[i] = Object.assign(f.children[i], c); else f.children.push(c);
+      if (!f.active) f.active = c.id;
+      store(f); return c;
+    },
+    remove(id) { const f = load(); f.children = f.children.filter(c => c.id !== id); if (f.active === id) f.active = f.children[0] ? f.children[0].id : null; store(f); },
+    stage() { const a = F.active(); return a ? a.stage : null; },
+
+    // per-child storage: key "<base>@<childId>"; no family -> the plain key
+    keyFor(base, id) { const c = id ? F.get(id) : F.active(); return c ? base + '@' + c.id : base; },
+    storage(childId) {
+      return {
+        getItem(k) {
+          const c = childId ? F.get(childId) : F.active();
+          if (!c) return raw.get(k);
+          let v = raw.get(k + '@' + c.id);
+          const first = F.first();
+          if (v == null && first && first.id === c.id && !raw.get('lf-adopted:' + k)) {
+            const old = raw.get(k);
+            if (old != null) { raw.set(k + '@' + c.id, old); v = old; }
+            raw.set('lf-adopted:' + k, c.id);
+          }
+          return v;
+        },
+        setItem(k, v) { const c = childId ? F.get(childId) : F.active(); raw.set(c ? k + '@' + c.id : k, String(v)); },
+        removeItem(k) { const c = childId ? F.get(childId) : F.active(); raw.del(c ? k + '@' + c.id : k); },
+        key(i) { return ls ? ls.key(i) : Object.keys(mem)[i]; },
+        get length() { return ls ? ls.length : Object.keys(mem).length; }
+      };
+    },
+
+    // the "who's here" button and chooser
+    chip(opts = {}) {
+      const kids = F.children(); if (!kids.length) return null;
+      const home = opts.home || '/family/';
+      if (!document.getElementById('lf-fam-style')) {
+        const st = document.createElement('style'); st.id = 'lf-fam-style';
+        st.textContent = `.lf-fam-chip{position:fixed;left:14px;bottom:14px;z-index:900;display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #DDD5C7;border-radius:999px;padding:4px 14px 4px 4px;font:700 16px/1.2 "Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;color:#2B2B2B;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.lf-fam-chip:hover{border-color:#2F7D5B}.lf-fam-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px Georgia,serif;flex:none}
+.lf-fam-dlg{border:0;border-radius:22px;padding:22px 24px;max-width:420px;width:calc(100% - 28px);background:#fff;color:#2B2B2B;font:18px/1.5 "Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif}
+.lf-fam-dlg::backdrop{background:rgba(0,0,0,.35)}.lf-fam-dlg h2{font:400 28px/1.2 Georgia,serif;margin:0 0 12px}
+.lf-fam-dlg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lf-fam-dlg li button{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #DDD5C7;border-radius:16px;padding:8px 12px;font-weight:700;font-size:20px;font-family:inherit;color:inherit;cursor:pointer;text-align:left}
+.lf-fam-dlg li button[aria-current=true]{border-color:#2F7D5B;background:#DCEBDF}.lf-fam-dlg .lf-fam-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:15px}
+.lf-fam-dlg a{color:#2F7D5B}.lf-fam-dlg .lf-fam-x{background:none;border:0;color:#5E5E5E;text-decoration:underline;font:inherit;cursor:pointer}
+@media print{.lf-fam-chip{display:none}}`;
+        document.head.appendChild(st);
+      }
+      const dot = c => { const d = document.createElement('span'); d.className = 'lf-fam-dot'; d.style.background = c.color; d.textContent = (c.name || '?')[0].toUpperCase(); return d; };
+      const a = F.active();
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'lf-fam-chip'; b.title = 'Who is here? Tap to change';
+      b.append(dot(a), document.createTextNode(a.name));
+      b.onclick = () => {
+        const d = document.createElement('dialog'); d.className = 'lf-fam-dlg';
+        const h = document.createElement('h2'); h.textContent = "Who's here?"; d.append(h);
+        const ul = document.createElement('ul');
+        F.children().forEach(c => {
+          const li = document.createElement('li'); const btn = document.createElement('button'); btn.type = 'button';
+          btn.setAttribute('aria-current', String(c.id === a.id)); btn.append(dot(c), document.createTextNode(c.name));
+          btn.onclick = () => { if (c.id !== a.id) { F.setActive(c.id); if (opts.onChange) opts.onChange(c); else location.reload(); } d.close(); };
+          li.append(btn); ul.append(li);
+        });
+        d.append(ul);
+        const foot = document.createElement('div'); foot.className = 'lf-fam-foot';
+        const link = document.createElement('a'); link.href = home; link.textContent = 'Grown-ups: our family';
+        const x = document.createElement('button'); x.type = 'button'; x.className = 'lf-fam-x'; x.textContent = 'Close'; x.onclick = () => d.close();
+        foot.append(link, x); d.append(foot);
+        d.addEventListener('close', () => d.remove());
+        document.body.append(d); d.showModal();
+      };
+      (opts.parent || document.body).append(b);
+      return b;
+    }
+  };
+  window.LFFamily = F;
+})();

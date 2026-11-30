@@ -102,6 +102,7 @@ a { color: var(--calm); }
 </header>
 <main id="app" aria-live="polite"></main>
 
+<script src="/family/family.js"></script>
 <script>
 'use strict';
 
@@ -617,6 +618,8 @@ function grade(item, correct, now) {
    Storage: progress in localStorage, voice recordings in IndexedDB
    ====================================================================== */
 const STORE_KEY = 'learningfolk.soundstudio.v1';
+// Each child's progress is kept apart through the Learning Folk family (recordings stay shared).
+const LS = window.LFFamily ? LFFamily.storage() : localStorage;
 function defaultState() {
   return { v: 1, kid: '', unlockedGroup: 1, items: {}, introducedOn: {}, words: {}, sessions: [],
     confusions: {}, heartSeen: {}, booksRead: {}, lastBookDay: '',
@@ -625,16 +628,18 @@ function defaultState() {
 let memoryStore = null;
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORE_KEY);
+    const raw = LS.getItem(STORE_KEY);
     if (raw) { const s = JSON.parse(raw); return Object.assign(defaultState(), s, { settings: Object.assign(defaultState().settings, s.settings || {}) }); }
   } catch (e) { if (memoryStore) return memoryStore; }
   return memoryStore || defaultState();
 }
 function saveState() {
   memoryStore = state;
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: keep in memory */ }
+  try { LS.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: keep in memory */ }
 }
 let state = loadState();
+if (window.LFFamily && LFFamily.active()) { state.kid = LFFamily.active().name; }
+if (window.LFFamily) document.addEventListener('DOMContentLoaded', () => LFFamily.chip());
 
 const audioDB = (() => {
   const mem = new Map();
@@ -937,8 +942,8 @@ function renderHome() {
       <p class="muted" style="margin-top:1rem">${patternsOpen()
         ? `${learnedPatterns().length} of ${PATTERNS.length} patterns met so far.`
         : learned ? `${learned} of ${ORDER.length} letter sounds met so far.` : 'We start with m, s, a and t.'}</p>
-      ${allDone && !patternsOpen() ? '<p>Every letter sound is strong. Time for the Tier 2 mini-books!</p>' : ''}
-      ${patternsOpen() && learnedPatterns().length === PATTERNS.length && PATTERNS.every(p => patternItem(p.id).box >= 4) ? '<p>Every pattern and word part is strong. Your reader is ready for chapter books, Word Castle\'s longer words, and the Level 2–3 Story Cave adventures!</p>' : ''}
+      ${allDone && !patternsOpen() ? '<p>Every letter sound is strong. Time for the stage 2 little books!</p>' : ''}
+      ${patternsOpen() && learnedPatterns().length === PATTERNS.length && PATTERNS.every(p => patternItem(p.id).box >= 4) ? '<p>Every pattern and word part is strong. Your reader is ready for chapter books, Word Castle\'s longer words, and the stage 5 Story Cave adventures!</p>' : ''}
     </div>
     <div class="card">
       <strong>Letter sounds</strong>
@@ -1318,7 +1323,7 @@ function renderDone() {
   state.sessions.push({ date: dayKey(Date.now()), steps: session.queue.length, correct: session.correct, total: session.total });
   if (state.sessions.length > 400) state.sessions = state.sessions.slice(-400);
   saveState();
-  const books = session.unlocked.map(g => `<li><b>${esc(g.book)}</b> (Mini-Book Tier 1, group ${g.id})</li>`).join('');
+  const books = session.unlocked.map(g => `<li><b>${esc(g.book)}</b> (Little Books, stage 1)</li>`).join('');
   h(`<div class="card center">
       <div class="celebrate">🌟</div>
       <p class="prompt">All done for today!</p>
@@ -1471,13 +1476,13 @@ function tabPlace(el) {
     el.querySelectorAll('.pickw').forEach(b => b.onclick = () => { const w = b.dataset.w; read.has(w) ? read.delete(w) : read.add(w); draw(); });
     el.querySelector('#all').onclick = () => { ORDER.forEach(l => picked.add(l)); draw(); };
     el.querySelector('#none').onclick = () => { picked.clear(); draw(); };
-    el.querySelector('#apply').onclick = () => { applyPlacement(picked); el.querySelector('#placed').textContent = 'Done. Today\u2019s practice starts from here.'; };
+    el.querySelector('#apply').onclick = () => { applyPlacement(picked); if (window.LFFamily && LFFamily.active() && picked.size === ORDER.length && LFFamily.active().stage < 2) LFFamily.save({ id: LFFamily.active().id, stage: 2 }); el.querySelector('#placed').textContent = 'Done. Today\u2019s practice starts from here.'; };
   };
   draw();
 }
 function placeAdvice(picked, read) {
   const n = picked.size, r = read.size;
-  if (n === ORDER.length && r >= 4) return '<b>Suggestion:</b> your child knows every letter sound and can blend. They\u2019re ready for <b>stage 2</b>: the Tier 2 mini-books (first words). Use Sound Studio for a few minutes of review and the little books.';
+  if (n === ORDER.length && r >= 4) return '<b>Suggestion:</b> your child knows every letter sound and can blend. They\u2019re ready for <b>stage 2</b>: the stage 2 little books (first words). Use Sound Studio for a few minutes of review and the little books.';
   if (n >= 16 && r >= 2) return '<b>Suggestion:</b> most sounds are known and blending is starting. Sound Studio will review the known sounds briefly, teach the rest, and move on to blending and little books quickly.';
   if (n >= 4) return '<b>Suggestion:</b> some sounds are known. Sound Studio will check those over the next few days and teach new ones two at a time.';
   return '<b>Suggestion:</b> start at the beginning with m, s, a and t. Two new sounds a day is a good pace.';

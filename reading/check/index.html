@@ -53,11 +53,13 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid va
 <main id="app"><p class="muted">Loading…</p></main>
 <footer>Why made-up words? A child can remember what a real word looks like, but a made-up word like <i>mip</i> or <i>shup</i> can only be read by sounding it out, so it shows honestly whether the sounds are secure. Every made-up word here has been checked against a dictionary of 126,000 English words.</footer>
 </div>
+<script src="/family/family.js"></script>
 <script>
 'use strict';
 const KEY = 'learningfolk.check.v1';
-let H = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} };
+const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's own record
+let H = (() => { try { return JSON.parse(LS.getItem(KEY) || '{}'); } catch (e) { return {}; } })();
+const save = () => { try { LS.setItem(KEY, JSON.stringify(H)); } catch (e) {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const vow = w => esc(w).replace(/[aeiou]/g, m => `<span class="v">${m}</span>`);
@@ -135,5 +137,6 @@ function finish() {
 }
 fetch('checks.json').then(r => r.json()).then(j => { C = j; home(); }).catch(() => { $('#app').innerHTML = '<p>The checks could not be loaded.</p>'; });
 </script>
+<script>if (window.LFFamily) LFFamily.chip();</script>
 </body>
 </html>

@@ -58,11 +58,13 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid va
 <p class="key">How the sounds are written: say the <b>sound</b>, not the letter name. /m/ is "mmm," not "em." /ā/ /ē/ /ī/ /ō/ say their names, as in <i>cake, feet, bike, boat</i>. /ōō/ is the sound in <i>moon</i> and /oo/ the sound in <i>book</i>. Keep stop sounds short and clipped: /b/, not "buh."</p>
 <footer>Why this matters: hearing the separate sounds in spoken words is one of the strongest early predictors of learning to read. These games train the ear so that, when the letters come, they have something to attach to. Words and sounds come from the CMU Pronouncing Dictionary.</footer>
 </div>
+<script src="/family/family.js"></script>
 <script>
 'use strict';
 const KEY = 'learningfolk.soundgames.v1';
-let S = (() => { try { return Object.assign({ stage: 1, day: {} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { stage: 1, day: {} }; } })();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's own record
+let S = (() => { try { return Object.assign({ stage: (window.LFFamily && LFFamily.stage()) || 1, day: {} }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 1, day: {} }; } })();
+const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let G = null;
@@ -135,5 +137,6 @@ $('#showAll').onclick = () => { const anyHidden = [...document.querySelectorAll(
 $('#print').onclick = () => window.print();
 fetch('games.json').then(r => r.json()).then(j => { G = j; render(); }).catch(() => { $('#games').innerHTML = '<p>The games could not be loaded. Check your connection.</p>'; });
 </script>
+<script>if (window.LFFamily) LFFamily.chip();</script>
 </body>
 </html>

@@ -82,19 +82,24 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid va
 <main id="app"><p class="muted">Opening the story shelf…</p></main>
 <footer>Every text is in the public domain, from the original editions: Joseph Jacobs's <i>Fables of Aesop</i> (1894), Lucy Crane's <i>Household Stories</i> (1882), Margaret Hunt's <i>Grimm's Household Tales</i> (1884), Stevenson's <i>A Child's Garden of Verses</i> (1885), Rossetti's <i>Sing-Song</i> (1872), Lear's <i>Nonsense Songs</i> (1871), Blake's <i>Songs of Innocence and of Experience</i>, Eugene Field's <i>Poems of Childhood</i>, de la Mare's <i>Peacock Pie</i> (1913), Tennyson, Longfellow and <i>The Real Mother Goose</i> (1916). Spelling is lightly modernized; the stories are not softened. Recordings and notes stay on this device.</footer>
 </div>
+<script src="/family/family.js"></script>
 <script>
 'use strict';
 const KEY = 'learningfolk.readtome.v1';
+const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's own record
 const DAYS = [['Monday','fable',0],['Tuesday','tale',0],['Wednesday','tale',1],['Thursday','tale',2],['Friday','fable',1]];
 let D = null;
 let S = load();
-function load() { try { return Object.assign({ stage: 1, week: {}, done: {}, notes: {}, poems: {} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { stage: 1, week: {}, done: {}, notes: {}, poems: {} }; } }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function load() { try { return Object.assign({ stage: (window.LFFamily && LFFamily.stage()) || 1, week: {}, done: {}, notes: {}, poems: {} }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 1, week: {}, done: {}, notes: {}, poems: {} }; } }
+function save() { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const app = $('#app');
 const MARK = { gentle: ['gentle', 'Gentle'], 'some peril': ['peril', 'Some peril'], strong: ['strong', 'Strong: read it first'] };
 const markHTML = p => p.mark ? `<span class="mark ${MARK[p.mark][0]}">${MARK[p.mark][1]}</span>` : '';
+// Tellings belong to the child who told them; untagged ones (from before the family) belong to the first child.
+const CHILD = window.LFFamily && LFFamily.active() ? LFFamily.active().id : null;
+const mine = x => !CHILD || x.child === CHILD || (!x.child && LFFamily.first() && LFFamily.first().id === CHILD);
 const KIND = { fable: 'Fable', tale: 'Fairy tale', poem: 'Poem' };
 
 // ---- the week: Monday and Friday fables, the tale across Tue–Thu, a poem all week
@@ -215,7 +220,7 @@ function setupRecorder(id) {
       rec.onstop = async () => {
         stream.getTracks().forEach(t => t.stop());
         const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
-        try { await idb.put({ key: id + ':' + Date.now(), id, at: Date.now(), blob }); } catch (e) { st.textContent = 'Could not save the recording on this device.'; }
+        try { await idb.put({ key: id + ':' + Date.now(), id, at: Date.now(), blob, child: CHILD }); } catch (e) { st.textContent = 'Could not save the recording on this device.'; }
         btn.textContent = '● Record again'; btn.classList.add('primary'); st.textContent = 'Saved.'; listTellings(id);
       };
       rec.start(); btn.textContent = '■ Stop'; btn.classList.remove('primary'); st.innerHTML = '<span class="dot"></span> Recording…';
@@ -225,7 +230,7 @@ function setupRecorder(id) {
 const fmtDate = ms => new Date(ms).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 async function listTellings(id) {
   const box = $('#tellings'); if (!box) return;
-  let all = []; try { all = (await idb.all()).filter(x => !id || x.id === id).sort((a, b) => b.at - a.at); } catch (e) {}
+  let all = []; try { all = (await idb.all()).filter(x => (!id || x.id === id) && mine(x)).sort((a, b) => b.at - a.at); } catch (e) {}
   box.innerHTML = all.map(x => `<div class="telling"><span>${id ? '' : `<a href="#/read/${x.id}/0">${esc((D.pieces[x.id] || {}).title || x.id)}</a> · `}${fmtDate(x.at)}</span><audio controls preload="none" data-key="${esc(x.key)}"></audio><button data-del="${esc(x.key)}" aria-label="Delete this recording">Delete</button></div>`).join('');
   box.querySelectorAll('audio').forEach(a => { const x = all.find(y => y.key === a.dataset.key); a.src = URL.createObjectURL(x.blob); });
   box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (confirmDelete(b)) { await idb.del(b.dataset.del); listTellings(id); } });
@@ -259,5 +264,6 @@ window.addEventListener('hashchange', route);
 fetch('content.json').then(r => r.json()).then(j => { D = j; route(); }).catch(() => { app.innerHTML = '<p>The stories could not be loaded. Check your connection and try again.</p>'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
+<script>if (window.LFFamily) LFFamily.chip();</script>
 </body>
 </html>

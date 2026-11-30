@@ -58,13 +58,15 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid va
 <main id="app"><p class="muted">Loading…</p></main>
 <footer>Reading the same short book several times is one of the best-proven ways to build smooth, expressive reading. There's no timer and no words-per-minute score here; your child's own voice, then and now, shows the growth. Recordings stay on this device.</footer>
 </div>
+<script src="/family/family.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'learningfolk.readitagain.v1';
-let S = (() => { try { return Object.assign({ stage: 2 }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { stage: 2 }; } })();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's own record
+let S = (() => { try { return Object.assign({ stage: Math.max(2, (window.LFFamily && LFFamily.stage()) || 2) }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 2 }; } })();
+const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let B = null;
 const NAMES = { 2: 'First words', 3: 'sh, ch, th and blends', 4: 'Vowel teams', 5: 'Long words' };
 const db = (() => {
@@ -72,11 +74,14 @@ const db = (() => {
   const tx = async (mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction('takes', mode); const r = fn(t.objectStore('takes')); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); };
   return { put: v => tx('readwrite', s => s.put(v)), all: () => tx('readonly', s => s.getAll()), del: k => tx('readwrite', s => s.delete(k)) };
 })();
+// Readings belong to the child who made them; untagged ones (from before the family) belong to the first child.
+const CHILD = window.LFFamily && LFFamily.active() ? LFFamily.active().id : null;
+const mine = x => !CHILD || x.child === CHILD || (!x.child && LFFamily.first() && LFFamily.first().id === CHILD);
 const fmt = ms => new Date(ms).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-async function takesFor(id) { try { return (await db.all()).filter(x => x.id === id).sort((a, b) => a.at - b.at); } catch (e) { return []; } }
+async function takesFor(id) { try { return (await db.all()).filter(x => x.id === id && mine(x)).sort((a, b) => a.at - b.at); } catch (e) { return []; } }
 
 async function home() {
-  let counts = {}; try { (await db.all()).forEach(x => counts[x.id] = (counts[x.id] || 0) + 1); } catch (e) {}
+  let counts = {}; try { (await db.all()).filter(mine).forEach(x => counts[x.id] = (counts[x.id] || 0) + 1); } catch (e) {}
   const st = S.stage;
   $('#app').innerHTML = `<h1>Read It Again</h1><div class="lf-who" style="display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;margin:0 0 10px;background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)">Together · 5 minutes, three times a week</div>
     <p class="lead">Pick a little book your child can already read. Over one week they read it three times, and you record each reading. By the third, most children hear for themselves how much smoother they sound.</p>
@@ -111,7 +116,7 @@ async function book(st, id) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); const chunks = [];
       rec = new MediaRecorder(stream); rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-      rec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); try { await db.put({ key: id + ':' + Date.now(), id, at: Date.now(), blob: new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) }); } catch (e) { stl.textContent = 'Could not save on this device.'; return; } book(st, id); };
+      rec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); try { await db.put({ key: id + ':' + Date.now(), id, at: Date.now(), child: CHILD, blob: new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) }); } catch (e) { stl.textContent = 'Could not save on this device.'; return; } book(st, id); };
       rec.start(); btn.textContent = '■ Stop'; btn.classList.remove('primary'); stl.innerHTML = '<span class="dot"></span> Recording…';
     } catch (e) { stl.textContent = 'The microphone is not available. Check that this page may use it.'; }
   };
@@ -120,5 +125,6 @@ function route() { if (!B) return; const h = location.hash.replace(/^#\/?/, '').
 window.addEventListener('hashchange', route);
 fetch('books.json').then(r => r.json()).then(j => { B = j; route(); }).catch(() => { $('#app').innerHTML = '<p>The books could not be loaded.</p>'; });
 </script>
+<script>if (window.LFFamily) LFFamily.chip();</script>
 </body>
 </html>

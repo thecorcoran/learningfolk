@@ -20,6 +20,7 @@ a.btn{display:inline-block;background:#2F7D5B;color:#fff;text-decoration:none;fo
   <p id="msg" class="muted">Waiting for your things to arrive.</p>
   <a class="btn" id="go" href="/" hidden>Open it</a>
 </main>
+<script src="/family/family.js"></script>
 <script src="apps.js"></script>
 <script>
 // Runs on learningfolk.com. Receives one app's saved progress from its old address and stores it here.
@@ -66,9 +67,12 @@ a.btn{display:inline-block;background:#2F7D5B;color:#fff;text-decoration:none;fo
       let n = 0;
       for (const [k, v] of Object.entries(e.data.ls || {})) {
         if (!re.test(k) || typeof v !== 'string') continue;
-        const old = localStorage.getItem(k);
-        if (old != null && old !== v) localStorage.setItem(k + ':before-move', old); // keep anything already here
-        localStorage.setItem(k, v); n++;
+        // With a family set up, moved progress goes to the first child (as earlier progress does).
+        const first = window.LFFamily && LFFamily.first();
+        const dest = first && localStorage.getItem(k + '@' + first.id) == null ? k + '@' + first.id : k;
+        const old = localStorage.getItem(dest);
+        if (old != null && old !== v) localStorage.setItem(dest + ':before-move', old); // keep anything already here
+        localStorage.setItem(dest, v); if (dest === k) localStorage.removeItem('lf-adopted:' + k); n++;
       }
       for (const d of e.data.dbs || []) { if (app.idb.includes(d.name)) await restoreDb(d); }
       e.source.postMessage({ type: 'done', app: appId }, LF_MOVE_FROM);

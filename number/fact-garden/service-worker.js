@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lf-fact-garden-v2';
+const CACHE_NAME = 'lf-fact-garden-v3';
 
 const ASSETS = [
   './',

@@ -42,6 +42,12 @@ const uid = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).
 async function putBlob(blob) { if (!blob) return null; const id = uid('b'); await db.put('blobs', { id, blob }); return id; }
 async function getBlob(id) { if (!id) return null; const r = await db.get('blobs', id); return r ? r.blob : null; }
 
+// ---------- the family (shared with every Learning Folk tool) ----------
+const FAM = window.LFFamily || null;
+async function allKids() { return FAM ? FAM.children() : db.all('kids'); }
+async function putKid(k) { if (FAM) FAM.save({ id: k.id, name: k.name, stage: k.stage, color: k.color }); else await db.put('kids', k); }
+function chooseKid(id) { S.kidId = id; setPref('kid', id); if (FAM) FAM.setActive(id); }
+
 // ---------- state ----------
 const S = { kids: [], kidId: null, story: null, panel: 0, view: 'desk', urls: [] };
 const kid = () => S.kids.find(k => k.id === S.kidId) || null;
@@ -396,7 +402,7 @@ function pickKid() {
   const d = $('#dlg'); d.textContent = '';
   d.append(h('h2', {}, "Who's writing?"));
   const ul = h('ul', { class: 'kids' });
-  S.kids.forEach(k => ul.append(h('li', {}, dot(k), h('span', { class: 'grow' }, k.name, h('br'), h('small', { class: 'muted' }, 'Stage ' + k.stage)), h('button', { class: 'btn' + (k.id === S.kidId ? '' : ' line'), type: 'button', onclick: async () => { d.close(); await leaveEditor(); S.kidId = k.id; setPref('kid', k.id); renderWho(); renderDesk(); } }, k.id === S.kidId ? 'Writing now' : 'Me!'))));
+  S.kids.forEach(k => ul.append(h('li', {}, dot(k), h('span', { class: 'grow' }, k.name, h('br'), h('small', { class: 'muted' }, 'Stage ' + k.stage)), h('button', { class: 'btn' + (k.id === S.kidId ? '' : ' line'), type: 'button', onclick: async () => { d.close(); await leaveEditor(); chooseKid(k.id); renderWho(); renderDesk(); } }, k.id === S.kidId ? 'Writing now' : 'Me!'))));
   d.append(ul, h('div', { class: 'foot' }, h('button', { class: 'quiet', type: 'button', onclick: () => d.close() }, 'Close')));
   d.showModal();
 }
@@ -415,8 +421,8 @@ function editKid(k) {
         const n = name.value.trim(); if (!n) { name.focus(); return; }
         const st = Number(sp.querySelector('input:checked').value);
         const rec = k || { id: uid('k'), color: KID_COLORS[S.kids.length % KID_COLORS.length] };
-        rec.name = n; rec.stage = st; await db.put('kids', rec);
-        S.kids = await db.all('kids'); if (!k || !S.kidId) { S.kidId = rec.id; setPref('kid', rec.id); }
+        rec.name = n; rec.stage = st; await putKid(rec);
+        S.kids = await allKids(); if (!k || !S.kidId) chooseKid(rec.id);
         d.close(); renderWho(); S.view === 'grown' ? openGrownups() : renderDesk();
       } }, 'Save')));
   if (!d.open) d.showModal(); name.focus();
@@ -441,7 +447,7 @@ async function openGrownups() {
   // children
   const ul = h('ul', { class: 'kids' });
   S.kids.forEach(k => ul.append(h('li', {}, dot(k), h('span', { class: 'grow' }, h('b', {}, k.name), ' · Stage ' + k.stage + ': ' + KINDS[kindForStage(k.stage)].name), h('button', { class: 'btn line', type: 'button', onclick: () => editKid(k) }, 'Change'))));
-  g.append(h('section', { class: 'card' }, h('h3', {}, 'Children'), h('p', { class: 'muted' }, 'Each child has their own desk and bookshelf. Move a child up a stage here when they move up in Sound Studio.'), ul, h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn', type: 'button', onclick: () => editKid(null) }, 'Add a child'))));
+  g.append(h('section', { class: 'card' }, h('h3', {}, 'Children'), h('p', { class: 'muted' }, 'Each child has their own desk and bookshelf. Children and stages are shared by every Learning Folk tool; you can also change them on ', h('a', { href: '/family/' }, 'Our family'), '.'), ul, h('div', { class: 'row', style: 'margin-top:10px' }, h('button', { class: 'btn', type: 'button', onclick: () => editKid(null) }, 'Add a child'))));
   // how it works
   g.append(h('section', { class: 'card' }, h('h3', {}, 'How Story Desk follows the path'),
     h('p', {}, h('b', {}, 'Stage 1, Draw and tell. '), 'Your child draws, then records the story in their own voice. You can write their words down and read them back, pointing under each word.'),
@@ -470,7 +476,7 @@ async function openGrownups() {
 }
 function b64(blob) { return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); }); }
 async function exportAll() {
-  const kids = await db.all('kids'), stories = await db.all('stories'), blobs = {};
+  const kids = await allKids(), stories = await db.all('stories'), blobs = {};
   for (const s of stories) for (const p of s.panels) for (const id of [p.draw, p.audio]) if (id) { const b = await getBlob(id); if (b) blobs[id] = await b64(b); }
   const data = JSON.stringify({ app: 'story-desk', version: 1, saved: new Date().toISOString(), kids, stories, blobs });
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
@@ -482,9 +488,9 @@ async function importFile(f) {
   try {
     const d = JSON.parse(await f.text()); if (d.app !== 'story-desk') throw new Error('not a Story Desk file');
     for (const [id, du] of Object.entries(d.blobs || {})) await db.put('blobs', { id, blob: await (await fetch(du)).blob() });
-    for (const k of d.kids || []) await db.put('kids', k);
+    for (const k of d.kids || []) await putKid(k);
     for (const s of d.stories || []) await db.put('stories', s);
-    S.kids = await db.all('kids'); if (!S.kidId && S.kids[0]) S.kidId = S.kids[0].id;
+    S.kids = await allKids(); if (!S.kidId && S.kids[0]) chooseKid(S.kids[0].id);
     renderWho(); toast('Brought back ' + (d.stories || []).length + ' stories.'); openGrownups();
   } catch (e) { toast('That file could not be read.'); }
 }
@@ -499,7 +505,7 @@ async function importOldFolder() {
       const pr = profiles.find(p => p.id === slugOrId || p.slug === slugOrId);
       const nm = pr ? pr.name : (slugOrId || 'My child');
       let k = S.kids.find(x => x.name.toLowerCase() === String(nm).toLowerCase());
-      if (!k) { k = { id: uid('k'), name: nm, stage: 2, color: KID_COLORS[S.kids.length % KID_COLORS.length] }; await db.put('kids', k); S.kids.push(k); }
+      if (!k) { k = { id: uid('k'), name: nm, stage: 2, color: KID_COLORS[S.kids.length % KID_COLORS.length] }; await putKid(k); S.kids.push(k); }
       return k;
     };
     const readPost = async (dir, fallbackKid) => {
@@ -517,15 +523,27 @@ async function importOldFolder() {
       if (await readPost(h1, null)) continue;
       for await (const [, h2] of h1.entries()) if (h2.kind === 'directory') await readPost(h2, name);
     }
-    S.kids = await db.all('kids'); if (!S.kidId && S.kids[0]) { S.kidId = S.kids[0].id; setPref('kid', S.kidId); }
+    S.kids = await allKids(); if (!S.kidId && S.kids[0]) chooseKid(S.kids[0].id);
     renderWho(); toast(n ? 'Brought in ' + n + ' stories. They are on the bookshelf.' : 'No stories found in that folder.'); openGrownups();
   } catch (e) { if (e.name !== 'AbortError') toast('That folder could not be read.'); }
 }
 
 // ---------- start ----------
 (async function init() {
-  S.kids = await db.all('kids');
-  const saved = getPref('kid');
+  if (FAM) {
+    // Children made in Story Desk before the family existed join the family. If the family already has a
+    // child of the same name, their stories move to that child.
+    for (const k of await db.all('kids')) {
+      if (FAM.get(k.id)) continue;
+      const same = FAM.children().find(c => c.name.trim().toLowerCase() === String(k.name).trim().toLowerCase());
+      if (same) {
+        for (const s of await db.all('stories')) if (s.kid === k.id) { s.kid = same.id; await db.put('stories', s); }
+        await db.del('kids', k.id);
+      } else FAM.save({ id: k.id, name: k.name, stage: k.stage, color: k.color });
+    }
+  }
+  S.kids = await allKids();
+  const saved = FAM && FAM.active() ? FAM.active().id : getPref('kid');
   S.kidId = (S.kids.find(k => k.id === saved) || S.kids[0] || {}).id || null;
   renderWho(); renderDesk();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
