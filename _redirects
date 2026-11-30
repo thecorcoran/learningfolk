@@ -1,0 +1,13 @@
+# The reading program moved under /reading/ when Learning Folk became the house and Reading Folk the program (Nov 2026).
+/read-to-me     /reading/read-to-me/     301
+/read-to-me/*   /reading/read-to-me/:splat   301
+/sound-games    /reading/sound-games/    301
+/sound-games/*  /reading/sound-games/:splat  301
+/handwriting    /reading/handwriting/    301
+/handwriting/*  /reading/handwriting/:splat  301
+/read-it-again  /reading/read-it-again/  301
+/read-it-again/*  /reading/read-it-again/:splat  301
+/check          /reading/check/          301
+/check/*        /reading/check/:splat    301
+/real-books     /reading/real-books/     301
+/real-books/*   /reading/real-books/:splat   301

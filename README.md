@@ -1,9 +1,10 @@
 # Learning Folk
 
-Front page for **learningfolk.com**: a calm, step-by-step path for learning to read at home.
+The site at **learningfolk.com**, served by Cloudflare (a Worker connected to this repo; every push to `main` deploys).
 
-- Five stages, each with what a child **reads**, **practices** and **makes**.
-- Links to the Learning Folk tools: [Sound Studio](https://thecorcoran.github.io/soundstudio/), [Mini-Book Maker](https://thecorcoran.github.io/MiniBook/), [Story Desk](https://thecorcoran.github.io/StoryDesk/), [Story Cave](https://thecorcoran.github.io/StoryCave/), [Fact Garden](https://thecorcoran.github.io/factgarden/).
-- One self-contained HTML page. No trackers, no external scripts or fonts.
+- `/` is the **Learning Folk** house page: the science of reading, with the family as the child's first teacher.
+- `/reading/` is **Reading Folk**, the learning-to-read program: the five-stage path plus Read to Me, Sound Games, Handwriting Sheets, Read It Again, Stage Check and First Real Books.
+- `_redirects` forwards the older addresses (`/read-to-me/` and so on) to `/reading/…`.
+- Number Folk (math) and Writing Folk will follow under the same house.
 
-Served by GitHub Pages from `main`.
+No trackers, no external scripts or fonts. Progress and recordings stay on the family's device.

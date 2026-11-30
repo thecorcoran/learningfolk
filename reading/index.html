@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Folk · Learning to Read at Home · Learning Folk</title>
+<meta name="description" content="A calm, step-by-step path for learning to read at home. Short sessions, no ads, no tracking. Children read, then make.">
+<style>
+/*
+VOICE: warm, plain, unhurried; written by a teacher-parent to other parents.
+IDEA: a hand-drawn trail map pinned to a schoolroom wall: five stops from first sounds to writing stories.
+PICTURE: the trail itself, a winding path with five numbered stops, drawn in SVG at the top.
+COLOUR and TYPE: the Learning Folk family look (cream paper, deep green, brick-red vowels, gold heart words); Georgia titles, Atkinson-style sans body.
+LAYOUT: title and promise, trail picture, then the five stages as a vertical path; start-here box; small footer.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#6B6B6B,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--path:light-dark(#C9C2B6,#55524B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px}
+.brand b{color:var(--green);font-weight:400}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted)}
+nav a[aria-current]{color:var(--ink);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding:20px 0 36px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;max-width:34em;margin:0 0 18px}
+.promise{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.promise li{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:15px}
+.trail{width:100%;height:auto;display:block}
+.trail text{font-family:Georgia,serif;font-size:22px;fill:var(--surface)}
+.trail .lbl{font-family:inherit;font-size:15px;fill:var(--ink)}
+.start{background:var(--green);color:#fff;border-radius:22px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 40px}
+.start h2{margin:0 0 4px;font-family:Georgia,serif;font-weight:400;font-size:26px}
+.start p{margin:0}
+.btn{display:inline-block;background:#fff;color:#2F7D5B;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 22px;white-space:nowrap}
+.tools{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tools a{display:block;height:100%;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.tools a:hover{border-color:var(--green)}
+.tools b{display:block;font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--green)}
+.tools span{color:var(--muted);font-size:15px}
+h2.sec{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+ol.path{list-style:none;margin:0 0 48px;padding:0;position:relative}
+ol.path::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:4px dotted var(--path)}
+.stage{position:relative;padding-left:76px;margin-bottom:22px}
+.num{position:absolute;left:0;top:6px;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:26px;box-shadow:0 0 0 6px var(--bg)}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:18px 22px}
+.card h3{margin:0;font-size:22px}
+.card .ages{color:var(--muted);font-size:15px;margin:2px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:700}
+.cols p{margin:0;font-size:16px}
+.letters{font-size:20px;font-weight:700;letter-spacing:.04em}
+.v{color:var(--brick)}
+.soon{color:var(--muted);font-size:14px}
+.maker{font-family:"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;font-size:13px;font-weight:400;color:var(--muted);text-decoration:none;margin-left:6px;letter-spacing:0}
+.maker:hover{color:var(--green)}
+.tag{display:inline-block;font-size:13px;background:var(--green-soft);border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 48px}
+.why div{border-top:4px solid var(--green);padding-top:10px}
+.why h3{margin:0 0 4px;font-size:18px}
+.why p{margin:0;font-size:16px}
+footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.cols,.why{grid-template-columns:minmax(0,1fr)}.start{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{margin:0 14px 0 0}ol.path::before{left:21px}.stage{padding-left:60px}.num{width:46px;height:46px;font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Reading <b>Folk</b> <a class="maker" href="../">from Learning Folk</a></div>
+    <nav aria-label="Main"><a href="#" aria-current="page">Reading Folk</a><a href="#why">Our approach</a><a href="../">Learning Folk</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Learning to read, one calm step at a time</h1>
+      <p class="lede">A path for families teaching reading at home: first sounds, then words, then little books, then stories your child writes. A few minutes a day, in your own voice.</p>
+      <ul class="promise" aria-label="Our promise">
+        <li>Short sessions that end on their own</li><li>No ads or streaks</li><li>Private, works offline</li><li>Read, then make</li>
+      </ul>
+    </div>
+    <svg class="trail" viewBox="0 0 520 330" role="img" aria-label="A winding trail with five stops: sounds, words, blends, vowel teams, stories">
+      <path d="M40 290 C 140 290, 120 210, 210 210 S 300 270, 360 200 S 330 110, 420 100 S 480 50, 470 40" fill="none" stroke="var(--path)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+      <g>
+        <circle cx="40" cy="290" r="26" fill="var(--green)"/><text x="40" y="298" text-anchor="middle">1</text>
+        <text class="lbl" x="74" y="314">sounds</text>
+        <circle cx="210" cy="210" r="26" fill="var(--green)"/><text x="210" y="218" text-anchor="middle">2</text>
+        <text class="lbl" x="178" y="262">words</text>
+        <circle cx="360" cy="200" r="26" fill="var(--green)"/><text x="360" y="208" text-anchor="middle">3</text>
+        <text class="lbl" x="394" y="226">blends</text>
+        <circle cx="420" cy="100" r="26" fill="var(--green)"/><text x="420" y="108" text-anchor="middle">4</text>
+        <text class="lbl" x="296" y="96">vowel teams</text>
+        <circle cx="470" cy="40" r="26" fill="var(--gold)"/><text x="470" y="48" text-anchor="middle">5</text>
+        <text class="lbl" x="374" y="30">stories</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="start" aria-labelledby="start-h">
+    <div>
+      <h2 id="start-h">Not sure where to start?</h2>
+      <p>Open Sound Studio, choose <b>Grown-ups → Starting point</b>, and spend three minutes with your child. It sets them at the right step.</p>
+    </div>
+    <a class="btn" href="https://thecorcoran.github.io/soundstudio/">Open Sound Studio</a>
+  </section>
+
+  <h2 class="sec">Every day, alongside the path</h2>
+  <p class="sub">Reading has two halves: working out the words, and understanding them. The path builds the first. These build the rest, most of them off-screen and together.</p>
+  <ul class="tools">
+    <li><a href="read-to-me/"><b>Read to Me</b><span>Aesop's fables, Grimm's fairy tales and a poem a week, read aloud. Your child tells it back in their own words. About 10 minutes.</span></a></li>
+    <li><a href="sound-games/"><b>Sound Games</b><span>Two minutes of listening games with no letters: rhymes, first sounds, blending and pulling words apart. Good for the car.</span></a></li>
+    <li><a href="handwriting/"><b>Handwriting Sheets</b><span>Write each letter while saying its sound, following the Sound Studio letter groups. Printable.</span></a></li>
+    <li><a href="read-it-again/"><b>Read It Again</b><span>Read one little book three times in a week, recording each time, then hear the difference.</span></a></li>
+    <li><a href="check/"><b>Stage Check</b><span>A friendly three-minute check at the end of each stage, with made-up words, to see whether your child is ready to move on.</span></a></li>
+    <li><a href="real-books/"><b>First Real Books</b><span>After stage 5: when to switch to library books, how, and good ones to start with.</span></a></li>
+  </ul>
+
+
+  <h2 class="sec">The path</h2>
+  <p class="sub">Each stage follows the same rhythm: your child reads, practices, then makes something of their own. To plan the week, open <a href="https://thecorcoran.github.io/OnTheFrig/">On The Frig</a> and tap <b>🌱 Reading Folk Week</b>: it lays out a few minutes a day on screen and the rest read together, ready to print for the fridge.</p>
+
+  <ol class="path">
+    <li class="stage"><span class="num" aria-hidden="true">1</span>
+      <div class="card"><h3>Letters and sounds</h3><div class="ages">Usually ages 4–6 · <span class="letters">m s <span class="v">a</span> t · b c <span class="v">i</span> f · …</span></div>
+        <div class="cols">
+          <div><h4>Reads</h4><p>Tier 1 <a href="https://thecorcoran.github.io/MiniBook/">mini-books</a>, printed on one sheet each, and Sound Studio's first little books.</p></div>
+          <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a>: letter sounds in your voice, then blending short words.</p></div>
+          <div><h4>Makes</h4><p>Draws and tells stories in <a href="https://thecorcoran.github.io/StoryDesk/">Story Desk</a>.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">2</span>
+      <div class="card"><h3>First words</h3><div class="ages">Short-vowel words like <i>cat</i>, <i>pig</i>, <i>sun</i></div>
+        <div class="cols">
+          <div><h4>Reads</h4><p>Tier 2 <a href="https://thecorcoran.github.io/MiniBook/">mini-books</a>, Sound Studio's little books, and the first <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> adventure, <i>The Big Red Hat</i>.</p></div>
+          <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a>: spelling the commonest words that use these sounds, plus a few heart words.</p></div>
+          <div><h4>Makes</h4><p>Labels pictures and writes first sentences in Story Desk.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">3</span>
+      <div class="card"><h3>Blends and digraphs</h3><div class="ages"><i>stop</i>, <i>frog</i>, <i>ship</i>, <i>chat</i>, <i>duck</i></div>
+        <div class="cols">
+          <div><h4>Reads</h4><p>Twelve Tier 3 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=blends">mini-books</a>, one for each lesson, like <i>The Fish Shop</i> and <i>Jack and the Duck</i>, and the <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> adventure <i>Chip and the Fish</i>.</p></div>
+          <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a> pattern lessons, one a day: <i>sh, ch, th, ck</i>, then blends. Plus <a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a> spelling.</p></div>
+          <div><h4>Makes</h4><p>Writes short stories in Story Desk.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">4</span>
+      <div class="card"><h3>Silent e, vowel teams, bossy r</h3><div class="ages"><i>cake</i>, <i>rain</i>, <i>boat</i>, <i>star</i>, <i>coin</i></div>
+        <div class="cols">
+          <div><h4>Reads</h4><p>Tier 4 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=advanced">mini-books</a>, including ten review books like <i>A Day at the Lake</i> that use only the patterns taught so far, and <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> Level 1 adventures, like <i>The Sleepy Dragon</i>: read, explore and solve.</p></div>
+          <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a> vowel pattern lessons, one a day: silent <i>e</i>, <i>ai, ee, oa</i>, <i>ar, or, er</i> and more. Plus <a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a> spelling.</p></div>
+          <div><h4>Makes</h4><p>Writes longer stories and prints their own mini-book.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true" style="background:var(--gold)">5</span>
+      <div class="card"><h3>Syllables and word parts</h3><div class="ages"><i>rabbit</i>, <i>unhappy</i>, <i>jumping</i></div>
+        <div class="cols">
+          <div><h4>Reads</h4><p>Eleven Tier 5 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=tier5">mini-books</a>, like <i>The Kitten in the Basket</i> and <i>The Robot Pilot</i>, and <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> Levels 2–3, longer adventures to read and solve.</p></div>
+          <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a> syllable lessons: clap the parts of <i>rab|bit</i> and <i>ro|bot</i>, then add endings like <i>-ed</i>, <i>-ing</i> and <i>un-</i>. Plus <a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a>: the next stage of common words.</p></div>
+          <div><h4>Makes</h4><p>Writes their own adventure in <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a>.</p></div>
+        </div></div></li>
+  </ol>
+  <p class="sub">At the end of each stage, a three-minute <a href="check/">Stage Check</a> tells you whether your child is ready for the next. After stage 5 come <a href="real-books/">first real books</a>.</p>
+
+  <h2 class="sec" id="why">Our approach</h2>
+  <p class="sub">Made by a teacher and homeschooling dad, first for his own children.</p>
+  <div class="why">
+    <div><h3>Sounds in order</h3><p>Letters are taught in a structured phonics sequence (Orton-Gillingham order), and every little book uses only sounds your child has learned. No guessing from pictures.</p></div>
+    <div><h3>Screen time you don't regret</h3><p>A session takes about five minutes and then says "all done." No levels to grind, no rewards to chase, no ads.</p></div>
+    <div><h3>Your voice, your home</h3><p>You record the sounds yourself. Everything stays on your device: no accounts, no tracking. Print the mini-books and read them on the couch.</p></div>
+  </div>
+
+  <footer>
+    Reading Folk is made by <a href="../">Learning Folk</a> · Olympia, Washington · Also from Learning Folk: <a href="https://thecorcoran.github.io/factgarden/">Fact Garden</a> for multiplication facts.
+  </footer>
+</div>
+</body>
+</html>
