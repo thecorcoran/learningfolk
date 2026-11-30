@@ -78,7 +78,7 @@ async function takesFor(id) { try { return (await db.all()).filter(x => x.id ===
 async function home() {
   let counts = {}; try { (await db.all()).forEach(x => counts[x.id] = (counts[x.id] || 0) + 1); } catch (e) {}
   const st = S.stage;
-  $('#app').innerHTML = `<h1>Read It Again</h1>
+  $('#app').innerHTML = `<h1>Read It Again</h1><div class="lf-who" style="display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;margin:0 0 10px;background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)">Together · 5 minutes, three times a week</div>
     <p class="lead">Pick a little book your child can already read. Over one week they read it three times, and you record each reading. By the third, most children hear for themselves how much smoother they sound.</p>
     <div class="tabs" role="group" aria-label="Stage">${[2, 3, 4, 5].map(n => `<button data-st="${n}" aria-pressed="${n === st}">Stage ${n} · ${NAMES[n]}</button>`).join('')}</div>
     <div class="shelf">${B[st].map(b => `<a href="#/book/${st}/${b.id}"><span>${esc(b.title)}</span><small>${esc(b.focus)}</small>${counts[b.id] ? `<small class="stars">${'★'.repeat(Math.min(3, counts[b.id]))}${counts[b.id] > 3 ? ' +' + (counts[b.id] - 3) : ''}</small>` : ''}</a>`).join('')}</div>`;

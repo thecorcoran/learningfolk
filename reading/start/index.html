@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start Here · Reading Folk</title>
+<meta name="description" content="Setting up Reading Folk takes about twenty minutes, once: find your child's stage, record the sounds in your voice, print the little books and plan your week.">
+<link rel="icon" href="../read-to-me/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#5E5E5E,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--soft:light-dark(#EDE6D6,#33363A);--calm:light-dark(#4F7096,#8FB0D6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}
+.brand{font-family:Georgia,serif;font-size:21px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5vw,46px);margin:6px 0 8px}
+h2{font-size:28px;margin:40px 0 10px}
+.lead{color:var(--muted);margin:0 0 6px;max-width:60ch}
+.total{display:inline-block;background:var(--green-soft);color:var(--green);border-radius:999px;padding:3px 14px;font-weight:700;font-size:16px;margin:8px 0 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:22px 0 0;display:grid;gap:14px}
+ol.steps>li{counter-increment:s;background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:18px 20px 18px 74px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:18px;top:16px;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font:700 20px/40px Georgia,serif;text-align:center}
+ol.steps h3{font-size:23px;margin:2px 0 4px}
+.time{font-size:15px;color:var(--muted);font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+ol.steps p{margin:6px 0}
+ol.steps ul{margin:6px 0;padding-left:20px}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 18px;margin:6px 8px 0 0;font-size:16px}
+.btn.quiet{background:transparent;color:var(--green);border:2px solid var(--green)}
+.stagebooks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.stagebooks a{border:2px solid var(--border);border-radius:999px;padding:4px 12px;text-decoration:none;font-size:16px;background:var(--surface)}
+.tip{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:16px;margin-top:8px}
+.day{display:grid;gap:10px;margin-top:12px}
+.slot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:12px 16px}
+.slot .when{font-weight:700}
+.slot small{display:block;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:4px;vertical-align:2px}
+.tag.alone{background:var(--green-soft);color:var(--green)}
+.tag.together{background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)}
+.tag.grown{background:light-dark(#E1E8F1,#2C3644);color:var(--calm)}
+.faq{display:grid;gap:12px;margin-top:10px}
+.faq details{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:12px 16px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p,.faq ul{margin:8px 0 0}
+footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid var(--border);padding-top:14px}
+@media(max-width:560px){ol.steps>li{padding-left:20px;padding-top:66px}.slot{grid-template-columns:1fr;gap:2px}}
+@media print{header.top,.btn,footer{display:none}body{background:#fff}ol.steps>li,.slot,.faq details{border:1px solid #999}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="../"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Reading Folk</a>
+  <a href="../">The path ›</a>
+</header>
+
+<h1>Start here</h1><div class="lf-who" style="display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;margin:0 0 10px;background:light-dark(#E1E8F1,#2C3644);color:light-dark(#4F7096,#8FB0D6)">For grown-ups · about 20 minutes, once</div>
+<p class="lead">Setting up Reading Folk takes about twenty minutes, and you do it once. Steps 1, 3 and 4 you do on your own; step 2 is three minutes with your child.</p>
+
+<ol class="steps">
+  <li>
+    <h3>Record the sounds in your voice <span class="time">· about 10 minutes, on your own</span></h3>
+    <p>Your child will hear these sounds every day, so they should hear yours. Open Sound Studio, tap <b>Grown-ups</b> at the bottom, then <b>Record sounds</b>. Say each sound once and tap stop.</p>
+    <ul>
+      <li>Say the <b>sound</b>, not the letter name: "mmm," not "em."</li>
+      <li>Keep stop sounds short and clean: /t/, not "tuh."</li>
+      <li>Do the letters now. The patterns (sh, ai, and so on) can wait until your child reaches them.</li>
+    </ul>
+    <a class="btn" href="https://thecorcoran.github.io/soundstudio/">Open Sound Studio</a>
+    <p class="tip">Skipping this for now? Sound Studio will use the device's built-in voice until you record yours. You can record any time under Grown-ups.</p>
+  </li>
+  <li>
+    <h3>Find your child's stage <span class="time">· 3 minutes, with your child</span></h3>
+    <p>If your child doesn't know any letter sounds yet, skip this: they start at stage 1. If they know some, sit together, open Sound Studio, tap <b>Grown-ups → Starting point</b>, and follow the screen. It sets Sound Studio to the right step, so they don't start from scratch.</p>
+    <p>Older child who reads a little already? The <a href="../check/">Stage Check</a> for a stage tells you whether they're past it.</p>
+  </li>
+  <li>
+    <h3>Print this stage's little books <span class="time">· 5 minutes, on your own</span></h3>
+    <p>Each book is one sheet of paper, folded into a booklet. Print three or four for the first week. Every word in them uses only sounds your child has been taught.</p>
+    <div class="stagebooks" aria-label="Little books by stage">
+      <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=foundations">Stage 1 books</a>
+      <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=learn-to-read">Stage 2</a>
+      <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=blends">Stage 3</a>
+      <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=advanced">Stage 4</a>
+      <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=tier5">Stage 5</a>
+    </div>
+    <p class="tip">Stage 1 books are letter books: read them together, pointing to each letter and saying its sound. Reading whole words begins at stage 2.</p>
+  </li>
+  <li>
+    <h3>Print your first week <span class="time">· 3 minutes, on your own</span></h3>
+    <p>Open On The Frig, tap <b>🌱 Reading Folk Week</b>, choose your child and their stage. You get a week's plan to print for the fridge, so neither of you has to remember what's next.</p>
+    <a class="btn" href="https://thecorcoran.github.io/OnTheFrig/">Open On The Frig</a>
+  </li>
+</ol>
+
+<h2>Your first day</h2>
+<p class="lead">About 20 minutes in all, in two or three short pieces. Most of it is off the screen.</p>
+<div class="day">
+  <div class="slot"><span class="when">Morning<br><span class="tag alone">Child alone</span></span><div><b>Sound Studio, about 5 minutes.</b> Your child taps <b>Start today's sounds</b> and follows along. It ends by itself with "All done for today!"<small>Stay within earshot the first few times so you can see how it works.</small></div></div>
+  <div class="slot"><span class="when">Afternoon<br><span class="tag together">Together</span></span><div><b>A little book, about 5 minutes.</b> Your child reads one of the books you printed; you sit beside them and help only with "sound it out."<small>At stage 1, you read the letter book to them and they say the sounds.</small></div></div>
+  <div class="slot"><span class="when">Bedtime<br><span class="tag together">Together</span></span><div><b>Read to Me, about 10 minutes.</b> Read the day's fable, fairy tale or poem aloud. Then your child tells it back in their own words.<small><a href="../read-to-me/">Open Read to Me</a></small></div></div>
+  <div class="slot"><span class="when">Anytime<br><span class="tag together">Together</span></span><div><b>Sound Games, 2 minutes.</b> Listening games with no letters, read from your phone in the car or at the table.<small><a href="../sound-games/">Open Sound Games</a></small></div></div>
+</div>
+
+<h2>Good to know</h2>
+<div class="faq">
+  <details>
+    <summary>I have more than one child learning to read</summary>
+    <p>For now, Sound Studio and Word Castle each remember one child per device. Give each child their own device, or use a separate browser profile for each child on a shared one. On The Frig already handles several children in one family plan. A single family profile across every part of Reading Folk is coming.</p>
+  </details>
+  <details>
+    <summary>Keep it on your phone or tablet (and use it offline)</summary>
+    <ul>
+      <li><b>iPhone or iPad:</b> open the page in Safari, tap the Share button, then <b>Add to Home Screen</b>.</li>
+      <li><b>Android:</b> open the page in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b> or <b>Install app</b>.</li>
+    </ul>
+    <p>Do this for Sound Studio and Read to Me. Once a page has been opened, it keeps working without the internet.</p>
+  </details>
+  <details>
+    <summary>When does my child move to the next stage?</summary>
+    <p>When Sound Studio shows most of this stage's sounds as "strong" or "known," take the three-minute <a href="../check/">Stage Check</a> together. It tells you "ready" or "a little more practice." If ready, move them on in Sound Studio (Grown-ups → Starting point) and print the next stage's books.</p>
+  </details>
+  <details>
+    <summary>What if we miss a day?</summary>
+    <p>Nothing is lost and nothing scolds you. Sound Studio picks up where you left off and brings back anything that needs review. Steady and short beats long and occasional.</p>
+  </details>
+</div>
+<footer>Reading Folk is made by <a href="../../">Learning Folk</a>. Everything you record or write stays on your own device.</footer>
+</div>
+</body>
+</html>

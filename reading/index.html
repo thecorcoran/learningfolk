@@ -11,12 +11,12 @@ VOICE: warm, plain, unhurried; written by a teacher-parent to other parents.
 IDEA: a hand-drawn trail map pinned to a schoolroom wall: five stops from first sounds to writing stories.
 PICTURE: the trail itself, a winding path with five numbered stops, drawn in SVG at the top.
 COLOUR and TYPE: the Learning Folk family look (cream paper, deep green, brick-red vowels, gold heart words); Georgia titles, Atkinson-style sans body.
-LAYOUT: title and promise, trail picture, then the five stages as a vertical path; start-here box; small footer.
+LAYOUT: title and promise, trail picture; start-here box; a day; the five stages; tools grouped by who; approach; footer.
 */
 :root{color-scheme:light dark;
   --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
   --muted:light-dark(#6B6B6B,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
-  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--path:light-dark(#C9C2B6,#55524B)}
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--path:light-dark(#C9C2B6,#55524B);--soft:light-dark(#EDE6D6,#33363A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -66,6 +66,18 @@ ol.path::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;bord
 .why div{border-top:4px solid var(--green);padding-top:10px}
 .why h3{margin:0 0 4px;font-size:18px}
 .why p{margin:0;font-size:16px}
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 44px}
+.slot{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px}
+.slot.quiet{background:transparent;border-style:dashed}
+.slot b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px;margin:6px 0 2px}
+.slot p{margin:0;font-size:16px}
+.who{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--muted)}
+.who.alone{background:var(--green-soft);color:var(--green)}
+.who.together{background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)}
+.who.grown{background:light-dark(#E1E8F1,#2C3644);color:light-dark(#4F7096,#8FB0D6)}
+h3.grp{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools{margin-bottom:26px}
+.tools .meta{display:block;font-size:13px;font-weight:700;color:var(--ink);opacity:.75;margin:2px 0 4px}
 footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted);font-size:15px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.cols,.why{grid-template-columns:minmax(0,1fr)}.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a{margin:0 14px 0 0}ol.path::before{left:21px}.stage{padding-left:60px}.num{width:46px;height:46px;font-size:21px}}
@@ -75,7 +87,7 @@ footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted)
 <div class="wrap">
   <header class="top">
     <div class="brand">Reading <b>Folk</b> <a class="maker" href="../">from Learning Folk</a></div>
-    <nav aria-label="Main"><a href="#" aria-current="page">Reading Folk</a><a href="#why">Our approach</a><a href="../">Learning Folk</a></nav>
+    <nav aria-label="Main"><a href="start/">Start here</a><a href="#day">A day</a><a href="#tools">Everything</a><a href="#why">Our approach</a><a href="../">Learning Folk</a></nav>
   </header>
 
   <section class="hero">
@@ -105,23 +117,20 @@ footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted)
 
   <section class="start" aria-labelledby="start-h">
     <div>
-      <h2 id="start-h">Not sure where to start?</h2>
-      <p>Open Sound Studio, choose <b>Grown-ups → Starting point</b>, and spend three minutes with your child. It sets them at the right step.</p>
+      <h2 id="start-h">New here? Start here.</h2>
+      <p>Setting up takes about twenty minutes, once: record the sounds in your voice, find your child's stage, print their little books and plan the week.</p>
     </div>
-    <a class="btn" href="https://thecorcoran.github.io/soundstudio/">Open Sound Studio</a>
+    <a class="btn" href="start/">Start here</a>
   </section>
 
-  <h2 class="sec">Every day, alongside the path</h2>
-  <p class="sub">Reading has two halves: working out the words, and understanding them. The path builds the first. These build the rest, most of them off-screen and together.</p>
-  <ul class="tools">
-    <li><a href="read-to-me/"><b>Read to Me</b><span>Aesop's fables, Grimm's fairy tales and a poem a week, read aloud. Your child tells it back in their own words. About 10 minutes.</span></a></li>
-    <li><a href="sound-games/"><b>Sound Games</b><span>Two minutes of listening games with no letters: rhymes, first sounds, blending and pulling words apart. Good for the car.</span></a></li>
-    <li><a href="handwriting/"><b>Handwriting Sheets</b><span>Write each letter while saying its sound, following the Sound Studio letter groups. Printable.</span></a></li>
-    <li><a href="read-it-again/"><b>Read It Again</b><span>Read one little book three times in a week, recording each time, then hear the difference.</span></a></li>
-    <li><a href="check/"><b>Stage Check</b><span>A friendly three-minute check at the end of each stage, with made-up words, to see whether your child is ready to move on.</span></a></li>
-    <li><a href="real-books/"><b>First Real Books</b><span>After stage 5: when to switch to library books, how, and good ones to start with.</span></a></li>
-  </ul>
-
+  <h2 class="sec" id="day">A day in Reading Folk</h2>
+  <p class="sub">About twenty minutes in all, in short pieces. Only the first is on a screen by your child alone.</p>
+  <div class="day">
+    <div class="slot"><span class="who alone">Your child, on their own</span><b>About 5 minutes</b><p>Today's <a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a> lesson. Your child taps <i>Start today's sounds</i>; it ends by itself.</p></div>
+    <div class="slot"><span class="who together">Together</span><b>About 10 minutes</b><p>Today's little book, read by your child beside you. Then a <a href="read-to-me/">Read to Me</a> story read by you and told back by them.</p></div>
+    <div class="slot"><span class="who together">Anywhere</span><b>2 minutes</b><p>A <a href="sound-games/">Sound Game</a>: listening only, no letters. The car, the table, the walk.</p></div>
+    <div class="slot quiet"><span class="who">A few times a week</span><b>5 minutes each</b><p><a href="handwriting/">Handwriting</a>, <a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a> spelling, and <a href="read-it-again/">Read It Again</a>.</p></div>
+  </div>
 
   <h2 class="sec">The path</h2>
   <p class="sub">Each stage follows the same rhythm: your child reads, practices, then makes something of their own. To plan the week, open <a href="https://thecorcoran.github.io/OnTheFrig/">On The Frig</a> and tap <b>🌱 Reading Folk Week</b>: it lays out a few minutes a day on screen and the rest read together, ready to print for the fridge.</p>
@@ -130,40 +139,67 @@ footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted)
     <li class="stage"><span class="num" aria-hidden="true">1</span>
       <div class="card"><h3>Letters and sounds</h3><div class="ages">Usually ages 4–6 · <span class="letters">m s <span class="v">a</span> t · b c <span class="v">i</span> f · …</span></div>
         <div class="cols">
-          <div><h4>Reads</h4><p>Tier 1 <a href="https://thecorcoran.github.io/MiniBook/">mini-books</a>, printed on one sheet each, and Sound Studio's first little books.</p></div>
+          <div><h4>Reads</h4><p>Stage 1 <a href="https://thecorcoran.github.io/MiniBook/">mini-books</a>, printed on one sheet each, and Sound Studio's first little books.</p></div>
           <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a>: letter sounds in your voice, then blending short words.</p></div>
           <div><h4>Makes</h4><p>Draws and tells stories in <a href="https://thecorcoran.github.io/StoryDesk/">Story Desk</a>.</p></div>
         </div></div></li>
     <li class="stage"><span class="num" aria-hidden="true">2</span>
       <div class="card"><h3>First words</h3><div class="ages">Short-vowel words like <i>cat</i>, <i>pig</i>, <i>sun</i></div>
         <div class="cols">
-          <div><h4>Reads</h4><p>Tier 2 <a href="https://thecorcoran.github.io/MiniBook/">mini-books</a>, Sound Studio's little books, and the first <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> adventure, <i>The Big Red Hat</i>.</p></div>
+          <div><h4>Reads</h4><p>Stage 2 <a href="https://thecorcoran.github.io/MiniBook/">mini-books</a>, Sound Studio's little books, and the first <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> adventure, <i>The Big Red Hat</i>.</p></div>
           <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a>: spelling the commonest words that use these sounds, plus a few heart words.</p></div>
           <div><h4>Makes</h4><p>Labels pictures and writes first sentences in Story Desk.</p></div>
         </div></div></li>
     <li class="stage"><span class="num" aria-hidden="true">3</span>
       <div class="card"><h3>Blends and digraphs</h3><div class="ages"><i>stop</i>, <i>frog</i>, <i>ship</i>, <i>chat</i>, <i>duck</i></div>
         <div class="cols">
-          <div><h4>Reads</h4><p>Twelve Tier 3 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=blends">mini-books</a>, one for each lesson, like <i>The Fish Shop</i> and <i>Jack and the Duck</i>, and the <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> adventure <i>Chip and the Fish</i>.</p></div>
+          <div><h4>Reads</h4><p>Twelve stage 3 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=blends">mini-books</a>, one for each lesson, like <i>The Fish Shop</i> and <i>Jack and the Duck</i>, and the <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> adventure <i>Chip and the Fish</i>.</p></div>
           <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a> pattern lessons, one a day: <i>sh, ch, th, ck</i>, then blends. Plus <a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a> spelling.</p></div>
           <div><h4>Makes</h4><p>Writes short stories in Story Desk.</p></div>
         </div></div></li>
     <li class="stage"><span class="num" aria-hidden="true">4</span>
       <div class="card"><h3>Silent e, vowel teams, bossy r</h3><div class="ages"><i>cake</i>, <i>rain</i>, <i>boat</i>, <i>star</i>, <i>coin</i></div>
         <div class="cols">
-          <div><h4>Reads</h4><p>Tier 4 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=advanced">mini-books</a>, including ten review books like <i>A Day at the Lake</i> that use only the patterns taught so far, and <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> Level 1 adventures, like <i>The Sleepy Dragon</i>: read, explore and solve.</p></div>
+          <div><h4>Reads</h4><p>Stage 4 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=advanced">mini-books</a>, including ten review books like <i>A Day at the Lake</i> that use only the patterns taught so far, and <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> stage 4 adventures, like <i>The Sleepy Dragon</i>: read, explore and solve.</p></div>
           <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a> vowel pattern lessons, one a day: silent <i>e</i>, <i>ai, ee, oa</i>, <i>ar, or, er</i> and more. Plus <a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a> spelling.</p></div>
           <div><h4>Makes</h4><p>Writes longer stories and prints their own mini-book.</p></div>
         </div></div></li>
     <li class="stage"><span class="num" aria-hidden="true" style="background:var(--gold)">5</span>
       <div class="card"><h3>Syllables and word parts</h3><div class="ages"><i>rabbit</i>, <i>unhappy</i>, <i>jumping</i></div>
         <div class="cols">
-          <div><h4>Reads</h4><p>Eleven Tier 5 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=tier5">mini-books</a>, like <i>The Kitten in the Basket</i> and <i>The Robot Pilot</i>, and <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> Levels 2–3, longer adventures to read and solve.</p></div>
+          <div><h4>Reads</h4><p>Eleven stage 5 <a href="https://thecorcoran.github.io/MiniBook/templates.html?category=tier5">mini-books</a>, like <i>The Kitten in the Basket</i> and <i>The Robot Pilot</i>, and <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a> stage 5 adventures, longer adventures to read and solve.</p></div>
           <div><h4>Practices</h4><p><a href="https://thecorcoran.github.io/soundstudio/">Sound Studio</a> syllable lessons: clap the parts of <i>rab|bit</i> and <i>ro|bot</i>, then add endings like <i>-ed</i>, <i>-ing</i> and <i>un-</i>. Plus <a href="https://thecorcoran.github.io/wordcastle/">Word Castle</a>: the next stage of common words.</p></div>
           <div><h4>Makes</h4><p>Writes their own adventure in <a href="https://thecorcoran.github.io/StoryCave/">Story Cave</a>.</p></div>
         </div></div></li>
   </ol>
   <p class="sub">At the end of each stage, a three-minute <a href="check/">Stage Check</a> tells you whether your child is ready for the next. After stage 5 come <a href="real-books/">first real books</a>.</p>
+
+
+  <h2 class="sec" id="tools">Everything in Reading Folk</h2>
+  <p class="sub">Reading has two halves: working out the words, and understanding them. Most of what builds the second half happens off the screen, together.</p>
+
+  <h3 class="grp"><span class="who alone">Child alone</span> On a screen, on their own</h3>
+  <ul class="tools">
+    <li><a href="https://thecorcoran.github.io/soundstudio/"><b>Sound Studio</b><span class="meta">Child alone · 5 min a day</span><span>Letter sounds in your voice, then blending, patterns and syllables. One short lesson a day that ends by itself.</span></a></li>
+    <li><a href="https://thecorcoran.github.io/wordcastle/"><b>Word Castle</b><span class="meta">Child alone · 5 min</span><span>Spelling the commonest words that use the sounds your child knows, plus a few heart words.</span></a></li>
+  </ul>
+
+  <h3 class="grp"><span class="who together">Together</span> With you beside them</h3>
+  <ul class="tools">
+    <li><a href="https://thecorcoran.github.io/MiniBook/"><b>Little books</b><span class="meta">Together · 5 min a day</span><span>One sheet of paper folded into a booklet. Every word uses only sounds your child has been taught.</span></a></li>
+    <li><a href="read-to-me/"><b>Read to Me</b><span class="meta">Together · 10 min a day</span><span>Aesop's fables, Grimm's fairy tales and a poem a week, read aloud by you. Your child tells it back in their own words.</span></a></li>
+    <li><a href="sound-games/"><b>Sound Games</b><span class="meta">Together · 2 min</span><span>Listening games with no letters: rhymes, first sounds, blending and pulling words apart. Good for the car.</span></a></li>
+    <li><a href="handwriting/"><b>Handwriting Sheets</b><span class="meta">Together · 5 min</span><span>Write each letter while saying its sound, following the Sound Studio letter groups. Printable.</span></a></li>
+    <li><a href="read-it-again/"><b>Read It Again</b><span class="meta">Together · 5 min, 3 times a week</span><span>Read one little book three times in a week, recording each time, then hear the difference.</span></a></li>
+    <li><a href="check/"><b>Stage Check</b><span class="meta">Together · 3 min, end of each stage</span><span>A friendly check with made-up words, to see whether your child is ready to move on.</span></a></li>
+  </ul>
+
+  <h3 class="grp"><span class="who grown">Grown-up</span> For you</h3>
+  <ul class="tools">
+    <li><a href="start/"><b>Start here</b><span class="meta">Grown-up · 20 min, once</span><span>Setting up, step by step, and your first day minute by minute.</span></a></li>
+    <li><a href="https://thecorcoran.github.io/OnTheFrig/"><b>On The Frig</b><span class="meta">Grown-up · 3 min a week</span><span>Tap 🌱 Reading Folk Week for a printable week's plan for the fridge.</span></a></li>
+    <li><a href="real-books/"><b>First Real Books</b><span class="meta">Grown-up · after stage 5</span><span>When to switch to library books, how, and good ones to start with.</span></a></li>
+  </ul>
 
   <h2 class="sec" id="why">Our approach</h2>
   <p class="sub">Made by a teacher and homeschooling dad, first for his own children.</p>

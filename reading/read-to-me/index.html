@@ -118,7 +118,7 @@ const doneKey = (stage, w, day) => `${stage}.${w}.${day}`;
 function viewWeek() {
   const st = S.stage, w = S.week[st] || 0, n = weeksIn(st), plan = weekPlan(st, w), poem = D.pieces[plan.poem];
   app.innerHTML = `
-    <h1>Read to Me</h1>
+    <h1>Read to Me</h1><div class="lf-who" style="display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;margin:0 0 10px;background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)">Together · about 10 minutes a day</div>
     <p class="lead">Ten to fifteen minutes a day, on the couch or at bedtime. Read it aloud, then let your child tell it back in their own words. One question is plenty.</p>
     <div class="tabs" role="group" aria-label="Reading stage">${D.stages.map(s => `<button data-stage="${s.n}" aria-pressed="${s.n === st}" ${s.soon ? 'disabled title="Coming soon"' : ''}>Stage ${s.n}${s.soon ? ' · soon' : ''}</button>`).join('')}</div>
     <div class="weekpick"><button id="prev" aria-label="Previous week">‹</button><strong>Week ${w + 1} of ${n}</strong><button id="next" aria-label="Next week">›</button><span class="muted">Stage ${st}: ${esc(D.stages[st - 1].name)} (${esc(D.stages[st - 1].ages)})</span></div>

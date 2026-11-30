@@ -65,7 +65,7 @@ let C = null, run = null;
 const fmt = ms => new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
 function home() {
-  $('#app').innerHTML = `<h1>Stage Check</h1>
+  $('#app').innerHTML = `<h1>Stage Check</h1><div class="lf-who" style="display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:2px 12px;margin:0 0 10px;background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)">Together · 3 minutes, at the end of each stage</div>
     <p class="lead">A short, friendly check at the end of a stage, to see whether your child is ready to move on. It takes about three minutes. Sit side by side. Your child reads each word aloud, and you tap whether they read it.</p>
     <p class="lead">It's not a test your child can fail. The answer is either "ready" or "a little more practice," and either one is good to know.</p>
     <div class="stages">${Object.entries(C).map(([st, c]) => { const last = (H[st] || []).slice(-1)[0];
