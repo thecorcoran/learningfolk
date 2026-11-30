@@ -1,0 +1,342 @@
+[
+ {
+  "id": "s_es",
+  "tiles": "-s -es",
+  "sound": "more than one",
+  "key": "dishes",
+  "pic": "🍽️",
+  "feature": "s",
+  "words": [
+   "cat|s",
+   "dog|s:z",
+   "hat|s",
+   "bug|s:z",
+   "ship|s",
+   "dish|es:iz",
+   "box|es:iz",
+   "fox|es:iz",
+   "wish|es:iz",
+   "bus|es:iz"
+  ],
+  "pages": [
+   {
+    "t": "Six cats sat on the boxes.",
+    "pic": "📦"
+   },
+   {
+    "t": "Three foxes ran past the ships.",
+    "pic": "🦊"
+   }
+  ],
+  "spell": [
+   "cats",
+   "dishes"
+  ]
+ },
+ {
+  "id": "ing",
+  "tiles": "-ing",
+  "sound": "/ing/",
+  "key": "jumping",
+  "pic": "🦘",
+  "feature": "ing",
+  "words": [
+   "jump|ing",
+   "play|ing",
+   "sing|ing",
+   "read|ing",
+   "sleep|ing",
+   "fish|ing",
+   "help|ing",
+   "eat|ing",
+   "rock|ing",
+   "paint|ing"
+  ],
+  "pages": [
+   {
+    "t": "The frog is jumping.",
+    "pic": "🐸"
+   },
+   {
+    "t": "We are fishing and singing.",
+    "pic": "🎣"
+   }
+  ],
+  "spell": [
+   "jumping",
+   "fishing"
+  ]
+ },
+ {
+  "id": "ed",
+  "tiles": "-ed",
+  "sound": "/t/, /d/ or /ed/",
+  "key": "jumped",
+  "pic": "🐸",
+  "feature": "ed",
+  "words": [
+   "jump|ed:t",
+   "play|ed:d",
+   "rain|ed:d",
+   "land|ed:id",
+   "help|ed:t",
+   "wish|ed:t",
+   "plant|ed:id",
+   "smell|ed:d",
+   "fill|ed:d",
+   "rest|ed:id"
+  ],
+  "pages": [
+   {
+    "t": "Jake jumped and landed in the mud.",
+    "pic": "🐸"
+   },
+   {
+    "t": "We planted seeds and rested.",
+    "pic": "🌱"
+   }
+  ],
+  "spell": [
+   "jumped",
+   "played"
+  ]
+ },
+ {
+  "id": "compound",
+  "tiles": "sun + set",
+  "sound": "two small words make one big word",
+  "key": "sunset",
+  "pic": "🌅",
+  "feature": "compound",
+  "words": [
+   "sun|set",
+   "bath|tub",
+   "rain|bow",
+   "cup|cake",
+   "pop|corn",
+   "back|pack",
+   "sand|box",
+   "cat|fish",
+   "bed|time",
+   "star|fish"
+  ],
+  "pages": [
+   {
+    "t": "We had popcorn at bedtime.",
+    "pic": "🍿"
+   },
+   {
+    "t": "A starfish is in the sandbox.",
+    "pic": "⭐"
+   }
+  ],
+  "spell": [
+   "sunset",
+   "cupcake"
+  ]
+ },
+ {
+  "id": "closed",
+  "tiles": "rab | bit",
+  "sound": "split between two consonants",
+  "key": "rabbit",
+  "pic": "🐇",
+  "feature": "syll",
+  "words": [
+   "rab|bit",
+   "nap|kin",
+   "pic|nic",
+   "kit|ten",
+   "muf|fin",
+   "bas|ket",
+   "den|tist",
+   "in|sect",
+   "prob|lem",
+   "traf|fic"
+  ],
+  "pages": [
+   {
+    "t": "The kitten sat in the basket.",
+    "pic": "🐱"
+   },
+   {
+    "t": "We had a picnic with muffins.",
+    "pic": "🧺"
+   }
+  ],
+  "spell": [
+   "rabbit",
+   "napkin"
+  ]
+ },
+ {
+  "id": "opensyl",
+  "tiles": "ro | bot",
+  "sound": "the first vowel says its name",
+  "key": "robot",
+  "pic": "🤖",
+  "feature": "syll",
+  "words": [
+   "ro|bot",
+   "mu|sic",
+   "ze|ro",
+   "hu|man",
+   "o|pen",
+   "pi|lot",
+   "mo|ment",
+   "e|ven",
+   "si|lent",
+   "ba|con"
+  ],
+  "pages": [
+   {
+    "t": "The robot can play music.",
+    "pic": "🤖"
+   },
+   {
+    "t": "The pilot is silent.",
+    "pic": "🧑‍✈️"
+   }
+  ],
+  "spell": [
+   "robot",
+   "open"
+  ]
+ },
+ {
+  "id": "y_end",
+  "tiles": "-y",
+  "sound": "/ē/ at the end",
+  "key": "happy",
+  "pic": "😀",
+  "feature": "y",
+  "words": [
+   "hap|py",
+   "fun|ny",
+   "sun|ny",
+   "pup|py",
+   "bun|ny",
+   "can|dy",
+   "win|dy",
+   "luck|y",
+   "mud|dy",
+   "sil|ly"
+  ],
+  "pages": [
+   {
+    "t": "The funny puppy is happy.",
+    "pic": "🐶"
+   },
+   {
+    "t": "It is sunny and windy.",
+    "pic": "☀️"
+   }
+  ],
+  "spell": [
+   "happy",
+   "funny"
+  ]
+ },
+ {
+  "id": "le",
+  "tiles": "-le",
+  "sound": "/ul/",
+  "key": "table",
+  "pic": "🪑",
+  "feature": "le",
+  "words": [
+   "ta|ble:bul",
+   "lit|tle:tul",
+   "puz|zle:zul",
+   "ap|ple:pul",
+   "can|dle:dul",
+   "bub|ble:bul",
+   "tur|tle:tul",
+   "jun|gle:gul",
+   "pur|ple:pul",
+   "sim|ple:pul"
+  ],
+  "pages": [
+   {
+    "t": "A little turtle sat on the table.",
+    "pic": "🐢"
+   },
+   {
+    "t": "The candle is in the jungle.",
+    "pic": "🕯️"
+   }
+  ],
+  "spell": [
+   "little",
+   "table"
+  ]
+ },
+ {
+  "id": "er_est",
+  "tiles": "-er -est",
+  "sound": "more and most",
+  "key": "faster",
+  "pic": "🏃",
+  "feature": "er",
+  "words": [
+   "fast|er",
+   "tall|est",
+   "big|ger",
+   "small|er",
+   "long|est",
+   "soft|er",
+   "dark|er",
+   "quick|er",
+   "hot|test",
+   "sweet|er"
+  ],
+  "pages": [
+   {
+    "t": "The cat is faster than the dog.",
+    "pic": "🐈"
+   },
+   {
+    "t": "This is the tallest tree.",
+    "pic": "🌲"
+   }
+  ],
+  "spell": [
+   "faster",
+   "tallest"
+  ]
+ },
+ {
+  "id": "un_re",
+  "tiles": "un- re-",
+  "sound": "un- means not; re- means again",
+  "key": "unzip",
+  "pic": "🤐",
+  "feature": "prefix",
+  "words": [
+   "un|zip",
+   "un|lock",
+   "un|pack",
+   "un|hap|py",
+   "un|safe",
+   "re|fill",
+   "re|play",
+   "re|tell",
+   "re|check",
+   "re|paint"
+  ],
+  "pages": [
+   {
+    "t": "Unzip the backpack and unpack it.",
+    "pic": "🎒"
+   },
+   {
+    "t": "Can you retell the story?",
+    "pic": "📖"
+   }
+  ],
+  "spell": [
+   "unlock",
+   "replay"
+  ]
+ }
+]

@@ -1,0 +1,845 @@
+[
+ {
+  "id": "a_e",
+  "tiles": "a_e",
+  "sound": "/ā/",
+  "key": "cake",
+  "pic": "🎂",
+  "phone": "EY",
+  "words": [
+   "cake",
+   "make",
+   "lake",
+   "gate",
+   "name",
+   "game",
+   "tape",
+   "same",
+   "wave",
+   "snake"
+  ],
+  "pages": [
+   {
+    "t": "Jake can bake a cake.",
+    "pic": "🎂"
+   },
+   {
+    "t": "The snake is in the lake.",
+    "pic": "🐍"
+   }
+  ],
+  "spell": [
+   "cake",
+   "name"
+  ]
+ },
+ {
+  "id": "i_e",
+  "tiles": "i_e",
+  "sound": "/ī/",
+  "key": "bike",
+  "pic": "🚲",
+  "phone": "AY",
+  "words": [
+   "bike",
+   "kite",
+   "time",
+   "like",
+   "five",
+   "ride",
+   "hide",
+   "pine",
+   "smile",
+   "line"
+  ],
+  "pages": [
+   {
+    "t": "I like to ride the bike.",
+    "pic": "🚲"
+   },
+   {
+    "t": "Mike had five kites.",
+    "pic": "🪁"
+   }
+  ],
+  "spell": [
+   "bike",
+   "time"
+  ]
+ },
+ {
+  "id": "o_e",
+  "tiles": "o_e",
+  "sound": "/ō/",
+  "key": "bone",
+  "pic": "🦴",
+  "phone": "OW",
+  "words": [
+   "bone",
+   "home",
+   "rope",
+   "hole",
+   "nose",
+   "rose",
+   "stone",
+   "joke",
+   "note",
+   "smoke"
+  ],
+  "pages": [
+   {
+    "t": "The dog hid a bone in a hole.",
+    "pic": "🦴"
+   },
+   {
+    "t": "Rose can tell a joke.",
+    "pic": "😄"
+   }
+  ],
+  "spell": [
+   "home",
+   "rope"
+  ]
+ },
+ {
+  "id": "u_e",
+  "tiles": "u_e",
+  "sound": "/ū/",
+  "key": "cube",
+  "pic": "🧊",
+  "phone": "UW",
+  "words": [
+   "cube",
+   "mule",
+   "cute",
+   "tune",
+   "June",
+   "flute",
+   "rule",
+   "tube",
+   "dune",
+   "use"
+  ],
+  "pages": [
+   {
+    "t": "June has a cute mule.",
+    "pic": "🫏"
+   },
+   {
+    "t": "Luke can make a tune on a flute.",
+    "pic": "🎶"
+   }
+  ],
+  "spell": [
+   "cute",
+   "tune"
+  ]
+ },
+ {
+  "id": "ee",
+  "tiles": "ee",
+  "sound": "/ē/",
+  "key": "bee",
+  "pic": "🐝",
+  "phone": "IY",
+  "words": [
+   "bee",
+   "tree",
+   "feet",
+   "see",
+   "green",
+   "sleep",
+   "sheep",
+   "week",
+   "need",
+   "three"
+  ],
+  "pages": [
+   {
+    "t": "A bee is on the green tree.",
+    "pic": "🐝"
+   },
+   {
+    "t": "Three sheep sleep.",
+    "pic": "🐑"
+   }
+  ],
+  "spell": [
+   "tree",
+   "feet"
+  ]
+ },
+ {
+  "id": "ea",
+  "tiles": "ea",
+  "sound": "/ē/",
+  "key": "leaf",
+  "pic": "🍃",
+  "phone": "IY",
+  "words": [
+   "leaf",
+   "eat",
+   "sea",
+   "heat",
+   "team",
+   "beach",
+   "seat",
+   "clean",
+   "meat",
+   "dream"
+  ],
+  "pages": [
+   {
+    "t": "Dean and Jean eat at the beach.",
+    "pic": "🏖️"
+   },
+   {
+    "t": "A green leaf is on the seat.",
+    "pic": "🍃"
+   }
+  ],
+  "spell": [
+   "eat",
+   "sea"
+  ]
+ },
+ {
+  "id": "open",
+  "tiles": "he go",
+  "sound": "a vowel at the end says its name",
+  "key": "go",
+  "pic": "🚦",
+  "phone": "",
+  "words": [
+   "he",
+   "she",
+   "we",
+   "me",
+   "be",
+   "go",
+   "no",
+   "so",
+   "hi"
+  ],
+  "pages": [
+   {
+    "t": "We go to the sea.",
+    "pic": "🌊"
+   },
+   {
+    "t": "She can see me!",
+    "pic": "👀"
+   }
+  ],
+  "spell": [
+   "we",
+   "go"
+  ]
+ },
+ {
+  "id": "y_i",
+  "tiles": "y",
+  "sound": "/ī/ at the end",
+  "key": "fly",
+  "pic": "🦋",
+  "phone": "AY",
+  "words": [
+   "my",
+   "by",
+   "fly",
+   "try",
+   "cry",
+   "sky",
+   "why",
+   "dry",
+   "shy",
+   "spy"
+  ],
+  "pages": [
+   {
+    "t": "Why can a bee fly?",
+    "pic": "🐝"
+   },
+   {
+    "t": "My kite is up in the sky.",
+    "pic": "🪁"
+   }
+  ],
+  "spell": [
+   "my",
+   "fly"
+  ]
+ },
+ {
+  "id": "ai",
+  "tiles": "ai",
+  "sound": "/ā/",
+  "key": "rain",
+  "pic": "🌧️",
+  "phone": "EY",
+  "words": [
+   "rain",
+   "mail",
+   "tail",
+   "wait",
+   "paint",
+   "train",
+   "snail",
+   "sail",
+   "nail",
+   "chain"
+  ],
+  "pages": [
+   {
+    "t": "The snail is in the rain.",
+    "pic": "🐌"
+   },
+   {
+    "t": "We wait by the train.",
+    "pic": "🚂"
+   }
+  ],
+  "spell": [
+   "rain",
+   "wait"
+  ]
+ },
+ {
+  "id": "ay",
+  "tiles": "ay",
+  "sound": "/ā/ at the end",
+  "key": "hay",
+  "pic": "🌾",
+  "phone": "EY",
+  "words": [
+   "day",
+   "play",
+   "hay",
+   "say",
+   "way",
+   "stay",
+   "gray",
+   "tray",
+   "may",
+   "clay"
+  ],
+  "pages": [
+   {
+    "t": "We play in the hay all day.",
+    "pic": "🌾"
+   },
+   {
+    "t": "May I stay and play?",
+    "pic": "🙂"
+   }
+  ],
+  "spell": [
+   "day",
+   "play"
+  ]
+ },
+ {
+  "id": "oa",
+  "tiles": "oa",
+  "sound": "/ō/",
+  "key": "boat",
+  "pic": "⛵",
+  "phone": "OW",
+  "words": [
+   "boat",
+   "goat",
+   "coat",
+   "road",
+   "soap",
+   "toast",
+   "coach",
+   "float",
+   "loaf",
+   "foam"
+  ],
+  "pages": [
+   {
+    "t": "The goat is in the boat.",
+    "pic": "🐐"
+   },
+   {
+    "t": "I eat toast in my coat.",
+    "pic": "🍞"
+   }
+  ],
+  "spell": [
+   "boat",
+   "coat"
+  ]
+ },
+ {
+  "id": "ow_o",
+  "tiles": "ow",
+  "sound": "/ō/",
+  "key": "snow",
+  "pic": "❄️",
+  "phone": "OW",
+  "words": [
+   "snow",
+   "grow",
+   "slow",
+   "show",
+   "blow",
+   "low",
+   "bowl",
+   "row",
+   "crow",
+   "throw"
+  ],
+  "pages": [
+   {
+    "t": "The snow is slow to melt.",
+    "pic": "❄️"
+   },
+   {
+    "t": "A crow sat on the bowl.",
+    "pic": "🐦"
+   }
+  ],
+  "spell": [
+   "snow",
+   "grow"
+  ]
+ },
+ {
+  "id": "igh",
+  "tiles": "igh",
+  "sound": "/ī/",
+  "key": "night",
+  "pic": "🌙",
+  "phone": "AY",
+  "words": [
+   "night",
+   "light",
+   "high",
+   "right",
+   "bright",
+   "might",
+   "sigh",
+   "tight",
+   "flight"
+  ],
+  "pages": [
+   {
+    "t": "The light is bright at night.",
+    "pic": "💡"
+   },
+   {
+    "t": "The kite is up high.",
+    "pic": "🪁"
+   }
+  ],
+  "spell": [
+   "night",
+   "light"
+  ]
+ },
+ {
+  "id": "ar",
+  "tiles": "ar",
+  "sound": "/ar/",
+  "key": "car",
+  "pic": "🚗",
+  "phone": "AA R",
+  "words": [
+   "car",
+   "star",
+   "farm",
+   "park",
+   "barn",
+   "dark",
+   "yard",
+   "shark",
+   "cart",
+   "jar"
+  ],
+  "pages": [
+   {
+    "t": "The car is in the barn.",
+    "pic": "🚗"
+   },
+   {
+    "t": "A star is bright in the dark.",
+    "pic": "⭐"
+   }
+  ],
+  "spell": [
+   "car",
+   "farm"
+  ]
+ },
+ {
+  "id": "or",
+  "tiles": "or",
+  "sound": "/or/",
+  "key": "fork",
+  "pic": "🍴",
+  "phone": "AO R",
+  "words": [
+   "fork",
+   "corn",
+   "horn",
+   "storm",
+   "sport",
+   "short",
+   "born",
+   "more",
+   "store",
+   "for"
+  ],
+  "pages": [
+   {
+    "t": "We got corn at the store.",
+    "pic": "🌽"
+   },
+   {
+    "t": "A storm is on the way.",
+    "pic": "⛈️"
+   }
+  ],
+  "spell": [
+   "fork",
+   "corn"
+  ]
+ },
+ {
+  "id": "er",
+  "tiles": "er ir ur",
+  "sound": "/er/",
+  "key": "bird",
+  "pic": "🐦",
+  "phone": "ER",
+  "words": [
+   "her",
+   "fern",
+   "bird",
+   "girl",
+   "first",
+   "shirt",
+   "turn",
+   "burn",
+   "hurt",
+   "surf"
+  ],
+  "pages": [
+   {
+    "t": "The first bird is on the fern.",
+    "pic": "🐦"
+   },
+   {
+    "t": "It is her turn.",
+    "pic": "🔄"
+   }
+  ],
+  "spell": [
+   "bird",
+   "turn"
+  ]
+ },
+ {
+  "id": "oo_u",
+  "tiles": "oo",
+  "sound": "/oo/ as in moon",
+  "key": "moon",
+  "pic": "🌕",
+  "phone": "UW",
+  "words": [
+   "moon",
+   "food",
+   "zoo",
+   "spoon",
+   "room",
+   "boot",
+   "cool",
+   "pool",
+   "roof",
+   "broom"
+  ],
+  "pages": [
+   {
+    "t": "The moon is up. It is cool at night.",
+    "pic": "🌕"
+   },
+   {
+    "t": "A spoon is in the food.",
+    "pic": "🥄"
+   }
+  ],
+  "spell": [
+   "moon",
+   "food"
+  ]
+ },
+ {
+  "id": "oo_b",
+  "tiles": "oo",
+  "sound": "/oo/ as in book",
+  "key": "book",
+  "pic": "📖",
+  "phone": "UH",
+  "words": [
+   "book",
+   "look",
+   "cook",
+   "good",
+   "foot",
+   "wood",
+   "hook",
+   "took",
+   "stood",
+   "wool"
+  ],
+  "pages": [
+   {
+    "t": "Look at the good book.",
+    "pic": "📖"
+   },
+   {
+    "t": "Dad took wood to cook.",
+    "pic": "🪵"
+   }
+  ],
+  "spell": [
+   "book",
+   "look"
+  ]
+ },
+ {
+  "id": "ow_ou",
+  "tiles": "ou ow",
+  "sound": "/ow/",
+  "key": "cow",
+  "pic": "🐄",
+  "phone": "AW",
+  "words": [
+   "out",
+   "cow",
+   "loud",
+   "cloud",
+   "round",
+   "town",
+   "brown",
+   "down",
+   "owl",
+   "how"
+  ],
+  "pages": [
+   {
+    "t": "The brown cow is out.",
+    "pic": "🐄"
+   },
+   {
+    "t": "How loud is the owl?",
+    "pic": "🦉"
+   }
+  ],
+  "spell": [
+   "out",
+   "cow"
+  ]
+ },
+ {
+  "id": "oi",
+  "tiles": "oi oy",
+  "sound": "/oy/",
+  "key": "coin",
+  "pic": "🪙",
+  "phone": "OY",
+  "words": [
+   "coin",
+   "oil",
+   "boil",
+   "soil",
+   "join",
+   "point",
+   "boy",
+   "toy",
+   "joy",
+   "soy"
+  ],
+  "pages": [
+   {
+    "t": "The boy got a toy.",
+    "pic": "🧸"
+   },
+   {
+    "t": "Point to the coin in the soil.",
+    "pic": "🪙"
+   }
+  ],
+  "spell": [
+   "coin",
+   "boy"
+  ]
+ },
+ {
+  "id": "aw",
+  "tiles": "aw au",
+  "sound": "/aw/",
+  "key": "saw",
+  "pic": "🪚",
+  "phone": "AO",
+  "words": [
+   "saw",
+   "paw",
+   "draw",
+   "straw",
+   "yawn",
+   "lawn",
+   "claw",
+   "haul",
+   "fault"
+  ],
+  "pages": [
+   {
+    "t": "I saw a dog dig in the lawn.",
+    "pic": "🐕"
+   },
+   {
+    "t": "Paul can draw a hawk.",
+    "pic": "🦅"
+   }
+  ],
+  "spell": [
+   "saw",
+   "draw"
+  ]
+ },
+ {
+  "id": "e_e",
+  "tiles": "e_e",
+  "sound": "/ē/",
+  "key": "Pete",
+  "pic": "🏃",
+  "phone": "IY",
+  "words": [
+   "these",
+   "Pete",
+   "Steve",
+   "Eve",
+   "theme"
+  ],
+  "pages": [
+   {
+    "t": "Pete and Steve run.",
+    "pic": "🏃"
+   },
+   {
+    "t": "Can Eve see these?",
+    "pic": "👀"
+   }
+  ],
+  "spell": [
+   "Pete",
+   "these"
+  ]
+ },
+ {
+  "id": "ie",
+  "tiles": "ie",
+  "sound": "/ī/",
+  "key": "pie",
+  "pic": "🥧",
+  "phone": "AY",
+  "words": [
+   "pie",
+   "tie",
+   "lie",
+   "flies",
+   "cries",
+   "tries",
+   "dries",
+   "spies",
+   "fries"
+  ],
+  "pages": [
+   {
+    "t": "I like pie.",
+    "pic": "🥧"
+   },
+   {
+    "t": "Dad tries to tie his tie.",
+    "pic": "👔"
+   }
+  ],
+  "spell": [
+   "pie",
+   "tie"
+  ]
+ },
+ {
+  "id": "ew",
+  "tiles": "ew ue",
+  "sound": "/oo/",
+  "key": "new",
+  "pic": "✨",
+  "phone": "UW",
+  "words": [
+   "new",
+   "blew",
+   "grew",
+   "chew",
+   "flew",
+   "drew",
+   "stew",
+   "crew",
+   "blue",
+   "glue",
+   "true",
+   "clue"
+  ],
+  "pages": [
+   {
+    "t": "The new kite flew up.",
+    "pic": "🪁"
+   },
+   {
+    "t": "Sue has blue glue.",
+    "pic": "🧴"
+   }
+  ],
+  "spell": [
+   "new",
+   "blue"
+  ]
+ },
+ {
+  "id": "soft",
+  "tiles": "ce ge",
+  "sound": "/s/ and /j/",
+  "key": "face",
+  "pic": "🙂",
+  "phone": "",
+  "words": [
+   "face",
+   "race",
+   "nice",
+   "ice",
+   "rice",
+   "place",
+   "page",
+   "cage",
+   "huge",
+   "stage"
+  ],
+  "pages": [
+   {
+    "t": "Mice ran a race.",
+    "pic": "🐭"
+   },
+   {
+    "t": "A huge bird is in the cage.",
+    "pic": "🦜"
+   }
+  ],
+  "spell": [
+   "face",
+   "page"
+  ]
+ }
+]

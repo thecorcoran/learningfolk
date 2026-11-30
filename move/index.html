@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moving in · Learning Folk</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#F6F1E7;color:#2B2B2B;font:18px/1.55 "Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+main{background:#fff;border:2px solid #DDD5C7;border-radius:22px;padding:28px;max-width:480px;margin:16px;text-align:center}
+h1{font:400 30px/1.2 Georgia,serif;margin:0 0 8px}
+a.btn{display:inline-block;background:#2F7D5B;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:12px 20px;margin-top:10px}
+.muted{color:#5E5E5E;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="h">Moving in…</h1>
+  <p id="msg" class="muted">Waiting for your things to arrive.</p>
+  <a class="btn" id="go" href="/" hidden>Open it</a>
+</main>
+<script src="apps.js"></script>
+<script>
+// Runs on learningfolk.com. Receives one app's saved progress from its old address and stores it here.
+(function () {
+  const appId = new URLSearchParams(location.search).get('app');
+  const app = LF_MOVE_APPS[appId];
+  const msg = document.getElementById('msg'), h = document.getElementById('h'), go = document.getElementById('go');
+  if (!app || !window.opener) { h.textContent = 'Nothing to move here'; msg.textContent = 'Open the old address of an app to bring its progress across.'; go.hidden = false; return; }
+  h.textContent = 'Moving ' + app.name + ' in';
+  go.href = app.path;
+
+  function restoreDb(d) {
+    return new Promise((resolve, reject) => {
+      const probe = indexedDB.open(d.name);
+      probe.onsuccess = () => {
+        const have = probe.result; const ver = Math.max(have.version, d.version) + (d.stores.every(s => have.objectStoreNames.contains(s.name)) ? 0 : 1);
+        have.close();
+        const req = indexedDB.open(d.name, ver);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          for (const s of d.stores) {
+            if (db.objectStoreNames.contains(s.name)) continue;
+            const os = db.createObjectStore(s.name, { keyPath: s.keyPath, autoIncrement: s.autoIncrement });
+            for (const ix of s.indexes) os.createIndex(ix.name, ix.keyPath, { unique: ix.unique, multiEntry: ix.multiEntry });
+          }
+        };
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          const t = db.transaction(d.stores.map(s => s.name), 'readwrite');
+          for (const s of d.stores) { const os = t.objectStore(s.name); for (const r of s.records) { if (os.keyPath == null) os.put(r.value, r.key); else os.put(r.value); } }
+          t.oncomplete = () => { db.close(); resolve(); };
+          t.onerror = () => { db.close(); reject(t.error); };
+        };
+      };
+      probe.onerror = () => reject(probe.error);
+    });
+  }
+
+  window.addEventListener('message', async e => {
+    if (e.origin !== LF_MOVE_FROM || !e.data || e.data.type !== 'data' || e.data.app !== appId) return;
+    try {
+      const re = new RegExp(app.ls);
+      let n = 0;
+      for (const [k, v] of Object.entries(e.data.ls || {})) {
+        if (!re.test(k) || typeof v !== 'string') continue;
+        const old = localStorage.getItem(k);
+        if (old != null && old !== v) localStorage.setItem(k + ':before-move', old); // keep anything already here
+        localStorage.setItem(k, v); n++;
+      }
+      for (const d of e.data.dbs || []) { if (app.idb.includes(d.name)) await restoreDb(d); }
+      e.source.postMessage({ type: 'done', app: appId }, LF_MOVE_FROM);
+      h.textContent = app.name + ' has moved in';
+      msg.textContent = 'Your ' + app.what + ' are here now. You can close this window.';
+      go.hidden = false;
+    } catch (err) {
+      e.source.postMessage({ type: 'error', app: appId, message: String(err && err.message || err) }, LF_MOVE_FROM);
+      msg.textContent = 'Something went wrong. Nothing was lost: the old copy is still there.';
+    }
+  });
+  window.opener.postMessage({ type: 'ready', app: appId }, LF_MOVE_FROM);
+})();
+</script>
+</body>
+</html>

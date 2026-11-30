@@ -1,0 +1,11 @@
+{
+  "name": "Sound Studio · Learning Folk",
+  "short_name": "Sound Studio",
+  "description": "Letter sounds and blending for early readers, in your own voice.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F1E7",
+  "theme_color": "#2F7D5B",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sleepy Dragon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm bedtime picture book; big friendly words; every word can be heard
+   IDEA: a storybook page you step into; each room is one page, and kids can write their own pages
+   PICTURE: a lamp-lit cave where Ember the dragon grumbles awake until the last page, then sleeps
+   COLOUR and TYPE: dusk lilac ground, white pages, ember red, lamp gold; Andika, a typeface made for early readers
+   LAYOUT: cave scene band, the page (room, friends, things, what happened, ways out, pocket), Make tab for authors */
+:root{color-scheme:light dark;
+ --bg:#ece3f5;--card:#fff;--ink:#22182e;--soft:#62537a;--line:#d6c8e6;--ember:#c4361d;--onEmber:#fff;--violet:#5f3a96;--gold:#8a5a00;--paper:#fff4d6;--chip:#f4eefa;--good:#2f6b2f}
+@supports (color:light-dark(#000,#fff)){:root{
+ --bg:light-dark(#ece3f5,#17101f);--card:light-dark(#fff,#231a2f);--ink:light-dark(#22182e,#f3ecfa);--soft:light-dark(#62537a,#bcaccf);
+ --line:light-dark(#d6c8e6,#3d2f4c);--ember:light-dark(#c4361d,#ff7d5a);--onEmber:light-dark(#fff,#1d0d07);--violet:light-dark(#5f3a96,#c7a2f2);
+ --gold:light-dark(#8a5a00,#ffd36b);--paper:light-dark(#fff4d6,#3a301f);--chip:light-dark(#f4eefa,#2e2340);--good:light-dark(#2f6b2f,#9fdc8f)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Andika,"Comic Neue",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(4vw,14px);background:#241634;color:#f6eefc}
+.brand{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px}
+.back{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid #ffd36b;background:#ffd36b;color:#241634;font-weight:700;font-size:17px}
+.tabs{display:flex;gap:6px}
+.tabs button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid #6c5490;background:transparent;color:#f6eefc;font-weight:700}
+.tabs button[aria-selected=true]{background:#ffd36b;border-color:#ffd36b;color:#241634}
+.scene{position:relative;height:clamp(150px,26vw,380px);background:#2a1a3e;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.gtitle{margin:22px 0 14px;font-size:clamp(30px,4.6vw,46px);line-height:1.05;text-wrap:balance;color:var(--ink)}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(3vw,12px) 48px}
+.page{position:relative;background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(36,22,52,.18)}
+.rhead{display:flex;align-items:center;gap:10px}
+h2{margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.1}
+h3{margin:22px 0 8px;font-size:16px;color:var(--soft);font-weight:700}
+.say{font-size:clamp(21px,2.7vw,25px);line-height:1.65;margin:10px 0 0}
+.w{cursor:pointer;border-radius:6px;padding:0 1px}
+.w:hover{background:var(--chip)}
+.w.lit{background:#ffd36b;color:#241634}
+.spk{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--chip);display:grid;place-items:center;padding:0}
+.spk svg{width:22px;height:22px;fill:var(--violet)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:21px;min-height:54px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--chip);display:inline-flex;align-items:center;gap:8px}
+.chip .em{font-size:26px;line-height:1}
+.chip[aria-pressed=true]{border-color:var(--ember);box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 25%,transparent)}
+.none{color:var(--soft);font-size:18px}
+.act{margin-top:12px;background:var(--paper);border-radius:18px;padding:14px}
+.acthead{font-weight:700;font-size:20px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,.act button,.go button{min-height:50px;padding:8px 18px;border-radius:14px;border:2px solid var(--ember);background:var(--card);color:var(--ember);font-weight:700;font-size:19px}
+.btn.primary,.act .row button:first-child{background:var(--ember);color:var(--onEmber)}
+.go{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.go button{text-align:left;display:inline-flex;gap:10px;align-items:center}
+.go button::before{content:"➜";font-size:20px}
+.magic{margin-top:12px}
+.magic label{display:block;font-weight:700;margin-bottom:6px}
+.magic input,.typing input{min-height:50px;font-size:22px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);letter-spacing:.06em;width:min(260px,100%)}
+.log{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.msg{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:16px;background:var(--chip);font-size:19px;color:var(--soft)}
+.msg>span{flex:1;padding-top:6px}
+.msg.new{color:var(--ink);font-size:clamp(20px,2.5vw,23px)}
+.msg.note{background:var(--paper);font-style:italic}
+.msg.you{background:transparent;padding-block:2px;font-size:17px}
+.msg.big{background:var(--paper);color:var(--ink);font-weight:700}
+.msg .pip{flex:none;width:36px;height:36px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:2px dashed var(--line)}
+.typing{margin-top:16px}
+.typing label{display:block;font-weight:700;color:var(--soft);font-size:16px;margin-bottom:6px}
+.typing input{width:min(420px,100%);letter-spacing:0}
+.small{font-size:16px;color:var(--soft)}
+.toggle{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.toggle[aria-pressed=true]{border-color:var(--violet);background:var(--chip);font-weight:700}
+.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 0;font-size:16px}
+select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:4px 10px;font-size:16px;max-width:100%}
+.win{text-align:center;padding:10px 0}
+.win h2{font-size:clamp(34px,5vw,48px);color:var(--ember)}
+.win .row{justify-content:center;margin-top:18px}
+/* maker */
+.mk-head{margin-top:24px}
+.mk-head p{margin:6px 0 14px;font-size:19px}
+.mk{margin-top:18px;background:var(--card);border-radius:20px;padding:clamp(14px,2.5vw,24px)}
+.mk>h3{margin:0 0 10px;font-size:22px;color:var(--ink)}
+details{border:2px solid var(--line);border-radius:16px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:19px;min-height:48px;display:flex;align-items:center;gap:8px}
+summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.dbody{padding:0 16px 16px;display:grid;gap:12px}
+.f{display:grid;gap:4px}
+.f>span{font-size:15px;font-weight:700;color:var(--soft)}
+.f input,.f textarea{min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:8px 12px;font-size:17px;width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.f input.emo{width:90px;font-size:26px;text-align:center}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;min-height:44px}
+.chk input{width:24px;height:24px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.pick button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:var(--card)}
+.exit{border:2px dashed var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sub{font-weight:700;font-size:16px;margin-top:6px;color:var(--violet)}
+.del{border-color:var(--line)!important;color:var(--soft)!important;background:transparent!important;font-size:16px!important;min-height:44px!important}
+.warn{margin-top:16px;background:var(--paper);border-radius:16px;padding:12px 18px;font-size:17px}
+.warn ul{margin:6px 0 0;padding-left:22px}
+.code{width:100%;min-height:110px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:8px}
+.ok{color:var(--good);font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:600px){.exit{grid-template-columns:minmax(0,1fr)}}
+@keyframes breathe{50%{transform:scaleY(1.035)}}
+@keyframes puff{0%{opacity:0;transform:translate(0,0)}30%{opacity:.8}100%{opacity:0;transform:translate(-30px,-46px)}}
+@keyframes float{0%{opacity:0;transform:translate(0,8px)}40%{opacity:1}100%{opacity:0;transform:translate(14px,-30px)}}
+.breath{transform-origin:110px 160px;animation:breathe 3.2s ease-in-out infinite}
+.smoke circle{animation:puff 2.6s ease-out infinite}
+.smoke circle:nth-child(2){animation-delay:.9s}.smoke circle:nth-child(3){animation-delay:1.7s}
+.zz text{animation:float 3s ease-out infinite;opacity:0}
+.zz text:nth-child(2){animation-delay:1s}.zz text:nth-child(3){animation-delay:2s}
+.scene .shut,.scene .zz{display:none}
+.scene.asleep .shut,.scene.asleep .zz{display:inline}
+.scene.asleep .open,.scene.asleep .smoke{display:none}
+.scene.nodragon .dragon{display:none}
+.scene .sc{display:none}.scene[data-sc=cave] .sc-cave,.scene[data-sc=farm] .sc-farm,.scene[data-sc=book] .sc-book,.scene[data-sc=sea] .sc-sea,.scene[data-sc=snow] .sc-snow{display:inline}
+
+@keyframes beam{0%,100%{opacity:.35}50%{opacity:.8}}.beam{animation:beam 3s ease-in-out infinite}
+
+@keyframes peck{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(28deg)}}
+.peck{transform-origin:30px -6px;transform-box:view-box;animation:peck 2.4s ease-in-out infinite}
+.shelf-h{margin:28px 0 4px;text-align:center}
+#shelf{max-width:1000px}
+.shelf-h p{margin:4px 0 0;font-size:19px}
+.lvl{text-align:center;margin:26px 0 12px;font-size:18px;color:var(--soft);font-weight:700}
+.books{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.books .book{width:170px;flex:none}
+#shelf>.none{text-align:center}
+@media(max-width:420px){.books .book{width:calc(50% - 7px)}}
+.book{position:relative;min-height:190px;border:0;border-radius:8px 18px 18px 8px;padding:16px 14px 14px 22px;text-align:left;background:var(--c,#6a3fa3);color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:inset 8px 0 0 rgba(0,0,0,.22),0 6px 14px rgba(36,22,52,.18);font-size:19px;font-weight:700;line-height:1.2}
+.book .em{font-size:44px;line-height:1}
+.book .lv{margin-top:auto;font-size:14px;font-weight:400;opacity:.9}
+.book .done{position:absolute;top:10px;right:10px;background:#ffd36b;color:#241634;border-radius:999px;padding:2px 10px;font-size:13px}
+.book[disabled]{opacity:.45;cursor:default}
+.book:not([disabled]):hover{transform:translateY(-3px)}
+.prog{margin:8px 0 0;font-size:17px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.beam,.peck,.breath,.smoke circle,.zz text{animation:none}.zz text{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-spk" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="stroke:var(--violet)"/></symbol>
+ <symbol id="i-pip" viewBox="0 0 40 40"><circle cx="11" cy="12" r="7" fill="#b9a9c9"/><circle cx="29" cy="12" r="7" fill="#b9a9c9"/><circle cx="11" cy="12" r="4" fill="#f3b8c8"/><circle cx="29" cy="12" r="4" fill="#f3b8c8"/><ellipse cx="20" cy="24" rx="13" ry="11" fill="#cbbdd9"/><circle cx="15" cy="22" r="2" fill="#241634"/><circle cx="25" cy="22" r="2" fill="#241634"/><circle cx="20" cy="28" r="2.4" fill="#e7708f"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="brand"><button class="back" id="backBtn" hidden aria-label="Back to the shelf">&#8592; Shelf</button><svg width="30" height="30" aria-hidden="true"><use href="#i-pip"/></svg> Story Cave</div>
+ <nav class="tabs" role="tablist">
+  <button role="tab" id="tabPlay" aria-selected="true">Play</button>
+  <button role="tab" id="tabMake" aria-selected="false">Make a Story</button>
+ </nav>
+</header>
+
+<main id="play">
+ <section class="wrap" id="shelf"></section>
+ <div id="game" hidden>
+ <section class="scene" id="scene" aria-hidden="true">
+  <svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice">
+   <defs>
+    <linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1029"/><stop offset="1" stop-color="#4a3270"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fire"><stop offset="0" stop-color="#ff8a5c" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></radialGradient>
+   </defs>
+   <g class="sc sc-cave">
+   <rect width="1000" height="260" fill="url(#cv)"/>
+   <path d="M0 0H1000V40C930 30 900 70 840 55 780 40 760 90 690 70 640 56 600 20 520 34 450 46 420 10 340 26 270 40 240 80 170 60 110 44 60 70 0 50Z" fill="#140a1f"/>
+   <path d="M90 40l14 52 14-50zM250 60l10 40 12-42zM430 24l16 64 14-60zM610 30l10 44 12-40zM780 46l14 56 12-52zM930 32l10 40 10-40z" fill="#140a1f"/>
+   <circle cx="150" cy="170" r="120" fill="url(#glow)"/>
+   <circle cx="700" cy="170" r="190" fill="url(#fire)"/>
+   <path d="M0 214C180 196 320 222 500 206 680 192 820 214 1000 200V260H0Z" fill="#2a1a3e"/>
+   <path d="M0 236C200 226 380 246 560 232 760 220 880 240 1000 230V260H0Z" fill="#1d1230"/>
+   <g transform="translate(150 150)">
+    <rect x="-3" y="-34" width="6" height="12" fill="#3a2a50"/>
+    <path d="M-18 -22H18L14 22H-14Z" fill="#6b4a2a"/>
+    <rect x="-12" y="-16" width="24" height="32" rx="4" fill="#ffd36b"/>
+    <path d="M-20 22H20V28H-20Z" fill="#3a2a50"/>
+   </g>
+   <g class="dragon" transform="translate(560 82)">
+    <ellipse cx="130" cy="166" rx="190" ry="18" fill="#140a1f" opacity=".55"/>
+    <path d="M230 140C300 150 330 90 290 62 270 48 250 62 262 76" fill="none" stroke="#b83a28" stroke-width="24" stroke-linecap="round"/>
+    <g class="breath">
+     <path d="M60 70L84 36 100 66 122 30 140 64 164 34 178 70Z" fill="#ffb46b"/>
+     <ellipse cx="130" cy="112" rx="124" ry="56" fill="#df553a"/>
+     <ellipse cx="120" cy="134" rx="90" ry="28" fill="#ffb46b"/>
+     <path d="M110 74L180 0 196 52 238 22 226 92Z" fill="#a8331f"/>
+    </g>
+    <g transform="translate(8 104)">
+     <path d="M-6 -44L-22 -82-30-40ZM24 -42L28-84 6-46Z" fill="#ffd36b"/>
+     <circle r="50" fill="#df553a"/>
+     <ellipse cx="-44" cy="16" rx="38" ry="26" fill="#e8673f"/>
+     <circle cx="-62" cy="8" r="4" fill="#5a1a10"/><circle cx="-48" cy="6" r="4" fill="#5a1a10"/>
+     <path d="M-70 30Q-44 40-18 30" fill="none" stroke="#5a1a10" stroke-width="4" stroke-linecap="round"/>
+     <g class="open"><circle cx="2" cy="-10" r="13" fill="#fff"/><circle cx="-2" cy="-10" r="7" fill="#241634"/><path d="M-14-30L18-24" stroke="#5a1a10" stroke-width="5" stroke-linecap="round"/></g>
+     <path class="shut" d="M-12-8Q2 4 16-8" fill="none" stroke="#5a1a10" stroke-width="5" stroke-linecap="round"/>
+     <g class="smoke" fill="#cbbdd9"><circle cx="-70" cy="-6" r="9"/><circle cx="-60" cy="-12" r="7"/><circle cx="-76" cy="-2" r="6"/></g>
+    </g>
+    <g class="zz" fill="#ffd36b" font-family="Andika,sans-serif" font-weight="700"><text x="40" y="20" font-size="30">z</text><text x="64" y="0" font-size="38">z</text><text x="92" y="-22" font-size="48">Z</text></g>
+   </g>
+   </g>
+   <g class="sc sc-farm">
+    <rect width="1000" height="260" fill="#f6b56b"/>
+    <rect y="90" width="1000" height="170" fill="#ffd9a0"/>
+    <circle cx="820" cy="70" r="46" fill="#fff1c4"/>
+    <path d="M0 170C160 120 300 150 460 132 620 114 760 150 1000 120V260H0Z" fill="#8cbf5a"/>
+    <path d="M0 206C200 186 380 214 560 198 760 182 880 206 1000 196V260H0Z" fill="#5e9a3c"/>
+    <g transform="translate(640 70)">
+     <path d="M0 60L90 0 180 60Z" fill="#7a2418"/><rect y="60" width="180" height="110" fill="#b8392a"/>
+     <rect x="62" y="98" width="56" height="72" fill="#7a2418"/><path d="M62 98L118 170M118 98L62 170" stroke="#f4e3c8" stroke-width="5"/>
+     <rect x="76" y="40" width="28" height="22" fill="#f4e3c8"/>
+    </g>
+    <g fill="#6b4a2a"><rect x="40" y="168" width="8" height="48"/><rect x="140" y="164" width="8" height="48"/><rect x="240" y="166" width="8" height="48"/><rect x="20" y="180" width="250" height="7"/><rect x="20" y="198" width="250" height="7"/></g>
+    <g transform="translate(400 182)">
+     <ellipse cx="0" cy="48" rx="54" ry="8" fill="#3f6b28" opacity=".5"/>
+     <path d="M-6 30v18M10 30v18" stroke="#e0a020" stroke-width="5" stroke-linecap="round"/>
+     <path d="M-50 0C-60-30-30-40-20-20 0-30 40-20 44 6 40 34-30 40-50 0Z" fill="#a0602e"/>
+     <path d="M-40-8C-20 0 0 0 16-4" fill="none" stroke="#7a4420" stroke-width="5" stroke-linecap="round"/>
+     <g class="peck"><circle cx="40" cy="-14" r="18" fill="#a0602e"/><path d="M36-34c4-10 10-10 12-2 4-8 12-4 8 4z" fill="#d8342a"/><path d="M56-16l14 4-14 5z" fill="#e0a020"/><circle cx="44" cy="-18" r="3.4" fill="#241634"/><path d="M50-4c2 8-6 10-6 2" fill="#d8342a"/></g>
+    </g>
+   </g>
+   <g class="sc sc-sea">
+    <rect width="1000" height="260" fill="#1f5a7a"/>
+    <rect y="0" width="1000" height="120" fill="#f0a868"/>
+    <rect y="80" width="1000" height="60" fill="#e78a6a"/>
+    <circle cx="300" cy="118" r="40" fill="#ffe0a0"/>
+    <path d="M0 130H1000V260H0Z" fill="#1f5a7a"/>
+    <path d="M0 150Q60 142 120 150T240 150T360 150T480 150T600 150T720 150T840 150T960 150T1080 150" fill="none" stroke="#5fa3c2" stroke-width="4"/>
+    <path d="M0 178Q60 170 120 178T240 178T360 178T480 178T600 178T720 178T840 178T960 178T1080 178" fill="none" stroke="#4a8fb0" stroke-width="4"/>
+    <path d="M560 260C600 196 700 190 1000 196V260Z" fill="#5a4a3a"/><path d="M620 260C660 214 760 210 1000 214V260Z" fill="#3e3228"/>
+    <g transform="translate(780 40)">
+     <path class="beam" d="M30 22L-220 -10V54Z" fill="#fff1c4" opacity=".5"/>
+     <path d="M12 26H48L58 160H2Z" fill="#f4ece0"/><path d="M8 70H52L54 92H6ZM4 120H56L58 142H2Z" fill="#c4361d"/>
+     <rect x="14" y="6" width="32" height="22" fill="#ffd36b"/><path d="M8 6L30-14 52 6Z" fill="#3e3228"/>
+    </g>
+    <g transform="translate(330 -50)"><path d="M140 210l60-4 6 16H136Z" fill="#7a4420"/><path d="M168 208V160l30 44Z" fill="#fff"/></g>
+   </g>
+   <g class="sc sc-snow">
+    <rect width="1000" height="260" fill="#9fc3e6"/>
+    <path d="M0 150C200 110 360 140 520 120 700 98 840 130 1000 110V260H0Z" fill="#e8f1fa"/>
+    <path d="M0 200C220 180 420 206 600 192 800 176 900 196 1000 188V260H0Z" fill="#fff"/>
+    <g transform="translate(700 70)"><path d="M0 100V0L60-40 120 0V100Z" fill="#b8392a"/><path d="M-10 4L60-48 130 4" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><rect x="44" y="50" width="32" height="50" fill="#7a2418"/><rect x="12" y="20" width="24" height="22" fill="#ffd36b"/><rect x="84" y="20" width="24" height="22" fill="#ffd36b"/></g>
+    <g transform="translate(480 150)"><path d="M-80 52C-80-10 80-10 80 52Z" fill="#f4f8fc" stroke="#c9d9ea" stroke-width="4"/><path d="M-22 52C-22 26 22 26 22 52Z" fill="#8aa8c8"/><path d="M-60 20H60M-74 38H74" stroke="#c9d9ea" stroke-width="3"/></g>
+    <g fill="#fff"><circle cx="80" cy="40" r="4"/><circle cx="190" cy="90" r="3"/><circle cx="420" cy="30" r="4"/><circle cx="560" cy="70" r="3"/><circle cx="880" cy="40" r="4"/><circle cx="960" cy="120" r="3"/><circle cx="620" cy="20" r="3"/></g>
+   </g>
+   <g class="sc sc-book">
+    <rect width="1000" height="260" fill="#2a1a3e"/>
+    <circle cx="840" cy="62" r="34" fill="#fff1c4"/><circle cx="828" cy="54" r="34" fill="#2a1a3e"/>
+    <g fill="#ffd36b"><circle cx="90" cy="50" r="3"/><circle cx="210" cy="90" r="2"/><circle cx="320" cy="40" r="3"/><circle cx="460" cy="76" r="2"/><circle cx="560" cy="30" r="3"/><circle cx="660" cy="96" r="2"/><circle cx="960" cy="120" r="3"/><circle cx="740" cy="140" r="2"/></g>
+    <path d="M0 220C200 204 400 226 600 212 800 198 900 214 1000 208V260H0Z" fill="#1d1230"/>
+    <g transform="translate(500 196)"><path d="M0 0C-60-24-140-24-200-6V30C-140 12-60 12 0 36Z" fill="#fff4d6"/><path d="M0 0C60-24 140-24 200-6V30C140 12 60 12 0 36Z" fill="#f2e2b8"/><path d="M0 0V36" stroke="#c9a96a" stroke-width="3"/></g>
+   </g>
+  </svg>
+ </section>
+ <div class="wrap">
+  <h1 class="gtitle" id="stTitle">The Sleepy Dragon</h1>
+  <div class="page" id="pg" aria-live="polite"></div>
+  <div class="picker">
+   <button class="toggle" id="toShelf">Back to the shelf</button>
+   <button class="toggle" id="typeTg" aria-pressed="false">Typing</button>
+   <button class="toggle" id="restart">Start over</button>
+  </div>
+  <p class="small">Tap any word to hear it. Tap the speaker to hear a whole part. Your place is saved in this browser.</p>
+ </div>
+ </div>
+</main>
+
+<main id="make" hidden>
+ <div class="wrap" id="mk"></div>
+</main>
+
+<script>
+{
+const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',scene:'cave',
+ intro:'Pip the mouse is in your pocket. "The dragon is up again," Pip says. "Can you help him sleep?"',
+ start:'path',
+ rooms:[
+  {id:'path',name:'The Hill Path',text:'You are on a path. A big hill is in front of you. GRUMBLE! GRUMBLE! It is the dragon. He can not sleep.',hint:'Read the sign. Then take the lamp.',things:['sign','lamp'],exits:[{label:'Go in the cave',to:'door'}]},
+  {id:'door',name:'The Cave Door',text:'You are at the door of the cave. It is cold. Inside, it is very, very dark.',hint:'Is your lamp on? Tap the lamp. Say the magic word from the sign.',things:[],exits:[{label:'Go into the dark',to:'hall',needs:'lamp_on',blocked:'It is too dark! You need a light.'},{label:'Go back out',to:'path'}]},
+  {id:'hall',name:'The Long Hall',text:'You are in a long hall. Your lamp shines on the rock. You see a green glow. You hear a drip, drip. Far away, the dragon says GRUMBLE.',hint:'There are many ways to go. Look in every room!',things:['page1'],exits:[{label:'Go to the green glow',to:'mush'},{label:'Go to the drip, drip',to:'pool'},{label:'Go up the little steps',to:'nest'},{label:'Go to the GRUMBLE',to:'bed'},{label:'Go back to the door',to:'door'}]},
+  {id:'mush',name:'The Mushroom Room',text:'Mushrooms grow here. They glow green, like little lamps. One mushroom is very, very big.',hint:'Look at the big mushroom.',things:['mushroom'],exits:[{label:'Go back to the hall',to:'hall'}]},
+  {id:'pool',name:'The Little Pool',text:'Drip, drip, drip. Water falls into a little pool. A frog sits on a rock. The frog looks sad.',hint:'Talk to the frog. What does the frog want?',things:['frog'],exits:[{label:'Go back to the hall',to:'hall'}]},
+  {id:'nest',name:'The Old Nest',text:'This is the old nest. The dragon slept here when he was little. It is soft and dusty.',hint:'Read the box. Say the word it tells you.',things:['blanket','box','shell'],exits:[{label:'Go down the steps',to:'hall'}]},
+  {id:'bed',name:"The Dragon's Bed",text:'Here is the dragon! His name is Ember. He is big and red. He sits on his rock bed, but he can not sleep. GRUMBLE!',hint:'Talk to Ember. Give him what he needs. Tap a page to sing it to him.',things:['ember'],exits:[{label:'Go back to the hall',to:'hall'}]}
+ ],
+ things:{
+  sign:{name:'sign',emoji:'🪧',look:'It is an old wood sign. It has words on it.',read:'Dark cave! Take the lamp. Say GLOW to make it shine.'},
+  lamp:{name:'lamp',emoji:'🏮',take:true,look:'It is an old lamp. It is not on.',magicWord:'glow',magicText:'You say GLOW. The lamp shines bright!',becomes:'lamp_on'},
+  lamp_on:{name:'shining lamp',emoji:'🔆',take:true,look:'Your lamp shines bright. Now you can see in the dark.'},
+  page1:{name:'page 1',emoji:'📜',take:true,look:'A page with words on it. It is part of a song!',read:'Close your eyes, the moon is high,',giveVerb:'Sing',giveText:'You sing: "Close your eyes, the moon is high."'},
+  mushroom:{name:'big mushroom',emoji:'🍄',look:'It is so big! Something is under it.',find:['page2']},
+  page2:{name:'page 2',emoji:'📜',take:true,look:'Another page of the song!',read:'Stars are blinking in the sky,',giveVerb:'Sing',giveText:'You sing: "Stars are blinking in the sky."'},
+  frog:{kind:'friend',name:'frog',emoji:'🐸',look:'A little green frog. It looks sad.',talk:'Ribbit. I am sad. I lost my shiny shell. Find it, and I will give you a page I found.',wants:['shell'],done:'Ribbit! My shell! I am so happy. Here is a page for you.',gives:['page3'],after:'Ribbit! I love my shell.'},
+  page3:{name:'page 3',emoji:'📜',take:true,look:'The frog found this page. It is wet!',read:'Fold your wings and rest your head,',giveVerb:'Sing',giveText:'You sing: "Fold your wings and rest your head."'},
+  blanket:{name:'blanket',emoji:'🧶',take:true,look:'A soft, warm blanket. It is very big.',giveText:'You put the blanket on Ember. "Ahh. Warm," he says.'},
+  box:{name:'box',emoji:'📦',look:'A little box. It is shut tight. There are words on the lid.',read:'The lid says: Say OPEN.',magicWord:'open',magicText:'Click! The box opens. A page is inside!',becomes:'box_open',magicFind:['page4']},
+  box_open:{name:'open box',emoji:'📦',look:'The box is open. It is empty now.'},
+  shell:{name:'shiny shell',emoji:'🐚',take:true,look:'A shiny pink shell. Who lost it?'},
+  page4:{name:'page 4',emoji:'📜',take:true,look:'The last page of the song!',read:'Sleep now in your rocky bed.',giveVerb:'Sing',giveText:'You sing: "Sleep now in your rocky bed."'},
+  ember:{kind:'friend',name:'Ember',emoji:'🐉',look:'Ember is a big red dragon. His eyes are wide open.',talk:'GRUMBLE! I am so cold. And I can not sleep! My mom sang me a song, but I lost the pages. Can you help me?',wants:['blanket','page1','page2','page3','page4'],more:'Ember yawns a big yawn. "More, please," he says.',done:'Ember shuts his eyes. He smiles a big smile. Snore... snore... The hill is quiet at last.',win:true,after:'Snore... snore...'}
+ }};
+
+const egg=n=>({name:'egg',emoji:'🥚',take:true,look:'A brown egg. Mom needs this!',giveText:'Mom puts the egg in her big bowl.'});
+const HEN={id:'hen-got-out',title:'The Hen Got Out',scene:'farm',
+ intro:'Pip the mouse is in your pocket. "Uh oh," says Pip. "The hen got out! Let us go help Mom."',
+ start:'kitchen',
+ rooms:[
+  {id:'kitchen',name:'The Kitchen',text:'It is morning. Mom is in the kitchen with a big bowl. A key hangs on a hook by the door.',hint:'Talk to Mom. Take the key. Then go look for eggs!',things:['mom','key','milk'],exits:[{label:'Go out to the porch',to:'porch'}]},
+  {id:'porch',name:'The Porch',text:'You are on the porch. There are boots by the door. You can see the garden, the woodshed, and the big red barn.',hint:'Look at the boots.',things:['boots'],exits:[{label:'Go to the garden',to:'garden'},{label:'Go to the woodshed',to:'shed'},{label:'Go to the red barn',to:'barn',needs:'key',blocked:'The barn door is locked. You need a key.'},{label:'Go back in the kitchen',to:'kitchen'}]},
+  {id:'garden',name:'The Garden',text:'The garden has peas and big green lettuce. A crow sits on the fence. He looks at you.',hint:'Look at the lettuce. Talk to the crow.',things:['lettuce','crow'],exits:[{label:'Go back to the porch',to:'porch'}]},
+  {id:'shed',name:'The Woodshed',text:'It is dark in here. It smells like wood. There is a big wood pile and a sack of corn.',hint:'Look at the wood pile. Hens love corn!',things:['woodpile','corn'],exits:[{label:'Go back to the porch',to:'porch'}]},
+  {id:'barn',name:'The Barn',text:'The barn is big. The hay goes up to the roof. The cat sits in a box. She will not get up.',hint:'Look at the hay. Talk to the cat. What does she want?',things:['hay','cat'],exits:[{label:'Go out the back door',to:'woods'},{label:'Go back to the porch',to:'porch'}]},
+  {id:'woods',name:'The Edge of the Woods',text:'Tall trees grow here. The bushes shake and shake. Something is in there! A little sign is on a tree.',hint:'Read the sign. Say the word to the bushes.',things:['sign','bushes'],exits:[{label:'Go back in the barn',to:'barn'}]}
+ ],
+ things:{
+  mom:{kind:'friend',name:'Mom',emoji:'👩',look:'Mom has a big bowl. It is empty.',talk:'The hen got out! She laid eggs all over the farm. Can you find six eggs for me?',wants:['egg1','egg2','egg3','egg4','egg5','egg6'],more:'"Good job!" says Mom. "Find more eggs!"',done:'Six eggs! Mom makes a big breakfast. Eggs and toast for everyone. Yum, yum!',win:true,after:'Yum, yum!'},
+  key:{name:'barn key',emoji:'🔑',take:true,look:'A big old key. It is for the barn door.'},
+  milk:{name:'cup of milk',emoji:'🥛',take:true,look:'A little cup of milk. Who likes milk?'},
+  boots:{name:'boots',emoji:'👢',look:'Big muddy boots. Look! Something is in one!',find:['egg1']},
+  lettuce:{name:'lettuce',emoji:'🥬',look:'Big green leaves. You see something under them!',find:['egg2']},
+  crow:{kind:'friend',name:'crow',emoji:'🐦',look:'A big black crow on the fence.',talk:'Caw! I saw the hen! She ran past the barn to the woods. Caw, caw!'},
+  woodpile:{name:'wood pile',emoji:'🪵',look:'So much wood! Look, an egg is on top!',find:['egg3']},
+  corn:{name:'corn',emoji:'🌽',take:true,look:'Yellow corn. Hens love corn!'},
+  hay:{name:'hay',emoji:'🌾',look:'Soft hay. Something is in it!',find:['egg4']},
+  cat:{kind:'friend',name:'cat',emoji:'🐈',look:'A gray cat in a box. She looks warm.',talk:'Mew. I am sitting on an egg. It is so warm here. But I would get up for some milk.',wants:['milk'],done:'The cat jumps up to drink the milk. She left an egg in the box!',gives:['egg5'],after:'Purr, purr.'},
+  sign:{name:'sign',emoji:'🪧',look:'A little wood sign on a tree.',read:'To call a hen, say COME.'},
+  bushes:{name:'bushes',emoji:'🌳',look:'The bushes shake and shake. Cluck?',magicWord:'come',magicText:'You say COME. Out pops the hen! Cluck, cluck!',magicFind:['hen']},
+  hen:{kind:'friend',name:'hen',emoji:'🐔',look:'A brown hen. She looks hungry.',talk:'Cluck! I ran too far. I am so hungry. Do you have any corn?',wants:['corn'],done:'The hen eats the corn. Then she lays an egg, just for you! She runs home to her coop.',gives:['egg6'],after:'Cluck, cluck!'},
+  egg1:egg(),egg2:egg(),egg3:egg(),egg4:egg(),egg5:egg(),egg6:egg()
+ }};
+const CHEESE={id:'pips-cheese',title:"Pip's Lost Cheese",scene:'book',
+ intro:'Pip the mouse hops out of your pocket. "Oh no!" he says. "Our party cheese is gone! Will you help me find it?"',
+ start:'hole',
+ rooms:[
+  {id:'hole',name:'The Mouse Hole',text:'This is Pip\'s home. It is small and warm. Dot is here. She is Pip\'s little sister. She looks sad.',hint:'Talk to Dot. Then go into the wall.',things:['dot'],exits:[{label:'Go into the wall',to:'wall'}]},
+  {id:'wall',name:'Inside the Wall',text:'It is dark in the wall. You see little foot prints in the dust. You can go up, or down, or to the stairs.',hint:'Look at the foot prints. Where do they go?',things:['prints'],exits:[{label:'Climb up high',to:'shelf',needs:'rope',blocked:'It is too high! You need a rope.'},{label:'Go down to the stove',to:'stove'},{label:'Go to the stairs',to:'stairs'},{label:'Go back home',to:'hole'}]},
+  {id:'stove',name:'Behind the Stove',text:'It is warm here. A spider sits in a big web. She waves a leg at you.',hint:'Talk to the spider. What does she want?',things:['spider'],exits:[{label:'Go back up the wall',to:'wall'}]},
+  {id:'stairs',name:'Under the Stairs',text:'It is dusty under the stairs. There is an old boot. There is a big red button on the floor.',hint:'Take the button. Look in the boot.',things:['button','boot'],exits:[{label:'Go back to the wall',to:'wall'}]},
+  {id:'shelf',name:'The Top Shelf',text:'You are up high! There are jars and cans. There is a little door in the wall. It is shut.',hint:'Read the little door. Say the word.',things:['door'],exits:[{label:'Climb back down',to:'wall'}]}
+ ],
+ things:{
+  dot:{kind:'friend',name:'Dot',emoji:'🐭',look:'Dot is a little gray mouse with a pink bow.',talk:'Our cheese is gone! It was for the party. Can you find it? Please?',wants:['cheese'],done:'Cheese! Dot claps her paws. Now the party can start! Squeak, squeak, hooray!',win:true,after:'Squeak! Thank you!'},
+  prints:{name:'foot prints',emoji:'🐾',look:'Little foot prints. Six little feet! They go up, up, up. Someone took the cheese up high.'},
+  spider:{kind:'friend',name:'spider',emoji:'🕷️',look:'A big black spider. She is very kind.',talk:'Hello! I can make you a long rope. But first, I want a shiny button for my web.',wants:['button'],done:'The spider puts the button in her web. It looks so pretty! She spins a long rope for you.',gives:['rope'],after:'My web is the best web now!'},
+  button:{name:'red button',emoji:'🔴',take:true,look:'A big, shiny red button.'},
+  boot:{name:'old boot',emoji:'🥾',look:'An old boot. You look inside. Just a sock. Phew, it smells!'},
+  rope:{name:'rope',emoji:'🪢',take:true,look:'A long spider rope. It is thin but very strong.'},
+  door:{name:'little door',emoji:'🚪',look:'A little door. It is just the right size for a mouse.',read:'This door opens if you say SQUEAK.',magicWord:'squeak',magicText:'You say SQUEAK. The little door opens!',becomes:'door_open',magicFind:['cheese','note']},
+  door_open:{name:'open door',emoji:'🚪',look:'The little door is open.'},
+  cheese:{name:'cheese',emoji:'🧀',take:true,look:'The party cheese! It is big and yellow.',giveText:'You give the cheese to Dot.'},
+  note:{name:'note',emoji:'✉️',take:true,look:'A tiny note. Who wrote it?',read:'I am sorry I took your cheese. It was so big and yellow. I just wanted to look at it. From, Cricket'}
+ }};
+
+const CRAB={id:'crab-king',title:"The Crab King's Crown",scene:'sea',
+ intro:'Pip peeks out of your pocket. "Look! The tide is out," he says. "And listen. Someone is crying on the rocks."',
+ start:'beach',
+ rooms:[
+  {id:'beach',name:'The Beach',text:'The tide is way out. Wet sand shines in the sun. You can see tide pools, a big gray rock, and a wall of green seaweed. Far down the beach is a castle made of shells. There is a sign stuck in the sand.',hint:'Read the sign. Then go to the shell castle.',things:['sign'],exits:[{label:'Go to the shell castle',to:'castle'},{label:'Go to the tide pools',to:'pools'},{label:'Go to the big gray rock',to:'rock'},{label:'Go to the seaweed',to:'kelp'}]},
+  {id:'castle',name:'The Shell Castle',text:'This castle is made of shells and sand. The Crab King sits on a throne. He has no crown on his head. Big tears fall from his eyes.',hint:'Talk to the Crab King.',things:['king'],exits:[{label:'Go back to the beach',to:'beach'}]},
+  {id:'pools',name:'The Tide Pools',text:'Little pools of water sit between the rocks. A hermit crab peeks out of a tiny shell. A green anemone waves its soft arms.',hint:'Talk to the hermit crab. Look at the anemone.',things:['hermit','anemone'],exits:[{label:'Go back to the beach',to:'beach'}]},
+  {id:'rock',name:'The Big Gray Rock',text:'A tall heron stands on top of the big rock. She has long legs and a long beak. Something gold shines under her foot!',hint:'Talk to the heron. What does she want to eat?',things:['heron'],exits:[{label:'Go back to the beach',to:'beach'}]},
+  {id:'kelp',name:'The Seaweed Wall',text:'Tall seaweed hangs down like a green curtain. The sandbar is on the other side, but you can not get past.',hint:'The sign on the beach has a magic word for the seaweed.',things:['seaweed'],exits:[{label:'Go to the sandbar',to:'sandbar',needs:'seaweed_open',blocked:'The seaweed is too thick. You can not get past.'},{label:'Go back to the beach',to:'beach'}]},
+  {id:'sandbar',name:'The Sandbar',text:'Little waves splash on the sandbar. Fish jump in the water. A sleek brown otter floats on her back.',hint:'Talk to the otter. She is good at fishing.',things:['otter'],exits:[{label:'Go back through the seaweed',to:'kelp'}]}
+ ],
+ things:{
+  sign:{name:'sign',emoji:'🪧',look:'A wood sign stuck in the sand.',read:'Low tide! If the seaweed is in your way, say TIDE.'},
+  king:{kind:'friend',name:'Crab King',emoji:'🦀',look:'A big red crab. He is the king of the beach. But where is his crown?',talk:'Oh, my crown! My golden crown is gone! A king can not be a king with no crown. Will you find it for me?',wants:['crown'],done:'The Crab King puts on his crown. It fits just right! All the little crabs come out and dance sideways. Click, click, hooray!',win:true,after:'Click, click! I am the happiest king!'},
+  hermit:{kind:'friend',name:'hermit crab',emoji:'🐚',look:'A little crab in a little shell. The shell is much too small for him.',talk:'Ouch! My shell is too small. If you find me a bigger shell, I will give you my old fishing net.',wants:['bigshell'],done:'The hermit crab hops out of his old shell and into the big one. "So roomy!" he says. He gives you his fishing net.',gives:['net'],after:'I love my new shell!'},
+  anemone:{name:'anemone',emoji:'🪸',look:'It waves its soft green arms. Something pink is hiding behind it!',find:['bigshell']},
+  bigshell:{name:'big pink shell',emoji:'🐚',take:true,look:'A big, pink, empty shell. A crab could live in it.'},
+  net:{name:'fishing net',emoji:'🥅',take:true,look:'A little fishing net. It has a hole, but it still works.'},
+  seaweed:{name:'seaweed',emoji:'🌿',look:'Long, slippery, green seaweed. It is too thick to walk through.',magicWord:'tide',magicText:'You say TIDE. Whoosh! The water pulls the seaweed back like a curtain. Now there is a path!',becomes:'seaweed_open'},
+  seaweed_open:{name:'path in the seaweed',emoji:'🌿',look:'The seaweed is pulled back. You can walk through now.'},
+  otter:{kind:'friend',name:'otter',emoji:'🦦',look:'A brown otter floating on her back. She looks hungry.',talk:'I can catch a fish for you! But I need a net. My paws are too slippery.',wants:['net'],done:'The otter dives down with the net. Splash! She comes up with a big silver fish. "This one is for you," she says.',gives:['fish'],after:'Splish, splash!'},
+  fish:{name:'silver fish',emoji:'🐟',take:true,look:'A big, wiggly, silver fish.'},
+  heron:{kind:'friend',name:'heron',emoji:'🪶',look:'A tall gray heron. She is standing on something gold.',talk:'This gold thing is mine. I found it. But oh, I am so hungry. I would trade it for a fish.',wants:['fish'],done:'The heron gulps the fish down. Gulp! She lifts her foot. It is the crown! "I just liked how it shined," she says.',gives:['crown'],after:'Thank you for the fish!'},
+  crown:{name:'golden crown',emoji:'👑',take:true,look:'A little golden crown, just right for a crab.',giveText:'You put the crown on the Crab King\'s head.'}
+ }};
+
+const LIGHT={id:'lighthouse-cat',title:'The Lighthouse Cat',scene:'sea',
+ intro:'Pip shivers in your pocket. "Brr. The fog is coming," he says. "The ships need the light, and the keeper is sick!"',
+ start:'bedroom',
+ rooms:[
+  {id:'bedroom',name:"The Keeper's Room",text:'The old keeper is sick in bed. His gray cat, Mittens, sits on the rug. Out the window, you can see fog rolling in over the sea.',hint:'Talk to the keeper. He will tell you what you need.',things:['keeper','mittens'],exits:[{label:'Go down to the kitchen',to:'kitchen'}]},
+  {id:'kitchen',name:'The Kitchen',text:'The kitchen is round, like the lighthouse. There is an ice box, a drawer, and an old rag on the table. A locked door goes to the store room. A long, dark stair goes up and up.',hint:'Look in the ice box and the drawer. Take the rag.',things:['icebox','drawer','rag'],exits:[{label:'Go to the store room',to:'store',needs:'key',blocked:'The store room door is locked. You need a key.'},{label:'Go to the tall stairs',to:'stairs'},{label:'Go up to the keeper',to:'bedroom'}]},
+  {id:'store',name:'The Store Room',text:'The store room is full of ropes, tools, and cans. A lantern hangs on a hook. It has a little tag on it.',hint:'Take the oil. Read the lantern tag.',things:['oil','lantern'],exits:[{label:'Go back to the kitchen',to:'kitchen'}]},
+  {id:'stairs',name:'The Tall Stairs',text:'The stairs go round and round. It is very dark up there. You hear the wind blow. Whoo, whoo.',hint:'It is too dark to climb. Get the lantern from the store room and make it shine.',things:[],exits:[{label:'Climb to the top',to:'top',needs:'lantern_on',blocked:'It is too dark! You might fall. You need a light.'},{label:'Go back to the kitchen',to:'kitchen'}]},
+  {id:'top',name:'The Lamp Room',text:'You made it to the top! Windows go all the way around. In the middle is the great lamp. It is dark and cold. Out in the fog, you hear a ship. Toot, toot!',hint:'Give the great lamp the oil, the rag, and the matches.',things:['lamp'],exits:[{label:'Go back down the stairs',to:'stairs'}]}
+ ],
+ things:{
+  keeper:{kind:'friend',name:'keeper',emoji:'👴',look:'The keeper has a white beard and a red nose. Cough, cough.',talk:'Cough, cough. I am too sick to climb. Please light the great lamp at the top. You will need oil, matches, and a rag to clean the glass. Mittens knows where the store room key is.'},
+  mittens:{kind:'friend',name:'Mittens',emoji:'🐈',look:'A fat gray cat. She is lying on something.',talk:'Mew. I am lying on something cold and hard. I will get up for a fish. Mew!',wants:['fish'],done:'Mittens eats the fish. Purr, purr! She gets up. She was lying on a key! It is the store room key.',gives:['key'],after:'Purr, purr. That was a good fish.'},
+  icebox:{name:'ice box',emoji:'🧊',look:'You open the ice box. It is cold inside. There is a fish!',find:['fish']},
+  drawer:{name:'drawer',emoji:'🗄️',look:'You open the drawer. Spoons, string, and a box of matches!',find:['matches']},
+  rag:{name:'rag',emoji:'🧽',take:true,look:'An old rag. It is good for cleaning glass.',giveText:'You clean the big glass with the rag. Now it sparkles.'},
+  fish:{name:'fish',emoji:'🐟',take:true,look:'A cold fish. Mittens would love it.'},
+  matches:{name:'matches',emoji:'🔥',take:true,look:'A little box of matches. Be careful!',giveText:'You strike a match. Scritch!'},
+  key:{name:'key',emoji:'🔑',take:true,look:'The store room key. It is warm from the cat.'},
+  oil:{name:'can of oil',emoji:'🛢️',take:true,look:'A can of lamp oil. It is heavy.',giveText:'You pour the oil into the great lamp. Glug, glug, glug.'},
+  lantern:{name:'lantern',emoji:'🏮',take:true,look:'A little lantern. It is not lit. The tag has words on it.',read:'To light me up, say SHINE.',magicWord:'shine',magicText:'You say SHINE. The lantern glows bright and gold!',becomes:'lantern_on'},
+  lantern_on:{name:'glowing lantern',emoji:'🔆',take:true,look:'The lantern glows. Now you can see in the dark.'},
+  lamp:{kind:'friend',name:'great lamp',emoji:'💡',look:'The great lamp is as big as you are. It is dark. The glass is dusty.',talk:'The great lamp is quiet. It needs oil, clean glass, and a match.',wants:['oil','rag','matches'],more:'Almost ready. What else does the lamp need?',done:'WHOOSH! The great lamp shines out over the sea. The light cuts through the fog. Far away, a ship toots its horn. Toot, toot! The ships are safe. Down below, the keeper smiles.',win:true,after:'The great lamp shines and shines.'}
+ }};
+
+const LIBRARY={id:'library-dark',title:'The Library After Dark',scene:'book',
+ intro:'You fell asleep in a big chair at the library. Now it is night. The doors are locked. Pip whispers, "Listen! The books are waking up!"',
+ start:'reading',
+ rooms:[
+  {id:'reading',name:'The Reading Room',text:'Moonlight comes in the tall windows. Books line the walls, all the way up. On a high shelf sits an owl in a little vest. She is the night librarian. She is squinting.',hint:'Talk to the owl. She has lost something.',things:['owl','note1'],exits:[{label:'Go to the castle books',to:'knight'},{label:'Go to the cook books',to:'cook'},{label:'Go to the sea books',to:'sea'},{label:'Go to the map table',to:'maps'}]},
+  {id:'knight',name:'The Castle Books',text:'A book lies open on the floor. A little knight in silver has climbed out of it. He has a horse the size of a cat. The horse looks hungry.',hint:'Talk to the knight. What does he need?',things:['knight','note2'],exits:[{label:'Go back to the reading room',to:'reading'}]},
+  {id:'cook',name:'The Cook Books',text:'It smells like bread here. A round little cook has climbed out of a cook book. She stirs a pot with her finger. She does not look happy.',hint:'Talk to the cook.',things:['cook','note3'],exits:[{label:'Go back to the reading room',to:'reading'}]},
+  {id:'sea',name:'The Sea Books',text:'You hear waves. A sailor with a blue hat sits on a pile of sea books. He has a big bag of salt. He looks lost.',hint:'Talk to the sailor. What is he looking for?',things:['sailor'],exits:[{label:'Go back to the reading room',to:'reading'}]},
+  {id:'maps',name:'The Map Table',text:'A long table is covered with maps and globes. In the middle is a fat book with a gold lock. The lock has words on it.',hint:'Read the lock on the big book.',things:['mapbook','globe'],exits:[{label:'Go back to the reading room',to:'reading'}]}
+ ],
+ things:{
+  owl:{kind:'friend',name:'owl',emoji:'🦉',look:'A gray owl in a little green vest. She is squinting at the books.',talk:'Hoo! Hoo is there? I can not see a thing. I lost my glasses! If you find them, I will unlock the door so you can go home.',wants:['glasses'],done:'The owl puts on her glasses. "Hoo! Much better!" She reads you a story while the books go back to sleep. Then she unlocks the door. Mom is waiting outside with a warm coat. What a night!',win:true,after:'Hoo, hoo. Good night!'},
+  note1:{name:'note on the desk',emoji:'📝',look:'A note on the desk. It says READ ME on the front.',read:'At night the book people wake up. Each one wants a thing from a different book. Help them, and they will help you.'},
+  knight:{kind:'friend',name:'knight',emoji:'🛡️',look:'A tiny knight in shiny silver. He holds a pair of round glasses like a shield!',talk:'Hark! My horse is hungry, but I have no spoon to give him his oats. Bring me a spoon, and I will give you this round shield. It is made of glass!',wants:['spoon'],done:'The knight feeds his horse with the spoon. Munch, munch. "My thanks!" He hands you his round shield. Wait. It is not a shield. It is a pair of glasses!',gives:['glasses'],after:'My horse is happy now!'},
+  note2:{name:'bookmark',emoji:'🔖',look:'A long bookmark with words on it.',read:'Knights love horses. Cooks love salt. Sailors love maps. Owls love to see.'},
+  cook:{kind:'friend',name:'cook',emoji:'🧑‍🍳',look:'A round cook with a tall white hat.',talk:'My soup has no salt! It tastes like water. Bring me some salt, and I will give you my best spoon.',wants:['salt'],done:'The cook shakes salt into her soup. She tastes it. "Perfect!" She gives you a big wood spoon.',gives:['spoon'],after:'Mmm. Good soup.'},
+  note3:{name:'recipe card',emoji:'🗒️',look:'A recipe card with a soup stain on it.',read:'Good soup needs three things: water, carrots, and salt.'},
+  sailor:{kind:'friend',name:'sailor',emoji:'⚓',look:'A sailor with a blue hat and a big bag of salt.',talk:'Ahoy! I fell out of my book, and now I am lost. If I had a map, I could find my way back. I would give you my salt for a map!',wants:['map'],done:'The sailor looks at the map. "So that is where my book is!" He gives you his bag of salt and waves goodbye.',gives:['salt'],after:'Ahoy! I am not lost now.'},
+  mapbook:{name:'big book',emoji:'📕',look:'A big, fat book with a gold lock. It will not open.',read:'The lock says: I open for those who say READ.',magicWord:'read',magicText:'You say READ. Click! The gold lock pops open. A map slides out of the book!',becomes:'mapbook_open',magicFind:['map']},
+  mapbook_open:{name:'open book',emoji:'📖',look:'The big book is open. It is full of maps of the sea.'},
+  globe:{name:'globe',emoji:'🌍',look:'A round globe. You spin it. Whirr!'},
+  map:{name:'sea map',emoji:'🗺️',take:true,look:'A map of the sea, with islands and ships.'},
+  salt:{name:'bag of salt',emoji:'🧂',take:true,look:'A bag of sea salt.'},
+  spoon:{name:'wood spoon',emoji:'🥄',take:true,look:'A big wood spoon.'},
+  glasses:{name:'glasses',emoji:'👓',take:true,look:'Little round glasses. Just right for an owl.',giveText:'You put the glasses on the owl\'s beak.'}
+ }};
+
+const BELL={id:'lost-bell',title:'The Lost Bell',scene:'farm',
+ intro:'It is the day before the feast. Pip pokes his head out of your pocket. "Something is wrong," he says. "The chapel bell did not ring this morning."',
+ start:'square',
+ rooms:[
+  {id:'square',name:'The Village Square',text:'The village square is busy. People hang flags for the feast. Father Tom stands by the well. He looks up at the empty bell tower and shakes his head. A notice is pinned to a post.',hint:'Talk to Father Tom. Read the notice.',things:['father','notice'],exits:[{label:'Go into the chapel',to:'chapel'},{label:'Go to the barn',to:'barn'},{label:'Go to the bee yard',to:'bees'},{label:'Go to the mill',to:'mill'}]},
+  {id:'chapel',name:'The Chapel',text:'The chapel is quiet and smells like candles. High above, the bell tower is empty. By the door is a box of lost things.',hint:'Look in the box of lost things.',things:['box'],exits:[{label:'Go back to the square',to:'square'}]},
+  {id:'barn',name:'The Barn',text:'The barn is full of hay. A long rope is coiled by the door. Out the back, a path goes into the woods.',hint:'Take the rope. Look in the hay.',things:['rope','hay'],exits:[{label:'Go out the back to the woods',to:'den'},{label:'Go back to the square',to:'square'}]},
+  {id:'den',name:"The Fox's Den",text:'Under a big tree root is a fox den. A red fox sits outside. She is shivering. She has something shiny under her paw.',hint:'Talk to the fox. Why is she shivering?',things:['fox'],exits:[{label:'Go back to the barn',to:'barn'}]},
+  {id:'bees',name:'The Bee Yard',text:'White bee boxes stand in a row. The bees buzz loud and cross. The beekeeper stands back, waving her hat.',hint:'Talk to the beekeeper. What does she need?',things:['keeper'],exits:[{label:'Go back to the square',to:'square'}]},
+  {id:'mill',name:'The Mill',text:'The big mill wheel turns. Splash, splash. The miller is dusty with flour. Behind the mill is the millpond.',hint:'Talk to the miller.',things:['miller'],exits:[{label:'Go to the millpond',to:'pond'},{label:'Go back to the square',to:'square'}]},
+  {id:'pond',name:'The Millpond',text:'The millpond is deep and still. Little bugs skate on top. Something big is down there, but you can not see it.',hint:'Father Tom told you the magic word. Say it to the pond.',things:['pond'],exits:[{label:'Go back to the mill',to:'mill'}]}
+ ],
+ things:{
+  father:{kind:'friend',name:'Father Tom',emoji:'⛪',look:'Father Tom has a kind face and a long black coat.',talk:'Our bell is gone! The wind blew so hard last night. The bell, the clapper, and the rope all fell. We can not have the feast with no bell. Will you find all three? Here is a secret. Our bell always answers when you say RING.',wants:['bell','clapper','rope'],more:'"Thank you!" says Father Tom. "What else is still lost?"',done:'The bell goes back up in the tower. Father Tom ties on the rope and pulls. DONG! DONG! DONG! Everyone in the village cheers. The feast can begin! There is bread and honey for all.',win:true,after:'DONG! DONG! What a happy sound.'},
+  notice:{name:'notice',emoji:'📜',look:'A paper pinned to a post.',read:'FEAST DAY TOMORROW! Bread from the mill. Honey from the bees. And the chapel bell will ring at noon.'},
+  box:{name:'box of lost things',emoji:'📦',look:'A box of lost things. A hat, one glove, and a warm red scarf!',find:['scarf']},
+  scarf:{name:'red scarf',emoji:'🧣',take:true,look:'A soft, warm, red scarf.'},
+  rope:{name:'bell rope',emoji:'🪢',take:true,look:'A long, thick rope. It is the bell rope!',giveText:'You give the bell rope to Father Tom.'},
+  hay:{name:'hay',emoji:'🌾',look:'You dig in the hay. You find a bee smoker! It puffs out smoke to calm bees.',find:['smoker']},
+  smoker:{name:'bee smoker',emoji:'💨',take:true,look:'A little can with a puffer on it. Puff, puff. It makes smoke.'},
+  fox:{kind:'friend',name:'fox',emoji:'🦊',look:'A red fox. She is so cold. Under her paw is a shiny metal thing.',talk:'Brr! The wind blew this shiny thing into my den. I like it. But I am so cold. I would trade it for something warm.',wants:['scarf'],done:'The fox wraps the scarf around her neck. "So warm!" she says. She gives you the shiny thing. It is the bell clapper!',gives:['clapper'],after:'I love my scarf!'},
+  clapper:{name:'bell clapper',emoji:'🔩',take:true,look:'The clapper is the part inside the bell that goes DONG.',giveText:'You give the clapper to Father Tom.'},
+  keeper:{kind:'friend',name:'beekeeper',emoji:'🐝',look:'The beekeeper has a big hat with a net on it.',talk:'My bees are so cross today! I can not get the honey. I lost my smoker. I think I left it in the hay in the barn.',wants:['smoker'],done:'Puff, puff. The bees calm down. Hum, hum. The beekeeper fills a jar with gold honey and gives it to you.',gives:['honey'],after:'Hum, hum. Happy bees.'},
+  honey:{name:'jar of honey',emoji:'🍯',take:true,look:'A jar of gold honey. It is sticky.'},
+  miller:{kind:'friend',name:'miller',emoji:'🧑‍🌾',look:'The miller is white from head to toe with flour.',talk:'I am baking bread for the feast. But I need honey to make it sweet. Bring me honey, and you can have my fishing net. Why a net? You never know!',wants:['honey'],done:'The miller stirs the honey into the dough. "Sweet!" He gives you his long fishing net.',gives:['net'],after:'The bread will be so good!'},
+  net:{name:'fishing net',emoji:'🥅',take:true,look:'A long fishing net on a pole.'},
+  pond:{name:'deep pond',emoji:'💧',look:'The water is dark and deep. You can not see the bottom.',magicWord:'ring',magicText:'You say RING. From deep in the pond comes a sound. Dong... The bell is down there! A duck swims over to see what the noise is.',magicFind:['duck']},
+  duck:{kind:'friend',name:'duck',emoji:'🦆',look:'A white duck with an orange beak.',talk:'Quack! I can dive all the way down to the bell. But it is too heavy for my beak. If I had a net, I could pull it up.',wants:['net'],done:'The duck dives down with the net. Bubble, bubble. Up comes the net, and in it is the chapel bell!',gives:['bell'],after:'Quack, quack!'},
+  bell:{name:'chapel bell',emoji:'🔔',take:true,look:'The chapel bell! It is wet, but it is not broken.',giveText:'You give the bell to Father Tom.'}
+ }};
+
+const SNOW={id:'snow-fort',title:'The Snow Fort',scene:'snow',
+ intro:'It snowed all night! School is off. Pip pops out of your pocket and onto the snow. "Brr!" he says. "Your brother Sam is calling you."',
+ start:'yard',
+ rooms:[
+  {id:'yard',name:'The Front Yard',text:'Snow covers everything, as deep as your knees. Your brother Sam is in the yard. He wants to build the biggest snow fort ever. There is a big tree by the gate.',hint:'Talk to Sam. He will tell you what you need.',things:['sam'],exits:[{label:'Go to the garage',to:'garage'},{label:'Go in the house',to:'house'},{label:'Go to the big tree',to:'tree'},{label:'Go next door to Rosa\'s yard',to:'rosa'},{label:'Go up the hill',to:'hill'}]},
+  {id:'garage',name:'The Garage',text:'The garage is cold and dim. There is a snow shovel, a ladder, and a bike with flat tires.',hint:'Take the shovel and the ladder.',things:['shovel','ladder'],exits:[{label:'Go back to the yard',to:'yard'}]},
+  {id:'house',name:'The House',text:'The house is warm. It smells like cocoa. A small door in the ceiling goes up to the attic.',hint:'You need the ladder from the garage to get to the attic.',things:['cocoa'],exits:[{label:'Climb up to the attic',to:'attic',needs:'ladder',blocked:'The attic door is too high. You need a ladder.'},{label:'Go back out to the yard',to:'yard'}]},
+  {id:'attic',name:'The Attic',text:'The attic is dusty and full of boxes. There is an old trunk with brass corners.',hint:'Look in the trunk.',things:['trunk'],exits:[{label:'Climb back down',to:'house'}]},
+  {id:'rosa',name:"Rosa's Yard",text:'Your friend Rosa lives next door. She is making a snow angel, but her hands are red and cold. She has a bag of bird seed for the birds.',hint:'Talk to Rosa. What does she need?',things:['rosa'],exits:[{label:'Go back to your yard',to:'yard'}]},
+  {id:'tree',name:'The Big Tree',text:'A little red bird sits on a branch of the big tree. She is puffed up like a ball. Snow is piled up by the gate.',hint:'Talk to the bird. What does she want to eat?',things:['bird'],exits:[{label:'Go back to the yard',to:'yard'}]},
+  {id:'hill',name:'The Hill',text:'This is the best sled hill on the street. Your sled is at the top. But it is stuck in thick ice!',hint:'The magic word is in the attic.',things:['sled_ice'],exits:[{label:'Go back down to the yard',to:'yard'}]}
+ ],
+ things:{
+  sam:{kind:'friend',name:'Sam',emoji:'👦',look:'Your brother Sam. His cheeks are pink and his hat is crooked.',talk:'Let\'s make the biggest snow fort ever! We need the snow shovel, the red bucket to make snow bricks, and the sled to carry the snow. Can you find them?',wants:['shovel','bucket','sled'],more:'"Yes!" says Sam. "What else do we need?"',done:'You and Sam dig and pack and pile. Bucket by bucket, the fort grows tall and round. You crawl inside. Mom brings out cocoa. It is the best snow fort ever!',win:true,after:'This is the best fort!'},
+  shovel:{name:'snow shovel',emoji:'⛏️',take:true,look:'A big blue snow shovel.',giveText:'You give the shovel to Sam.'},
+  ladder:{name:'ladder',emoji:'🪜',take:true,look:'A short wood ladder.'},
+  cocoa:{name:'cup of cocoa',emoji:'☕',look:'A cup of cocoa. It is too hot to drink yet.'},
+  trunk:{name:'old trunk',emoji:'🧳',look:'You open the old trunk. There are warm mittens and a note from Grandma!',find:['mittens','note']},
+  mittens:{name:'mittens',emoji:'🧤',take:true,look:'Thick, warm, woolly mittens.'},
+  note:{name:'note from Grandma',emoji:'💌',take:true,look:'A note in Grandma\'s writing.',read:'When the ice will not let go, say MELT. Love, Grandma'},
+  rosa:{kind:'friend',name:'Rosa',emoji:'👧',look:'Rosa has a purple hat. Her hands are red from the cold.',talk:'Hi! My hands are so cold. I forgot my mittens. If you have some, I will give you this bag of bird seed.',wants:['mittens'],done:'Rosa puts on the mittens. "So warm! Thank you!" She gives you the bag of bird seed.',gives:['seed'],after:'My hands are warm now!'},
+  seed:{name:'bird seed',emoji:'🌻',take:true,look:'A bag of bird seed.'},
+  bird:{kind:'friend',name:'red bird',emoji:'🐦',look:'A little red bird. She is puffed up to stay warm.',talk:'Cheep! I am so hungry. The snow covered all the seeds. I saw something red buried by the gate. I could dig it out for you, if I had something to eat.',wants:['seed'],done:'The bird eats the seeds. Cheep, cheep! Then she hops to the gate and digs and digs. Out comes your red bucket!',gives:['bucket'],after:'Cheep, cheep! Thank you!'},
+  bucket:{name:'red bucket',emoji:'🪣',take:true,look:'Your red bucket. It is good for making snow bricks.',giveText:'You give the red bucket to Sam.'},
+  sled_ice:{name:'sled in the ice',emoji:'🧊',look:'Your sled is frozen in thick ice. You pull and pull. It will not come out.',magicWord:'melt',magicText:'You say MELT. Drip, drip, drip! The ice melts away. Your sled is free!',becomes:'sled'},
+  sled:{name:'sled',emoji:'🛷',take:true,look:'Your wood sled with a red rope.',giveText:'You pull the sled over to Sam.'}
+ }};
+
+const CLOCK={id:'clockwork-garden',title:'The Clockwork Garden',scene:'book',
+ intro:'You find a gate in a stone wall that you have never seen before. Pip whispers, "Listen. Tick... tock... Something in there needs help."',
+ start:'gate',
+ rooms:[
+  {id:'gate',name:'The Garden Gate',text:'Behind the gate is a garden made of brass and glass. The flowers are made of metal. A tin gardener stands by the gate. She is very still. A big clock face is on the wall.',hint:'Talk to the gardener. Then visit every part of the garden.',things:['gardener'],exits:[{label:'Go down the rose path',to:'roses'},{label:'Go to the glass pond',to:'pond'},{label:'Go to the bee boxes',to:'hive'},{label:'Go to the tall tree',to:'tree'}]},
+  {id:'roses',name:'The Rose Path',text:'Brass roses line the path. A tin rabbit sits in the middle. It is not moving. It has a key hole in its back. Next to it is a stone with a riddle and a locked box.',hint:'Read the stone. The answer to the riddle is the magic word for the box.',things:['rabbit','stone1','box1'],exits:[{label:'Go back to the gate',to:'gate'}]},
+  {id:'pond',name:'The Glass Pond',text:'The pond is made of blue glass. A tin frog sits on a glass lily pad. It is not moving. Next to the pond is a stone with a riddle and a locked box.',hint:'Read the stone. Say the answer to the box.',things:['frog','stone2','box2'],exits:[{label:'Go back to the gate',to:'gate'}]},
+  {id:'hive',name:'The Bee Boxes',text:'Little brass bee boxes stand in a row. A tin bee has stopped in the air on a thin wire. Next to the boxes is a stone with a riddle and a locked box.',hint:'Read the stone. Say the answer to the box.',things:['bee','stone3','box3'],exits:[{label:'Go back to the gate',to:'gate'}]},
+  {id:'tree',name:'The Tall Tree',text:'A tall tree of copper and green glass reaches to the sky. A tin owl sits on a branch with its eyes shut. At the roots is a stone with a riddle and a locked box.',hint:'Read the stone. Say the answer to the box.',things:['owl','stone4','box4'],exits:[{label:'Go back to the gate',to:'gate'}]}
+ ],
+ things:{
+  gardener:{kind:'friend',name:'gardener',emoji:'🤖',look:'A tin gardener with a watering can. Her eyes blink very slowly.',talk:'Tick... tock... The garden has run down. My four friends need their keys. Each key is in a box. Each box opens with the answer to a riddle. When my friends wake up, they will each give you a gold gear. Bring me four gears, and the garden will wake again.',wants:['gear1','gear2','gear3','gear4'],more:'Tick, tock! The gardener blinks a little faster. "More gears, please!"',done:'The gardener puts the four gears in her chest. Click, click, whirr! The whole garden wakes up. The roses open. The pond ripples. The bee buzzes, the frog hops, and the owl hoots. The garden is alive again!',win:true,after:'Tick, tock! Thank you, friend!'},
+  rabbit:{kind:'friend',name:'tin rabbit',emoji:'🐇',look:'A tin rabbit with a key hole in its back.',talk:'The rabbit does not move. It needs a key.',wants:['key1'],done:'You wind the rabbit up. Tick, tick, tick! It hops in a circle and gives you a gold gear.',gives:['gear1'],after:'The rabbit hops and hops.'},
+  stone1:{name:'riddle stone',emoji:'🪨',look:'A flat stone with words carved in it.',read:'I have a face and two hands, but no eyes. I tell you when it is time for lunch. What am I?'},
+  box1:{name:'locked box',emoji:'📦',look:'A little box with a lock shaped like a mouth. It is waiting for an answer.',magicWord:'clock',magicText:'You say CLOCK. That is right! The box pops open. A gold key is inside!',becomes:'box1_open',magicFind:['key1']},
+  box1_open:{name:'open box',emoji:'📦',look:'The box is open and empty.'},
+  key1:{name:'rose key',emoji:'🗝️',take:true,look:'A gold key with a rose on it.',giveVerb:'Wind up',giveText:'You put the key in the rabbit and turn it.'},
+  frog:{kind:'friend',name:'tin frog',emoji:'🐸',look:'A tin frog on a glass lily pad.',talk:'The frog does not move. It needs a key.',wants:['key2'],done:'You wind the frog up. Ribbit, click! It jumps into the glass pond and back out with a gold gear.',gives:['gear2'],after:'Ribbit, click!'},
+  stone2:{name:'riddle stone',emoji:'🪨',look:'A flat stone with words carved in it.',read:'You have to break me before you can use me. Hens lay me. What am I?'},
+  box2:{name:'locked box',emoji:'📦',look:'A little box with a lock shaped like a mouth.',magicWord:'egg',magicText:'You say EGG. That is right! The box pops open. A gold key is inside!',becomes:'box2_open',magicFind:['key2']},
+  box2_open:{name:'open box',emoji:'📦',look:'The box is open and empty.'},
+  key2:{name:'frog key',emoji:'🗝️',take:true,look:'A gold key with a frog on it.',giveVerb:'Wind up',giveText:'You put the key in the frog and turn it.'},
+  bee:{kind:'friend',name:'tin bee',emoji:'🐝',look:'A tin bee stopped in the air.',talk:'The bee does not move. It needs a key.',wants:['key3'],done:'You wind the bee up. Bzzz, click! It flies to a bee box and brings you a gold gear.',gives:['gear3'],after:'Bzzz, bzzz!'},
+  stone3:{name:'riddle stone',emoji:'🪨',look:'A flat stone with words carved in it.',read:'I have four legs, but I can not walk. You eat your dinner on me. What am I?'},
+  box3:{name:'locked box',emoji:'📦',look:'A little box with a lock shaped like a mouth.',magicWord:'table',magicText:'You say TABLE. That is right! The box pops open. A gold key is inside!',becomes:'box3_open',magicFind:['key3']},
+  box3_open:{name:'open box',emoji:'📦',look:'The box is open and empty.'},
+  key3:{name:'bee key',emoji:'🗝️',take:true,look:'A gold key with a bee on it.',giveVerb:'Wind up',giveText:'You put the key in the bee and turn it.'},
+  owl:{kind:'friend',name:'tin owl',emoji:'🦉',look:'A tin owl with its eyes shut.',talk:'The owl does not move. It needs a key.',wants:['key4'],done:'You wind the owl up. Hoo, click! Its eyes open wide. It drops a gold gear into your hands.',gives:['gear4'],after:'Hoo, hoo, click!'},
+  stone4:{name:'riddle stone',emoji:'🪨',look:'A flat stone with words carved in it.',read:'I fall from the sky but I never get hurt. I make the flowers grow. What am I?'},
+  box4:{name:'locked box',emoji:'📦',look:'A little box with a lock shaped like a mouth.',magicWord:'rain',magicText:'You say RAIN. That is right! The box pops open. A gold key is inside!',becomes:'box4_open',magicFind:['key4']},
+  box4_open:{name:'open box',emoji:'📦',look:'The box is open and empty.'},
+  key4:{name:'owl key',emoji:'🗝️',take:true,look:'A gold key with an owl on it.',giveVerb:'Wind up',giveText:'You put the key in the owl and turn it.'},
+  gear1:{name:'gold gear',emoji:'⚙️',take:true,look:'A shiny gold gear.'},
+  gear2:{name:'gold gear',emoji:'⚙️',take:true,look:'A shiny gold gear.'},
+  gear3:{name:'gold gear',emoji:'⚙️',take:true,look:'A shiny gold gear.'},
+  gear4:{name:'gold gear',emoji:'⚙️',take:true,look:'A shiny gold gear.'}
+ }};
+
+const BOTTLE={id:'map-bottle',title:'The Map in the Bottle',scene:'sea',
+ intro:'You are walking on the beach with Grandma. A green bottle washes up at your feet. Pip squeaks, "There is paper inside!"',
+ start:'beach',
+ rooms:[
+  {id:'beach',name:'The Beach',text:'Waves roll in and out. Grandma sits on a log with her picnic basket. A green bottle lies in the wet sand. A little boat is tied to the dock.',hint:'Look at the bottle. Talk to Grandma.',things:['grandma','bottle','basket'],exits:[{label:'Get in the little boat',to:'boat'}]},
+  {id:'boat',name:'The Little Boat',text:'The little boat rocks on the water. It has a mast, a rolled-up sail, and a fishing net in the bottom. Three islands are out on the sea.',hint:'Grandma told you the word to raise the sail.',things:['sail','boatnet'],exits:[{label:'Sail to Gull Island',to:'gull',needs:'sail_up',blocked:'The sail is down. The boat will not go.'},{label:'Sail to Seal Rock',to:'seal',needs:'sail_up',blocked:'The sail is down. The boat will not go.'},{label:'Sail to Pine Island',to:'pine',needs:'sail_up',blocked:'The sail is down. The boat will not go.'},{label:'Go back to the beach',to:'beach'}]},
+  {id:'gull',name:'Gull Island',text:'Gull Island is all rocks and noise. Gulls fly everywhere. One big gull sits on a nest. She has a piece of paper in her beak.',hint:'Talk to the gull. What does she want?',things:['gull'],exits:[{label:'Get back in the boat',to:'boat'}]},
+  {id:'seal',name:'Seal Rock',text:'A fat gray seal lies on a flat rock in the sun. A piece of paper is stuck under her flipper.',hint:'Talk to the seal. Seals love fish.',things:['seal'],exits:[{label:'Get back in the boat',to:'boat'}]},
+  {id:'pine',name:'Pine Island',text:'Pine Island has a little beach and tall dark trees. A path goes into the pines, but it splits many ways. You could get lost.',hint:'Read the map pieces. They tell you the way.',things:[],exits:[{label:'Walk into the pines',to:'woods',needs:'map2',blocked:'The path splits too many ways. You need the map piece that shows the woods.'},{label:'Get back in the boat',to:'boat'}]},
+  {id:'woods',name:'The Biggest Pine',text:'You follow the map to the biggest tree on the island. It is so big, three people could not hug it. The ground is soft with pine needles.',hint:'Read the third map piece. It tells you where to go next.',things:['pinetree'],exits:[{label:'Walk ten steps to the rock',to:'xspot',needs:'map3',blocked:'Which way? You need the last map piece.'},{label:'Go back to the beach',to:'pine'}]},
+  {id:'xspot',name:'The X Spot',text:'Ten steps from the tree is a flat rock. On the rock, someone carved a big X. The ground next to it is sandy.',hint:'The last map piece has the magic word.',things:['sand'],exits:[{label:'Go back to the big pine',to:'woods'}]}
+ ],
+ things:{
+  grandma:{kind:'friend',name:'Grandma',emoji:'👵',look:'Grandma has a sun hat and kind blue eyes.',talk:'A map in a bottle! When I was a girl, I sailed that little boat all the time. Just say SAIL, and up goes the sail. Go see where the map leads. I will wait right here.',wants:['letters'],done:'Grandma opens the box and reads the letters. Her eyes shine. "These are from my grandma, Lucy! She wrote them when she was a girl, and hid them for someone to find. And you found them." She gives you a big hug. What a treasure!',win:true,after:'What a treasure!'},
+  bottle:{name:'green bottle',emoji:'🍾',look:'You pull the cork. Pop! Inside is a piece of an old map.',find:['map1']},
+  basket:{name:'picnic basket',emoji:'🧺',look:'Grandma\'s picnic basket. There is a loaf of bread inside!',find:['bread']},
+  bread:{name:'bread',emoji:'🍞',take:true,look:'A loaf of bread. Gulls love bread.'},
+  map1:{name:'map piece 1',emoji:'🗺️',take:true,look:'An old piece of map. It shows three islands.',read:'Go to Pine Island. The gull and the seal have the other pieces.'},
+  sail:{name:'sail',emoji:'⛵',look:'The sail is rolled up on the mast.',magicWord:'sail',magicText:'You say SAIL. Whoosh! The sail goes up and fills with wind. Now the boat can go!',becomes:'sail_up'},
+  sail_up:{name:'big sail',emoji:'⛵',look:'The sail is up and full of wind.'},
+  boatnet:{name:'net in the boat',emoji:'🥅',look:'You pull up the net. A fish is flopping in it!',find:['fish']},
+  fish:{name:'fish',emoji:'🐟',take:true,look:'A silver fish. Seals love fish.'},
+  gull:{kind:'friend',name:'gull',emoji:'🐦',look:'A big white gull with a yellow beak. She has paper in her beak.',talk:'Squawk! This paper is mine! Well... I would trade it for some bread. Squawk!',wants:['bread'],done:'The gull drops the paper and grabs the bread. Squawk! You pick up the paper. It is the second map piece!',gives:['map2'],after:'Squawk! Good bread!'},
+  map2:{name:'map piece 2',emoji:'🗺️',take:true,look:'The second piece of the map. It shows the woods on Pine Island.',read:'On Pine Island, walk into the pines. Find the biggest tree.'},
+  seal:{kind:'friend',name:'seal',emoji:'🦭',look:'A fat gray seal with long whiskers.',talk:'Arf! I am too sleepy to fish. If you bring me a fish, I will lift my flipper. Arf, arf!',wants:['fish'],done:'The seal gulps the fish. Arf! She lifts her flipper. There is the last map piece!',gives:['map3'],after:'Arf! Arf!'},
+  map3:{name:'map piece 3',emoji:'🗺️',take:true,look:'The last piece of the map. It has a big X on it.',read:'From the biggest tree, walk ten steps to the X. Then say DIG.'},
+  pinetree:{name:'biggest pine',emoji:'🌲',look:'A huge old pine tree. Its bark is rough and smells sweet.'},
+  sand:{name:'sandy ground',emoji:'⛱️',look:'Soft sand next to the X rock. Something could be buried here.',magicWord:'dig',magicText:'You say DIG, and you dig and dig. Clunk! You hit something hard. It is a little tin box!',magicFind:['letters']},
+  letters:{name:'box of letters',emoji:'📦',take:true,look:'A little tin box full of old letters, tied with string.',read:'The first letter says: Hello, friend! My name is Lucy. I am nine. I love the sea and my little boat. I hope you find this one day.',giveText:'You give the box of letters to Grandma.'}
+ }};
+
+// First adventures: every word is readable at Learning Folk reading stage 2 (HAT) or 3 (CHIP).
+const HAT={id:'big-red-hat',title:'The Big Red Hat',scene:'farm',
+ intro:'Pip is sad. A big red bug got his hat! Can you get it? Tap Pip.',
+ start:'log',
+ rooms:[
+  {id:'log',name:'The Log',text:'You are at a log. Pip is on the log. Pip is sad.',hint:'Tap Pip.',things:['pip'],exits:[{label:'Run to the mud',to:'mud'},{label:'Hop to the den',to:'den'},{label:'Hop up the hill',to:'hill'}]},
+  {id:'mud',name:'The Mud',text:'It is a big mud pit. It is wet. Is a nut in the mud?',hint:'Tap the mud.',things:['mud'],exits:[{label:'Run to the log',to:'log'}]},
+  {id:'den',name:'The Den',text:'A fox is in a den. The fox is not mad. The fox is a pal.',hint:'Tap the fox.',things:['fox'],exits:[{label:'Run to the log',to:'log'}]},
+  {id:'hill',name:'The Hill',text:'You are up on a big hill. A big red bug is on the hill. It has the hat!',hint:'Tap the bug. Can you get a nut?',things:['bug'],exits:[{label:'Run to the log',to:'log'}]}
+ ],
+ things:{
+  pip:{kind:'friend',name:'Pip',emoji:'🐭',look:'Pip is sad. Pip had a red hat. A bug got it.',talk:'The bug got the hat. Can you get it?',wants:['hat'],done:'Pip has his hat! Pip is not sad. Pip can hug you!',win:true,after:'Pip can hop, hop, hop!'},
+  mud:{name:'mud',emoji:'🟫',look:'It is wet mud. A nut is in it!',find:['nut']},
+  nut:{name:'nut',emoji:'🌰',take:true,look:'It is a big nut.'},
+  fox:{kind:'friend',name:'fox',emoji:'🦊',look:'A red fox in a den.',talk:'I am a fox. I nap in a den. The bug is up on the hill. Get the bug a nut!'},
+  bug:{kind:'friend',name:'bug',emoji:'🐞',look:'A big red bug. It has the hat!',talk:'Can I have a nut? If I get a nut, you get the hat.',wants:['nut'],done:'The bug has the nut. You get the hat!',gives:['hat'],after:'Yum, yum!'},
+  hat:{name:'red hat',emoji:'🎩',take:true,look:'It is the red hat of Pip.'}
+ }};
+const CHIP={id:'chip-and-fish',title:'Chip and the Fish',scene:'sea',
+ intro:'Chip the cat is on the dock. Chip is sad. Chip must have a fish to munch. Can you help Chip?',
+ start:'dock',
+ rooms:[
+  {id:'dock',name:'The Dock',text:'You are on the dock. The pond is big and flat. A red shed is up the hill. A ship is stuck in the mud.',hint:'Tap Chip.',things:['chip'],exits:[{label:'Run to the shed',to:'shed'},{label:'Jump on the ship',to:'ship'},{label:'Run to the pond',to:'pond',needs:'net',blocked:'Stop! You must get a net. Check the shed.'}]},
+  {id:'shed',name:'The Shed',text:'It is a red shed. It is dim and damp. A big chest is in the back.',hint:'Tap the chest. Then tap the tag.',things:['chest','tag'],exits:[{label:'Run to the dock',to:'dock'}]},
+  {id:'ship',name:'The Ship',text:'It is a big ship, but it is stuck. A crab sits on the deck.',hint:'Tap the crab.',things:['crab'],exits:[{label:'Hop off to the dock',to:'dock'}]},
+  {id:'pond',name:'The Pond',text:'The pond is still. You can not spot a fish.',hint:'Yell what is on the tag.',things:['pond'],exits:[{label:'Run to the dock',to:'dock'}]}
+ ],
+ things:{
+  chip:{kind:'friend',name:'Chip',emoji:'🐈',look:'Chip is a black cat. Chip is thin and sad.',talk:'I must have a fish to munch. Can you get one fish?',wants:['fish'],done:'Chip gets the fish. Munch, munch! Chip is glad. Chip sits in the sun and has a nap. Thank you!',win:true,after:'Yum, yum!'},
+  chest:{name:'chest',emoji:'🧰',look:'A big chest. Lift the lid! A net is in it.',find:['net']},
+  net:{name:'net',emoji:'🥅',take:true,look:'A fish net on a long stick.'},
+  tag:{name:'tag',emoji:'🏷️',look:'A tag on the chest. It has a hint on it.',read:'To get a fish, yell SPLASH at the pond.'},
+  crab:{kind:'friend',name:'crab',emoji:'🦀',look:'A red crab on the deck.',talk:'Click, click! Fish swim up to a splash. Yell it at the pond!'},
+  pond:{name:'pond',emoji:'🌊',look:'The pond is still and flat.',magicWord:'splash',magicText:'You yell SPLASH! A fish jumps up. You grab it with the net!',magicFind:['fish']},
+  fish:{name:'fish',emoji:'🐟',take:true,look:'A big fat fish. Yum!'}
+ }};
+const BUILT=[HAT,CHIP,DRAGON,HEN,CHEESE,CRAB,LIGHT,LIBRARY,BELL,SNOW,CLOCK,BOTTLE];
+const SHELF=[
+ {lv:0,t:'The Big Red Hat',em:'🎩',c:'#9c3d2f',id:'big-red-hat'},{lv:0,t:'Chip and the Fish',em:'🐟',c:'#2f7d5b',id:'chip-and-fish'},
+ {lv:1,t:'The Sleepy Dragon',em:'🐉',c:'#b8392a',id:'sleepy-dragon'},{lv:1,t:'The Hen Got Out',em:'🐔',c:'#a0602e',id:'hen-got-out'},{lv:1,t:"Pip's Lost Cheese",em:'🧀',c:'#8a6a00',id:'pips-cheese'},
+ {lv:2,t:"The Crab King's Crown",em:'🦀',c:'#1d6e7a',id:'crab-king'},{lv:2,t:'The Lighthouse Cat',em:'🐈',c:'#2f4f8a',id:'lighthouse-cat'},{lv:2,t:'The Library After Dark',em:'📚',c:'#5f3a96',id:'library-dark'},
+ {lv:3,t:'The Lost Bell',em:'🔔',c:'#7a4a12',id:'lost-bell'},{lv:3,t:'The Snow Fort',em:'❄️',c:'#3d6a9a',id:'snow-fort'},{lv:3,t:'The Clockwork Garden',em:'🗝️',c:'#3f6b28',id:'clockwork-garden'},{lv:3,t:'The Map in the Bottle',em:'🍾',c:'#1f5a52',id:'map-bottle'}];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const newId=p=>p+Math.random().toString(36).slice(2,8);
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function lev(a,b){const m=a.length,n=b.length,D=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)D[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])D[i][j]=Math.min(D[i][j],D[i-2][j-2]+1)}return D[m][n]}
+const close=(a,b)=>a===b||(a.length>2&&b.length>2&&lev(a,b)<=(b.length>5?2:1));
+
+/* ---------- speech ---------- */
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t));u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>canSpeak?`<button class="spk" data-say="${esc(t)}" aria-label="Read it to me"><svg aria-hidden="true"><use href="#i-spk"/></svg></button>`:'';
+const words=t=>String(t??'').split(/(\s+)/).map(p=>/^\s*$/.test(p)?p:`<span class="w" data-w="${esc(p.replace(/[^\p{L}\p{N}']/gu,''))}">${esc(p)}</span>`).join('');
+
+/* ---------- game engine ---------- */
+let story,S,fin=store.get('sd.finished')||{},mine=store.get('sd.stories')||{},typing=!!store.get('sd.typing'),fromTyping=false;
+const T=id=>story.things[id];
+const room=id=>story.rooms.find(r=>r.id===id);
+const here=()=>(S.rt[S.room]||[]).filter(id=>T(id));
+const theName=t=>/^[A-Z]/.test(t.name)?t.name:'the '+t.name;
+const names=ids=>ids.filter(T).map(i=>T(i).emoji+' '+T(i).name).join(', ');
+function newState(){const rt={};story.rooms.forEach(r=>rt[r.id]=[...(r.things||[])]);return{room:story.start,pocket:[],rt,found:{},got:{},done:{},won:false,winText:'',log:story.intro?[{t:story.intro,k:'big'}]:[],sel:null}}
+function startStory(st,fresh){story=st;const saved=fresh?null:store.get('sd.game.'+st.id);S=(saved&&room(saved.room)&&saved.rt)?saved:newState();renderPlay()}
+const save=()=>store.set('sd.game.'+story.id,S);
+function log(t,k=''){S.log.push({t,k});if(S.log.length>12)S.log.shift()}
+function place(id){if(S.pocket.includes(id)||Object.values(S.rt).some(a=>a.includes(id)))return;S.rt[S.room].push(id)}
+function look(id){const t=T(id);log(t.look||`It is ${theName(t)}.`);if(t.find?.length&&!S.found[id]){S.found[id]=1;t.find.filter(T).forEach(place);log('You found: '+names(t.find)+'!','big')}}
+function read(id){const t=T(id);if(t.read)log(t.read,'note');else log(`There are no words to read on ${theName(t)}.`)}
+function take(id){const t=T(id);if(!t.take||t.kind==='friend'){log(`You can not take ${theName(t)}.`);return}S.rt[S.room]=S.rt[S.room].filter(x=>x!==id);S.pocket.push(id);log(`You take ${theName(t)}. It is in your pocket now.`);S.sel=null}
+function talk(id){const t=T(id);log(S.done[id]?(t.after||t.done):(t.talk||`${cap(theName(t))} smiles at you.`))}
+function give(id,fid){const t=T(id),f=T(fid);if(!t||!f)return;const wants=(f.wants||[]).filter(T),got=S.got[fid]||(S.got[fid]=[]);
+ if(S.done[fid]||!wants.includes(id)||got.includes(id)){log(`${cap(theName(f))} does not want that.`);return}
+ S.pocket=S.pocket.filter(x=>x!==id);got.push(id);S.sel=null;log(t.giveText||`You give ${theName(t)} to ${theName(f)}.`);
+ if(wants.every(w=>got.includes(w))){S.done[fid]=1;log(f.done||`${cap(theName(f))} is so happy!`,'big');const g=(f.gives||[]).filter(x=>T(x)&&!S.pocket.includes(x));
+  g.forEach(x=>{for(const k in S.rt)S.rt[k]=S.rt[k].filter(y=>y!==x);S.pocket.push(x)});if(g.length)log('You got: '+names(g)+'!','big');
+  if(f.win){S.won=true;S.winText=f.done||'You did it!';fin[story.id]=1;store.set('sd.finished',fin)}}
+ else if(f.more)log(f.more)}
+function magic(word,only){const w=String(word||'').trim().toLowerCase();if(!w)return false;const pool=[...here(),...S.pocket].filter(id=>T(id).magicWord&&(!only||id===only));
+ const hit=pool.find(id=>T(id).magicWord.trim().toLowerCase()===w);
+ if(!hit){if(only){log(pool.some(id=>lev(T(id).magicWord.trim().toLowerCase(),w)<=1)?'So close! Check how you spell it.':'Nothing happens. Look for a magic word to read.','pip')}return false}
+ const t=T(hit);log(t.magicText||'Something happens!','big');
+ if(t.becomes&&T(t.becomes)){const swap=a=>a.map(x=>x===hit?t.becomes:x);S.pocket=swap(S.pocket);S.rt[S.room]=swap(S.rt[S.room])}
+ (t.magicFind||[]).filter(T).forEach(place);S.sel=null;return true}
+function go(x){if(!x||!room(x.to))return;if(x.needs&&T(x.needs)&&!S.pocket.includes(x.needs)&&!here().includes(x.needs)){log(x.blocked||'You can not go that way yet.','pip');return}S.room=x.to;S.sel=null;S.log=[]}
+function hint(){log(room(S.room).hint||'Tap things to see what you can do. Look at everything!','pip')}
+
+/* ---------- typing parser ---------- */
+const V={look:'look',l:'look',see:'look',x:'look',take:'take',get:'take',grab:'take',pick:'take',read:'read',talk:'talk',speak:'talk',ask:'talk',hi:'talk',hello:'talk',give:'give',sing:'give',put:'give',go:'go',walk:'go',run:'go',say:'say',help:'hint',hint:'hint',pip:'hint',pocket:'pocket',i:'pocket',bag:'pocket',inventory:'pocket'};
+const STOP=new Set(['a','an','the','to','at','on','with','my','up','in','of','go']);
+function findThing(ws,pool){ws=ws.filter(w=>!STOP.has(w));const nums=ws.filter(w=>/^\d+$/.test(w)),wd=ws.filter(w=>!/^\d+$/.test(w));
+ return pool.find(id=>{const nw=T(id).name.toLowerCase().split(/\s+/),nn=nw.filter(w=>/^\d+$/.test(w));if(nums.length&&!nums.every(n=>nn.includes(n)))return false;return wd.some(w=>nw.some(n=>close(w,n)))||(!wd.length&&nums.length)})}
+function findExit(ws){const ex=(room(S.room).exits||[]).filter(x=>room(x.to));let best=null,score=0;
+ ws=ws.filter(w=>w.length>1&&!['go','to','the'].includes(w));ex.forEach(x=>{const lw=String(x.label).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,'').split(/\s+/);const s=ws.filter(w=>lw.some(n=>close(w,n))).length;if(s>score){score=s;best=x}});return best}
+function parse(raw){raw=raw.trim();if(!raw)return;log('> '+raw,'you');const ws=raw.toLowerCase().replace(/[^\p{L}\p{N}\s']/gu,' ').split(/\s+/).filter(Boolean);
+ let v=V[ws[0]];if(!v){const k=Object.keys(V).find(k=>k.length>3&&lev(k,ws[0])<=1);if(k)v=V[k]}
+ const rest=ws.slice(1),vis=[...here(),...S.pocket];
+ if(!v){if(magic(raw))return;const x=findExit(ws);if(x)return go(x);
+  if([...here(),...S.pocket].some(id=>T(id).magicWord))return log('Nothing happens. Is that the right word?','pip');
+  return log('Pip does not know that. Try LOOK, TAKE, READ, TALK, or GO.','pip')}
+ const need=(id,what)=>{if(!id)log(`Pip can not find that. ${what}`,'pip');return id};
+ switch(v){
+  case 'look':{if(!rest.length){log(room(S.room).text);return}const id=need(findThing(rest,vis),'Look at the list of things.');if(id)look(id);return}
+  case 'read':{const id=need(findThing(rest,vis),'What do you want to read?');if(id)read(id);return}
+  case 'take':{const id=need(findThing(rest,here()),'Is it in this room?');if(id)take(id);return}
+  case 'talk':{const fr=here().filter(id=>T(id).kind==='friend');const id=findThing(rest,fr)||fr[0];if(!id)return log('There is no one here to talk to.','pip');talk(id);return}
+  case 'give':{const id=need(findThing(rest,S.pocket),'Is it in your pocket?');if(!id)return;const fr=here().filter(x=>T(x).kind==='friend');const f=findThing(rest.filter(w=>!T(id).name.toLowerCase().split(' ').includes(w)),fr)||fr[0];if(!f)return log('There is no one here to give it to.','pip');give(id,f);return}
+  case 'go':{const x=findExit(rest);if(x)go(x);else log('Pip does not see that way. Look at the ways to go.','pip');return}
+  case 'say':{if(!magic(rest.join(' ')))log('Nothing happens.','pip');return}
+  case 'hint':hint();return;
+  case 'pocket':log(S.pocket.length?'In your pocket: '+names(S.pocket):'Your pocket is empty.');return}}
+
+/* ---------- play view ---------- */
+function chip(id){const t=T(id);return`<button class="chip" data-thing="${esc(id)}" aria-pressed="${S.sel===id}"><span class="em">${esc(t.emoji||'❔')}</span>${esc(t.name)}</button>`}
+function row(ids,empty){if(!ids.length)return`<p class="none">${empty}</p>`;return`<div class="chips">${ids.map(chip).join('')}</div>`+(ids.includes(S.sel)?panel(S.sel):'')}
+function panel(id){const t=T(id);if(!t)return'';const inP=S.pocket.includes(id),inR=here().includes(id),fr=here().filter(x=>T(x).kind==='friend'&&x!==id);
+ const b=['<button data-a="look">Look</button>'];if(t.read)b.push('<button data-a="read">Read</button>');if(t.kind==='friend')b.push('<button data-a="talk">Talk</button>');
+ if(t.take&&inR&&t.kind!=='friend')b.push('<button data-a="take">Take</button>');
+ if(inP)fr.forEach(f=>b.push(`<button data-a="give" data-to="${esc(f)}">${esc(t.giveVerb||'Give')} to ${esc(T(f).name)}</button>`));
+ if(canSpeak)b.push('<button data-a="hear">Hear it</button>');
+ const m=t.magicWord?`<form class="magic"><label for="mw">Say a magic word:</label><div class="row"><input id="mw" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Say it</button></div></form>`:'';
+ return`<div class="act"><div class="acthead">${esc(t.emoji||'')} ${esc(t.name)}</div><div class="row">${b.join('')}</div>${m}</div>`}
+function renderPlay(){const sc=$('#scene');sc.dataset.sc=['cave','farm','book','sea','snow'].includes(story.scene)?story.scene:'book';sc.classList.toggle('asleep',!!S.won);sc.classList.toggle('nodragon',!Object.values(story.things).some(t=>t.emoji==='🐉'));
+ $('#stTitle').textContent=story.title||'My Story';document.title=story.title||'Story Cave';
+ const pg=$('#pg');
+ if(S.won){pg.innerHTML=`<div class="win"><h2>You did it!</h2><p class="say">${words(S.winText)}</p>${spk(S.winText)}<div class="row"><button class="btn primary" data-a="restart">Play again</button><button class="btn" data-a="shelf">Pick another story</button><button class="btn" data-a="tomake">Make your own story</button></div></div>`;save();return}
+ const r=room(S.room),h=here(),fr=h.filter(id=>T(id).kind==='friend'),it=h.filter(id=>T(id).kind!=='friend'),lg=S.log.slice(-4);
+ pg.innerHTML=`<div class="rhead"><h2>${esc(r.name)}</h2>${spk(r.name+'. '+r.text)}</div>
+ <p class="say">${words(r.text)}</p>
+ ${fr.length?`<h3>Who is here</h3>${row(fr)}${fr.map(id=>{const f=T(id),w=(f.wants||[]).filter(T);return w.length>1&&!S.done[id]?`<p class="prog">${esc(cap(theName(f)))} has ${(S.got[id]||[]).length} of ${w.length}.</p>`:''}).join('')}`:''}
+ <h3>You see</h3>${row(it,'Nothing else here.')}
+ ${lg.length?`<div class="log">${lg.map((m,i)=>`<div class="msg ${esc(m.k)} ${i===lg.length-1?'new':''}">${m.k==='pip'?'<svg class="pip" aria-label="Pip says"><use href="#i-pip"/></svg>':''}<span>${words(m.t)}</span>${m.k==='you'?'':spk(m.t)}</div>`).join('')}</div>`:''}
+ <h3>Ways to go</h3><div class="go">${(r.exits||[]).filter(x=>room(x.to)).map((x,i)=>`<button data-a="go" data-i="${i}">${esc(x.label||'Go')}</button>`).join('')||'<p class="none">No ways out yet.</p>'}</div>
+ <h3>In your pocket</h3>${row(S.pocket,'Nothing yet.')}
+ ${typing?`<form class="typing" id="typeForm"><label for="cmd">Type what to do (like: take lamp)</label><div class="row"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">Do it</button></div></form>`:''}
+ <div class="tools"><button class="btn" data-a="hint"><svg width="28" height="28" aria-hidden="true" style="vertical-align:middle"><use href="#i-pip"/></svg> Ask Pip</button></div>`;
+ save();if(typing&&fromTyping)$('#cmd')?.focus();const mw=$('#mw');if(mw&&!fromTyping)mw.focus({preventScroll:true});fromTyping=false}
+function act(a,el){const id=S.sel;
+ if(a==='look'&&id)look(id);else if(a==='read'&&id)read(id);else if(a==='take'&&id)take(id);else if(a==='talk'&&id)talk(id);
+ else if(a==='give'&&id)give(id,el.dataset.to);else if(a==='hear'&&id){speak(T(id).name);return}
+ else if(a==='go'){go((room(S.room).exits||[]).filter(x=>room(x.to))[+el.dataset.i])}
+ else if(a==='hint')hint();else if(a==='restart'){startStory(story,true);return}else if(a==='tomake'){show('make');return}else if(a==='shelf'){show('play');return}
+ renderPlay()}
+$('#pg').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){speak(w.dataset.w);w.classList.add('lit');setTimeout(()=>w.classList.remove('lit'),600);return}
+ const s=e.target.closest('.spk');if(s){speak(s.dataset.say);return}
+ const c=e.target.closest('[data-thing]');if(c){S.sel=S.sel===c.dataset.thing?null:c.dataset.thing;renderPlay();return}
+ const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,b)});
+$('#pg').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='typeForm'){const v=$('#cmd').value;fromTyping=true;parse(v);renderPlay()}
+ else if(e.target.classList.contains('magic')){const v=$('#mw').value;magic(v,S.sel);renderPlay()}});
+$('#typeTg').addEventListener('click',()=>{typing=!typing;store.set('sd.typing',typing);$('#typeTg').setAttribute('aria-pressed',typing);fromTyping=typing;renderPlay()});
+$('#restart').addEventListener('click',()=>startStory(story,true));
+// Shelf headings, with the Learning Folk reading stage each level suits (checked word by word).
+const LVL_NAMES={0:'Stages 2–3 · first adventures',1:'Stage 4 · read, explore and solve',2:'Stage 5 · longer adventures',3:'Stage 5 · the longest adventures'};
+const LVL_STAGE={0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
+function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
+ $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
+ <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
+function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;$('#backBtn').hidden=false;window.scrollTo(0,0)}
+$('#toShelf').addEventListener('click',()=>show('play'));
+$('#backBtn').addEventListener('click',()=>show('play'));
+
+/* ---------- story maker ---------- */
+let E=null;const openSet=new Set();
+function problems(s){const p=[];if(!s.rooms?.length){p.push('Add a room.');return p}
+ if(!s.rooms.find(r=>r.id===s.start))p.push('Pick the room where the story starts.');
+ s.rooms.forEach(r=>{const n=r.name||'a room';if(!r.name)p.push('Every room needs a name.');(r.exits||[]).forEach(x=>{if(!x.label)p.push(`In ${n}, a way out needs words for its button.`);if(!s.rooms.find(q=>q.id===x.to))p.push(`In ${n}, the way "${x.label||'?'}" needs a room to go to.`)})});
+ Object.values(s.things||{}).forEach(t=>{if(!t.name)p.push('Every thing and friend needs a name.')});return[...new Set(p)]}
+const saveMine=()=>{if(E){mine[E.id]=E;store.set('sd.stories',mine)}};
+function blank(){const r=newId('r');return{id:newId('s'),title:'My Story',intro:'',start:r,rooms:[{id:r,name:'The First Room',text:'You are in a room.',hint:'',things:[],exits:[]}],things:{}}}
+function getP(o,p){return p.split('.').reduce((a,k)=>a?.[k],o)}
+function setP(o,p,v){const k=p.split('.'),last=k.pop();const t=k.reduce((a,x)=>a[x]??(a[x]={}),o);t[last]=v}
+const fld=(l,p,v,x='')=>`<label class="f"><span>${l}</span><input data-k="${p}" value="${esc(v)}" ${x}></label>`;
+const area=(l,p,v)=>`<label class="f"><span>${l}</span><textarea data-k="${p}">${esc(v)}</textarea></label>`;
+const sel=(l,p,v,opts,rr)=>`<label class="f"><span>${l}</span><select data-k="${p}" ${rr?'data-rr':''}>${opts.map(([a,b])=>`<option value="${esc(a)}" ${a===(v||'')?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+const chk=(l,p,v)=>`<label class="chk"><input type="checkbox" data-k="${p}" ${v?'checked':''}> ${l}</label>`;
+function pick(l,p,arr,opts){arr=arr||[];return`<div class="f"><span>${l}</span><div class="pick">${opts.length?opts.map(([id,n])=>`<button type="button" data-tog="${p}" data-v="${esc(id)}" aria-pressed="${arr.includes(id)}">${esc(n)}</button>`).join(''):'<span class="small">Make some things first.</span>'}</div></div>`}
+function renderMaker(){if(!E)E=Object.values(mine)[0]||blank();const pr=problems(E);
+ const ro=E.rooms.map(r=>[r.id,r.name||'(no name)']),to=Object.entries(E.things).map(([id,t])=>[id,`${t.emoji||''} ${t.name||'(no name)'}`]);
+ const roomCard=(r,i)=>`<details data-o="${r.id}" ${openSet.has(r.id)?'open':''}><summary><span class="nm">${esc(r.name||'New room')}</span>${E.start===r.id?'<span class="kind">start</span>':''}</summary><div class="dbody">
+  ${fld('Room name',`rooms.${i}.name`,r.name,'data-sum')}
+  ${area('What happens here? (Keep it short.)',`rooms.${i}.text`,r.text)}
+  ${fld("Pip's hint for this room",`rooms.${i}.hint`,r.hint)}
+  ${pick('Things and friends in this room',`rooms.${i}.things`,r.things,to)}
+  <div class="sub">Ways out</div>
+  ${(r.exits||[]).map((x,j)=>`<div class="exit">${fld('The button says',`rooms.${i}.exits.${j}.label`,x.label,'placeholder="Go in the cave"')}${sel('It goes to',`rooms.${i}.exits.${j}.to`,x.to,[['','Pick a room'],...ro])}${sel('You need to have (or see here)',`rooms.${i}.exits.${j}.needs`,x.needs,[['','Nothing'],...to])}${fld('If you can not go, say',`rooms.${i}.exits.${j}.blocked`,x.blocked)}<div><button class="btn del" data-m="delExit" data-i="${i}" data-j="${j}">Remove this way</button></div></div>`).join('')}
+  <div class="row"><button class="btn" data-m="addExit" data-i="${i}">+ Add a way out</button><button class="btn del" data-m="delRoom" data-i="${i}">Delete room</button></div></div></details>`;
+ const thingCard=(id,t)=>{const p=`things.${id}`,fr=t.kind==='friend';return`<details data-o="${id}" ${openSet.has(id)?'open':''}><summary><span class="nm">${esc((t.emoji||'')+' '+(t.name||'New'))}</span><span class="kind">${fr?'friend':'thing'}</span></summary><div class="dbody">
+  <div class="row" style="align-items:end">${fld('Picture',`${p}.emoji`,t.emoji,'class="emo" data-sum maxlength="4"')}<div style="flex:1">${fld('Name',`${p}.name`,t.name,'data-sum')}</div></div>
+  ${sel('Is it a thing or a friend?',`${p}.kind`,t.kind||'',[['','A thing'],['friend','A friend (you can talk to it)']],1)}
+  ${area('When you LOOK at it, say',`${p}.look`,t.look)}
+  ${area('When you READ it, say (leave empty if it has no words)',`${p}.read`,t.read)}
+  ${fr?'':chk('You can take it',`${p}.take`,t.take)}
+  ${pick('Looking at it finds these',`${p}.find`,t.find,to.filter(o=>o[0]!==id))}
+  <div class="sub">Magic word (if you want one)</div>
+  ${fld('Magic word',`${p}.magicWord`,t.magicWord,'autocapitalize="characters"')}
+  ${area('When the magic works, say',`${p}.magicText`,t.magicText)}
+  ${sel('It turns into',`${p}.becomes`,t.becomes,[['','It stays the same'],...to.filter(o=>o[0]!==id)])}
+  ${pick('The magic makes these show up',`${p}.magicFind`,t.magicFind,to.filter(o=>o[0]!==id))}
+  ${fr?`<div class="sub">Friend</div>
+  ${area('When you TALK, it says',`${p}.talk`,t.talk)}
+  ${pick('It wants these',`${p}.wants`,t.wants,to.filter(o=>o[0]!==id))}
+  ${area('When it gets one but wants more, say',`${p}.more`,t.more)}
+  ${area('When it has everything, say',`${p}.done`,t.done)}
+  ${pick('Then it gives you',`${p}.gives`,t.gives,to.filter(o=>o[0]!==id))}
+  ${area('If you talk to it after, it says',`${p}.after`,t.after)}
+  ${chk('Making this friend happy wins the story!',`${p}.win`,t.win)}`:`<div class="sub">Giving it</div>
+  ${fld('The give button says (like Give or Sing)',`${p}.giveVerb`,t.giveVerb,'placeholder="Give"')}
+  ${area('When you give it, say',`${p}.giveText`,t.giveText)}`}
+  <div><button class="btn del" data-m="delThing" data-id="${esc(id)}">Delete ${fr?'friend':'thing'}</button></div></div></details>`};
+ const others=Object.values(mine).filter(s=>s.id!==E.id);
+ $('#mk').innerHTML=`<div class="mk-head"><h2>Make a Story</h2><p>Make rooms. Put things and friends in them. Then press Play!</p>
+ <div class="row"><button class="btn primary" data-m="play">Play my story</button><button class="btn" data-m="new">New story</button><button class="btn" data-m="copyDragon">Change the Sleepy Dragon</button><button class="btn" data-m="copyHen">Change the Hen Got Out</button>
+ ${others.length?`<select id="openSel" aria-label="My stories">${others.map(s=>`<option value="${esc(s.id)}">${esc(s.title||'My Story')}</option>`).join('')}</select><button class="btn" data-m="open">Open</button>`:''}</div>
+ <p class="small" id="saved">Saved in this browser as you type.</p></div>
+ ${pr.length?`<div class="warn"><b>Fix these to play:</b><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ <section class="mk"><h3>1. The story</h3><div class="dbody" style="padding:0">${fld('Story title',`title`,E.title)}${area('How does it start? (Pip says this first.)','intro',E.intro)}${sel('Start in this room','start',E.start,[['','Pick a room'],...ro],1)}${sel('Picture at the top','scene',E.scene||'book',[['book','Night sky and a book'],['cave','A cave'],['farm','A farm'],['sea','The sea'],['snow','Snow']])}</div></section>
+ <section class="mk"><h3>2. Rooms</h3>${E.rooms.map(roomCard).join('')}<button class="btn" data-m="addRoom">+ Add a room</button></section>
+ <section class="mk"><h3>3. Things and friends</h3>${Object.entries(E.things).map(([id,t])=>thingCard(id,t)).join('')||'<p class="none">No things yet.</p>'}<div class="row"><button class="btn" data-m="addThing">+ Add a thing</button><button class="btn" data-m="addFriend">+ Add a friend</button></div></section>
+ <section class="mk"><h3>4. Keep or share</h3><p class="small">Copy the story code and paste it somewhere safe, or send it to someone. Paste a code below to open a story.</p>
+ <div class="row"><button class="btn" data-m="copy">Copy story code</button><span id="copied" class="ok" hidden>Copied!</span></div>
+ <textarea class="code" id="codeOut" readonly hidden aria-label="Story code"></textarea>
+ <label class="f" style="margin-top:12px"><span>Paste a story code</span><textarea class="code" id="codeIn"></textarea></label>
+ <div class="row" style="margin-top:8px"><button class="btn" data-m="load">Open this code</button><label class="btn" style="display:inline-flex;align-items:center">Open a file<input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain" hidden></label><span id="loadMsg" class="small"></span></div>
+ <div style="margin-top:18px"><button class="btn del" data-m="delStory">Delete this story</button></div></section>`}
+function scrub(s){s.rooms=s.rooms.filter(Boolean);const ids=new Set(Object.keys(s.things));const keep=a=>(a||[]).filter(x=>ids.has(x));
+ s.rooms.forEach(r=>{r.things=keep(r.things);(r.exits||[]).forEach(x=>{if(x.needs&&!ids.has(x.needs))x.needs=''})});
+ Object.values(s.things).forEach(t=>{['find','magicFind','wants','gives'].forEach(k=>{if(t[k])t[k]=keep(t[k])});if(t.becomes&&!ids.has(t.becomes))t.becomes=''})}
+function sanitize(o){if(!o||!Array.isArray(o.rooms)||typeof o.things!=='object')throw 0;const str=v=>typeof v==='string'?v:'';const ar=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];
+ const s={id:newId('s'),scene:str(o.scene),title:str(o.title)||'My Story',intro:str(o.intro),start:str(o.start),rooms:o.rooms.map(r=>({id:str(r?.id)||newId('r'),name:str(r?.name),text:str(r?.text),hint:str(r?.hint),things:ar(r?.things),exits:(Array.isArray(r?.exits)?r.exits:[]).map(x=>({label:str(x?.label),to:str(x?.to),needs:str(x?.needs),blocked:str(x?.blocked)}))})),things:{}};
+ for(const [id,t] of Object.entries(o.things)){if(!t||typeof t!=='object')continue;const n={};['name','emoji','kind','look','read','magicWord','magicText','becomes','talk','more','done','after','giveVerb','giveText'].forEach(k=>{if(str(t[k]))n[k]=str(t[k])});['find','magicFind','wants','gives'].forEach(k=>{if(ar(t[k]).length)n[k]=ar(t[k])});if(t.take)n.take=true;if(t.win)n.win=true;if(n.kind!=='friend')delete n.kind;s.things[id.replace(/[.\s]/g,'_')]=n}
+ scrub(s);return s}
+function loadCode(txt){try{E=sanitize(JSON.parse(txt));saveMine();renderMaker();$('#loadMsg').textContent='Opened!';return}catch(e){}$('#loadMsg').textContent='That code did not work. Check that you copied all of it.'}
+const mk=$('#mk');
+mk.addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;setP(E,k,el.type==='checkbox'?el.checked:el.value);
+ if(el.hasAttribute('data-sum')){const d=el.closest('details'),n=d?.querySelector('summary .nm');if(n){const p=k.replace(/\.(emoji|name)$/,'');const t=getP(E,p);n.textContent=t.emoji!==undefined||p.startsWith('things')?`${t.emoji||''} ${t.name||'New'}`:(t.name||'New room')}}
+ saveMine()});
+mk.addEventListener('change',e=>{const el=e.target;if(el.id==='fileIn'&&el.files[0]){const r=new FileReader();r.onload=()=>loadCode(r.result);r.readAsText(el.files[0]);return}
+ if(el.dataset.k&&el.tagName==='SELECT'){if(el.dataset.k.endsWith('.kind')&&el.value==='friend'){delete getP(E,el.dataset.k.replace(/\.kind$/,'')).take}renderMaker()}});
+mk.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;d.open?openSet.add(d.dataset.o):openSet.delete(d.dataset.o)},true);
+mk.addEventListener('click',e=>{const tg=e.target.closest('[data-tog]');if(tg){const p=tg.dataset.tog,v=tg.dataset.v;let a=getP(E,p);if(!Array.isArray(a)){a=[];setP(E,p,a)}const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);saveMine();renderMaker();return}
+ const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m,i=+b.dataset.i;
+ const twoTap=()=>{if(b.dataset.armed)return true;b.dataset.armed=1;const old=b.textContent;b.textContent='Tap again to delete';setTimeout(()=>{b.textContent=old;delete b.dataset.armed},3000);return false};
+ if(m==='addRoom'){const id=newId('r');E.rooms.push({id,name:'',text:'',hint:'',things:[],exits:[]});if(!E.start)E.start=id;openSet.add(id)}
+ else if(m==='delRoom'){if(!twoTap())return;const id=E.rooms[i].id;E.rooms.splice(i,1);E.rooms.forEach(r=>r.exits=(r.exits||[]).filter(x=>x.to!==id));if(E.start===id)E.start=E.rooms[0]?.id||''}
+ else if(m==='addExit'){(E.rooms[i].exits||(E.rooms[i].exits=[])).push({label:'',to:'',needs:'',blocked:''})}
+ else if(m==='delExit'){E.rooms[i].exits.splice(+b.dataset.j,1)}
+ else if(m==='addThing'||m==='addFriend'){const id=newId('t');E.things[id]=m==='addFriend'?{kind:'friend',name:'',emoji:'🙂'}:{name:'',emoji:'⭐',take:true};openSet.add(id)}
+ else if(m==='delThing'){if(!twoTap())return;delete E.things[b.dataset.id];scrub(E)}
+ else if(m==='new'){E=blank();openSet.add(E.rooms[0].id)}
+ else if(m==='copyDragon'){E=clone(DRAGON);E.id=newId('s');E.title='My Sleepy Dragon'}
+ else if(m==='copyHen'){E=clone(HEN);E.id=newId('s');E.title='My Hen Story'}
+ else if(m==='open'){const s=mine[$('#openSel').value];if(s)E=s}
+ else if(m==='delStory'){if(!twoTap())return;delete mine[E.id];store.set('sd.stories',mine);store.del('sd.game.'+E.id);E=Object.values(mine)[0]||blank()}
+ else if(m==='play'){const pr=problems(E);if(pr.length){renderMaker();window.scrollTo({top:0,behavior:'smooth'});return}saveMine();show('play');openGame();startStory(clone(E),true);return}
+ else if(m==='copy'){const code=JSON.stringify(E);const o=$('#codeOut');o.hidden=false;o.value=code;o.select();try{navigator.clipboard.writeText(code).then(()=>{$('#copied').hidden=false},()=>{})}catch(err){}return}
+ else if(m==='load'){loadCode($('#codeIn').value);return}
+ saveMine();renderMaker()});
+
+/* ---------- tabs ---------- */
+function show(v){const p=v==='play';$('#backBtn').hidden=p;$('#play').hidden=!p;$('#make').hidden=p;$('#tabPlay').setAttribute('aria-selected',p);$('#tabMake').setAttribute('aria-selected',!p);
+ if(p){$('#shelf').hidden=false;$('#game').hidden=true;renderShelf()}else renderMaker();try{history.replaceState(null,'',p?'#stories':'#maker')}catch(e){}window.scrollTo(0,0)}
+$('#tabPlay').addEventListener('click',()=>show('play'));
+$('#tabMake').addEventListener('click',()=>show('make'));
+$('#typeTg').setAttribute('aria-pressed',typing);
+story=DRAGON;S=newState();
+show(/^#make/.test(location.hash)?'make':'play');
+}
+</script>
+</body>
+</html>

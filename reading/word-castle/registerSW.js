@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/reading/word-castle/sw.js', { scope: '/reading/word-castle/' })})}
