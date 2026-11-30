@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--border);padding:24px 0 44px;color:var(--muted)
     <div class="promises" style="margin-top:18px">
       <div><h3>No ads, no streaks</h3><p>Nothing is built to keep your child on a screen: no ads, no streaks, no rewards to chase. The practice tools stop on their own after a few minutes.</p></div>
       <div><h3>Kept at home</h3><p>Progress, stories and recordings stay on the device in your home. No accounts, no tracking, nothing sent to us. <a href="#home">Why</a></p></div>
-      <div><h3>Works offline</h3><p>Sound Studio, Word Castle, Story Desk, Read to Me, Fact Garden and On The Frig keep working without the internet once they have been opened on a device. Little books, once printed, need nothing at all.</p></div>
+      <div><h3>Works offline</h3><p>Once a tool has been opened on a device, it keeps working there without the internet, in the car or at the cabin. Little books, once printed, need nothing at all.</p></div>
       <div><h3>Yours to keep</h3><p>Free to use while we build. When it's finished, you'll buy it once, not rent it.</p></div>
     </div>
   </section>
@@ -200,5 +200,6 @@ footer{border-top:1px solid var(--border);padding:24px 0 44px;color:var(--muted)
     <span><a href="reading/">Reading Folk</a> · <a href="/number/fact-garden/">Fact Garden</a></span>
   </footer>
 </div>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
 </html>

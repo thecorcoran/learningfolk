@@ -126,5 +126,6 @@ window.addEventListener('hashchange', route);
 fetch('books.json').then(r => r.json()).then(j => { B = j; route(); }).catch(() => { $('#app').innerHTML = '<p>The books could not be loaded.</p>'; });
 </script>
 <script>if (window.LFFamily) LFFamily.chip();</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
 </html>

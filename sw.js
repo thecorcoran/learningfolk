@@ -1,0 +1,33 @@
+// Learning Folk house worker: keeps the pages and tools that have no worker of their own working
+// without the internet. Tools with their own worker (Sound Studio, Word Castle, Story Desk, Read to Me,
+// Fact Garden, On The Frig) are looked after by theirs; a narrower scope always wins.
+// Network first, so updates arrive whenever you're online; the saved copy is used when you're not.
+const CACHE = 'lf-house-v1';
+const FILES = [
+  '/', '/reading/', '/reading/start/', '/family/', '/family/shelf/', '/family/family.js',
+  '/little-books/', '/little-books/lf.css', '/little-books/library.js', '/little-books/book-data.js', '/little-books/notes.js',
+  '/little-books/print.js', '/little-books/icon.svg', '/little-books/editor.html', '/little-books/editor.js', '/little-books/style.css',
+  '/little-books/script.js', '/little-books/tracker.html',
+  '/little-books/vendor/pdf-lib.min.js', '/little-books/vendor/fontkit.umd.min.js',
+  '/little-books/vendor/Andika-Regular.ttf', '/little-books/vendor/Andika-Bold.ttf',
+  '/reading/story-cave/', '/reading/read-it-again/', '/reading/read-it-again/books.json',
+  '/reading/sound-games/', '/reading/sound-games/games.json', '/reading/check/', '/reading/check/checks.json',
+  '/reading/handwriting/', '/reading/real-books/', '/reading/read-to-me/content.json', '/reading/read-to-me/icon.svg'
+];
+self.addEventListener('install', e => {
+  // add one by one, so a single missing file never stops the rest from being saved
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lf-house') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (new URL(req.url).pathname.startsWith('/move/')) return; // the move page always talks to the network
+  e.respondWith(fetch(req).then(res => {
+    if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+    return res;
+  }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match(req, { ignoreSearch: true }) : undefined))
+    .then(hit => hit || new Response('Offline, and this page has not been saved on this device yet.', { status: 503, headers: { 'Content-Type': 'text/plain' } }))));
+});

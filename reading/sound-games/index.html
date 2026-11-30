@@ -138,5 +138,6 @@ $('#print').onclick = () => window.print();
 fetch('games.json').then(r => r.json()).then(j => { G = j; render(); }).catch(() => { $('#games').innerHTML = '<p>The games could not be loaded. Check your connection.</p>'; });
 </script>
 <script>if (window.LFFamily) LFFamily.chip();</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
 </html>

@@ -134,5 +134,6 @@
     <input type="file" id="image-upload-input" accept="image/*" style="display: none;">
     <script src="book-data.js"></script>
     <script src="editor.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
 </html>

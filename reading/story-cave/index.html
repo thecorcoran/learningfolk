@@ -838,5 +838,6 @@ show(/^#make/.test(location.hash)?'make':'play');
 }
 </script>
 <script>if(window.LFFamily)LFFamily.chip();</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
 </html>
