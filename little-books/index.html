@@ -19,14 +19,12 @@
 
   <section class="intro">
     <h1>Little books</h1>
-    <p class="lede">Eight-page books on one sheet of paper. Print, cut once, fold. Every word in the stage books uses only sounds your child has been taught.</p>
+    <p class="lede">Your child's own books: one sheet of paper, cut once and folded into eight pages. They read each page, then draw a picture for it. Every word uses only sounds they have been taught.</p>
   </section>
 
   <nav class="stages" aria-label="Choose a stage">
     <p class="pick">Your child's stage</p>
     <ol id="stagePick"></ol>
-    <p class="pick more">More to read together</p>
-    <div id="extraPick" class="extras"></div>
   </nav>
 
   <main id="shelf" aria-live="polite"></main>
@@ -53,7 +51,9 @@
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/fontkit.umd.min.js"></script>
 <script src="book-data.js"></script>
+<script src="notes.js"></script>
 <script src="print.js"></script>
 <script src="library.js"></script>
 </body>

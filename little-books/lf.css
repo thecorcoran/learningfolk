@@ -36,8 +36,6 @@ h1{font-size:clamp(32px,5vw,44px);margin:0 0 6px}
 .stages ol button .nm{font-size:15px}
 .stages button[aria-pressed=true]{border-color:var(--green);background:var(--green-soft)}
 .stages button:hover{border-color:var(--green)}
-.extras{display:flex;gap:8px;flex-wrap:wrap}
-.extras button{background:transparent;border:2px dashed var(--border);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
 
 /* the chosen shelf */
 .shelfhead{border-top:2px solid var(--border);padding-top:20px}
@@ -59,7 +57,12 @@ h1{font-size:clamp(32px,5vw,44px);margin:0 0 6px}
 .btn.quiet{background:transparent;color:var(--green);border:2px solid var(--green);padding:7px 14px}
 .edit{font-size:14px;color:var(--muted)}
 .inside{grid-column:1/-1;background:var(--soft);border-radius:16px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.inside .pg{background:var(--surface);border:1px solid var(--border);border-radius:6px;aspect-ratio:3/4;padding:10px;font-size:14px;display:flex;flex-direction:column;justify-content:center;text-align:center;position:relative}
+.inside .pg{background:var(--surface);border:1px solid var(--border);border-radius:6px;aspect-ratio:2/3;padding:8px 8px 16px;font:15px/1.25 Andika,"Atkinson Hyperlegible",system-ui,sans-serif;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;text-align:center;position:relative}
+.inside .pic{display:block;flex:0 0 52%;border:1px dashed var(--border);border-radius:4px}
+.inside .txt{flex:1;display:grid;place-items:center}
+.inside .txt.big{font-weight:700;font-size:20px}
+.inside .pg small{font-size:11px;color:var(--muted)}
+.inside .pg.cover{justify-content:center}
 .inside .pg.cover{font:17px/1.2 Georgia,serif}
 .inside .pg i{position:absolute;bottom:4px;right:8px;font-size:11px;color:var(--muted);font-style:normal}
 
@@ -84,3 +87,5 @@ dialog h2{font-size:28px;margin:0 0 6px}
 @media print{header.top,.stages,footer,.acts,.back{display:none}}
 .foldlink{margin-left:12px;color:var(--green);text-decoration:underline;font-size:15px}
 @media(max-width:600px){.arrived .lede{display:none}.arrived h1{font-size:28px}.stages{margin:10px 0 18px}}
+@font-face{font-family:Andika;src:url(vendor/Andika-Regular.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Andika;font-weight:700;src:url(vendor/Andika-Bold.ttf) format('truetype');font-display:swap}

@@ -8,72 +8,114 @@ const foundationsBooks = {
         'Tier': 'Stage 1: Foundations',
         'Focus': 'm, s, a, t',
         'Cover': 'Letter Sounds: M, S, A, T',
-        'Story1': 'M says /m/ as in mat and map.',
-        'Story2': 'S says /s/ as in sun and sat.',
-        'Story3': 'A says /a/ as in apple and ant.',
-        'Story4': 'T says /t/ as in top and ten.',
-        'Story5': 'Say each sound, then blend: s-a-t, sat.',
-        'Story6': 'Say each sound, then blend: m-a-t, mat.',
+        'Story1': 'Mm',
+        'Draw1': 'Draw something that starts with /m/.',
+        'Story2': 'Ss',
+        'Draw2': 'Draw something that starts with /s/.',
+        'Story3': 'Aa',
+        'Draw3': 'Draw something that starts with /a/.',
+        'Story4': 'Tt',
+        'Draw4': 'Draw something that starts with /t/.',
+        'Story5': 'm a t → mat',
+        'Draw5': 'Say each sound, then blend: m-a-t, mat. Draw a mat.',
+        'Story6': 'S a m → Sam',
+        'Draw6': 'Say each sound, then blend: S-a-m, Sam. Draw Sam.',
+        'Grown': 'Point to each big letter and say its sound: /m/ as in mat, /s/ as in sun, /a/ as in ant, /t/ as in top. Your child says it back, then draws. On the last two pages, touch each letter as you say its sound, then slide your finger under the word and say it fast.',
         'TheEnd': 'The End'
     },
     'letters_group2': {
         'Tier': 'Stage 1: Foundations',
         'Focus': 'b, c, i, f',
         'Cover': 'Letter Sounds: B, C, I, F',
-        'Story1': 'B says /b/ as in bat and bug.',
-        'Story2': 'C says /k/ as in cat and cup.',
-        'Story3': 'I says /i/ as in igloo and in.',
-        'Story4': 'F says /f/ as in fan and fox.',
-        'Story5': 'Say each sound, then blend: f-i-t, fit.',
-        'Story6': 'Say each sound, then blend: b-a-t, bat.',
+        'Story1': 'Bb',
+        'Draw1': 'Draw something that starts with /b/.',
+        'Story2': 'Cc',
+        'Draw2': 'Draw something that starts with /k/.',
+        'Story3': 'Ii',
+        'Draw3': 'Draw something that starts with /i/.',
+        'Story4': 'Ff',
+        'Draw4': 'Draw something that starts with /f/.',
+        'Story5': 'c a t → cat',
+        'Draw5': 'Say each sound, then blend: c-a-t, cat. Draw a cat.',
+        'Story6': 'b i b → bib',
+        'Draw6': 'Say each sound, then blend: b-i-b, bib. Draw a bib.',
+        'Grown': 'Point to each big letter and say its sound: /b/ as in bat, /k/ as in cat, /i/ as in it, /f/ as in fan. Your child says it back, then draws. On the last two pages, touch each letter as you say its sound, then slide your finger under the word and say it fast.',
         'TheEnd': 'The End'
     },
     'letters_group3': {
         'Tier': 'Stage 1: Foundations',
         'Focus': 'n, o, h, d',
         'Cover': 'Letter Sounds: N, O, H, D',
-        'Story1': 'N says /n/ as in nut and net.',
-        'Story2': 'O says /o/ as in octopus and on.',
-        'Story3': 'H says /h/ as in hat and hen.',
-        'Story4': 'D says /d/ as in dog and den.',
-        'Story5': 'Say each sound, then blend: h-o-t, hot.',
-        'Story6': 'Say each sound, then blend: d-o-t, dot.',
+        'Story1': 'Nn',
+        'Draw1': 'Draw something that starts with /n/.',
+        'Story2': 'Oo',
+        'Draw2': 'Draw something that starts with /o/.',
+        'Story3': 'Hh',
+        'Draw3': 'Draw something that starts with /h/.',
+        'Story4': 'Dd',
+        'Draw4': 'Draw something that starts with /d/.',
+        'Story5': 'h a t → hat',
+        'Draw5': 'Say each sound, then blend: h-a-t, hat. Draw a hat.',
+        'Story6': 'd o t → dot',
+        'Draw6': 'Say each sound, then blend: d-o-t, dot. Draw a dot.',
+        'Grown': 'Point to each big letter and say its sound: /n/ as in net, /o/ as in on, /h/ as in hat, /d/ as in dog. Your child says it back, then draws. On the last two pages, touch each letter as you say its sound, then slide your finger under the word and say it fast.',
         'TheEnd': 'The End'
     },
     'letters_group4': {
         'Tier': 'Stage 1: Foundations',
         'Focus': 'g, l, e, p',
         'Cover': 'Letter Sounds: G, L, E, P',
-        'Story1': 'G says /g/ as in gum and gas.',
-        'Story2': 'L says /l/ as in log and leg.',
-        'Story3': 'E says /e/ as in egg and elephant.',
-        'Story4': 'P says /p/ as in pig and pot.',
-        'Story5': 'Say each sound, then blend: p-e-t, pet.',
-        'Story6': 'Say each sound, then blend: l-e-g, leg.',
+        'Story1': 'Gg',
+        'Draw1': 'Draw something that starts with /g/.',
+        'Story2': 'Ll',
+        'Draw2': 'Draw something that starts with /l/.',
+        'Story3': 'Ee',
+        'Draw3': 'Draw something that starts with /e/.',
+        'Story4': 'Pp',
+        'Draw4': 'Draw something that starts with /p/.',
+        'Story5': 'p e t → pet',
+        'Draw5': 'Say each sound, then blend: p-e-t, pet. Draw a pet.',
+        'Story6': 'l e g → leg',
+        'Draw6': 'Say each sound, then blend: l-e-g, leg. Draw a leg.',
+        'Grown': 'Point to each big letter and say its sound: /g/ as in gum, /l/ as in log, /e/ as in egg, /p/ as in pig. Your child says it back, then draws. On the last two pages, touch each letter as you say its sound, then slide your finger under the word and say it fast.',
         'TheEnd': 'The End'
     },
     'letters_group5': {
         'Tier': 'Stage 1: Foundations',
         'Focus': 'r, u, j, k',
         'Cover': 'Letter Sounds: R, U, J, K',
-        'Story1': 'R says /r/ as in red and rug.',
-        'Story2': 'U says /u/ as in umbrella and up.',
-        'Story3': 'J says /j/ as in jam and jug.',
-        'Story4': 'K says /k/ as in kid and kit.',
-        'Story5': 'Say each sound, then blend: r-u-n, run.',
-        'Story6': 'Say each sound, then blend: j-u-g, jug.',
+        'Story1': 'Rr',
+        'Draw1': 'Draw something that starts with /r/.',
+        'Story2': 'Uu',
+        'Draw2': 'Draw something that starts with /u/.',
+        'Story3': 'Jj',
+        'Draw3': 'Draw something that starts with /j/.',
+        'Story4': 'Kk',
+        'Draw4': 'Draw something that starts with /k/.',
+        'Story5': 'r u g → rug',
+        'Draw5': 'Say each sound, then blend: r-u-g, rug. Draw a rug.',
+        'Story6': 'j u g → jug',
+        'Draw6': 'Say each sound, then blend: j-u-g, jug. Draw a jug.',
+        'Grown': 'Point to each big letter and say its sound: /r/ as in red, /u/ as in up, /j/ as in jam, /k/ as in kid. Your child says it back, then draws. On the last two pages, touch each letter as you say its sound, then slide your finger under the word and say it fast.',
         'TheEnd': 'The End'
     },
     'letters_group6': {
         'Tier': 'Stage 1: Foundations',
         'Focus': 'w, y, v, z, x, qu',
         'Cover': 'Letter Sounds: W, Y, V, Z, X, Qu',
-        'Story1': 'W says /w/ as in wet. Y says /y/ as in yes.',
-        'Story2': 'V says /v/ as in van. Z says /z/ as in zip.',
-        'Story3': 'X says /ks/ as in box and fox.',
-        'Story4': 'Qu says /kw/ as in quit and quack.',
-        'Story5': 'Say each sound, then blend: v-e-t, vet.',
-        'Story6': 'Say each sound, then blend: z-i-p, zip.',
+        'Story1': 'Ww Yy',
+        'Draw1': 'Draw something that starts with /w/ or /y/.',
+        'Story2': 'Vv Zz',
+        'Draw2': 'Draw something that starts with /v/ or /z/.',
+        'Story3': 'Xx',
+        'Draw3': 'Draw a box or a fox. X says /ks/ at the end.',
+        'Story4': 'Qu qu',
+        'Draw4': 'Draw something that starts with /kw/.',
+        'Story5': 'w e b → web',
+        'Draw5': 'Say each sound, then blend: w-e-b, web. Draw a web.',
+        'Story6': 'b o x → box',
+        'Draw6': 'Say each sound, then blend: b-o-x, box. Draw a box.',
+        'Grown': 'Point to each big letter and say its sound: /w/ as in wet, /y/ as in yes, /v/ as in van, /z/ as in zip, /ks/ as in box, /kw/ as in quack. Your child says it back, then draws. On the last two pages, touch each letter as you say its sound, then slide your finger under the word and say it fast.',
         'TheEnd': 'The End'
     }
 };
@@ -388,305 +430,7 @@ const rhymingBooks = learnToReadBooks;
 // ============================================================================
 // TIER 3: Blends & Digraphs (Consonant Clusters & Multiletter Phonograms)
 // ============================================================================
-// The original Stage 3 tongue-twister books: fun to read aloud together, but full of words a
-// Stage 3 reader has not been taught yet. Kept for reading together.
-const readTogetherBooks = {
-    // L-Blends
-    'bl_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial L-Blend (bl-)',
-        'Cover': 'The Blue Blob (bl-)',
-        'Story1': 'A blue blob blows bubbles.',
-        'Story2': 'The bubbles are big and blue.',
-        'Story3': 'The blob is blissful.',
-        'Story4': 'He blows bubbles all day.',
-        'Story5': 'A black bird flies by.',
-        'Story6': 'The bird is blocked by the bubbles.',
-        'TheEnd': 'The End'
-    },
-    'cl_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial L-Blend (cl-)',
-        'Cover': 'The Clever Clown (cl-)',
-        'Story1': 'A clown has a big clock.',
-        'Story2': 'The clock clicks and clacks.',
-        'Story3': 'The clown is clever.',
-        'Story4': 'He climbs up a cloud.',
-        'Story5': 'He cleans the big clock.',
-        'Story6': 'The clock is sparkling clean.',
-        'TheEnd': 'The End'
-    },
-    'fl_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial L-Blend (fl-)',
-        'Cover': 'The Flying Flag (fl-)',
-        'Story1': 'A flag is on the floor.',
-        'Story2': 'It is flat and flimsy.',
-        'Story3': 'A friendly fly flies by.',
-        'Story4': 'The fly is flamboyant.',
-        'Story5': 'He flaps his little wings.',
-        'Story6': 'The flag flutters in the air.',
-        'TheEnd': 'The End'
-    },
-    'gl_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial L-Blend (gl-)',
-        'Cover': 'The Glad Gladiator (gl-)',
-        'Story1': 'A glad gladiator gleams.',
-        'Story2': 'His golden armor is glorious.',
-        'Story3': 'He wears glass goggles.',
-        'Story4': 'He glows in the gloom.',
-        'Story5': 'He is glad to be a gladiator.',
-        'Story6': 'He gives a glorious greeting.',
-        'TheEnd': 'The End'
-    },
-    'pl_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial L-Blend (pl-)',
-        'Cover': 'The Playful Puppy (pl-)',
-        'Story1': 'A playful puppy plays.',
-        'Story2': 'He has a clever plan.',
-        'Story3': 'He wants to plant a plum.',
-        'Story4': 'He puts the plum in a pot.',
-        'Story5': 'The plant is pleased.',
-        'Story6': 'The puppy is proud and playful.',
-        'TheEnd': 'The End'
-    },
-    'sl_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial L-Blend (sl-)',
-        'Cover': 'The Slimy Slug (sl-)',
-        'Story1': 'A slimy slug slides along.',
-        'Story2': 'He is very slow.',
-        'Story3': 'He slides on a smooth slide.',
-        'Story4': 'He is a sleepy slug.',
-        'Story5': 'He sleeps on a slice of slime.',
-        'Story6': 'He is a slug in slumber.',
-        'TheEnd': 'The End'
-    },
 
-    // R-Blends
-    'br_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial R-Blend (br-)',
-        'Cover': 'The Brave Brown Bear (br-)',
-        'Story1': 'A brave brown bear brings berries.',
-        'Story2': 'The berries are bright red.',
-        'Story3': 'The bear is brilliant and brave.',
-        'Story4': 'He brings berries to his brother.',
-        'Story5': 'His brother breaks into a smile.',
-        'Story6': 'They share breakfast together.',
-        'TheEnd': 'The End'
-    },
-    'cr_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial R-Blend (cr-)',
-        'Cover': 'The Crab and the Crow (cr-)',
-        'Story1': 'A crab crawls on the crisp sand.',
-        'Story2': 'A crow caws from a crooked tree.',
-        'Story3': 'The crab is very creative.',
-        'Story4': 'He creates a castle in the sand.',
-        'Story5': 'The crow gives a loud cry.',
-        'Story6': 'The crab crosses to the creek.',
-        'TheEnd': 'The End'
-    },
-    'dr_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial R-Blend (dr-)',
-        'Cover': 'The Drum in the Drizzle (dr-)',
-        'Story1': 'A drum gets wet in the drizzle.',
-        'Story2': 'The drum dreams of being dry.',
-        'Story3': 'A friendly dragon drops by.',
-        'Story4': 'The dragon is dramatic.',
-        'Story5': 'He dries the drum with his breath.',
-        'Story6': 'The dry drum plays "drum-drum-drum".',
-        'TheEnd': 'The End'
-    },
-    'fr_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial R-Blend (fr-)',
-        'Cover': 'The Frog with a Friend (fr-)',
-        'Story1': 'A frog has a friendly friend.',
-        'Story2': 'The friend is a fruit fly.',
-        'Story3': 'They are frequent friends.',
-        'Story4': 'They frolic in the fresh flowers.',
-        'Story5': 'They are free in the forest.',
-        'Story6': 'They are friends forever.',
-        'TheEnd': 'The End'
-    },
-    'gr_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial R-Blend (gr-)',
-        'Cover': 'The Great Green Grape (gr-)',
-        'Story1': 'A great green grape grows.',
-        'Story2': 'The grape is grand and green.',
-        'Story3': 'A grasshopper greets the grape.',
-        'Story4': 'He grabs the green grass.',
-        'Story5': 'The grape grows greater every day.',
-        'Story6': 'It is a truly great green grape.',
-        'TheEnd': 'The End'
-    },
-    'pr_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial R-Blend (pr-)',
-        'Cover': 'The Proud Prince (pr-)',
-        'Story1': 'A proud prince has a prize.',
-        'Story2': 'The prize is a pretty pretzel.',
-        'Story3': 'The prince is prepared to prance.',
-        'Story4': 'He practices his royal prance.',
-        'Story5': 'He is a true prince pro.',
-        'Story6': 'He is proud of his prize.',
-        'TheEnd': 'The End'
-    },
-    'tr_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial R-Blend (tr-)',
-        'Cover': 'The Train on the Track (tr-)',
-        'Story1': 'A train travels on the track.',
-        'Story2': 'The train carries a treasure trunk.',
-        'Story3': 'The train moves through tall trees.',
-        'Story4': 'The track goes over a trail.',
-        'Story5': 'The train trips along true and fast.',
-        'Story6': 'What a terrific train trip!',
-        'TheEnd': 'The End'
-    },
-
-    // S-Blends
-    'sk_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial S-Blend (sk-)',
-        'Cover': 'The Skilled Skunk (sk-)',
-        'Story1': 'A skilled skunk can skate.',
-        'Story2': 'He has a swift skateboard.',
-        'Story3': 'He can do a skip in the sky.',
-        'Story4': 'He is a skilled skater.',
-        'Story5': 'He skims past the school.',
-        'Story6': 'Look at the skilled skunk skate!',
-        'TheEnd': 'The End'
-    },
-    'sm_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial S-Blend (sm-)',
-        'Cover': 'The Small Snail (sm-)',
-        'Story1': 'A small snail smiles a smile.',
-        'Story2': 'He is smart and smooth.',
-        'Story3': 'He smells a small sweet flower.',
-        'Story4': 'The flower gives a small smell.',
-        'Story5': 'He makes a small smart sound.',
-        'Story6': 'He is a sweet, small snail.',
-        'TheEnd': 'The End'
-    },
-    'sn_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial S-Blend (sn-)',
-        'Cover': 'The Sneaky Snake (sn-)',
-        'Story1': 'A sneaky snake snacks on seeds.',
-        'Story2': 'He has a snack in the snow.',
-        'Story3': 'He sneaks past a little snail.',
-        'Story4': 'The snake gives a tiny snort.',
-        'Story5': 'The snail snaps a twig.',
-        'Story6': 'The sneaky snake snoozes snug.',
-        'TheEnd': 'The End'
-    },
-    'sp_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial S-Blend (sp-)',
-        'Cover': 'The Sporty Spider (sp-)',
-        'Story1': 'A sporty spider spins a web.',
-        'Story2': 'He has a special spot.',
-        'Story3': 'He is a speedy, sporty spider.',
-        'Story4': 'He can spin with great speed.',
-        'Story5': 'He spots a speck of dust.',
-        'Story6': 'He is a super, speedy spider.',
-        'TheEnd': 'The End'
-    },
-    'st_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial S-Blend (st-)',
-        'Cover': 'The Star on the Stage (st-)',
-        'Story1': 'A star stands on the stage.',
-        'Story2': 'She has a sturdy staff.',
-        'Story3': 'She steps into the spotlight.',
-        'Story4': 'She stands still as a statue.',
-        'Story5': 'She sings a stunning song.',
-        'Story6': 'She is the star of the stage.',
-        'TheEnd': 'The End'
-    },
-    'sw_blend': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Initial S-Blend (sw-)',
-        'Cover': 'The Sweet Swan (sw-)',
-        'Story1': 'A sweet swan swims swiftly.',
-        'Story2': 'She swims in the sweet swamp.',
-        'Story3': 'She sweeps her wings so wide.',
-        'Story4': 'She swoops down from the sky.',
-        'Story5': 'She swims with gentle grace.',
-        'Story6': 'Sweet swan, swim along!',
-        'TheEnd': 'The End'
-    },
-
-    // Digraphs & Segments
-    'ch_segment': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Digraph (ch-)',
-        'Cover': 'The Chick on the Bench (ch-)',
-        'Story1': 'A cheerful chick sits on a bench.',
-        'Story2': 'He eats a cherry for lunch.',
-        'Story3': 'He is cheerful and chubby.',
-        'Story4': 'He chirps a happy tune.',
-        'Story5': 'A child comes to watch the chick.',
-        'Story6': 'The child is charmed by the chick.',
-        'TheEnd': 'The End'
-    },
-    'sh_segment': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Digraph (sh-)',
-        'Cover': 'The Sheep on the Jeep (sh-)',
-        'Story1': 'A shiny sheep is on a jeep.',
-        'Story2': 'She has a shiny sea shell.',
-        'Story3': 'She shows the shell to a shark.',
-        'Story4': 'The shark is shocked by the shell.',
-        'Story5': 'He has never seen such a shell.',
-        'Story6': 'The shy sheep shares her shell.',
-        'TheEnd': 'The End'
-    },
-    'th_segment': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Digraph (th-)',
-        'Cover': 'The Thing on the Thorn (th-)',
-        'Story1': 'A little thing is on a thorn.',
-        'Story2': 'It is thin and thankful.',
-        'Story3': 'It is a thirsty moth.',
-        'Story4': 'The moth thinks of a drink.',
-        'Story5': 'He thanks the thorny bush.',
-        'Story6': 'He is a thoughtful moth.',
-        'TheEnd': 'The End'
-    },
-    'wh_segment': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Digraph (wh-)',
-        'Cover': 'The White Whale (wh-)',
-        'Story1': 'A white whale swims in the waves.',
-        'Story2': 'The whale makes a quiet whisper.',
-        'Story3': 'He whistles a wonderful song.',
-        'Story4': 'Where does the white whale go?',
-        'Story5': 'He swims wherever he wishes.',
-        'Story6': 'What a wonderful white whale!',
-        'TheEnd': 'The End'
-    },
-    'ck_segment': {
-        'Tier': 'Read Together: Blends & Digraphs',
-        'Focus': 'Final Digraph (-ck)',
-        'Cover': 'The Duck on the Rock (-ck)',
-        'Story1': 'A black duck sat on a rock.',
-        'Story2': 'He heard a ticking clock.',
-        'Story3': 'He put on a warm sock.',
-        'Story4': 'He went down to the dock.',
-        'Story5': 'He gave the door a knock.',
-        'Story6': 'Quick duck on the rock!',
-        'TheEnd': 'The End'
-    }
-};
 
 // Stage 3: Digraphs & Blends. Decodable books in Sound Studio's order (sh, ch, th, ck, wh, ng, nk,
 // then l-, r-, s- and end blends). Each book uses only the patterns taught up to its own.
@@ -1223,251 +967,7 @@ const advancedPhonicsBooks = {
     }
 };
 
-// ============================================================================
-// TIER 5 / SUPPLEMENT: Find It, Draw It (Interactive Fine Motor & Vocabulary)
-// ============================================================================
-const findItDrawItBooks = {
-    'outside_nature': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Nature Vocabulary',
-        'Cover': 'Find It, Draw It: Nature Trail',
-        'Story1': 'Find a green leaf and draw its shape.',
-        'Story2': 'Find a tall tree and draw its trunk.',
-        'Story3': 'Find a small rock and draw its texture.',
-        'Story4': 'Find a pretty flower and draw its petals.',
-        'Story5': 'Find a patch of green grass and draw it.',
-        'Story6': 'Find a pinecone and draw its scales.',
-        'TheEnd': 'The End'
-    },
-    'sky_weather': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Weather Vocabulary',
-        'Cover': 'Find It, Draw It: Sky & Weather',
-        'Story1': 'Look up! Find the bright sun and draw it.',
-        'Story2': 'Find a fluffy cloud and draw its shape.',
-        'Story3': 'Draw a raindrop falling from the sky.',
-        'Story4': 'Draw a bright colorful rainbow arc.',
-        'Story5': 'Draw a twinkling night star.',
-        'Story6': 'Draw a glowing crescent moon.',
-        'TheEnd': 'The End'
-    },
-    'neighborhood': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Community Vocabulary',
-        'Cover': 'Find It, Draw It: On Our Street',
-        'Story1': 'Find a parked car and draw its wheels.',
-        'Story2': 'Find a bicycle and draw the handlebars.',
-        'Story3': 'Find a sidewalk line and draw a path.',
-        'Story4': 'Find a neighborhood sign and draw it.',
-        'Story5': 'Find a street light and draw its bulb.',
-        'Story6': 'Find a front door and draw the handle.',
-        'TheEnd': 'The End'
-    },
-    'water_world': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Water Vocabulary',
-        'Cover': 'Find It, Draw It: Water & Splash',
-        'Story1': 'Find a water drop and draw its ripple.',
-        'Story2': 'Find a muddy puddle and draw its splash.',
-        'Story3': 'Draw smooth wet dirt on the ground.',
-        'Story4': 'Draw raindrops falling on a leaf.',
-        'Story5': 'Draw a little fish swimming in water.',
-        'Story6': 'Draw a flat green lily pad.',
-        'TheEnd': 'The End'
-    },
-    'backyard_critters': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Animals Vocabulary',
-        'Cover': 'Find It, Draw It: Backyard Critters',
-        'Story1': 'Find a friendly cat and draw its whiskers.',
-        'Story2': 'Find a playful dog and draw its floppy ears.',
-        'Story3': 'Find a squirrel and draw its bushy tail.',
-        'Story4': 'Find a hopping rabbit and draw its nose.',
-        'Story5': 'Find a singing bird and draw its wings.',
-        'Story6': 'Find a crawling bug and draw its legs.',
-        'TheEnd': 'The End'
-    },
-    'my_closet': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Clothing Vocabulary',
-        'Cover': 'Find It, Draw It: Clothes & Shoes',
-        'Story1': 'Find your favorite hat and draw its brim.',
-        'Story2': 'Find a shoe and draw its shoelaces.',
-        'Story3': 'Find a sock and draw colorful stripes on it.',
-        'Story4': 'Find a shirt and draw the buttons.',
-        'Story5': 'Find a pair of pants and draw the pockets.',
-        'Story6': 'Find a warm winter coat and draw the zipper.',
-        'TheEnd': 'The End'
-    },
-    'sports_park': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Park Vocabulary',
-        'Cover': 'Find It, Draw It: At the Park',
-        'Story1': 'Find a bouncy ball and draw its patterns.',
-        'Story2': 'Find a baseball bat and draw its handle.',
-        'Story3': 'Find a playground swing and draw the chains.',
-        'Story4': 'Find a tall slide and draw its curve.',
-        'Story5': 'Find a sandbox and draw a sandcastle.',
-        'Story6': 'Find a park bench and draw the wooden slats.',
-        'TheEnd': 'The End'
-    },
-    'fruit_stand': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Fruit Vocabulary',
-        'Cover': 'Find It, Draw It: Fruit Stand',
-        'Story1': 'Find a round red apple and draw its stem.',
-        'Story2': 'Find a yellow banana and draw its peel.',
-        'Story3': 'Find an orange and draw tiny dots on its skin.',
-        'Story4': 'Find a grape and draw a bunch of grapes.',
-        'Story5': 'Find a sweet strawberry and draw its seeds.',
-        'Story6': 'Find a blueberry and draw a fruit bowl.',
-        'TheEnd': 'The End'
-    },
-    'color_hunt': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Colors',
-        'Cover': 'Find It, Draw It: Color Hunt',
-        'Story1': 'Find something RED in your room and draw it.',
-        'Story2': 'Find something BLUE near you and draw it.',
-        'Story3': 'Find something GREEN outside and draw it.',
-        'Story4': 'Find something YELLOW and bright and draw it.',
-        'Story5': 'Find something ORANGE and draw its shape.',
-        'Story6': 'Find something PURPLE and draw its details.',
-        'TheEnd': 'The End'
-    },
-    'counting_fun': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Numbers 1–6',
-        'Cover': 'Find It, Draw It: Count Around You',
-        'Story1': 'Find 1 clock on the wall and draw it.',
-        'Story2': 'Find 2 shoes by the door and draw them.',
-        'Story3': 'Find 3 books on a shelf and draw them.',
-        'Story4': 'Find 4 legs on a chair and draw the chair.',
-        'Story5': 'Count 5 fingers on your hand and trace them.',
-        'Story6': 'Find 6 windows in your house and draw them.',
-        'TheEnd': 'The End'
-    },
-    'alphabet_fun': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Letter Formation A–F',
-        'Cover': 'Find It, Draw It: Alphabet Shapes',
-        'Story1': 'Draw a capital letter A shaped like a tent.',
-        'Story2': 'Draw a letter B with two round bumps.',
-        'Story3': 'Draw a curvy letter C like a half moon.',
-        'Story4': 'Draw a letter D with a big round belly.',
-        'Story5': 'Draw a letter E with three straight arms.',
-        'Story6': 'Draw a letter F standing tall and proud.',
-        'TheEnd': 'The End'
-    },
-    'feelings_faces': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Social Emotional',
-        'Cover': 'Find It, Draw It: Feelings & Faces',
-        'Story1': 'Draw a big HAPPY face with a wide smile.',
-        'Story2': 'Draw a SAD face with a little tear.',
-        'Story3': 'Draw a SURPRISED face with big round eyes.',
-        'Story4': 'Draw a SILLY face sticking out its tongue.',
-        'Story5': 'Draw a SLEEPY face with eyes closed.',
-        'Story6': 'Draw a PROUD face with a happy grin.',
-        'TheEnd': 'The End'
-    },
-    'basic_shapes': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Geometry Shapes',
-        'Cover': 'Find It, Draw It: Finding Shapes',
-        'Story1': 'Find a CIRCLE in your home and draw it.',
-        'Story2': 'Find a SQUARE with 4 equal sides and draw it.',
-        'Story3': 'Find a TRIANGLE with 3 corners and draw it.',
-        'Story4': 'Find a long RECTANGLE and draw its outline.',
-        'Story5': 'Draw a shining 5-point STAR shape.',
-        'Story6': 'Draw a sweet HEART shape.',
-        'TheEnd': 'The End'
-    },
-    'opposites_size': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Adjectives / Opposites',
-        'Cover': 'Find It, Draw It: Big and Small',
-        'Story1': 'Find something BIG and draw it filling the page.',
-        'Story2': 'Find something TINY and draw it in the corner.',
-        'Story3': 'Find something TALL that reaches up high.',
-        'Story4': 'Find something SHORT close to the ground.',
-        'Story5': 'Find something LONG like a ribbon or rope.',
-        'Story6': 'Find something WIDE like a table or box.',
-        'TheEnd': 'The End'
-    },
-    'sound_hunt': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Auditory & Senses',
-        'Cover': 'Find It, Draw It: Loud & Quiet Sounds',
-        'Story1': 'Draw something that makes a LOUD noise.',
-        'Story2': 'Draw something that makes a QUIET sound.',
-        'Story3': 'Draw a ticking clock going "tick-tock".',
-        'Story4': 'Draw a little bird singing a sweet chirp.',
-        'Story5': 'Draw a musical bell that rings out clear.',
-        'Story6': 'Draw wind whispering through the trees.',
-        'TheEnd': 'The End'
-    },
-    'direction_game': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Spatial Prepositions',
-        'Cover': 'Find It, Draw It: Positions & Space',
-        'Story1': 'Draw an arrow pointing UP to the sky.',
-        'Story2': 'Draw an arrow pointing DOWN to the floor.',
-        'Story3': 'Draw a toy INSIDE a box.',
-        'Story4': 'Draw a ball OUTSIDE next to the box.',
-        'Story5': 'Draw a cup ON TOP of a table.',
-        'Story6': 'Draw a cat sleeping UNDER a chair.',
-        'TheEnd': 'The End'
-    },
-    'action_moves': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Verbs / Actions',
-        'Cover': 'Find It, Draw It: Action Moves',
-        'Story1': 'Draw yourself RUNNING in your sneakers.',
-        'Story2': 'Draw yourself JUMPING high in the air.',
-        'Story3': 'Draw a pair of feet WALKING on a path.',
-        'Story4': 'Draw a funny frog HOPPING over a stone.',
-        'Story5': 'Draw a child DANCING to happy music.',
-        'Story6': 'Draw hands CLAPPING together with joy.',
-        'TheEnd': 'The End'
-    },
-    'my_kitchen': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Home Objects',
-        'Cover': 'Find It, Draw It: In the Kitchen',
-        'Story1': 'Find a spoon and draw its smooth round bowl.',
-        'Story2': 'Find a fork and draw its four pointy tines.',
-        'Story3': 'Find a favorite cup and draw its handle.',
-        'Story4': 'Find a dinner plate and draw tasty food on it.',
-        'Story5': 'Find a big pot and draw steam rising up.',
-        'Story6': 'Draw a yummy sandwich cut into triangles.',
-        'TheEnd': 'The End'
-    },
-    'vehicle_world': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Vehicles & Transport',
-        'Cover': 'Find It, Draw It: Things That Go',
-        'Story1': 'Draw a long train chugging down the rails.',
-        'Story2': 'Draw an airplane flying high above clouds.',
-        'Story3': 'Draw a sailboat floating across the water.',
-        'Story4': 'Draw a big dump truck carrying rocks.',
-        'Story5': 'Draw a yellow school bus with wide wheels.',
-        'Story6': 'Draw a helicopter with spinning blades.',
-        'TheEnd': 'The End'
-    },
-    'farm_life': {
-        'Tier': 'Supplement: Fine Motor & Vocabulary',
-        'Focus': 'Farm Life',
-        'Cover': 'Find It, Draw It: Down on the Farm',
-        'Story1': 'Draw a big red barn with a tall roof.',
-        'Story2': 'Draw a green tractor with giant rear tires.',
-        'Story3': 'Draw a mother hen pecking for corn seeds.',
-        'Story4': 'Draw a woolly sheep grazing in the pasture.',
-        'Story5': 'Draw a spotted cow chewing sweet green grass.',
-        'Story6': 'Draw a happy pink pig splashing in the mud.',
-        'TheEnd': 'The End'
-    }
-};
+
 
 // Stage 5: Syllables & Morphology (Learning Folk decodable books)
 const tier5Books = {
@@ -1608,26 +1108,20 @@ const tier5Books = {
 // Global unified registry of all books across all 5 Stages
 // Shelf order. Stage 4 follows Sound Studio's lesson order (a_e, i_e, o_e, u_e, ee, ai/ay, oa,
 // igh, ar, or, er, oo, ow/ou, oi, aw, e_e, ie, ew, soft c/g); review books follow the last pattern they use.
-// Read Together follows Sound Studio's stage 3 order: digraphs, then l-, r- and s-blends.
 const shelfOrder = {
     advancedPhonicsBooks: ['cake_by_lake', 'bike_and_hike', 'mole_in_hole', 'mule_and_flute', 'bee_in_tree', 'rain_on_train',
         'boat_and_goat', 'night_in_flight', 'star_in_car', 'corn_on_horn', 'bird_and_fern', 'turtle_in_surf', 'moon_and_spoon',
         'cook_and_book', 'cloud_and_mouse', 'coin_in_soil', 'hawk_in_dawn', 'pete_the_athlete', 'pie_and_tie',
         'lf_drew_stew', 'lf_grace_mice',
         'lf_green_sheep', 'lf_lake_day', 'lf_rose_goat', 'lf_bright_kite', 'lf_dark_farm', 'lf_girl_bird', 'lf_moon_room',
-        'lf_loud_cow', 'lf_roy_coin', 'lf_hawk_lawn'],
-    readTogetherBooks: ['sh_segment', 'ch_segment', 'th_segment', 'ck_segment', 'wh_segment',
-        'bl_blend', 'cl_blend', 'fl_blend', 'gl_blend', 'pl_blend', 'sl_blend',
-        'br_blend', 'cr_blend', 'dr_blend', 'fr_blend', 'gr_blend', 'pr_blend', 'tr_blend',
-        'sk_blend', 'sm_blend', 'sn_blend', 'sp_blend', 'st_blend', 'sw_blend']
+        'lf_loud_cow', 'lf_roy_coin', 'lf_hawk_lawn']
+
 };
 
 const allBooksRegistry = {
     ...(typeof foundationsBooks !== 'undefined' ? foundationsBooks : {}),
     ...(typeof learnToReadBooks !== 'undefined' ? learnToReadBooks : {}),
     ...(typeof blendsAndSegmentsBooks !== 'undefined' ? blendsAndSegmentsBooks : {}),
-    ...(typeof readTogetherBooks !== 'undefined' ? readTogetherBooks : {}),
     ...(typeof advancedPhonicsBooks !== 'undefined' ? advancedPhonicsBooks : {}),
-    ...(typeof tier5Books !== 'undefined' ? tier5Books : {}),
-    ...(typeof findItDrawItBooks !== 'undefined' ? findItDrawItBooks : {})
+    ...(typeof tier5Books !== 'undefined' ? tier5Books : {})
 };
