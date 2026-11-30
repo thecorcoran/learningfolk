@@ -1,5 +1,8 @@
 // The Learning Folk family: one list of children, shared by every tool in the house.
-//   LFFamily.children()          -> [{ id, name, stage, color }]
+//   LFFamily.children()          -> [{ id, name, stage, color, reading, math }]
+//     stage:   the reading stage, 1-5, or 6 = Reader
+//     reading: false when the child is not doing Reading Folk (their stage is kept)
+//     math:    the Number Folk stage, 1-6, or null when the child is not doing Number Folk
 //   LFFamily.active()            -> the child using the tools right now (or null if no family yet)
 //   LFFamily.setActive(id)
 //   LFFamily.save(child)         -> add or update a child
@@ -11,6 +14,8 @@
 (function () {
   'use strict';
   const KEY = 'lf-family';
+  // what "just some tools" starts with, until a family picks
+  const DEFAULT_INCLUDE = { reading: ['rtm', 'book'], number: ['n-fg'] };
   const COLORS = ['#2F7D5B', '#9C3D2F', '#5B7FA6', '#B7860F', '#7A5AA6', '#8A6340'];
   const ls = (() => { try { const t = '__lf'; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch (e) { return null; } })();
   const mem = {};
@@ -35,8 +40,12 @@
     setActive(id) { const f = load(); if (f.children.some(c => c.id === id)) { f.active = id; store(f); } },
     save(child) {
       const f = load();
-      const c = Object.assign({ id: uid(), name: 'Child', stage: 1, color: COLORS[f.children.length % COLORS.length] }, child);
+      // a change starts from the child as saved, so a field left out (their colour, their other stage) stays as it was
+      const had = child.id ? f.children.find(x => x.id === child.id) : null;
+      const c = Object.assign(had ? Object.assign({}, had) : { id: uid(), name: 'Child', stage: 1, color: COLORS[f.children.length % COLORS.length] }, child);
       c.stage = Math.min(6, Math.max(1, Number(c.stage) || 1)); // 6 = Reader: reads on their own, past stage 5
+      if ('math' in child) c.math = child.math == null || child.math === '' || child.math === 'off' ? null : Math.min(6, Math.max(1, Number(child.math) || 1));
+      if ('reading' in child) c.reading = child.reading !== false;
       const i = f.children.findIndex(x => x.id === c.id);
       if (i >= 0) f.children[i] = Object.assign(f.children[i], c); else f.children.push(c);
       if (!f.active) f.active = c.id;
@@ -48,6 +57,43 @@
     toolStage() { const a = F.active(); return a ? Math.min(5, a.stage) : null; },
     stageName(n) { return ({ 1: 'Letters and sounds', 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts', 6: 'Reader' })[n] || ''; },
     stageLabel(n) { return n >= 6 ? 'Reader' : 'Stage ' + n; },
+
+    // Number Folk: its own stage for each child, apart from the reading stage
+    mathStage(id) { const c = id ? F.get(id) : F.active(); return c && c.math != null ? c.math : null; },
+    mathStageName(n) { return ({ 1: 'Counting and quantity', 2: 'Adding and taking away', 3: 'Tens and ones', 4: 'Bigger numbers', 5: 'Times and sharing', 6: 'Parts of the whole' })[n] || ''; },
+    // ---- how this family uses each program (one setting for the whole family) ----
+    //   mode: 'path'  = our program: the full daily plan, minus any tools left out
+    //         'tools' = just some tools, alongside another curriculum: only the tools picked, on Today
+    //         'off'   = not using: hidden everywhere; nothing is deleted
+    PROGRAMS: ['reading', 'number'],
+    settings() {
+      const f = load(), s = f.settings || {};
+      const out = { programs: {}, leaveOut: {}, include: {} };
+      F.PROGRAMS.forEach(p => {
+        const m = s.programs && s.programs[p];
+        out.programs[p] = m === 'tools' || m === 'off' ? m : 'path';
+        out.leaveOut[p] = (s.leaveOut && Array.isArray(s.leaveOut[p])) ? s.leaveOut[p].slice() : [];
+        out.include[p] = (s.include && Array.isArray(s.include[p])) ? s.include[p].slice() : (DEFAULT_INCLUDE[p] || []).slice();
+      });
+      return out;
+    },
+    saveSettings(s) { const f = load(); f.settings = s; store(f); },
+    mode(program) { return F.settings().programs[program] || 'path'; },
+    // the tools of a program a family has switched on, given that program's full list of tool keys
+    toolOn(program, key) {
+      const s = F.settings(), m = s.programs[program];
+      if (m === 'off') return false;
+      if (m === 'tools') return s.include[program].includes(key);
+      return !s.leaveOut[program].includes(key);
+    },
+    // which programs a child is doing: the family uses the program, and the child is in it
+    // ('reading': on unless turned off for that child; 'number': on once the child has a math stage)
+    uses(child, program) {
+      if (!child || F.mode(program) === 'off') return false;
+      if (program === 'reading') return child.reading !== false;
+      if (program === 'number') return child.math != null;
+      return false;
+    },
 
     // per-child storage: key "<base>@<childId>"; no family -> the plain key
     keyFor(base, id) { const c = id ? F.get(id) : F.active(); return c ? base + '@' + c.id : base; },
