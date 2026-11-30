@@ -59,7 +59,7 @@
     const st = kid.math, items = [];
     if (!st || day === 0 || day === 6) return items; // weekends are for living with numbers, not lessons
     const t = TALKS[st] && TALKS[st][day];
-    if (st >= 5) items.push({ slot: 'morning', key: 'n-fg', who: 'alone', mins: 5, title: 'Fact Garden', sub: 'Times and sharing facts. It ends by itself.', url: '/number/fact-garden/', cta: 'Open' });
+    if (st >= 5) items.push({ slot: 'morning', key: 'n-fg', who: 'alone', mins: 5, title: 'Fact Garden', sub: 'Times-table facts, 0 to 12. It ends by itself.', url: '/number/fact-garden/', cta: 'Open' });
     if (t) items.push({ slot: 'afternoon', key: 'n-talk', who: 'together', mins: 5, title: 'Number talk: ' + t[0], sub: t[1], url: null, cta: null });
     return items;
   }
@@ -70,7 +70,7 @@
 
   const TOOLS = [
     { key: 'n-talk', name: 'Number talks', what: 'together, no screen, 5 min on weekdays' },
-    { key: 'n-fg', name: 'Fact Garden', what: 'on their own, a screen, stages 5–6' }
+    { key: 'n-fg', name: 'Fact Garden', what: 'on their own, a screen, times tables, stages 5–6' }
   ];
 
   window.LFNumber = { load, plan, note, TALKS, TOOLS };

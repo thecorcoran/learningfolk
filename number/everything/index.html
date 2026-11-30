@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything in Number Folk · Learning Folk</title>
+<meta name="description" content="The whole Number Folk path: six stages from counting real things to fractions, ending where middle-school math begins.">
+<link rel="icon" href="/number/fact-garden/icons/icon-192.png" type="image/png">
+<style>
+/*
+VOICE: warm, plain, unhurried; written by a teacher-parent to other parents.
+IDEA: a hand-drawn trail map pinned to a schoolroom wall: five stops from first sounds to writing stories.
+PICTURE: the trail itself, a winding path with five numbered stops, drawn in SVG at the top.
+COLOUR and TYPE: the Learning Folk family look (cream paper, deep green, brick-red vowels, gold heart words); Georgia titles, Atkinson-style sans body.
+LAYOUT: title and promise, trail picture; start-here box; a day; the five stages; tools grouped by who; approach; footer.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#6B6B6B,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--path:light-dark(#C9C2B6,#55524B);--soft:light-dark(#EDE6D6,#33363A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px}
+.brand b{color:var(--green);font-weight:400}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted)}
+nav a[aria-current]{color:var(--ink);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding:20px 0 36px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;max-width:34em;margin:0 0 18px}
+.promise{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.promise li{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:15px}
+.trail{width:100%;height:auto;display:block}
+.trail text{font-family:Georgia,serif;font-size:22px;fill:var(--surface)}
+.trail .lbl{font-family:inherit;font-size:15px;fill:var(--ink)}
+.start{background:var(--green);color:#fff;border-radius:22px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 40px}
+.start h2{margin:0 0 4px;font-family:Georgia,serif;font-weight:400;font-size:26px}
+.start p{margin:0}
+.btn{display:inline-block;background:#fff;color:#2F7D5B;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 22px;white-space:nowrap}
+.tools{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tools a{display:block;height:100%;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.tools a:hover{border-color:var(--green)}
+.tools b{display:block;font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--green)}
+.tools span{color:var(--muted);font-size:15px}
+h2.sec{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+ol.path{list-style:none;margin:0 0 48px;padding:0;position:relative}
+ol.path::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:4px dotted var(--path)}
+.stage{position:relative;padding-left:76px;margin-bottom:22px}
+.num{position:absolute;left:0;top:6px;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:26px;box-shadow:0 0 0 6px var(--bg)}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:18px 22px}
+.card h3{margin:0;font-size:22px}
+.card .ages{color:var(--muted);font-size:15px;margin:2px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:700}
+.cols p{margin:0;font-size:16px}
+.letters{font-size:20px;font-weight:700;letter-spacing:.04em}
+.v{color:var(--brick)}
+.soon{color:var(--muted);font-size:14px}
+.maker{font-family:"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;font-size:13px;font-weight:400;color:var(--muted);text-decoration:none;margin-left:6px;letter-spacing:0}
+.maker:hover{color:var(--green)}
+.tag{display:inline-block;font-size:13px;background:var(--green-soft);border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 48px}
+.why div{border-top:4px solid var(--green);padding-top:10px}
+.why h3{margin:0 0 4px;font-size:18px}
+.why p{margin:0;font-size:16px}
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 44px}
+.slot{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px}
+.slot.quiet{background:transparent;border-style:dashed}
+.slot b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px;margin:6px 0 2px}
+.slot p{margin:0;font-size:16px}
+.who{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--muted)}
+.who.alone{background:var(--green-soft);color:var(--green)}
+.who.together{background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)}
+.who.grown{background:light-dark(#E1E8F1,#2C3644);color:light-dark(#4F7096,#8FB0D6)}
+h3.grp{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools{margin-bottom:26px}
+.tools .meta{display:block;font-size:13px;font-weight:700;color:var(--ink);opacity:.75;margin:2px 0 4px}
+footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.cols,.why{grid-template-columns:minmax(0,1fr)}.start{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{margin:0 14px 0 0}ol.path::before{left:21px}.stage{padding-left:60px}.num{width:46px;height:46px;font-size:21px}}
+.trail .river{fill:none;stroke:light-dark(#5B7FA6,#8FB0D6);stroke-width:6;stroke-linecap:round}
+.cols h4 .soon{font-weight:400}
+.tools .later{display:block;height:100%;background:transparent;border:2px dashed var(--border);border-radius:18px;padding:14px 16px;color:var(--ink)}
+.tools .later b{display:block;font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--muted)}
+.why{grid-template-columns:repeat(3,minmax(0,1fr))}
+.river-end{background:light-dark(#E1E8F1,#2C3644);border-radius:20px;padding:18px 22px;margin:-24px 0 48px 76px}
+.river-end h3{margin:0 0 4px;font-size:22px}.river-end p{margin:0;font-size:16px}
+@media(max-width:600px){.river-end{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="/number/?about" style="color:inherit;text-decoration:none">Number <b>Folk</b></a> <a class="maker" href="/">from Learning Folk</a></div>
+    <nav aria-label="Main"><a href="/today/" id="todayLink" hidden>Today</a><a href="#path">The path</a><a href="#tools">Every tool</a><a href="#why">Our approach</a><a href="/">Learning Folk</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Everything in Number Folk</h1>
+      <p class="lede">A path for families teaching math at home: counting real things, then adding and taking away, tens and ones, bigger numbers, times and sharing, and fractions. Things in the hand first, then pictures, then numbers on their own.</p>
+      <ul class="promise" aria-label="Our promise">
+        <li>Things first</li><li>Short, and mostly together</li><li>No ads or streaks</li><li>Kept at home</li>
+      </ul>
+    </div>
+    <svg class="trail" viewBox="0 0 520 340" role="img" aria-label="A winding trail with six stops: counting, adding, tens, bigger numbers, times, fractions, ending at a river">
+      <path class="river" d="M380 26 q 20 -12 40 0 t 40 0 t 40 0"/>
+      <text class="lbl" x="392" y="58">the River</text>
+      <path d="M40 300 C 130 300, 110 230, 190 228 S 290 280, 330 220 S 250 150, 300 128 S 400 140, 420 96" fill="none" stroke="var(--path)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+      <g>
+        <circle cx="40" cy="300" r="24" fill="var(--green)"/><text x="40" y="308" text-anchor="middle">1</text>
+        <text class="lbl" x="72" y="326">counting</text>
+        <circle cx="190" cy="228" r="24" fill="var(--green)"/><text x="190" y="236" text-anchor="middle">2</text>
+        <text class="lbl" x="150" y="276">adding</text>
+        <circle cx="330" cy="220" r="24" fill="var(--green)"/><text x="330" y="228" text-anchor="middle">3</text>
+        <text class="lbl" x="364" y="246">tens</text>
+        <circle cx="300" cy="128" r="24" fill="var(--green)"/><text x="300" y="136" text-anchor="middle">4</text>
+        <text class="lbl" x="152" y="134">bigger numbers</text>
+        <circle cx="372" cy="138" r="24" fill="var(--green)"/><text x="372" y="146" text-anchor="middle">5</text>
+        <text class="lbl" x="404" y="160">times</text>
+        <circle cx="420" cy="96" r="24" fill="var(--gold)"/><text x="420" y="104" text-anchor="middle">6</text>
+        <text class="lbl" x="452" y="104">fractions</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="start" aria-labelledby="start-h">
+    <div>
+      <h2 id="start-h">Number Folk is being built.</h2>
+      <p>Ready now: a daily number talk at every stage on each child's Today page, and Fact Garden for the times tables. Add your child, choose their math stage, and Today plans the rest.</p>
+    </div>
+    <a class="btn" href="/family/">Add your child</a>
+  </section>
+
+  <h2 class="sec" id="day">A day in Number Folk</h2>
+  <p class="sub">Short pieces, most of them together. The screen comes after the hands.</p>
+  <div class="day">
+    <div class="slot"><span class="who together">Together</span><b>About 5 minutes</b><p>A number talk with real things from around the house. It ends with "How do you know?" or by undoing what you did.</p></div>
+    <div class="slot"><span class="who alone">Your child, on their own</span><b>About 5 minutes</b><p>From stage 5, <a href="/number/fact-garden/">Fact Garden</a>. A short session that ends by itself.</p></div>
+    <div class="slot quiet"><span class="who">Coming</span><b>About 10 minutes</b><p>A Number Table lesson each day, in order, and Number Games with cards and dice.</p></div>
+  </div>
+
+  <h2 class="sec" id="path">The path</h2>
+  <p class="sub">Each stage has two sides, as quantity does: <b>number</b>, things counted one by one, and <b>magnitude</b>, things measured, like length, area and time. Measuring is where the two meet. Your child works in one stage at a time; move them up in <a href="/family/">Our family</a> when they can do the stage's work with things in hand and tell you why.</p>
+
+  <ol class="path">
+    <li class="stage"><span class="num" aria-hidden="true">1</span>
+      <div class="card"><h3>Counting and quantity</h3><div class="ages">Usually ages 4–5</div>
+        <div class="cols">
+          <div><h4>Number</h4><p>Counting real things to 20, one touch for each; seeing how many at a glance; ten-frames; writing the numerals.</p></div>
+          <div><h4>Measure and shape</h4><p>Shapes in the house; longer and shorter, more and less.</p></div>
+          <div><h4>Practices now</h4><p>a weekday <b>number talk</b> on <a href="/today/">Today</a>: count the forks, quick looks under a cup, five on your fingers.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">2</span>
+      <div class="card"><h3>Adding and taking away</h3><div class="ages">About kindergarten to grade 1</div>
+        <div class="cols">
+          <div><h4>Number</h4><p>Parts and wholes; number bonds; making ten; facts within 10. Adding and taking away as doing and undoing, and missing-number puzzles: □ + 3 = 7.</p></div>
+          <div><h4>Measure and shape</h4><p>Measuring with hand spans and paces.</p></div>
+          <div><h4>Practices now</h4><p>a weekday <b>number talk</b> on <a href="/today/">Today</a>: hiding beans, take away then undo, ways to make ten.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">3</span>
+      <div class="card"><h3>Tens and ones</h3><div class="ages">About grades 1–2</div>
+        <div class="cols">
+          <div><h4>Number</h4><p>Place value to 100 with bundles of ten; facts within 20; the hundred chart; coins.</p></div>
+          <div><h4>Measure and shape</h4><p>The ruler, the scale, the clock.</p></div>
+          <div><h4>Practices now</h4><p>a weekday <b>number talk</b> on <a href="/today/">Today</a>: bundles of ten, coins, doubles that help.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">4</span>
+      <div class="card"><h3>Bigger numbers</h3><div class="ages">About grades 2–3</div>
+        <div class="cols">
+          <div><h4>Number</h4><p>Place value to 1000; carrying and borrowing with bundles; equal groups and arrays, the first idea of times. The tape diagram begins.</p></div>
+          <div><h4>Measure and shape</h4><p>Area and perimeter; standard units.</p></div>
+          <div><h4>Practices now</h4><p>a weekday <b>number talk</b> on <a href="/today/">Today</a>: equal groups, covering a book, trading ten ones.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">5</span>
+      <div class="card"><h3>Times and sharing</h3><div class="ages">About grades 3–4</div>
+        <div class="cols">
+          <div><h4>Number</h4><p>Multiplication and division facts; division as "how many groups fit?"; multiplying bigger numbers; a first look at factors and multiples; unit fractions as fair shares.</p></div>
+          <div><h4>Measure and shape</h4><p>Angles and square corners; first compass work; line plots.</p></div>
+          <div><h4>Practices now</h4><p><a href="/number/fact-garden/">Fact Garden</a> for the times tables, 5 minutes on weekdays, and a weekday <b>number talk</b> on <a href="/today/">Today</a>.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true" style="background:var(--gold)">6</span>
+      <div class="card"><h3>Parts of the whole</h3><div class="ages">About grades 4–5</div>
+        <div class="cols">
+          <div><h4>Number</h4><p>Equal fractions and simplest form; mixed numbers; adding and subtracting unlike fractions; multiplying fractions; a whole divided by a unit fraction; decimals as tenths and hundredths; long division by one digit.</p></div>
+          <div><h4>Measure and shape</h4><p>Area with fractional sides; volume by counting cubes; feet and inches, cups and gallons; the first-quadrant grid; compass constructions to make.</p></div>
+          <div><h4>Practices now</h4><p><a href="/number/fact-garden/">Fact Garden</a> to keep the times tables fresh, and a weekday <b>number talk</b> on <a href="/today/">Today</a>: folding fractions, doubling a recipe, how many half-cups fill three.</p></div>
+        </div></div></li>
+  </ol>
+  <div class="river-end"><h3>Then: the River</h3><p>Number Folk ends where middle-school math begins. Our <a href="https://thecorcoran.github.io/MS-Math/">Curriculum of the River</a> (grades 6–8) opens with dividing by fractions, the very next step after stage 6, then ratios, rates, equations and the coordinate plane.</p></div>
+
+  <h2 class="sec" id="tools">Every tool</h2>
+  <p class="sub">What is ready now, and what is being made. Nothing is listed as ready until it is.</p>
+
+  <h3 class="grp"><span class="who together">Together</span> Ready now</h3>
+  <ul class="tools">
+    <li><a href="/today/"><b>Number talks</b><span class="meta">Together · 5 min, weekdays · every stage</span><span>A short talk with real things, planned on Today for your child's stage: forks, beans, coins, paper strips, a measuring cup.</span></a></li>
+  </ul>
+  <h3 class="grp"><span class="who alone">Child alone</span> Ready now</h3>
+  <ul class="tools">
+    <li><a href="/number/fact-garden/"><b>Fact Garden</b><span class="meta">Child alone · 5 min · stages 5–6</span><span>The times tables, 0 to 12, each fact a plant that grows. Teach-then-practice, calm corrections, and a session that ends by itself.</span></a></li>
+  </ul>
+  <h3 class="grp"><span class="who">Coming</span> Being made</h3>
+  <ul class="tools">
+    <li><span class="later"><b>Number Table</b><span class="meta">Together · 10 min a day</span><span>A lesson each day, in order, with things you already have: a thing to hold, its right name, why it works, then the rule.</span></span></li>
+    <li><span class="later"><b>Number Games</b><span class="meta">Together · 5 min</span><span>Printable card and dice games for the table or the car.</span></span></li>
+    <li><span class="later"><b>Number Stories</b><span class="meta">Child, with you · a few times a week</span><span>Your child draws a story problem in Story Desk and tells it, then writes it.</span></span></li>
+    <li><span class="later"><b>Number Check</b><span class="meta">Together · a few minutes, end of each stage</span><span>A friendly check of the stage's work, with "how do you know?", to see whether your child is ready to move on.</span></span></li>
+    <li><span class="later"><b>More beds in Fact Garden</b><span class="meta">Child alone · stages 2–6</span><span>Adding, taking away and sharing facts, so one garden grows from stage 2 on.</span></span></li>
+    <li><span class="later"><b>Quick looks</b><span class="meta">Child alone · a few minutes · stage 1</span><span>Seeing how many at a glance: real things, then dots and ten-frames.</span></span></li>
+  </ul>
+
+  <h2 class="sec" id="why">Our approach</h2>
+  <p class="sub">Made by a teacher and homeschooling dad, first for his own children.</p>
+  <div class="why">
+    <div><h3>Things first</h3><p>Number is drawn out of real things that can be counted and measured. So a lesson starts with beans or a ruler in the hand, then a picture, and only then the numerals. This is the old realist view of mathematics, from Aristotle and Thomas Aquinas, and it fits what research on teaching with objects suggests.</p></div>
+    <div><h3>How do you know?</h3><p>Every talk ends with your child saying why something is so, or undoing what was done. Adding and taking away, times and sharing: each pair undoes the other, which is where equations begin.</p></div>
+    <div><h3>All five strands</h3><p>Understanding, fluency, problem-solving, reasoning and a willingness to keep at it, as the National Research Council's <i>Adding It Up</i> describes them. We plan each stage to touch all five, and nothing is built to keep your child on a screen.</p></div>
+  </div>
+
+  <footer>
+    Number Folk is made by <a href="/">Learning Folk</a> · Olympia, Washington · Also from Learning Folk: <a href="/reading/">Reading Folk</a>, learning to read at home.
+  </footer>
+</div>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+<script src="/family/family.js"></script>
+<script>if (window.LFFamily && LFFamily.children().length) document.getElementById('todayLink').hidden = false;</script>
+</body>
+</html>
