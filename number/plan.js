@@ -3,8 +3,8 @@
 //   await LFNumber.load(kid) -> ctx
 //   LFNumber.plan(kid, day, ctx) -> [{ slot, key, who, mins, title, sub, url, cta }]   day: 0 = Sunday
 //
-// For now the together part is a short "number talk" with real things, one a weekday, until the Number Table
-// lessons are ready. Each starts with things in the hand and ends with "How do you know?" or undoing what was done.
+// Stage 1: a Number Table lesson Monday, Wednesday and Friday; stage 2: each weekday. A Number Game Tuesday, Thursday and Saturday. Stages 3-6: a short
+// "number talk" with real things each weekday, until their Number Table lessons are written. Each starts with things in the hand and ends with "How do you know?" or undoing what was done.
 (function () {
   'use strict';
   // TALKS[stage][weekday 1-5] = [title, what you do]
@@ -53,11 +53,32 @@
     }
   };
 
-  async function load() { return {}; }
+  // Number Table and Number Games exist for these stages; later stages keep the number talks until theirs are written
+  const TABLE_STAGES = [1, 2];
+  let LESSONS = null;
+  async function load(kid) {
+    if (!TABLE_STAGES.includes(kid.math)) return {};
+    if (!LESSONS) { try { LESSONS = await (await fetch('/number/table/lessons.json')).json(); } catch (e) { LESSONS = null; } }
+    let at = 0;
+    try { const s = JSON.parse(LFFamily.storage(kid.id).getItem('learningfolk.numbertable.v1') || '{}'); at = (s.at && s.at[kid.math]) || 0; } catch (e) {}
+    const list = LESSONS && LESSONS.stages[kid.math] ? LESSONS.stages[kid.math].lessons : null;
+    return { lesson: list ? (list[at] || null) : null, finished: list ? at >= list.length : false };
+  }
 
-  function plan(kid, day) {
+  function plan(kid, day, ctx) {
     const st = kid.math, items = [];
-    if (!st || day === 0 || day === 6) return items; // weekends are for living with numbers, not lessons
+    if (!st || day === 0) return items;
+    if (TABLE_STAGES.includes(st)) {
+      const l = ctx && ctx.lesson;
+      // stage 1 is the youngest: lessons Monday, Wednesday and Friday, with a game on the days between
+      const tableDay = st === 1 ? (day === 1 || day === 3 || day === 5) : (day >= 1 && day <= 5);
+      if (tableDay) items.push({ slot: 'morning', key: 'n-table', who: 'together', mins: 10,
+        title: ctx && ctx.finished ? 'Number Table: go back over a hard one' : 'Number Table' + (l ? ': ' + l.title : ''),
+        sub: l ? 'Lesson ' + l.n + '. Real things first, then the name, then "How do you know?"' : 'Today\'s lesson, with things from around the house.', url: '/number/table/', cta: 'Open' });
+      if (day === 2 || day === 4 || day === 6) items.push({ slot: 'anytime', key: 'n-games', who: 'together', mins: 5, title: 'Number Game', sub: 'A card, dice or bean game. Stop while it is still fun.', url: '/number/games/', cta: 'Pick one' });
+      return items;
+    }
+    if (day === 6) return items; // weekends are for living with numbers, not lessons
     const t = TALKS[st] && TALKS[st][day];
     if (st >= 5) items.push({ slot: 'morning', key: 'n-fg', who: 'alone', mins: 5, title: 'Fact Garden', sub: 'Times-table facts, 0 to 12. It ends by itself.', url: '/number/fact-garden/', cta: 'Open' });
     if (t) items.push({ slot: 'afternoon', key: 'n-talk', who: 'together', mins: 5, title: 'Number talk: ' + t[0], sub: t[1], url: null, cta: null });
@@ -65,11 +86,15 @@
   }
 
   function note(kid) {
-    return `<b>Math:</b> the Number Table lessons and Number Games are still being made. Until then, each weekday has a short number talk with things from around the house. When ${String(kid.name).replace(/[&<>"']/g, '')} is ready for the next stage, move them up in <a href="/family/">Our family</a>.`;
+    const n = String(kid.name).replace(/[&<>"']/g, '');
+    if (TABLE_STAGES.includes(kid.math)) return `<b>Math:</b> one Number Table lesson ${kid.math === 1 ? 'on Monday, Wednesday and Friday' : 'each weekday'}, in order. A lesson can take more than one day: tap <i>Again tomorrow</i> and come back to it. When ${n} can do the stage's work with things in hand and tell you why, move them up in <a href="/family/">Our family</a>.`;
+    return `<b>Math:</b> Number Table lessons and Number Games for stage ${kid.math} are still being made. Until then, each weekday has a short number talk with things from around the house. When ${n} is ready for the next stage, move them up in <a href="/family/">Our family</a>.`;
   }
 
   const TOOLS = [
-    { key: 'n-talk', name: 'Number talks', what: 'together, no screen, 5 min on weekdays' },
+    { key: 'n-table', name: 'Number Table', what: 'together, a lesson 3 days a week at stage 1, each weekday at stage 2' },
+    { key: 'n-games', name: 'Number Games', what: 'together, cards and dice, stages 1–2' },
+    { key: 'n-talk', name: 'Number talks', what: 'together, no screen, 5 min on weekdays, stages 3–6' },
     { key: 'n-fg', name: 'Fact Garden', what: 'on their own, a screen, times tables, stages 5–6' }
   ];
 

@@ -160,6 +160,14 @@ async function render() {
     parts.push(`<section class="sh"><h2>${esc(kid.name)}'s garden</h2><p class="sub">${bloom} multiplication fact${bloom === 1 ? '' : 's'} in full bloom in Fact Garden. Dark squares are known; light ones are growing.</p><div class="facts" aria-label="Times table, 0 to 12">${cells}</div></section>`);
   }
 
+  // 7b. Number Table lessons done
+  const nt = json(st, 'learningfolk.numbertable.v1');
+  const ntDone = nt && nt.done ? Object.keys(nt.done).flatMap(stg => Object.keys(nt.done[stg] || {}).map(n => ({ stg, n: +n }))) : [];
+  if (ntDone.length) {
+    const byStage = {}; ntDone.forEach(d => { byStage[d.stg] = (byStage[d.stg] || 0) + 1; });
+    parts.push(`<section class="sh"><h2>Lessons at the Number Table</h2><p class="sub">${ntDone.length} Number Table lesson${ntDone.length === 1 ? '' : 's'} done together, with real things in hand.</p><div class="tiles">${Object.keys(byStage).sort().map(stg => `<span>Stage ${esc(stg)}: ${byStage[stg]}</span>`).join('')}</div></section>`);
+  }
+
   // 8. Stage checks
   const ch = json(st, 'learningfolk.check.v1');
   const ready = ch ? Object.keys(ch).filter(s => (ch[s] || []).some(r => r.ready)).sort() : [];
@@ -167,7 +175,7 @@ async function render() {
 
   app.innerHTML = `<div class="kids">${kids.map(c => `<a href="?child=${encodeURIComponent(c.id)}" ${c.id === kid.id ? 'aria-current="page"' : ''}><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>${esc(c.name)}</a>`).join('')}</div>
     <h1>${esc(kid.name)}'s bookshelf</h1>
-    <p class="lead">${kid.stage >= 6 ? 'A Reader' : 'Stage ' + kid.stage} in Reading Folk. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
+    <p class="lead">${kid.stage >= 6 ? 'A Reader' : 'Stage ' + kid.stage} in Reading Folk${kid.math != null ? `, stage ${kid.math} in Number Folk` : ''}. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
     ${parts.join('') || `<div class="note">Nothing on ${esc(kid.name)}'s shelf yet. Stories from <a href="/reading/story-desk/">Story Desk</a>, little books read in <a href="/reading/read-it-again/">Read It Again</a>, and sounds from <a href="/reading/sound-studio/">Sound Studio</a> will gather here.</div>`}`;
 }
 render();

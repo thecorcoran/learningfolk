@@ -1,0 +1,755 @@
+{
+ "basket": [
+  {
+   "key": "beans",
+   "what": "About 30 dried beans, buttons or pebbles"
+  },
+  {
+   "key": "carton",
+   "what": "An egg carton, cut down to 10 cups (two rows of five)"
+  },
+  {
+   "key": "cups",
+   "what": "Two small cups or bowls"
+  },
+  {
+   "key": "spoons",
+   "what": "Some spoons, cups and small toys from around the house"
+  },
+  {
+   "key": "paper",
+   "what": "Paper and crayons"
+  },
+  {
+   "key": "cards",
+   "what": "Number cards 0 to 10 and dot cards (print them from Number Games), or index cards you write"
+  },
+  {
+   "key": "die",
+   "what": "One die"
+  },
+  {
+   "key": "string",
+   "what": "String or yarn, and scissors"
+  }
+ ],
+ "stages": {
+  "1": {
+   "name": "Counting and quantity",
+   "lessons": [
+    {
+     "title": "One for each",
+     "kind": "number",
+     "need": [
+      "spoons"
+     ],
+     "hold": "Set out four cups. Your child puts one spoon in each cup. Then give them five spoons for four cups and see what happens.",
+     "name": "\"One for each\" means every cup gets one spoon, no more and no fewer.",
+     "see": "Draw four cups and draw a line from each cup to a spoon.",
+     "ask": "Are there just as many spoons as cups? How do you know?",
+     "rule": "When every one has a partner and none is left over, there are just as many.",
+     "watch": "If they put two spoons in one cup, ask: \"Does every cup have one?\" Let them fix it themselves.",
+     "n": 1
+    },
+    {
+     "title": "One touch, one number",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Put out three beans, then five. Your child touches each bean once and says one number for each touch, moving it aside as they count.",
+     "name": "Counting is saying the numbers in order, one number for each thing.",
+     "see": "Draw five circles in a row. Your child counts them, touching each with a crayon.",
+     "ask": "Did you count any bean twice? How do you know?",
+     "rule": "One number for each thing, and every thing gets counted once.",
+     "watch": "Fast counters skip or double. Moving each bean to a \"counted\" side fixes it.",
+     "n": 2
+    },
+    {
+     "title": "The last number tells how many",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cups"
+     ],
+     "hold": "Count four beans into a cup together. Then ask: \"How many beans are in the cup?\"",
+     "name": "\"How many\" is the last number you said when you counted.",
+     "see": "Draw the cup with four beans in it and write a 4 beside it.",
+     "ask": "How do you know there are four, without counting again?",
+     "rule": "The last number you say tells how many there are.",
+     "watch": "If they count again to answer, smile and ask: \"What was the last number you said?\"",
+     "n": 3
+    },
+    {
+     "title": "Longer and shorter",
+     "kind": "measure",
+     "need": [
+      "spoons",
+      "string"
+     ],
+     "hold": "Find two spoons of different sizes. Stand them side by side on the table with their ends lined up. Which is longer? Cut a piece of string as long as one spoon.",
+     "name": "Longer means it reaches farther. Shorter means it does not reach as far.",
+     "see": "Lay the spoons on paper and trace around them.",
+     "ask": "How do you know which is longer? What did you have to do first?",
+     "rule": "To compare lengths, line up the ends.",
+     "watch": "Children often say the one that sticks up higher is longer, even when the ends are not lined up. Line them up and look again.",
+     "n": 4
+    },
+    {
+     "title": "Quick looks to three",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cups"
+     ],
+     "hold": "Hide one, two or three beans under a cup. Lift it for a moment, then cover it again. Your child says how many they saw without counting.",
+     "name": "Seeing how many at a glance is a \"quick look\".",
+     "see": "Draw dots in small groups of one, two and three, and take turns saying how many.",
+     "ask": "How did you know so fast?",
+     "rule": "Small amounts can be seen all at once, without counting.",
+     "watch": "If they count, show for a shorter moment. Their eyes learn quickly.",
+     "n": 5
+    },
+    {
+     "title": "Five on one hand",
+     "kind": "number",
+     "need": [
+      "carton",
+      "beans"
+     ],
+     "hold": "Show five fingers. Then fill one row of the egg carton, one bean in each cup: that row holds five.",
+     "name": "Five is one full hand, and one full row of the carton.",
+     "see": "Trace your child's hand and write 1 to 5 on the fingers.",
+     "ask": "The row is full. How many beans are in it? How do you know without counting?",
+     "rule": "A full row of five is always five.",
+     "watch": "Some children count their fingers from different ends each time. Any order works, as long as each finger is counted once.",
+     "n": 6
+    },
+    {
+     "title": "More and fewer",
+     "kind": "number",
+     "need": [
+      "beans",
+      "paper"
+     ],
+     "hold": "Make two piles: five beans and three beans. Line them up in two rows, one across from the other, like partners.",
+     "name": "\"More\" is the pile that has some left over without a partner. \"Fewer\" is the other one.",
+     "see": "Draw the two rows with lines joining the partners. Circle the beans with no partner.",
+     "ask": "Which pile has more? How do you know?",
+     "rule": "Match them one for each. The pile with some left over has more.",
+     "watch": "A spread-out pile can look like more. Matching them up settles it.",
+     "n": 7
+    },
+    {
+     "title": "Shapes in the house",
+     "kind": "shape",
+     "need": [
+      "paper"
+     ],
+     "hold": "Walk through the house looking for circles, triangles and squares: a plate, a window, a slice of toast cut corner to corner.",
+     "name": "A side is a straight edge. A corner is where two sides meet. A circle has no sides and no corners.",
+     "see": "Draw one circle, one triangle and one square, and count the sides of each.",
+     "ask": "How do you know that one is a triangle?",
+     "rule": "A triangle has three sides and three corners. A square has four sides all the same length and four square corners.",
+     "watch": "A square turned on its point is still a square. Turn the paper and ask again.",
+     "n": 8
+    },
+    {
+     "title": "Ten in the carton",
+     "kind": "number",
+     "need": [
+      "carton",
+      "beans"
+     ],
+     "hold": "Fill both rows of the carton, one bean in each cup, counting as you go: five and five.",
+     "name": "Ten is two full rows of five. The carton is a \"ten-frame\".",
+     "see": "Draw two rows of five boxes and color them in.",
+     "ask": "The carton is full. How many beans are in it? How do you know without counting?",
+     "rule": "A full ten-frame is always ten.",
+     "watch": "Fill the top row first, left to right. Keeping the same order helps their eyes learn the shapes of numbers.",
+     "n": 9
+    },
+    {
+     "title": "How many empty?",
+     "kind": "number",
+     "need": [
+      "carton",
+      "beans"
+     ],
+     "hold": "Put seven beans in the carton, filling the top row first. How many cups are empty? Try again with eight, then six.",
+     "name": "Empty cups are the ones still needed to make ten.",
+     "see": "Draw a ten-frame with seven colored and three blank.",
+     "ask": "How do you know three are empty without counting them?",
+     "rule": "The full ones and the empty ones together always make ten.",
+     "watch": "This is hard at first. Let them count the empty cups, then ask again tomorrow.",
+     "n": 10
+    },
+    {
+     "title": "Numerals from 0 to 5",
+     "kind": "number",
+     "need": [
+      "cards",
+      "beans"
+     ],
+     "hold": "Lay out number cards 1 to 5. Your child puts the right number of beans beside each card. Then add the 0 card.",
+     "name": "A numeral is the written sign for a number. Zero means none.",
+     "see": "Write the numerals 0 to 5 large, and draw that many dots under each.",
+     "ask": "Why are there no beans by the zero?",
+     "rule": "Each numeral stands for a \"how many\". Zero stands for none.",
+     "watch": "Mixing up 2 and 5 is common. Tracing them in a tray of flour or salt helps.",
+     "n": 11
+    },
+    {
+     "title": "Heavier and lighter",
+     "kind": "measure",
+     "need": [
+      "spoons"
+     ],
+     "hold": "Your child holds a spoon in one hand and a cup of beans in the other. Which pulls down more? Try other pairs: an apple and a sock, a book and a pencil.",
+     "name": "Heavier pulls down more. Lighter pulls down less. Weight is how heavy something is.",
+     "see": "Draw a seesaw with the heavier thing on the low side.",
+     "ask": "How do you know which is heavier? Could a small thing be heavier than a big thing?",
+     "rule": "Bigger is not always heavier. You have to feel it, or weigh it.",
+     "watch": "Let them find their own surprise: a small stone is often heavier than a big sponge.",
+     "n": 12
+    },
+    {
+     "title": "Spread out or close together",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Count six beans in a tight row. Now spread them far apart. How many now? Bunch them up again.",
+     "name": "The number stays the same when things move, if none are added or taken away.",
+     "see": "Draw six beans close together, and six far apart.",
+     "ask": "Did the number change when we spread them out? How do you know?",
+     "rule": "Moving things does not change how many there are.",
+     "watch": "Many children say the spread-out row has more. Don't correct them. Count both, and ask again.",
+     "n": 13
+    },
+    {
+     "title": "Numerals from 6 to 10",
+     "kind": "number",
+     "need": [
+      "cards",
+      "carton",
+      "beans"
+     ],
+     "hold": "Show the cards 6 to 10, one at a time. Your child makes each number in the carton: a full row of five, then some more.",
+     "name": "Six is five and one. Seven is five and two. Ten is five and five.",
+     "see": "Draw ten-frames for 6, 7, 8, 9 and 10, and write the numeral under each.",
+     "ask": "How do you know that is eight without counting every bean?",
+     "rule": "Six to nine are five and some more. Ten is two fives.",
+     "watch": "If they count from one every time, point to the full row and say \"five\", then count on together.",
+     "n": 14
+    },
+    {
+     "title": "Writing numerals",
+     "kind": "number",
+     "need": [
+      "paper"
+     ],
+     "hold": "Your child traces the numerals 0 to 5 with a finger in a tray of flour or salt, saying each one. Then they write them with a crayon.",
+     "name": "Every numeral starts at the top.",
+     "see": "Write each numeral large for them to trace, with a dot where to start.",
+     "ask": "Which numeral was hardest to write? Why?",
+     "rule": "Start every numeral at the top.",
+     "watch": "Backwards numerals are normal at this age. Show the right way once, and let it go.",
+     "n": 15
+    },
+    {
+     "title": "Patterns that repeat",
+     "kind": "shape",
+     "need": [
+      "beans",
+      "spoons"
+     ],
+     "hold": "Make a row: spoon, bean, spoon, bean. What comes next? Then try spoon, spoon, bean, spoon, spoon, bean.",
+     "name": "A pattern is something that repeats in the same order.",
+     "see": "Draw a pattern with two colors, and have your child keep it going.",
+     "ask": "How do you know what comes next?",
+     "rule": "Find the part that repeats, then repeat it.",
+     "watch": "If they get lost, say the pattern aloud together: \"spoon, bean, spoon, bean\".",
+     "n": 16
+    },
+    {
+     "title": "First, second, third",
+     "kind": "number",
+     "need": [
+      "spoons"
+     ],
+     "hold": "Line up five small toys for a race. Who is first? Second? Third? Last?",
+     "name": "First, second and third tell where something is in a line, not how many.",
+     "see": "Draw the toys in a line and write 1st, 2nd and 3rd under the first three.",
+     "ask": "If the third toy moves to the front, who is first now?",
+     "rule": "First, second and third count places in a line.",
+     "watch": "Ask which end the line starts from. It matters.",
+     "n": 17
+    },
+    {
+     "title": "Writing 6 to 9",
+     "kind": "number",
+     "need": [
+      "paper"
+     ],
+     "hold": "Trace 6, 7, 8 and 9 in flour or salt, then write them. Make each number with beans beside it.",
+     "name": "Six and nine look alike but face different ways.",
+     "see": "Write 6 and 9 side by side and draw that many dots under each.",
+     "ask": "How can you tell a 6 from a 9?",
+     "rule": "Start at the top, every time.",
+     "watch": "Turning the 6 upside-down to make a 9 is a good game, once they can tell them apart.",
+     "n": 18
+    },
+    {
+     "title": "Ten and some more",
+     "kind": "number",
+     "need": [
+      "carton",
+      "beans"
+     ],
+     "hold": "Fill the carton with ten beans. Put three more beside it. How many? Try ten and five, ten and eight.",
+     "name": "Thirteen is ten and three. The \"teen\" numbers are ten and some more.",
+     "see": "Draw a full ten-frame and three dots beside it. Write 13 under it: one ten and three.",
+     "ask": "How do you know there are thirteen without counting from one?",
+     "rule": "Teen numbers are ten and some more.",
+     "watch": "Eleven and twelve do not sound like \"ten and one\". Say \"ten and one\" with them first.",
+     "n": 19
+    },
+    {
+     "title": "Full, empty and holds more",
+     "kind": "measure",
+     "need": [
+      "cups",
+      "beans"
+     ],
+     "hold": "Take two cups of different shapes. Fill one with beans, then pour it into the other. Does it fit, or spill over?",
+     "name": "Holds more means more fits inside. This is called capacity.",
+     "see": "Draw the two cups and color in how full each one was.",
+     "ask": "Which cup holds more? How do you know?",
+     "rule": "Pour from one into the other to see which holds more.",
+     "watch": "A tall thin cup can look like it holds more. Pouring settles it.",
+     "n": 20
+    },
+    {
+     "title": "One more, one less",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cups"
+     ],
+     "hold": "Count five beans. Add one more. How many now? Take that one away again. How many now?",
+     "name": "One more is the next number when you count. One less is the number before.",
+     "see": "Draw a row of five beans, then six, then five again.",
+     "ask": "When we took one away, how did you know it would be five again?",
+     "undo": "Adding one, then taking one away, brings you back to where you started.",
+     "rule": "One more is the next number. One less is the number before.",
+     "watch": "If they count from one each time, cover the five with a cup and say: \"Five here. One more?\"",
+     "n": 21
+    },
+    {
+     "title": "Which is more, seven or five?",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cards"
+     ],
+     "hold": "Show the cards 7 and 5. Your child makes each number with beans in two rows and matches them up.",
+     "name": "Seven is more than five. Five is less than seven.",
+     "see": "Draw the two rows with partners joined, and circle the extra beans.",
+     "ask": "How many more is seven than five? How do you know?",
+     "rule": "The number that comes later when you count is more.",
+     "watch": "If they guess, let them check with beans. The beans always tell the truth.",
+     "n": 22
+    },
+    {
+     "title": "Putting two groups together",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cups"
+     ],
+     "hold": "Put three beans in one cup and two in another. Pour them together. How many in all?",
+     "name": "\"In all\" means everything together.",
+     "see": "Draw the two small groups, and then all of them together.",
+     "ask": "How many in all? How do you know?",
+     "undo": "Pour the two back into their own cups: three and two again.",
+     "rule": "Putting groups together makes a bigger group.",
+     "watch": "This is the beginning of adding. Let them count all of them for now.",
+     "n": 23
+    },
+    {
+     "title": "Make a counting page",
+     "kind": "make",
+     "need": [
+      "paper"
+     ],
+     "hold": "Your child chooses a number from 1 to 10 and gathers that many of something: buttons, leaves or toys.",
+     "name": "A counting book shows a numeral and that many things.",
+     "see": "Your child draws the things on a page and writes the numeral at the top. Keep the pages: they are making a counting book.",
+     "ask": "How will someone who reads your page know how many there are?",
+     "rule": "The numeral and the number of things must match.",
+     "watch": "Let it be theirs. A wobbly 7 with seven careful drawings is just right. The page can also go in Story Desk.",
+     "n": 24
+    }
+   ]
+  },
+  "2": {
+   "name": "Adding and taking away",
+   "lessons": [
+    {
+     "title": "Five in two hands",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Your child holds five beans, puts some in each hand, and opens their hands. How many in each? Do it again a different way.",
+     "name": "The whole is all five. The parts are the beans in each hand.",
+     "see": "Draw a big circle for the whole with two small circles for the parts, joined by lines. Write 5 in the big one and the parts in the small ones.",
+     "ask": "How many different ways can five be in two hands? How do you know you found them all?",
+     "rule": "Two parts make one whole.",
+     "watch": "Zero and five counts too: all five in one hand.",
+     "n": 1
+    },
+    {
+     "title": "Number bonds",
+     "kind": "number",
+     "need": [
+      "beans",
+      "paper"
+     ],
+     "hold": "Choose a whole: six beans. Split them into two parts on the paper's two small circles.",
+     "name": "A number bond shows a whole and its two parts.",
+     "see": "Draw three number bonds for six: 5 and 1, 4 and 2, 3 and 3.",
+     "ask": "If one part is 4, what is the other part? How do you know?",
+     "rule": "The parts together always make the whole.",
+     "watch": "Keep the beans on the drawing. The picture means more with the things on it.",
+     "n": 2
+    },
+    {
+     "title": "Adding is putting together",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cups"
+     ],
+     "hold": "Three beans in one cup, two in the other. Pour them together and count.",
+     "name": "Adding is putting together. \"3 + 2 = 5\" says \"three and two make five\". The = sign means \"is the same as\".",
+     "see": "Write 3 + 2 = 5 under a drawing of the beans.",
+     "ask": "What does the = sign mean? How do you know 3 + 2 is the same as 5?",
+     "undo": "Pour them back into their cups: three and two again.",
+     "rule": "Adding puts parts together into a whole.",
+     "watch": "Write the sentence after the beans, never before. The beans come first.",
+     "n": 3
+    },
+    {
+     "title": "Taking away",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Start with six beans. Take two away and hide them in your hand. How many are left?",
+     "name": "Taking away is subtracting. \"6 − 2 = 4\" says \"six take away two leaves four\".",
+     "see": "Draw six beans and cross out two. Write 6 − 2 = 4.",
+     "ask": "How do you know four are left?",
+     "rule": "Taking away makes a smaller group.",
+     "watch": "Some children count the ones taken away instead of the ones left. Ask: \"Which ones are still on the table?\"",
+     "n": 4
+    },
+    {
+     "title": "Undo it",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Start with four beans. Add two: six. Now take those two away again. How many?",
+     "name": "Taking away undoes adding. Adding undoes taking away.",
+     "see": "Write 4 + 2 = 6, and under it 6 − 2 = 4. Draw an arrow going there and back.",
+     "ask": "How did you know it would be four again before we counted?",
+     "undo": "Try the other way: start with seven, take away three, then add the three back.",
+     "rule": "What adding does, taking away undoes.",
+     "watch": "This is a big idea. If it is new, stop here for today and come back to it tomorrow.",
+     "n": 5
+    },
+    {
+     "title": "Measure with hand spans",
+     "kind": "measure",
+     "need": [
+      "paper"
+     ],
+     "hold": "Measure the table with your child's hand spans, hand after hand, no gaps. Then measure it with yours.",
+     "name": "Measuring is counting how many units fit. A hand span is a unit.",
+     "see": "Draw the table and the row of hands along its edge, and write how many.",
+     "ask": "Why did we get different numbers with your hands and mine?",
+     "rule": "Units must all be the same size and fit end to end with no gaps.",
+     "watch": "Gaps and overlaps creep in. Let them see why a wobbly measure gives a different answer.",
+     "n": 6
+    },
+    {
+     "title": "Counting on",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cups"
+     ],
+     "hold": "Count five beans under a cup and say \"five\". Put three more beside it. Count on from five: six, seven, eight.",
+     "name": "Counting on means starting from the number you already know.",
+     "see": "Draw a cup with 5 on it and three beans beside it, and write 5 + 3 = 8.",
+     "ask": "Why didn't we need to count the beans under the cup again?",
+     "rule": "Start from the number you know and count on.",
+     "watch": "If they lift the cup to count from one, put it back and tap it: \"Five is in here.\"",
+     "n": 7
+    },
+    {
+     "title": "Turn it around",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Make 2 + 5 with beans: two, then five. Count. Now turn the row around so it reads 5 + 2. Count again.",
+     "name": "You can add in either order and get the same answer.",
+     "see": "Write 2 + 5 = 7 and 5 + 2 = 7 one above the other.",
+     "ask": "Why is it the same both ways?",
+     "rule": "Changing the order of adding does not change the total.",
+     "watch": "Ask which way is easier to count on from. Starting with the bigger number saves counting.",
+     "n": 8
+    },
+    {
+     "title": "Ways to make ten",
+     "kind": "number",
+     "need": [
+      "carton",
+      "beans"
+     ],
+     "hold": "Fill the ten cups with beans of two colors, or beans and buttons. How many of each? Empty it and find another way.",
+     "name": "Pairs that make ten are called ten-pairs: 7 and 3, 6 and 4, 5 and 5.",
+     "see": "Draw ten-frames for each way you found and write the pair under each.",
+     "ask": "If seven cups have beans, how many buttons fill the rest? How do you know?",
+     "rule": "Each ten-pair fills the ten-frame.",
+     "watch": "Keep a list of the pairs on the fridge as you find them.",
+     "n": 9
+    },
+    {
+     "title": "How many more to ten?",
+     "kind": "number",
+     "need": [
+      "carton",
+      "beans",
+      "cards"
+     ],
+     "hold": "Turn over a number card from 1 to 9. Put that many beans in the carton. How many more make ten?",
+     "name": "The missing part is how many more you need.",
+     "see": "Write the pair as a number bond: 10 at the top, the card and the missing part below.",
+     "ask": "How do you know eight needs two more?",
+     "rule": "Look at the empty cups: they are the missing part.",
+     "watch": "When they can answer without looking at the carton, they are ready for Make Ten Go Fish in Number Games.",
+     "n": 10
+    },
+    {
+     "title": "The missing number",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cups"
+     ],
+     "hold": "Secretly hide some beans under a cup. Put three beans beside it and say: \"Together they make seven. How many are under the cup?\" Lift the cup to check.",
+     "name": "The box in □ + 3 = 7 stands for the number we don't know yet.",
+     "see": "Write □ + 3 = 7, and after checking, write the number in the box.",
+     "ask": "How did you work it out before we lifted the cup?",
+     "undo": "Take the three away: seven take away three is the number under the cup.",
+     "rule": "To find a missing part, take the part you know away from the whole.",
+     "watch": "Any way they find it is good: counting on from three, or taking away. Ask them to show you how.",
+     "n": 11
+    },
+    {
+     "title": "Paces",
+     "kind": "measure",
+     "need": [
+      "paper"
+     ],
+     "hold": "Walk from one end of a room to the other, heel to toe, counting steps. Now you do it.",
+     "name": "A pace is one step. A longer unit gives a smaller number.",
+     "see": "Draw the room with two rows of footprints, theirs and yours, and write both numbers.",
+     "ask": "Your number was bigger, but my feet are bigger. Why?",
+     "rule": "The bigger the unit, the fewer it takes.",
+     "watch": "This surprises children. Let them try it again to be sure.",
+     "n": 12
+    },
+    {
+     "title": "Doubles",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Put three beans in each hand: three and three. Then four and four, five and five. Roll a die and double it.",
+     "name": "A double is a number added to itself: 4 + 4.",
+     "see": "Draw a butterfly with the same number of spots on each wing, and write the double.",
+     "ask": "How much is double five? How do you know?",
+     "rule": "A double is two of the same.",
+     "watch": "Fingers make doubles easy: five and five, two hands.",
+     "n": 13
+    },
+    {
+     "title": "Doubles and one more",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Make 4 + 4 with beans. Now add one more bean to one side: 4 + 5. How many?",
+     "name": "Near doubles are a double and one more.",
+     "see": "Write 4 + 4 = 8, then 4 + 5 = 9 underneath.",
+     "ask": "How did knowing 4 + 4 help with 4 + 5?",
+     "rule": "If you know the double, one more is one more.",
+     "watch": "Let them say the strategy in their own words: \"it is like the double and one more\".",
+     "n": 14
+    },
+    {
+     "title": "How many more?",
+     "kind": "number",
+     "need": [
+      "beans"
+     ],
+     "hold": "Build two towers of beans or blocks, seven and four. Line them up. How many more does the taller tower have?",
+     "name": "Finding how many more is comparing. It is also subtracting: 7 − 4 = 3.",
+     "see": "Draw the two towers side by side and circle the extra part.",
+     "ask": "How do you know it is three more?",
+     "rule": "To find how many more, match them up and count the extras.",
+     "watch": "\"How many more\" and \"how many in all\" sound alike. Use the towers to show the difference.",
+     "n": 15
+    },
+    {
+     "title": "Zero",
+     "kind": "number",
+     "need": [
+      "beans",
+      "cups"
+     ],
+     "hold": "Put four beans in a cup. Add zero beans. How many? Take zero away. Now take all four away. How many?",
+     "name": "Zero means none. Adding or taking zero changes nothing.",
+     "see": "Write 4 + 0 = 4, 4 − 0 = 4 and 4 − 4 = 0.",
+     "ask": "Why didn't adding zero change anything?",
+     "rule": "Adding or taking away zero leaves the number the same. Taking all away leaves zero.",
+     "watch": "\"Taking zero away\" sounds odd. Act it out: reach in and take nothing.",
+     "n": 16
+    },
+    {
+     "title": "Make a ten to add",
+     "kind": "number",
+     "need": [
+      "carton",
+      "beans"
+     ],
+     "hold": "Put eight beans in the carton. Add three more: two fill the carton, and one is left over. Ten and one is eleven.",
+     "name": "Making ten means filling the ten first, then adding the rest.",
+     "see": "Draw the full ten-frame and one more bean, and write 8 + 3 = 10 + 1 = 11.",
+     "ask": "Why is it easier to add after you fill the ten?",
+     "rule": "Fill the ten, then add what is left.",
+     "watch": "This takes time. Use only 8 and 9 at first: 9 + 4, 8 + 5.",
+     "n": 17
+    },
+    {
+     "title": "A family of facts",
+     "kind": "number",
+     "need": [
+      "beans",
+      "paper"
+     ],
+     "hold": "Take seven beans: a group of three and a group of four. Find four number sentences that fit these beans.",
+     "name": "A fact family is the adding and taking away sentences made from the same three numbers.",
+     "see": "Write 3 + 4 = 7, 4 + 3 = 7, 7 − 3 = 4 and 7 − 4 = 3.",
+     "ask": "How do you know 7 − 4 is three, from the adding?",
+     "undo": "Each taking-away fact undoes an adding fact.",
+     "rule": "The same three numbers make four facts.",
+     "watch": "Keep the beans in front of them while they write. Each sentence should match the beans.",
+     "n": 18
+    },
+    {
+     "title": "First, next, last",
+     "kind": "measure",
+     "need": [
+      "paper"
+     ],
+     "hold": "Talk through today: what did we do first? Next? What will we do last, before bed?",
+     "name": "Time goes in order: before, after, first, next, last.",
+     "see": "Fold paper into three boxes and draw morning, afternoon and evening.",
+     "ask": "Could we eat dinner before breakfast? How do you know?",
+     "rule": "Things happen in order, one after another.",
+     "watch": "This prepares for the clock in stage 3. Keep it to the shape of a day.",
+     "n": 19
+    },
+    {
+     "title": "The number line on the floor",
+     "kind": "number",
+     "need": [
+      "paper"
+     ],
+     "hold": "Tape numbers 0 to 10 in a row on the floor. Your child stands on 3 and hops forward 4. Where do they land? Hop back 4.",
+     "name": "A number line puts numbers in order with equal steps between them. Forward is adding, back is taking away.",
+     "see": "Draw the number line and the hops as little arches.",
+     "ask": "Why did hopping back four bring you to where you started?",
+     "undo": "Forward then back the same number brings you home.",
+     "rule": "Hop forward to add, back to take away.",
+     "watch": "Count the hops, not the numbers you land on.",
+     "n": 20
+    },
+    {
+     "title": "Tell a story with toys",
+     "kind": "make",
+     "need": [
+      "spoons",
+      "beans"
+     ],
+     "hold": "Tell a story with toys: \"Five ducks were swimming. Two flew away.\" Your child acts it out, then tells you a story of their own.",
+     "name": "A story problem is a number sentence inside a story.",
+     "see": "Write the number sentence for each story: 5 − 2 = 3.",
+     "ask": "Is your story an adding story or a taking-away story? How do you know?",
+     "rule": "Every story problem has a number sentence inside it.",
+     "watch": "Their own stories matter most. Write down their words.",
+     "n": 21
+    },
+    {
+     "title": "More than, less than, the same",
+     "kind": "number",
+     "need": [
+      "cards",
+      "beans"
+     ],
+     "hold": "Turn over two number cards. Make both with beans. Which is more? Are they ever the same?",
+     "name": "\"More than\", \"less than\" and \"the same as\" compare two numbers.",
+     "see": "Write 8 is more than 5 and 3 is less than 6 under drawings of the beans.",
+     "ask": "How do you know eight is more than five?",
+     "rule": "The number further along the number line is more.",
+     "watch": "Symbols like < and > can wait. The words matter more now.",
+     "n": 22
+    },
+    {
+     "title": "Halves",
+     "kind": "shape",
+     "need": [
+      "paper"
+     ],
+     "hold": "Fold a paper square in half to make two rectangles, and another to make two triangles. Cut along the folds.",
+     "name": "A half is one of two equal parts.",
+     "see": "Lay the two halves on top of each other: they match.",
+     "ask": "Are the two halves the same size? How do you know?",
+     "rule": "Two halves are equal, and together they make the whole.",
+     "watch": "A paper torn in two uneven pieces is not halves. Laying one on the other shows it.",
+     "n": 23
+    },
+    {
+     "title": "Make your own story book",
+     "kind": "make",
+     "need": [
+      "paper"
+     ],
+     "hold": "Your child makes up three story problems, using toys to act each one out.",
+     "name": "An author writes stories. Your child is the author of these.",
+     "see": "Each story goes on its own page: a drawing, their words and the number sentence. Staple the pages into a book, or make them in Story Desk.",
+     "ask": "Can you read me your story, and show me how you know the answer?",
+     "rule": "A good story problem has a question someone can answer.",
+     "watch": "Spelling does not matter here. Write their words for them if they ask.",
+     "n": 24
+    }
+   ]
+  }
+ }
+}

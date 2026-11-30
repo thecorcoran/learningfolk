@@ -210,6 +210,32 @@ def browser_checks():
         setup({'programs': {'reading': 'off', 'number': 'path'}}); expect('reading not used', today(), ['Fact Garden', 'Number talk'])
         setup({'programs': {'reading': 'off', 'number': 'off'}}); expect('every program off', today(), [], 'every program turned off')
         setup(fam={'children': [{'id': 'c1', 'name': 'Old', 'stage': 2, 'color': '#2F7D5B'}], 'active': 'c1'}); expect('a family saved before math stages', today(), ['Sound Studio', "This week's little book", 'Read to Me', 'Sound Games'])
+        # Number Table: today's lesson moves on, Today follows it, and each child keeps their own place
+        tom = {'version': 2, 'children': [{'id': 't1', 'name': 'Tom', 'stage': 1, 'color': '#9C3D2F', 'reading': False, 'math': 1},
+                                           {'id': 't2', 'name': 'Ann', 'stage': 1, 'color': '#2F7D5B', 'reading': False, 'math': 2}], 'active': 't1'}
+        setup(fam=tom); expect('math stage 1, Monday', today(), ['Number Table'], 'One for each')
+        pg.goto(B + '/number/table/'); pg.wait_for_timeout(600)
+        h = pg.locator('.lesson h2').inner_text()
+        if h != 'One for each': fail(f'Number Table: first lesson shows "{h}"')
+        pg.click('#did'); pg.wait_for_timeout(300)
+        h2 = pg.locator('.lesson h2').inner_text()
+        saved = pg.evaluate("JSON.parse(localStorage.getItem('learningfolk.numbertable.v1@t1') || '{}')")
+        if h2 == 'One touch, one number' and saved.get('at', {}).get('1') == 1: ok('Number Table moves to the next lesson and saves it for this child')
+        else: fail(f'Number Table after "We did it": shows "{h2}", saved {saved}')
+        expect('Today follows Number Table', today(), ['Number Table'], 'One touch, one number')
+        pg.evaluate("LFFamily.setActive('t2')"); pg.goto(B + '/number/table/'); pg.wait_for_timeout(500)
+        h3 = pg.locator('.lesson h2').inner_text()
+        ok('a second child starts Number Table at their own stage') if h3 == 'Five in two hands' else fail(f'second child sees "{h3}"')
+        pg.goto(B + '/today/'); pg.wait_for_timeout(500)
+        tues = pg.evaluate("(()=>{const k=LFFamily.active(); return LFNumber.plan(k, 2, {lesson:null}).map(i=>i.key)})()")
+        ok('Number Games on Tuesdays for stages 1–2') if tues == ['n-table', 'n-games'] else fail(f'Tuesday math for stage 2: {tues}')
+        s1 = pg.evaluate("[1,2,3,4,5,6].map(d => LFNumber.plan({math:1}, d, {lesson:null}).map(i=>i.key).join('+'))")
+        want = ['n-table', 'n-games', 'n-table', 'n-games', 'n-table', 'n-games']
+        ok('stage 1: lessons Mon, Wed, Fri and games between') if s1 == want else fail(f'stage 1 week: {s1}')
+        pg.goto(B + '/number/games/'); pg.wait_for_timeout(400)
+        n = pg.locator('.game').count()
+        sizes = pg.evaluate("['dots','numbers','frames','track','box'].map(id => sheet(id).length)")
+        ok(f'Number Games shows {n} games and draws all 5 sheets') if n == 6 and all(x > 500 for x in sizes) else fail(f'Number Games: {n} games, sheet sizes {sizes}')
         for x in sorted(set(log['err'])): fail('Today: script error: ' + x)
         ctx.close()
 

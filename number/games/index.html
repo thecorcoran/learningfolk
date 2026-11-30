@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Games · Number Folk</title>
+<meta name="description" content="Number Games: card, dice and bean games for the table or the car, with cards to print. Stages 1 and 2 of Number Folk.">
+<link rel="icon" href="/number/fact-garden/icons/icon-192.png" type="image/png">
+<style>
+/* VOICE: a grandparent teaching a card game at the kitchen table.
+   IDEA: a box of games, each on its own card: what you need, how to play, easier and harder.
+   LAYOUT: stage; the games for it; printable cards (each prints on its own sheet). */
+:root{color-scheme:light;--bg:#F6F1E7;--surface:#FFFFFF;--ink:#2B2B2B;--muted:#5E5E5E;--border:#DDD5C7;--green:#2F7D5B;--green-soft:#DCEBDF;--gold:#D9A21B;--soft:#EDE6D6;--calm:#4F7096;--calm-soft:#E1E8F1}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:18px 0}
+.brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.brand a.home{font-family:Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--green);font-weight:400}
+.maker{font-size:13px;color:var(--muted);text-decoration:none}
+nav a{margin-left:14px;color:var(--muted);text-decoration:none;font-size:16px}
+.where{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 6px}
+.eyebrow{font-weight:700;color:var(--calm);font-size:15px;margin:0 0 2px}
+h1{font-size:clamp(30px,5vw,42px)}
+.lead{color:var(--muted);margin:6px 0 18px;max-width:40em}
+.stagepick{display:inline-flex;background:#fff;border:2px solid var(--border);border-radius:999px;padding:3px}
+.stagepick button{border:0;background:none;border-radius:999px;padding:6px 14px;font:inherit;font-size:16px;font-weight:700;color:var(--muted);cursor:pointer}
+.stagepick button[aria-pressed=true]{background:var(--calm);color:#fff}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px;margin-bottom:30px}
+.game{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:18px 20px}
+.game h2{font-size:26px;margin:0 0 4px}
+.meta{color:var(--muted);font-size:15px;margin:0 0 10px}
+.need{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:15px;margin:0 0 10px}
+.game ol{margin:0 0 10px;padding-left:22px;font-size:16px}
+.game ol li{margin-bottom:3px}
+.vary{font-size:15px;color:var(--muted);margin:0 0 4px}
+.vary b{color:var(--ink)}
+.learns{font-size:15px;border-top:1px solid var(--border);padding-top:8px;margin:8px 0 0}
+h2.sec{font-size:30px;margin:10px 0 4px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sheetcard{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.sheetcard b{font-family:Georgia,serif;font-weight:400;font-size:20px}
+.sheetcard span{color:var(--muted);font-size:15px}
+.btn{align-self:flex-start;background:var(--green);color:#fff;border:0;border-radius:12px;padding:9px 16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.prints{position:absolute;left:-10000px;top:0}
+footer{border-top:2px solid var(--border);margin-top:26px;padding-top:14px;color:var(--muted);font-size:14px}
+@media(max-width:480px){.games{grid-template-columns:minmax(0,1fr)}}
+/* printing: only the chosen sheet, on letter or A4 paper */
+@media print{
+  @page{margin:10mm}
+  body{background:#fff}
+  .wrap,.lf-fam-chip{display:none!important}
+  .prints{position:static}
+  .sheet{display:none}
+  .sheet.on{display:block}
+  .sheet svg{width:100%;height:auto;display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/number/games/">Number <b>Games</b></a> <a class="maker" href="/number/everything/">from Number Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/number/table/">Number Table</a><a href="/number/everything/">Number Folk</a></nav>
+  </header>
+  <main id="app"></main>
+  <footer>Five minutes, at the table or in the car. Play for fun: stop while it is still fun. Everything stays on this device.</footer>
+</div>
+<div class="prints" id="prints" aria-hidden="true"></div>
+<script src="/family/family.js"></script>
+<script>
+'use strict';
+const KEY = 'learningfolk.numbergames.v1';
+const LS = window.LFFamily ? LFFamily.storage() : localStorage;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let S = (() => { try { return Object.assign({ stage: null }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: null }; } })();
+const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const READY = [1, 2];
+const stage = () => { if (READY.includes(S.stage)) return S.stage; const m = window.LFFamily ? LFFamily.mathStage() : null; return READY.includes(m) ? m : 1; };
+
+const GAMES = {
+  1: [
+    { name: 'Peek', players: '2', need: '5 beans and a cup',
+      how: ['One player hides some beans, 1 to 5, under the cup.', 'Lift the cup for a moment, then cover it again.', 'The other player says how many. Lift the cup to check.', 'Swap.'],
+      easier: 'Use only 1 to 3 beans.', harder: 'Use up to 8, in a row of five and some more.', learns: 'Seeing how many at a glance, without counting.' },
+    { name: 'Dot Snap', players: '2', need: 'Two sets of dot cards (print them below)',
+      how: ['Deal the cards out face down, half each.', 'Take turns turning over the top card onto a pile in the middle.', 'When two cards in a row show the same number of dots, say "Snap!" and take the pile.', 'Play until one player has all the cards, or until the timer rings.'],
+      easier: 'Use only the cards 1 to 5.', harder: 'Snap when the two cards make 5.', learns: 'Same number, different look: four dots can be a square or a line.' },
+    { name: 'Grab and Guess', players: '2 or more', need: 'A bowl of beans',
+      how: ['Each player grabs one handful of beans.', 'Everyone guesses how many they grabbed.', 'Count them, moving each bean aside as you count.', 'The closest guess wins the round.'],
+      easier: 'Grab with two fingers instead of a whole hand.', harder: 'Count them in groups of five.', learns: 'Guessing, then counting carefully, one touch each.' },
+    { name: 'Race to 20', players: '2', need: 'The 1 to 20 track (print it below), a die, two small toys',
+      how: ['Both toys start before square 1.', 'Roll the die, count the dots, and move that many squares, saying each number as you land.', 'First to reach 20 wins.'],
+      easier: 'Cover the 4, 5 and 6 on the die with tape so it only rolls 1 to 3.', harder: 'Say where you will land before you move.', learns: 'Counting the dots, counting on along the track, and the numbers to 20.' },
+    { name: 'Bigger Wins', players: '2', need: 'Dot cards or number cards 1 to 10',
+      how: ['Deal the cards face down, half each.', 'Both players turn over their top card at the same time.', 'The bigger number takes both cards. Same number: turn over another.', 'Play until the cards run out.'],
+      easier: 'Use cards 1 to 5.', harder: 'Say how many more the bigger card has.', learns: 'Comparing numbers: which is more.' },
+    { name: 'Shape Hunt', players: '1 or more', need: 'Nothing; a walk or a room',
+      how: ['Call out a shape: circle, triangle, square or rectangle.', 'Everyone looks for one: a clock, a roof, a window, a door.', 'Point and say how you know: count its sides and corners.'],
+      easier: 'Only circles and squares.', harder: 'Find a shape with five or six sides.', learns: 'Shapes are everywhere, and sides and corners tell them apart.' }
+  ],
+  2: [
+    { name: 'Make Ten Go Fish', players: '2 to 4', need: 'A deck of cards with the face cards and tens taken out (aces are 1)',
+      how: ['Deal 5 cards each. Put the rest face down as the pond.', 'On your turn, ask another player for the card that makes ten with one of yours: holding a 7, ask "Do you have a 3?"', 'If they have it, take it and put the pair down. If not, they say "Go fish" and you take a card from the pond.', 'The player with the most pairs at the end wins.'],
+      easier: 'Play with the cards face up for the first game.', harder: 'Make 9 instead, or 11.', learns: 'The ten-pairs: 1 and 9, 2 and 8, 3 and 7, 4 and 6, 5 and 5.' },
+    { name: 'Hide the Part', players: '2', need: '7 beans and a cup',
+      how: ['Agree on the whole: seven beans.', 'One player hides some under the cup and leaves the rest showing.', 'The other says how many are hiding, and how they know.', 'Lift the cup to check, then swap.'],
+      easier: 'Use five beans.', harder: 'Use ten, or say the number sentence: 4 + □ = 10.', learns: 'Parts and wholes, and the missing part.' },
+    { name: 'Shut the Box', players: '1 or more', need: 'The Shut the Box board (print it below), 9 beans or coins to cover numbers, two dice',
+      how: ['Roll both dice and add them.', 'Cover numbers on the board that add up to your roll: rolling 8, cover 8, or 5 and 3, or 6 and 2.', 'Keep rolling until you cannot cover any numbers for your roll.', 'Add up the numbers still showing. Lowest score wins.'],
+      easier: 'Use one die, and cover only one number each roll.', harder: 'Cover three numbers at a time when you can.', learns: 'Many ways to make one number, and adding to 12.' },
+    { name: 'Ten-frame Flash', players: '2', need: 'Ten-frame cards (print them below)',
+      how: ['Hold up a card for a moment.', 'The other player says how many dots, and how many more make ten.', 'Turn the card around to check.', 'Swap after five cards.'],
+      easier: 'Only say how many dots.', harder: 'Say the number sentence: 7 + 3 = 10.', learns: 'Seeing numbers as "five and some more", and the ten-pairs.' },
+    { name: 'Exactly Ten', players: '2', need: 'An egg carton cut to 10 cups, beans, a die',
+      how: ['Take turns rolling the die and adding that many beans to the carton.', 'The carton must end with exactly ten. If a roll would go past ten, you take that many beans out instead.', 'Whoever fills it exactly wins.'],
+      easier: 'Allow going past ten, and just fill it.', harder: 'Each say how many more are needed before you roll.', learns: 'How many more to ten, and taking away when you go too far.' },
+    { name: 'Double Trouble', players: '2', need: 'A die and some beans',
+      how: ['Roll the die and say the double: roll 4, say "4 and 4 is 8".', 'Check with beans the first few times.', 'Right answers win a bean. First to ten beans wins.'],
+      easier: 'Use the beans every time.', harder: 'Roll, double it, then add one: the near double.', learns: 'The doubles, which help with many other facts.' }
+  ]
+};
+
+const PRINTS = [
+  { id: 'dots', name: 'Dot cards', what: 'Two sets, 1 to 10, with the dots arranged two different ways. For Dot Snap and Bigger Wins.' },
+  { id: 'numbers', name: 'Number cards', what: 'Two sets of numerals 0 to 10. For Bigger Wins and Number Table lessons.' },
+  { id: 'frames', name: 'Ten-frame cards', what: 'Ten-frames from 0 to 10, filled top row first. For Ten-frame Flash.' },
+  { id: 'track', name: 'Track to 20', what: 'A winding track from 1 to 20. For Race to 20.' },
+  { id: 'box', name: 'Shut the Box board', what: 'Nine numbered squares. For Shut the Box.' }
+];
+
+function render() {
+  const st = stage(), kid = window.LFFamily ? LFFamily.active() : null, m = window.LFFamily ? LFFamily.mathStage() : null;
+  document.getElementById('app').innerHTML = `
+    <div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Stage ${st}</p><h1>Number Games</h1></div>
+      <div class="stagepick" role="group" aria-label="Stage">${READY.map(n => `<button data-stage="${n}" aria-pressed="${n === st}">Stage ${n}</button>`).join('')}</div></div>
+    <p class="lead">Card, dice and bean games for the table or the car. Pick one; play for five minutes; stop while it is still fun.${m && !READY.includes(m) ? ` Games for stage ${m} are still being made.` : ''}</p>
+    <div class="games">${GAMES[st].map(g => `<section class="game"><h2>${esc(g.name)}</h2><p class="meta">${esc(g.players)} players</p>
+      <p class="need"><b>You need:</b> ${esc(g.need)}</p><ol>${g.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
+      <p class="vary"><b>Easier:</b> ${esc(g.easier)}</p><p class="vary"><b>Harder:</b> ${esc(g.harder)}</p>
+      <p class="learns"><b>What it teaches:</b> ${esc(g.learns)}</p></section>`).join('')}</div>
+    <h2 class="sec">Cards to print</h2>
+    <p class="lead">Each prints on one sheet of paper. Card stock lasts longer; cut along the lines.</p>
+    <div class="sheets">${PRINTS.map(p => `<div class="sheetcard"><b>${esc(p.name)}</b><span>${esc(p.what)}</span><button class="btn" data-print="${p.id}">Print</button></div>`).join('')}</div>`;
+  document.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { S.stage = +b.dataset.stage; save(); render(); });
+  document.querySelectorAll('[data-print]').forEach(b => b.onclick = () => printSheet(b.dataset.print));
+}
+
+// ---- the printable sheets, drawn here as SVG (no files to download) ----
+const W = 760, H = 1000; // a sheet's drawing area, in points-ish; scales to the paper
+const INK = '#2B2B2B', CUT = '#BBB';
+const svg = (inner, h = H) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}">${inner}</svg>`;
+const dot = (x, y, r = 11) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/>`;
+// dot patterns inside a card of size w x h: dice-like for 1-6, five and some more for 7-10
+const DICE = { 1: [[.5, .5]], 2: [[.3, .3], [.7, .7]], 3: [[.25, .25], [.5, .5], [.75, .75]], 4: [[.3, .3], [.7, .3], [.3, .7], [.7, .7]], 5: [[.3, .3], [.7, .3], [.5, .5], [.3, .7], [.7, .7]], 6: [[.3, .25], [.7, .25], [.3, .5], [.7, .5], [.3, .75], [.7, .75]] };
+function pattern(n, alt) {
+  if (!alt && n <= 6) return DICE[n];
+  if (!alt) { const p = []; for (let i = 0; i < n; i++) p.push([.2 + (i % 5) * .15, i < 5 ? .38 : .62]); return p; } // two rows: five and some more
+  // the second set: the same numbers arranged as a line, pairs, or a scatter
+  const SCAT = [[.5, .2], [.25, .4], [.75, .38], [.4, .62], [.65, .65], [.2, .78], [.82, .8], [.5, .45], [.3, .2], [.72, .18]];
+  if (n <= 4) return Array.from({ length: n }, (_, i) => [.5, (i + 1) / (n + 1)]);
+  return SCAT.slice(0, n);
+}
+function cardGrid(cells, cols, rows, draw) { // cut lines and a drawing in each cell
+  const cw = W / cols, ch = H / rows; let out = '';
+  cells.forEach((c, i) => { const x = (i % cols) * cw, y = Math.floor(i / cols) * ch; out += `<rect x="${x + 4}" y="${y + 4}" width="${cw - 8}" height="${ch - 8}" rx="14" fill="none" stroke="${CUT}" stroke-dasharray="6 5"/>` + draw(c, x, y, cw, ch); });
+  return out;
+}
+function sheet(id) {
+  if (id === 'dots') {
+    const cells = []; for (const alt of [false, true]) for (let n = 1; n <= 10; n++) cells.push({ n, alt });
+    return svg(cardGrid(cells, 4, 5, (c, x, y, w, h) => pattern(c.n, c.alt).map(([a, b]) => dot(x + 12 + a * (w - 24), y + 12 + b * (h - 24), c.n > 6 && !c.alt ? 9 : 12)).join('')));
+  }
+  if (id === 'numbers') {
+    const cells = []; for (let k = 0; k < 2; k++) for (let n = 0; n <= 10; n++) cells.push(n);
+    cells.push('', '');
+    return svg(cardGrid(cells, 4, 6, (n, x, y, w, h) => n === '' ? '' : `<text x="${x + w / 2}" y="${y + h / 2 + 30}" text-anchor="middle" font-family="Georgia,serif" font-size="88" fill="${INK}">${n}</text>`));
+  }
+  if (id === 'frames') {
+    const cells = []; for (let n = 0; n <= 10; n++) cells.push(n); cells.push('');
+    return svg(cardGrid(cells, 3, 4, (n, x, y, w, h) => {
+      if (n === '') return '';
+      const fw = w - 50, fh = fw * 2 / 5, fx = x + 25, fy = y + (h - fh) / 2, s = fw / 5; let g = '';
+      for (let i = 0; i < 10; i++) { const cx = fx + (i % 5) * s, cy = fy + Math.floor(i / 5) * s; g += `<rect x="${cx}" y="${cy}" width="${s}" height="${s}" fill="none" stroke="${INK}" stroke-width="2"/>`; if (i < n) g += dot(cx + s / 2, cy + s / 2, s * .3); }
+      return g;
+    }));
+  }
+  if (id === 'track') {
+    let g = `<text x="${W / 2}" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="${INK}">Race to 20</text>`;
+    const s = 120, x0 = 80; // four rows of five, snaking
+    for (let i = 0; i < 20; i++) {
+      const row = Math.floor(i / 5), col = row % 2 ? 4 - (i % 5) : i % 5, x = x0 + col * s, y = 110 + row * (s + 80);
+      g += `<rect x="${x}" y="${y}" width="${s - 10}" height="${s - 10}" rx="16" fill="${i === 19 ? '#F6E7C8' : '#fff'}" stroke="${INK}" stroke-width="3"/><text x="${x + (s - 10) / 2}" y="${y + (s - 10) / 2 + 18}" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="${INK}">${i + 1}</text>`;
+      if (i % 5 === 4 && i < 19) { const ax = x + (s - 10) / 2; g += `<path d="M${ax} ${y + s} v60" stroke="${INK}" stroke-width="3" stroke-dasharray="6 6"/>`; }
+    }
+    g += `<text x="${x0}" y="95" font-family="Atkinson Hyperlegible,sans-serif" font-size="22" fill="${INK}">Start here →</text>`;
+    return svg(g);
+  }
+  if (id === 'box') {
+    let g = `<text x="${W / 2}" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="38" fill="${INK}">Shut the Box</text>`;
+    const s = 230;
+    for (let i = 0; i < 9; i++) { const x = 30 + (i % 3) * (s + 15), y = 110 + Math.floor(i / 3) * (s + 15); g += `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="20" fill="#fff" stroke="${INK}" stroke-width="3"/><text x="${x + s / 2}" y="${y + s / 2 + 40}" text-anchor="middle" font-family="Georgia,serif" font-size="120" fill="${INK}">${i + 1}</text>`; }
+    g += `<text x="${W / 2}" y="${110 + 3 * (s + 15) + 20}" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="22" fill="${INK}">Roll two dice. Cover numbers that add up to your roll.</text>`;
+    return svg(g);
+  }
+  return '';
+}
+function printSheet(id) {
+  const box = document.getElementById('prints');
+  box.innerHTML = `<div class="sheet on">${sheet(id)}</div>`;
+  setTimeout(() => window.print(), 50);
+}
+
+render();
+if (window.LFFamily) LFFamily.chip();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

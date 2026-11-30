@@ -26,6 +26,8 @@
     { id: 'check', name: 'Stage Check', path: '/reading/check/', program: 'reading', worker: false, ls: ['learningfolk.check.'], idb: [] },
     { id: 'littlebooks', name: 'Little Books', path: '/little-books/', program: 'reading', worker: false, ls: ['lf-littlebooks-', 'minibook_og_tracker_state'], idb: [] },
     // Number Folk
+    { id: 'numbertable', name: 'Number Table', path: '/number/table/', program: 'number', worker: false, ls: ['learningfolk.numbertable.'], idb: [] },
+    { id: 'numbergames', name: 'Number Games', path: '/number/games/', program: 'number', worker: false, ls: ['learningfolk.numbergames.'], idb: [] },
     { id: 'factgarden', name: 'Fact Garden', path: '/number/fact-garden/', program: 'number', worker: true, ls: ['factGarden_'], idb: [] },
     // On The Frig
     { id: 'onthefrig', name: 'On The Frig', path: '/week/', program: null, worker: true, ls: ['onthefrig_'], idb: [] }

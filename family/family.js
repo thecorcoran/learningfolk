@@ -15,7 +15,7 @@
   'use strict';
   const KEY = 'lf-family';
   // what "just some tools" starts with, until a family picks
-  const DEFAULT_INCLUDE = { reading: ['rtm', 'book'], number: ['n-fg'] };
+  const DEFAULT_INCLUDE = { reading: ['rtm', 'book'], number: ['n-games', 'n-fg'] };
   const COLORS = ['#2F7D5B', '#9C3D2F', '#5B7FA6', '#B7860F', '#7A5AA6', '#8A6340'];
   const ls = (() => { try { const t = '__lf'; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch (e) { return null; } })();
   const mem = {};
