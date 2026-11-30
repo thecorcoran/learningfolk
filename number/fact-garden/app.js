@@ -1092,15 +1092,13 @@ function renderGarden() {
       ${renderGrowthLineChart()}
     </div>
 
+    ${allBadgeIds.some((id) => (state.badges || []).includes(id)) ? `
     <div class="card" style="margin-top:24px;">
-      <h2 style="margin:0 0 8px;">Garden Badges</h2>
+      <h2 style="margin:0 0 8px;">Garden milestones</h2>
       <div class="badges-row">
-        ${allBadgeIds.map((id) => {
-          const has = (state.badges || []).includes(id);
-          return `<span class="badge-pill ${has ? '' : 'locked'}">${has ? '🌟 ' : ''}${escapeHtml(getBadgeLabel(id))}</span>`;
-        }).join('')}
+        ${allBadgeIds.filter((id) => (state.badges || []).includes(id)).map((id) => `<span class="badge-pill">${escapeHtml(getBadgeLabel(id))}</span>`).join('')}
       </div>
-    </div>
+    </div>` : ''}
 
     ${gardenSelectedKey ? renderGardenDetailModal(gardenSelectedKey) : ''}
   `;
