@@ -1,5 +1,5 @@
 // On The Frig - Service Worker for Offline Use
-const CACHE_NAME = 'lf-week-v2';
+const CACHE_NAME = 'lf-week-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

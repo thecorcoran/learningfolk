@@ -1524,7 +1524,7 @@ function tabProgress(el) {
 function tabSettings(el) {
   const s = state.settings;
   el.innerHTML = `
-    <label for="kid">Child's name</label><input id="kid" value="${esc(state.kid)}" maxlength="30">
+    <label for="kid">Child's name</label>${window.LFFamily && LFFamily.active() ? `<p style="margin:.2rem 0 .8rem">${esc(LFFamily.active().name)} · <a href="/family/">change it in Our family</a></p>` : `<input id="kid" value="${esc(state.kid)}" maxlength="30">`}
     <label for="np">New sounds per day</label>
     <select id="np">${[1, 2, 3].map(n => `<option ${s.newPerDay === n ? 'selected' : ''}>${n}</option>`).join('')}</select>
     <div class="field-help">Two is a good pace for most children. One if it feels like a lot.</div>
@@ -1546,7 +1546,7 @@ function tabSettings(el) {
     <label>Start over</label>
     <div class="row" style="justify-content:flex-start"><button class="small" id="reset">Reset progress</button><button class="small hidden" id="reset2" style="border-color:var(--vowel);color:var(--vowel)">Yes, erase all progress</button></div>`;
   el.querySelector('#save').onclick = () => {
-    state.kid = el.querySelector('#kid').value.trim();
+    if (el.querySelector('#kid')) state.kid = el.querySelector('#kid').value.trim();
     s.newPerDay = parseInt(el.querySelector('#np').value, 10);
     s.sessionLength = parseInt(el.querySelector('#sl').value, 10);
     s.solo = el.querySelector('#solo').checked;

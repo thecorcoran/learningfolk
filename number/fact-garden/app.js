@@ -30,6 +30,9 @@ import { playCorrectChime, playGentleHint, playSessionCompleteChime } from './au
 // Each child's garden is kept apart through the Learning Folk family.
 const storage = createStorage(window.LFFamily ? window.LFFamily.storage() : undefined);
 let state = storage.load();
+// The child's name comes from the Learning Folk family, so it is only ever typed once.
+const famKid = window.LFFamily ? window.LFFamily.active() : null;
+if (famKid && state.profile.name && state.profile.name !== famKid.name) { state.profile.name = famKid.name; storage.save(state); }
 
 // Runtime UI state (non-persisted transient state)
 let currentScreen = 'home';
@@ -203,6 +206,13 @@ function render() {
 // ============================================================================
 
 function renderOnboarding() {
+  if (famKid) {
+    state.profile.name = famKid.name;
+    state.profile.createdAt = Date.now();
+    saveState();
+    startPlacementCheck();
+    return;
+  }
   appEl.innerHTML = `
     <main class="home-main">
       <div class="card" style="max-width:520px;width:100%;text-align:center;">
@@ -1469,7 +1479,7 @@ function renderParentSettings(container) {
     <div class="card settings-grid">
       <div class="form-row">
         <label for="set-name">Child's name</label>
-        <input id="set-name" class="text-input" type="text" value="${escapeHtml(state.profile.name)}" />
+        ${famKid ? `<p style="margin:0">${escapeHtml(famKid.name)} · <a href="/family/">change it in Our family</a></p>` : `<input id="set-name" class="text-input" type="text" value="${escapeHtml(state.profile.name)}" />`}
       </div>
       <div class="form-row">
         <label for="set-mins">Session length (5–15 min)</label>
@@ -1524,7 +1534,7 @@ function renderParentSettings(container) {
   `;
 
   document.getElementById('save-settings-btn')?.addEventListener('click', () => {
-    state.profile.name = document.getElementById('set-name').value.trim() || state.profile.name;
+    state.profile.name = (document.getElementById('set-name')?.value || '').trim() || state.profile.name;
     state.settings.sessionMinutes = Math.max(5, Math.min(15, Number(document.getElementById('set-mins').value) || 8));
     state.settings.fastThresholdMs = Math.max(3000, Math.min(8000, Number(document.getElementById('set-thresh').value) || 4000));
     state.settings.newPerSession = Math.max(0, Math.min(5, Number(document.getElementById('set-new').value) ?? 3));

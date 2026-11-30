@@ -576,7 +576,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     isIconUserModified: false,
                     schedules: (typeof parsed.schedules === 'object' && parsed.schedules !== null) ? parsed.schedules : {},
                     taskHistory: Array.isArray(parsed.taskHistory) ? parsed.taskHistory : [],
-                    lfLastStage: parsed.lfLastStage || 1
+                    lfLastStage: parsed.lfLastStage || 1,
+                    hiddenFamily: Array.isArray(parsed.hiddenFamily) ? parsed.hiddenFamily : []
                 };
 
                 // Sanitize tasks (ensure icon field exists)
@@ -1180,6 +1181,7 @@ document.addEventListener('DOMContentLoaded', function() {
             state.children[0].name = kids[0].name; state.children[0].familyId = kids[0].id; changed = true;
         }
         kids.forEach((k, i) => {
+            if ((state.hiddenFamily || []).includes(k.id)) return;
             let m = state.children.find(c => c.familyId === k.id)
                 || state.children.find(c => !c.familyId && String(c.name).trim().toLowerCase() === k.name.trim().toLowerCase());
             if (!m) { m = { id: `child_${Date.now()}_${i}`, name: k.name }; state.children.push(m); changed = true; }
@@ -1256,6 +1258,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!newName || !newName.trim()) return;
 
         activeMember.name = newName.trim();
+        // A child from the Learning Folk family is renamed everywhere at once.
+        if (activeMember.familyId && window.LFFamily && LFFamily.get(activeMember.familyId)) LFFamily.save({ id: activeMember.familyId, name: activeMember.name });
         saveState();
         renderAll();
     }
@@ -1269,6 +1273,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (confirm(`Are you sure you want to delete ${activeMember.name} and all their weekly schedules?`)) {
             delete state.schedules[activeMember.id];
+            if (activeMember.familyId) state.hiddenFamily = [...(state.hiddenFamily || []), activeMember.familyId]; // don't bring them back here
             state.children = state.children.filter(c => c.id !== activeMember.id);
             state.activeChildId = state.children[0].id;
             saveState();
