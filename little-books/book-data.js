@@ -66,14 +66,14 @@ const foundationsBooks = {
     },
     'letters_group6': {
         'Tier': 'Stage 1: Foundations',
-        'Focus': 'w, y, x, q, z, v',
+        'Focus': 'w, y, v, z, x, qu',
         'Cover': 'Letter Sounds: W, Y, V, Z, X, Qu',
-        'Story1': 'W says /w/ as in wig and wet.',
-        'Story2': 'Y says /y/ as in yak and yes.',
-        'Story3': 'V says /v/ as in van and vet.',
-        'Story4': 'Z says /z/ as in zip and zoo.',
-        'Story5': 'X says /ks/ as in box and fox.',
-        'Story6': 'Qu says /kw/ as in quit and quack.',
+        'Story1': 'W says /w/ as in wet. Y says /y/ as in yes.',
+        'Story2': 'V says /v/ as in van. Z says /z/ as in zip.',
+        'Story3': 'X says /ks/ as in box and fox.',
+        'Story4': 'Qu says /kw/ as in quit and quack.',
+        'Story5': 'Say each sound, then blend: v-e-t, vet.',
+        'Story6': 'Say each sound, then blend: z-i-p, zip.',
         'TheEnd': 'The End'
     }
 };
@@ -188,9 +188,9 @@ const learnToReadBooks = {
         'Story1': 'Peg has a red hen.',
         'Story2': 'The hen has a big egg.',
         'Story3': 'Rex the dog can sit and beg.',
-        'Story4': '"Can I get the egg?" begs Rex.',
-        'Story5': '"No, Rex! Get to bed!"',
-        'Story6': 'Peg had the egg on a bun.',
+        'Story4': '"Can I get the egg?" said Rex.',
+        'Story5': '"No, Rex!" said Peg. "Get to bed!"',
+        'Story6': 'Peg has the egg on a bun.',
         'TheEnd': 'The End'
     },
 
@@ -961,7 +961,7 @@ const advancedPhonicsBooks = {
         'Story3': 'He spies a pie.',
         'Story4': 'The pie is on a high shelf.',
         'Story5': '"My, my! What a pie!" said the crow.',
-        'Story6': 'The crow ate the pie. Then he took a nap.',
+        'Story6': 'The crow eats the pie. Then he naps.',
         'TheEnd': 'The End'
     },
 
@@ -994,7 +994,7 @@ const advancedPhonicsBooks = {
         'Tier': 'Stage 4: VCe & Vowel Teams',
         'Focus': 'R-Controlled (or, ore)',
         'Cover': 'The Corn on the Horn',
-        'Story1': 'A goat woke up in the barn.',
+        'Story1': 'A goat wakes up in the barn.',
         'Story2': 'He sees a cob of corn.',
         'Story3': 'He sticks the corn on his horn.',
         'Story4': 'He runs past a thorn.',
@@ -1084,9 +1084,9 @@ const advancedPhonicsBooks = {
         'Story1': "Jake and Kay go to the lake.",
         'Story2': "They play in the waves all day.",
         'Story3': "A snail is on a gray stone.",
-        'Story4': "Then the rain came.",
+        'Story4': "Then it rains.",
         'Story5': "Jake and Kay wait in the cave.",
-        'Story6': "They made a game in the cave!",
+        'Story6': "They make a game in the cave!",
         'TheEnd': "The End"
     },
     'lf_bright_kite': {
@@ -1095,9 +1095,9 @@ const advancedPhonicsBooks = {
         'Cover': "Mike's Bright Kite",
         'Story1': "Mike has a bright kite.",
         'Story2': "He likes to fly it by the pines.",
-        'Story3': "The kite went up high in the sky.",
+        'Story3': "The kite goes up high in the sky.",
         'Story4': "Why is it so high?",
-        'Story5': "At night, Mike rode his bike home.",
+        'Story5': "At night, Mike rides his bike home.",
         'Story6': "What a fine time!",
         'TheEnd': "The End"
     },
@@ -1107,8 +1107,8 @@ const advancedPhonicsBooks = {
         'Cover': "Rose and the Goat",
         'Story1': "Rose has a goat. Its name is Bo.",
         'Story2': "Bo can go slow on the road.",
-        'Story3': "Bo ate the rope!",
-        'Story4': "Bo ate a bowl of oats.",
+        'Story3': "Bo eats the rope!",
+        'Story4': "Bo eats a bowl of oats.",
         'Story5': "Rose and Bo float in a boat.",
         'Story6': "Bo is home at last.",
         'TheEnd': "The End"
@@ -1119,8 +1119,8 @@ const advancedPhonicsBooks = {
         'Cover': "Three Green Sheep",
         'Story1': "We see three green sheep.",
         'Story2': "The sheep eat by the stream.",
-        'Story3': "She feeds them a treat.",
-        'Story4': "He sweeps the seat clean.",
+        'Story3': "Mom has a treat. She feeds the sheep.",
+        'Story4': "Dad sits on a seat. He eats a peach.",
         'Story5': "The sheep sleep in a heap.",
         'Story6': "We need to be still.",
         'TheEnd': "The End"
@@ -1155,7 +1155,7 @@ const advancedPhonicsBooks = {
         'Cover': "The Moon and the Book",
         'Story1': "Look at the moon!",
         'Story2': "It is cool in my room.",
-        'Story3': "I took a good book to bed.",
+        'Story3': "I take a good book to bed.",
         'Story4': "The book has a moon in it.",
         'Story5': "I look at it with my mom.",
         'Story6': "Soon we will sleep.",
@@ -1195,6 +1195,30 @@ const advancedPhonicsBooks = {
         'Story4': "Paul can draw the hawk.",
         'Story5': "The hawk gave a yawn.",
         'Story6': "Then it was off to its nest.",
+        'TheEnd': "The End"
+    },
+    'lf_drew_stew': {
+        'Tier': "Stage 4: VCe & Vowel Teams",
+        'Focus': "Variant Vowel (ew)",
+        'Cover': "Drew Makes Stew",
+        'Story1': "Drew has a new pot.",
+        'Story2': "He makes a stew for the crew.",
+        'Story3': "He drops in a few beans.",
+        'Story4': "The stew is hot. Steam drifts up.",
+        'Story5': "The crew eats the stew.",
+        'Story6': "\"What a good stew, Drew!\"",
+        'TheEnd': "The End"
+    },
+    'lf_grace_mice': {
+        'Tier': "Stage 4: VCe & Vowel Teams",
+        'Focus': "Soft c and g (face, page)",
+        'Cover': "Grace and the Mice",
+        'Story1': "Grace has a cage with two mice.",
+        'Story2': "The mice race in the cage.",
+        'Story3': "Grace sets rice in the cage.",
+        'Story4': "One mouse is huge. It has a nice face.",
+        'Story5': "The mice nap on a page from a book.",
+        'Story6': "\"Nice mice!\" said Grace. \"Sleep tight!\"",
         'TheEnd': "The End"
     }
 };
@@ -1583,12 +1607,13 @@ const tier5Books = {
 
 // Global unified registry of all books across all 5 Stages
 // Shelf order. Stage 4 follows Sound Studio's lesson order (a_e, i_e, o_e, u_e, ee, ai/ay, oa,
-// igh, ar, or, er, oo, ow/ou, oi, aw, e_e, ie); review books follow the last pattern they use.
+// igh, ar, or, er, oo, ow/ou, oi, aw, e_e, ie, ew, soft c/g); review books follow the last pattern they use.
 // Read Together follows Sound Studio's stage 3 order: digraphs, then l-, r- and s-blends.
 const shelfOrder = {
     advancedPhonicsBooks: ['cake_by_lake', 'bike_and_hike', 'mole_in_hole', 'mule_and_flute', 'bee_in_tree', 'rain_on_train',
         'boat_and_goat', 'night_in_flight', 'star_in_car', 'corn_on_horn', 'bird_and_fern', 'turtle_in_surf', 'moon_and_spoon',
         'cook_and_book', 'cloud_and_mouse', 'coin_in_soil', 'hawk_in_dawn', 'pete_the_athlete', 'pie_and_tie',
+        'lf_drew_stew', 'lf_grace_mice',
         'lf_green_sheep', 'lf_lake_day', 'lf_rose_goat', 'lf_bright_kite', 'lf_dark_farm', 'lf_girl_bird', 'lf_moon_room',
         'lf_loud_cow', 'lf_roy_coin', 'lf_hawk_lawn'],
     readTogetherBooks: ['sh_segment', 'ch_segment', 'th_segment', 'ck_segment', 'wh_segment',
