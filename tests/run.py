@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Learning Folk site tests. Run from anywhere:
+
+    pip install playwright && python -m playwright install chromium     (once)
+    python tests/run.py                  all checks
+    python tests/run.py --static         only the checks that need no browser
+
+Static checks (no browser):
+  - nothing loads from outside learningfolk.com (scripts, styles, fonts, images, fetches)
+  - every browser-storage key and database the code uses is listed in family/apps.js (so it is in the family's backup file)
+  - every page is kept offline: by the house worker's list in sw.js, or by a tool's own worker
+  - every offline worker clears only its own caches
+  - every .json content file parses
+Browser checks (a local server and headless Chrome):
+  - every page loads with no script errors, no missing files and no outside requests, with and without a family
+  - every link between pages resolves
+  - Today plans the right day for sample families and family settings
+  - Our family saves a child's stages and the family settings
+  - "Save everything to a file" and "Bring it back" carry every tool's keys
+  - pages still open offline after one visit
+  - Fact Garden's own unit tests (needs Node 18+)
+Exit code 0 when everything passes.
+"""
+import json, os, re, subprocess, sys, threading, functools, socket, shutil
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FAIL = []
+def fail(msg): FAIL.append(msg); print('  FAIL', msg)
+def ok(msg): print('  ok  ', msg)
+SKIP_DIRS = {'.git', 'tests', '.github', 'node_modules'}
+
+def files(exts):
+    for d, ds, fs in os.walk(ROOT):
+        ds[:] = [x for x in ds if x not in SKIP_DIRS]
+        for f in fs:
+            if f.endswith(exts): yield os.path.join(d, f)
+def rel(p): return '/' + os.path.relpath(p, ROOT).replace(os.sep, '/')
+def read(p): return open(p, encoding='utf-8', errors='replace').read()
+def pages():
+    out = []
+    for d, ds, fs in os.walk(ROOT):
+        ds[:] = [x for x in ds if x not in SKIP_DIRS]
+        if 'index.html' in fs:
+            r = rel(d); out.append('/' if r == '/.' else r.rstrip('/') + '/')
+    return sorted(out)
+
+# ---------------------------------------------------------------- the registry, read from family/apps.js
+def registry():
+    src = read(os.path.join(ROOT, 'family', 'apps.js'))
+    apps = []
+    for m in re.finditer(r"\{ id: '([^']+)'.*?path: '([^']+)'.*?worker: (true|false), ls: \[([^\]]*)\], idb: \[([^\]]*)\] \}", src):
+        apps.append({'id': m[1], 'path': m[2], 'worker': m[3] == 'true',
+                     'ls': re.findall(r"'([^']+)'", m[4]), 'idb': re.findall(r"'([^']+)'", m[5])})
+    return apps
+
+# ---------------------------------------------------------------- static checks
+def static_checks():
+    print('Static checks')
+    apps = registry()
+    if len(apps) < 10: fail(f'family/apps.js: read only {len(apps)} tools; has its format changed?')
+    # 1. nothing from outside
+    pats = [r'<script[^>]+src=["\']https?:', r'<link[^>]+href=["\']https?:(?![^>]*rel=["\']?(canonical|alternate))', r'@import\s+(url\()?["\']?https?:',
+            r'url\(["\']?https?:', r'fetch\(\s*["\'`]https?:', r'<img[^>]+src=["\']https?:', r'<iframe[^>]+src=["\']https?:']
+    bad = []
+    for p in files(('.html', '.css', '.js')):
+        if '/vendor/' in p: continue
+        for line in read(p).splitlines():
+            if line.lstrip().startswith(('//', '*', '/*')): continue  # usage notes in comments are not requests
+            for pat in pats:
+                for m in re.finditer(pat, line, re.I):
+                    bad.append(f'{rel(p)}: {line[m.start():m.start() + 90]!r}')
+    if bad: [fail('outside request: ' + b) for b in bad]
+    else: ok('nothing loads from outside the site')
+
+    # 2. every storage key and database is in the registry
+    prefixes = [x for a in apps for x in a['ls']]
+    dbs = {x for a in apps for x in a['idb']}
+    found = {}
+    key_pats = [r"localStorage\.(?:setItem|getItem|removeItem)\(\s*'([^']+)'", r"\bLS\.(?:setItem|getItem)\(\s*'([^']+)'",
+                r"store\.(?:get|set)\(\s*'([^']+)'", r"(?:const|let|var)\s+[A-Z_]*KEY[A-Z_]*\s*=\s*'([^']+)'",
+                r"'(learningfolk\.[a-z]+\.v\d+)'", r"\bjson\(\s*st,\s*'([^']+)'", r"setPref\(|getPref\("]
+    for p in files(('.html', '.js')):
+        if '/vendor/' in p or p.endswith(os.path.join('family', 'apps.js')): continue
+        for line in read(p).splitlines():
+            if 'sessionStorage' in line: continue
+            for pat in key_pats:
+                for m in re.finditer(pat, line):
+                    if m.groups(): found.setdefault(m[1], rel(p))
+            for m in re.finditer(r"indexedDB\.(?:open|deleteDatabase)\(\s*'([^']+)'", line):
+                found.setdefault('idb:' + m[1], rel(p))
+            for m in re.finditer(r"idbAll\(\s*'([^']+)'", line):
+                found.setdefault('idb:' + m[1], rel(p))
+    missing = []
+    for k, where in sorted(found.items()):
+        if k.startswith('idb:'):
+            if k[4:] not in dbs: missing.append(f'database {k[4:]} ({where})')
+        elif not any(k.startswith(x) for x in prefixes):
+            missing.append(f'key {k} ({where})')
+    if missing: [fail('not in family/apps.js, so not in the backup file: ' + m) for m in missing]
+    else: ok(f'all {len(found)} storage keys and databases are in family/apps.js')
+
+    # 3. every page kept offline
+    sw = read(os.path.join(ROOT, 'sw.js'))
+    house = set(re.findall(r"'(/[^']*)'", sw[sw.index('const FILES'):sw.index('];')]))
+    own = [a['path'] for a in apps if a['worker']]
+    uncovered = [p for p in pages() if p not in house and not any(p.startswith(o) for o in own) and not p.startswith('/move/')]
+    if uncovered: [fail('page not kept offline (add it to FILES in /sw.js): ' + p) for p in uncovered]
+    else: ok(f'all {len(pages())} pages are kept offline')
+    for f in sorted(house):
+        target = os.path.join(ROOT, f.lstrip('/'), 'index.html') if f.endswith('/') else os.path.join(ROOT, f.lstrip('/'))
+        if not os.path.exists(target):
+            fail(f'/sw.js lists {f}, which does not exist')
+    for a in apps:
+        if not os.path.isdir(os.path.join(ROOT, a['path'].strip('/'))): fail(f"family/apps.js: {a['id']} path {a['path']} does not exist")
+
+    # 4. workers clear only their own caches
+    for p in list(files(('sw.js', 'service-worker.js'))):
+        s = read(p)
+        if 'workbox' in s: continue  # Word Castle's built worker: Workbox names and cleans its own caches
+        m = re.search(r"(?:CACHE|CACHE_NAME)\s*=\s*'([a-z-]+?)-v\d+'", s)
+        if not m: fail(f'{rel(p)}: no versioned cache name like lf-tool-v1'); continue
+        if f"startsWith('{m[1]}')" not in s and f'startsWith("{m[1]}")' not in s:
+            fail(f"{rel(p)}: should delete only caches starting with '{m[1]}'")
+    ok('every worker clears only its own caches') if not any('caches' in f for f in FAIL) else None
+
+    # 5. content files parse
+    n = 0
+    for p in files(('.json', '.webmanifest')):
+        try: json.loads(read(p)); n += 1
+        except Exception as e: fail(f'{rel(p)} does not parse: {e}')
+    ok(f'{n} JSON files parse')
+
+# ---------------------------------------------------------------- browser checks
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+def serve():
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
+    httpd = ThreadingHTTPServer(('127.0.0.1', port), functools.partial(Quiet, directory=ROOT))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, f'http://127.0.0.1:{port}'
+
+FAMILY = {'version': 2, 'children': [{'id': 'c1', 'name': 'Lucy', 'stage': 4, 'color': '#2F7D5B', 'reading': True, 'math': 5},
+                                      {'id': 'c2', 'name': 'Tom', 'stage': 1, 'color': '#9C3D2F', 'reading': True, 'math': 1}], 'active': 'c1'}
+MONDAY = "(()=>{const T=new Date('2026-11-30T09:00:00').getTime();const D=Date;class F extends D{constructor(...a){super(...(a.length?a:[T]));} static now(){return T;}};window.Date=F;})()"
+
+def browser_checks():
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        fail('playwright is not installed: pip install playwright && python -m playwright install chromium'); return
+    print('Browser checks')
+    httpd, B = serve()
+    chrome = os.environ.get('CHROME') or next((c for c in ['/usr/bin/google-chrome'] if os.path.exists(c)), None)
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path=chrome) if chrome else pw.chromium.launch()
+
+        def watched(ctx):
+            pg = ctx.new_page(); log = {'err': [], 'missing': [], 'outside': []}
+            pg.on('pageerror', lambda e: log['err'].append(str(e)[:160]))
+            pg.on('response', lambda r: log['missing'].append(f'{r.status} {r.url[len(B):]}') if r.url.startswith(B) and r.status >= 400 else None)
+            pg.on('request', lambda r: log['outside'].append(r.url[:100]) if not r.url.startswith((B, 'data:', 'blob:', 'about:')) else None)
+            return pg, log
+
+        # every page, without and with a family
+        links = set()
+        for fam in (None, FAMILY):
+            ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
+            pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()')
+            if fam: pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(fam))})")
+            for path in pages():
+                for k in log: log[k].clear()
+                try: pg.goto(B + path, wait_until='load', timeout=20000); pg.wait_for_timeout(500)
+                except Exception as e: fail(f'{path}: did not load ({str(e)[:80]})'); continue
+                label = f"{path} ({'with a family' if fam else 'no family'})"
+                for k, what in (('err', 'script error'), ('missing', 'missing file'), ('outside', 'outside request')):
+                    for x in sorted(set(log[k])): fail(f'{label}: {what}: {x}')
+                if fam is None:
+                    for h in pg.eval_on_selector_all('a[href]', 'els => els.map(e => e.href)'):
+                        if h.startswith(B): links.add((h.split('#')[0], path))
+            ctx.close()
+        ok(f'{len(pages())} pages load cleanly, with and without a family') if not any('script error' in f or 'missing file' in f or 'outside request' in f for f in FAIL) else None
+
+        # links between pages
+        ctx = br.new_context(); broken = 0
+        for url, frm in sorted(links):
+            r = ctx.request.get(url)
+            if r.status >= 400: fail(f'broken link on {frm}: {url[len(B):]} ({r.status})'); broken += 1
+        ok(f'{len(links)} links resolve') if not broken else None
+        ctx.close()
+
+        # Today, for sample families and settings
+        ctx = br.new_context(service_workers='block'); ctx.add_init_script(MONDAY); pg, log = watched(ctx)
+        def setup(settings=None, fam=FAMILY):
+            f = dict(fam); f = json.loads(json.dumps(f))
+            if settings: f['settings'] = settings
+            pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(f))})")
+        def today():
+            pg.goto(B + '/today/'); pg.wait_for_timeout(600)
+            return [t.replace('\n', ' ') for t in pg.locator('.item .what b').all_inner_texts()], pg.locator('#app').inner_text()
+        def expect(name, got, want_titles, want_text=None):
+            titles, text = got
+            short = [re.sub(r'^(READING|MATH)', '', t).split(':')[0].strip() for t in titles]
+            if short != want_titles: fail(f'Today, {name}: got {short}, expected {want_titles}')
+            elif want_text and want_text not in text: fail(f'Today, {name}: missing "{want_text}"')
+            else: ok(f'Today, {name}')
+        setup(); expect('reading 4 + math 5, Monday', today(), ['Sound Studio', 'Fact Garden', "This week's little book", 'Number talk', 'Read to Me'], 'About 30 minutes')
+        setup({'programs': {'reading': 'path', 'number': 'path'}, 'leaveOut': {'reading': ['ss'], 'number': []}}); expect('Sound Studio left out', today(), ['Fact Garden', "This week's little book", 'Number talk', 'Read to Me'], 'About 25 minutes')
+        setup({'programs': {'reading': 'path', 'number': 'tools'}, 'include': {'number': ['n-fg']}}); expect('math: just Fact Garden', today(), ['Sound Studio', 'Fact Garden', "This week's little book", 'Read to Me'])
+        setup({'programs': {'reading': 'off', 'number': 'path'}}); expect('reading not used', today(), ['Fact Garden', 'Number talk'])
+        setup({'programs': {'reading': 'off', 'number': 'off'}}); expect('every program off', today(), [], 'every program turned off')
+        setup(fam={'children': [{'id': 'c1', 'name': 'Old', 'stage': 2, 'color': '#2F7D5B'}], 'active': 'c1'}); expect('a family saved before math stages', today(), ['Sound Studio', "This week's little book", 'Read to Me', 'Sound Games'])
+        for x in sorted(set(log['err'])): fail('Today: script error: ' + x)
+        ctx.close()
+
+        # Our family: stages and settings save
+        ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
+        pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()')
+        pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps({'children': [{'id': 'c1', 'name': 'Lucy', 'stage': 4, 'color': '#123456'}], 'active': 'c1'}))}); sessionStorage.setItem('lf-family-open','1')")
+        pg.goto(B + '/family/'); pg.click('[data-edit="c1"]'); pg.select_option('#ms', '3'); pg.click('#save'); pg.wait_for_timeout(200)
+        c = pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).children[0]")
+        if c.get('math') == 3 and c.get('stage') == 4 and c.get('color') == '#123456': ok('Our family saves a math stage and keeps the reading stage and colour')
+        else: fail(f'Our family: saved child is {c}')
+        pg.check('input[name=m-number][value=tools]'); pg.wait_for_timeout(200)
+        st = pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).settings")
+        ok('Our family saves How we use Learning Folk') if st and st['programs']['number'] == 'tools' else fail(f'Our family settings: {st}')
+        if pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).version") != 2: fail('the family record has no version 2')
+
+        # Save everything to a file, then bring it back
+        keys = {}
+        for a in registry():
+            for pre in a['ls']:
+                k = pre + ('test' if pre.endswith(('.', ':', '_', '-')) else '') + ('@c1' if a['id'] not in ('family', 'onthefrig', 'storydesk') else '')
+                if pre in ('lf-family',): continue
+                keys[k] = f'value for {a["id"]}'
+        pg.evaluate(f"for (const [k, v] of Object.entries({json.dumps(keys)})) localStorage.setItem(k, v)")
+        pg.goto(B + '/family/'); pg.wait_for_timeout(300)
+        with pg.expect_download() as dl: pg.click('#saveAll')
+        path = dl.value.path(); data = json.load(open(path))
+        lost = [k for k in keys if k not in data['ls']]
+        if lost: fail(f'Save everything to a file left out: {lost}')
+        else: ok(f'Save everything to a file carries all {len(keys)} test keys, one for each tool')
+        if not pg.evaluate("localStorage.getItem('lf-backup-saved')"): fail('saving to a file did not record the date')
+        if 'Last saved to a file' not in pg.locator('#safe').inner_text(): fail('Our family does not show when the family last saved a file')
+        pg.evaluate("localStorage.clear(); sessionStorage.setItem('lf-family-open','1')"); pg.goto(B + '/family/'); pg.wait_for_timeout(200)
+        pg.set_input_files('#loadFile', path); pg.wait_for_timeout(800)
+        back = pg.evaluate(f"Object.keys({json.dumps(keys)}).filter(k => localStorage.getItem(k) === null)")
+        if back: fail(f'Bring it back from a file did not restore: {back}')
+        else: ok('Bring it back from a file restores every key')
+        for x in sorted(set(log['err'])): fail('Our family: script error: ' + x)
+        ctx.close()
+
+        # offline, after one visit
+        ctx = br.new_context(); pg, log = watched(ctx)
+        pg.goto(B + '/family/'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(FAMILY))})")
+        for path, want in (('/today/', "Lucy's"), ('/number/fact-garden/', 'Fact Garden'), ('/number/', 'Number')):
+            pg.goto(B + path + ('?about' if path == '/number/' else '')); pg.wait_for_timeout(1200); pg.reload(); pg.wait_for_timeout(800)
+        ctx.set_offline(True)
+        for path, want in (('/today/', "Lucy's"), ('/number/fact-garden/', 'Fact Garden'), ('/number/?about', 'Number')):
+            try:
+                pg.goto(B + path, timeout=10000); pg.wait_for_timeout(800)
+                ok(f'{path} opens offline') if want in pg.locator('body').inner_text() else fail(f'{path} did not open offline')
+            except Exception as e: fail(f'{path} did not open offline ({str(e)[:60]})')
+        ctx.set_offline(False); ctx.close()
+        br.close()
+    httpd.shutdown()
+
+def unit_tests():
+    print('Fact Garden unit tests')
+    node = shutil.which('node')
+    if not node: fail('node is not installed (needed for Fact Garden tests)'); return
+    r = subprocess.run([node, '--test', 'tests/engine.test.js'], cwd=os.path.join(ROOT, 'number', 'fact-garden'), capture_output=True, text=True)
+    m = re.search(r'# pass (\d+)', r.stdout); f = re.search(r'# fail (\d+)', r.stdout)
+    if r.returncode == 0: ok(f'{m[1] if m else "all"} tests pass')
+    else: fail(f'Fact Garden tests: {f[1] if f else "some"} failed\n' + r.stdout[-1500:])
+
+if __name__ == '__main__':
+    static_checks()
+    if '--static' not in sys.argv:
+        unit_tests()
+        browser_checks()
+    print(f"\n{'All checks passed.' if not FAIL else str(len(FAIL)) + ' problem(s).'}")
+    sys.exit(1 if FAIL else 0)

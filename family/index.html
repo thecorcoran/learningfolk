@@ -45,6 +45,9 @@ h1{font-size:clamp(34px,5vw,44px);margin:6px 0 8px}
 .tools label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.tools input{margin-top:5px;accent-color:var(--green)}
 .tools small{display:block;color:var(--muted);font-size:13px}
 .toolhead{font-size:15px;color:var(--muted);margin:6px 0 2px}
+.safe{border-top:2px solid var(--border);margin-top:14px;padding-top:12px;font-size:16px}
+.safe p{margin:0 0 8px}.safe .warn{background:#FBEEDB;border-radius:12px;padding:10px 14px}
+.safe .ok{color:var(--green);font-weight:700}
 .gate{text-align:center}
 .gate input{font-size:24px;width:6rem;text-align:center;border:2px solid var(--border);border-radius:12px;padding:6px}
 footer{border-top:2px solid var(--border);margin-top:30px;padding-top:14px;color:var(--muted);font-size:14px}
@@ -58,6 +61,7 @@ footer{border-top:2px solid var(--border);margin-top:30px;padding-top:14px;color
 <footer>Your family list stays on this device. Every tool in Learning Folk uses it: Today, Sound Studio, Word Castle, Story Cave, Story Desk, Read to Me, Little Books, Fact Garden and On The Frig.</footer>
 </div>
 <script src="family.js"></script>
+<script src="apps.js"></script>
 <script src="/reading/plan.js"></script>
 <script src="/number/plan.js"></script>
 <script>
@@ -132,8 +136,10 @@ function render() {
       <p style="font-size:16px">Everything your children do in Learning Folk stays on this device and is never sent to us, so it does not follow them to another device. We chose that on purpose: give each child one device, one place and one short time of day. <a href="/#home">Why we work this way</a>.</p>
       <p style="font-size:16px">Replacing a device, or moving a child for good? Save everything to one file, carry it to the new device yourself (a USB stick, or a cable to your computer), and bring it back there. It never passes through us.</p>
       <div class="row"><button class="btn" id="saveAll">Save everything to a file</button><button class="btn line" id="loadAll">Bring it back from a file</button><input type="file" id="loadFile" accept=".json,application/json" hidden></div>
-      <p id="moveMsg" class="lead" style="font-size:15px;margin:10px 0 0" aria-live="polite"></p></div>`;
+      <p id="moveMsg" class="lead" style="font-size:15px;margin:10px 0 0" aria-live="polite"></p>
+      <div id="safe" class="safe"></div></div>`;
   how();
+  safe();
   document.getElementById('saveAll').onclick = saveAll;
   document.getElementById('loadAll').onclick = () => document.getElementById('loadFile').click();
   document.getElementById('loadFile').onchange = e => loadAll(e.target.files[0]);
@@ -166,9 +172,28 @@ function form(c) {
   }
 }
 
+// ---- keeping it safe: the browser's promise, Safari's week, and the last saved file ----
+async function safe() {
+  const box = document.getElementById('safe'); if (!box) return;
+  const kids = LFFamily.children().length;
+  const last = LFFamily.lastBackup(), days = last ? Math.floor((Date.now() - new Date(last).getTime()) / 864e5) : null;
+  const kept = await LFFamily.keep.status();
+  const lines = [];
+  if (LFFamily.safariTab()) lines.push(`<p class="warn"><b>Safari may clear your children's work</b> after about a week without a visit, unless Learning Folk is added to your ${LFFamily.isIOS() ? 'Home Screen: tap the Share button, then <i>Add to Home Screen</i>' : 'Dock: choose <i>File → Add to Dock</i>'}. Then open it from there.</p>`);
+  if (kept === true) lines.push('<p><span class="ok">Kept:</span> this browser has agreed not to clear Learning Folk\'s saved work when space runs low.</p>');
+  else if (kept === false) lines.push('<p>This browser may clear saved work when the device runs low on space. <button class="btn line" id="askKeep" style="padding:4px 12px;font-size:15px">Ask it to keep Learning Folk\'s work</button> <span id="keepMsg" aria-live="polite"></span></p>');
+  const when = last ? new Date(last).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : null;
+  const stale = kids && (days === null || days > 30);
+  lines.push(`<p${stale ? ' class="warn"' : ''}><b>Last saved to a file:</b> ${when ? `${esc(when)}${days === 0 ? ' (today)' : days === 1 ? ' (yesterday)' : ` (${days} days ago)`}` : 'never'}.${stale ? ' A copy on a USB stick or your computer keeps the recordings and stories safe if this device is lost or wiped.' : ''}</p>`);
+  box.innerHTML = lines.join('');
+  const ask = document.getElementById('askKeep');
+  if (ask) ask.onclick = async () => { const ok = await LFFamily.keep.ask(); if (ok) safe(); else document.getElementById('keepMsg').textContent = 'The browser said no for now. Saving to a file now and then is the sure way.'; };
+}
+
 // ---- carry everything to another device, by hand (one file; nothing passes through us) ----
-const LS_KEEP = /^(lf-|learningfolk\.|word-castle:|sd\.|factGarden_|onthefrig_)/;
-const DBS = ['lf-story-desk', 'learningfolk-soundstudio', 'learningfolk-readitagain', 'learningfolk-readtome', 'word-castle-audio'];
+// what goes in the file: every key and database a Learning Folk tool keeps, from the one list in apps.js
+const LS_KEEP = LFApps.keyRe;
+const DBS = LFApps.databases;
 const say = t => { const m = document.getElementById('moveMsg'); if (m) m.textContent = t; };
 const toData = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
 function dumpDb(name) {
@@ -211,6 +236,7 @@ async function saveAll() {
   const blob = new Blob([JSON.stringify({ app: 'learning-folk', version: 1, saved: new Date().toISOString(), ls, dbs })], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'learning-folk-family-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  LFFamily.markBackup(); safe();
   say('Saved (' + Math.max(1, Math.round(blob.size / 1024)) + ' KB). Keep the file safe: it holds your children\'s work and recordings.');
 }
 function restoreDb(d) {

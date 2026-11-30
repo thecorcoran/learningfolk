@@ -1,7 +1,10 @@
-const CACHE_NAME = 'lf-fact-garden-v5';
+// Network first, so updates (and the shared /family/family.js) arrive whenever the device is online;
+// the saved copy is used when it is not. Clears only its own caches, since every tool shares one address.
+const CACHE_NAME = 'lf-fact-garden-v6';
 
 const ASSETS = [
   './',
+  '/family/family.js',
   './index.html',
   './styles.css',
   './app.js',
@@ -33,17 +36,16 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => caches.match('./index.html'));
-    })
+    fetch(req).then((response) => {
+      if (response && response.ok && response.type === 'basic') {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+      }
+      return response;
+    }).catch(() => caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined))
+      .then((hit) => hit || new Response('Offline, and this has not been saved on this device yet.', { status: 503, headers: { 'Content-Type': 'text/plain' } })))
   );
 });

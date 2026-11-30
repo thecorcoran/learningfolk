@@ -1,0 +1,24 @@
+# Runs the site tests (tests/run.py) on every push and pull request.
+# A red cross on GitHub means something in the push needs a look before families see it.
+name: Site tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the test browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run the tests
+        run: python tests/run.py

@@ -14,3 +14,18 @@ The site at **learningfolk.com**, served by Cloudflare (a Worker connected to th
 - Writing Folk will follow under the same house.
 
 No trackers, no external scripts or fonts. Progress and recordings stay on the family's device.
+
+## Checking before it goes live
+
+Every push to `main` is live on learningfolk.com within a minute, so check first:
+
+    pip install playwright && python -m playwright install chromium     # once
+    python tests/run.py                                                  # everything (about a minute)
+    python tests/run.py --static                                         # the quick checks, no browser
+
+GitHub runs the same tests on every push (`.github/workflows/test.yml`); a red cross on a commit means something needs a look. For bigger changes, work on a branch, let the tests pass, then merge to `main`.
+
+The tests fail when a page loads anything from outside the site, when a tool keeps something that is not in **`family/apps.js`** (the one list of every tool and what it keeps on the device, which decides what "Save everything to a file" carries), when a page is not kept offline, or when a page shows a script error or a broken link. A new tool goes into `family/apps.js`, and if it has no worker of its own, into `FILES` in `/sw.js`. Name its keys `learningfolk.<tool>.v1` and its databases `learningfolk-<tool>`.
+
+**Keeping families' work safe.** Our family shows whether the browser has agreed to keep Learning Folk's saved work, warns Safari users to add it to the Home Screen (Safari may otherwise clear a site's saved work after about a week away), and shows when the family last saved everything to a file. The family record (`lf-family`) carries a `version` so later changes can upgrade it.
+

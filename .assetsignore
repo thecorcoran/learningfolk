@@ -1,0 +1,4 @@
+# Files in the repo that are not part of the website (Cloudflare does not publish these)
+tests/
+.github/
+.assetsignore

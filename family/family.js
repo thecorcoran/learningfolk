@@ -25,8 +25,13 @@
     del: k => { if (ls) ls.removeItem(k); else delete mem[k]; }
   };
 
-  function load() { try { const f = JSON.parse(raw.get(KEY) || 'null'); if (f && Array.isArray(f.children)) return f; } catch (e) {} return { children: [], active: null }; }
-  function store(f) { raw.set(KEY, JSON.stringify(f)); }
+  // The family record carries a version, so a later change can upgrade what is saved on the device.
+  //   1: { children, active }                      (before Nov 30 2026; no version field)
+  //   2: + child.reading, child.math, settings      (all optional, so version 1 reads as version 2 unchanged)
+  const VERSION = 2;
+  function upgrade(f) { if (!f.version || f.version < 2) f.version = 2; return f; }
+  function load() { try { const f = JSON.parse(raw.get(KEY) || 'null'); if (f && Array.isArray(f.children)) return upgrade(f); } catch (e) {} return { version: VERSION, children: [], active: null }; }
+  function store(f) { f.version = VERSION; raw.set(KEY, JSON.stringify(f)); }
   const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
   const F = {
@@ -160,5 +165,25 @@
       return b;
     }
   };
+  // ---- keeping the family's work safe on this device ----
+  // Browsers may clear a site's saved work when space runs low unless the site asks to keep it. Firefox asks
+  // the person once, so this is only called from a grown-up page (Our family), never from a child's tool.
+  F.keep = {
+    async status() { try { return navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (e) { return null; } },
+    async ask() { try { return navigator.storage && navigator.storage.persist ? await navigator.storage.persist() : null; } catch (e) { return null; } }
+  };
+  // Safari (iPhone, iPad and Mac) may delete a website's saved work after about a week without a visit,
+  // unless the site has been added to the Home Screen or the Dock. True when that applies right now.
+  F.safariTab = function () {
+    const ua = navigator.userAgent || '';
+    const safari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg|OPR|Android)/.test(ua);
+    const installed = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    return safari && !installed;
+  };
+  F.isIOS = function () { return /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); };
+  // when the family last saved everything to a file (Our family), as an ISO date, or null
+  F.lastBackup = function () { return raw.get('lf-backup-saved') || null; };
+  F.markBackup = function () { raw.set('lf-backup-saved', new Date().toISOString()); };
+
   window.LFFamily = F;
 })();
