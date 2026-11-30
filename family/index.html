@@ -72,7 +72,15 @@ function render() {
       <div><h2>${esc(c.name)}</h2><div class="meta">Stage ${c.stage} · ${STAGES[c.stage]}${act && act.id === c.id ? ' · using the tools now' : ''}</div></div>
       <div class="acts"><a class="btn line" href="shelf/?child=${encodeURIComponent(c.id)}">Bookshelf</a><button class="btn line" data-edit="${esc(c.id)}">Change</button></div></div>`).join('')}
     <div class="card" id="form"></div>
-    ${kids.length ? `<p class="note">Progress saved before you set up the family belongs to <b>${esc(kids[0].name)}</b>, the first child on the list.</p>` : ''}`;
+    ${kids.length ? `<p class="note">Progress saved before you set up the family belongs to <b>${esc(kids[0].name)}</b>, the first child on the list.</p>` : ''}
+    <div class="card"><h3 style="font-size:22px">One home for each child's learning</h3>
+      <p style="font-size:16px">Everything your children do in Learning Folk stays on this device and is never sent to us, so it does not follow them to another device. We chose that on purpose: give each child one device, one place and one short time of day. <a href="/#home">Why we work this way</a>.</p>
+      <p style="font-size:16px">Replacing a device, or moving a child for good? Save everything to one file, carry it to the new device yourself (a USB stick, or a cable to your computer), and bring it back there. It never passes through us.</p>
+      <div class="row"><button class="btn" id="saveAll">Save everything to a file</button><button class="btn line" id="loadAll">Bring it back from a file</button><input type="file" id="loadFile" accept=".json,application/json" hidden></div>
+      <p id="moveMsg" class="lead" style="font-size:15px;margin:10px 0 0" aria-live="polite"></p></div>`;
+  document.getElementById('saveAll').onclick = saveAll;
+  document.getElementById('loadAll').onclick = () => document.getElementById('loadFile').click();
+  document.getElementById('loadFile').onchange = e => loadAll(e.target.files[0]);
   app.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => form(LFFamily.get(b.dataset.edit)));
   form(null);
 }
@@ -97,6 +105,78 @@ function form(c) {
     del.onclick = () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'Tap again to remove ' + c.name + ' (their saved progress stays on this device)'; return; } LFFamily.remove(c.id); render(); };
     box.scrollIntoView({ behavior: 'smooth', block: 'center' }); nm.focus();
   }
+}
+
+// ---- carry everything to another device, by hand (one file; nothing passes through us) ----
+const LS_KEEP = /^(lf-|learningfolk\.|word-castle:|sd\.|factGarden_|onthefrig_)/;
+const DBS = ['lf-story-desk', 'learningfolk-soundstudio', 'learningfolk-readitagain', 'learningfolk-readtome', 'word-castle-audio'];
+const say = t => { const m = document.getElementById('moveMsg'); if (m) m.textContent = t; };
+const toData = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+function dumpDb(name) {
+  return new Promise(resolve => {
+    let fresh = false; const req = indexedDB.open(name);
+    req.onupgradeneeded = () => { fresh = true; };
+    req.onerror = () => resolve(null);
+    req.onsuccess = () => {
+      const db = req.result;
+      if (fresh || !db.objectStoreNames.length) { db.close(); if (fresh) indexedDB.deleteDatabase(name); return resolve(null); }
+      const out = { name, version: db.version, stores: [] };
+      const t = db.transaction([...db.objectStoreNames], 'readonly');
+      for (const sn of db.objectStoreNames) {
+        const os = t.objectStore(sn); const st = { name: sn, keyPath: os.keyPath, autoIncrement: os.autoIncrement, indexes: [], records: [] };
+        for (const ix of os.indexNames) { const i = os.index(ix); st.indexes.push({ name: ix, keyPath: i.keyPath, unique: i.unique, multiEntry: i.multiEntry }); }
+        os.openCursor().onsuccess = e => { const c = e.target.result; if (c) { st.records.push({ key: c.primaryKey, value: c.value }); c.continue(); } };
+        out.stores.push(st);
+      }
+      t.oncomplete = () => { db.close(); resolve(out); }; t.onerror = () => { db.close(); resolve(null); };
+    };
+  });
+}
+async function packBlobs(v) {
+  if (v instanceof Blob) return { __blob: await toData(v) };
+  if (Array.isArray(v)) return Promise.all(v.map(packBlobs));
+  if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = await packBlobs(x); return o; }
+  return v;
+}
+async function unpackBlobs(v) {
+  if (v && typeof v === 'object' && '__blob' in v) return (await fetch(v.__blob)).blob();
+  if (Array.isArray(v)) return Promise.all(v.map(unpackBlobs));
+  if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = await unpackBlobs(x); return o; }
+  return v;
+}
+async function saveAll() {
+  say('Gathering everything…');
+  const ls = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (LS_KEEP.test(k)) ls[k] = localStorage.getItem(k); }
+  const dbs = [];
+  for (const n of DBS) { const d = await dumpDb(n); if (d) { for (const st of d.stores) for (const r of st.records) r.value = await packBlobs(r.value); dbs.push(d); } }
+  const blob = new Blob([JSON.stringify({ app: 'learning-folk', version: 1, saved: new Date().toISOString(), ls, dbs })], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'learning-folk-family-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  say('Saved (' + Math.max(1, Math.round(blob.size / 1024)) + ' KB). Keep the file safe: it holds your children\'s work and recordings.');
+}
+function restoreDb(d) {
+  return new Promise((resolve, reject) => {
+    const probe = indexedDB.open(d.name);
+    probe.onsuccess = () => {
+      const have = probe.result; const ver = Math.max(have.version, d.version) + (d.stores.every(s => have.objectStoreNames.contains(s.name)) ? 0 : 1); have.close();
+      const req = indexedDB.open(d.name, ver);
+      req.onupgradeneeded = () => { const db = req.result; for (const s of d.stores) { if (db.objectStoreNames.contains(s.name)) continue; const os = db.createObjectStore(s.name, { keyPath: s.keyPath, autoIncrement: s.autoIncrement }); for (const ix of s.indexes) os.createIndex(ix.name, ix.keyPath, { unique: ix.unique, multiEntry: ix.multiEntry }); } };
+      req.onerror = () => reject(req.error);
+      req.onsuccess = () => { const db = req.result; const t = db.transaction(d.stores.map(s => s.name), 'readwrite'); for (const s of d.stores) { const os = t.objectStore(s.name); for (const r of s.records) { if (os.keyPath == null) os.put(r.value, r.key); else os.put(r.value); } } t.oncomplete = () => { db.close(); resolve(); }; t.onerror = () => { db.close(); reject(t.error); }; };
+    };
+    probe.onerror = () => reject(probe.error);
+  });
+}
+async function loadAll(file) {
+  if (!file) return;
+  try {
+    const d = JSON.parse(await file.text()); if (d.app !== 'learning-folk') throw new Error('not a Learning Folk family file');
+    if (LFFamily.children().length && !confirm('This replaces the family and progress on this device with the copy in the file. Go ahead?')) return;
+    say('Bringing everything in…');
+    for (const [k, v] of Object.entries(d.ls || {})) if (LS_KEEP.test(k)) localStorage.setItem(k, v);
+    for (const db of d.dbs || []) { if (!DBS.includes(db.name)) continue; for (const st of db.stores) for (const r of st.records) r.value = await unpackBlobs(r.value); await restoreDb(db); }
+    render(); say('Done. Everything from the file is on this device now.');
+  } catch (e) { say('That file could not be read. Nothing was changed.'); }
 }
 render();
 </script>

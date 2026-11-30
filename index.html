@@ -60,6 +60,13 @@ h2.sec{font-size:clamp(30px,4vw,40px);margin:0 0 10px}
 .promises div{border-top:4px solid var(--green);padding-top:10px}
 .promises h3{font-family:inherit;font-weight:700;font-size:17px;margin:0 0 4px}
 .promises p{margin:0;font-size:16px;color:var(--muted)}
+.why-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.why-home h3{font-size:22px;margin:0 0 6px}
+.why-home p{margin:0;color:var(--muted);font-size:16px}
+.ask{background:var(--soft);border-radius:18px;padding:18px 22px;margin-top:22px;max-width:52em}
+.ask h3{font-size:22px;margin:0 0 6px}
+.ask p{margin:0 0 10px;font-size:16px}
+@media(max-width:860px){.why-home{grid-template-columns:minmax(0,1fr)}}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px;align-items:start}
 .about p{margin:0 0 12px}
 footer{border-top:1px solid var(--border);padding:24px 0 44px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -159,9 +166,24 @@ footer{border-top:1px solid var(--border);padding:24px 0 44px;color:var(--muted)
     <h2 class="sec" id="promises-h">Our promises</h2>
     <div class="promises" style="margin-top:18px">
       <div><h3>No ads, no streaks</h3><p>Nothing designed to keep your child on a screen. Sessions end on their own.</p></div>
-      <div><h3>Private</h3><p>Progress, notes and recordings stay on your own device. No accounts, no tracking.</p></div>
+      <div><h3>Kept at home</h3><p>Progress, stories and recordings stay on the device in your home. No accounts, no tracking, nothing sent to us. <a href="#home">Why</a></p></div>
       <div><h3>Works offline</h3><p>Once a page has loaded, it works without the internet, in the car or at the cabin.</p></div>
       <div><h3>Yours to keep</h3><p>Free to use while we build. When it's finished, you'll buy it once, not rent it.</p></div>
+    </div>
+  </section>
+
+  <section id="home" aria-labelledby="home-h">
+    <h2 class="sec" id="home-h">Why your child's work stays at home</h2>
+    <p class="sub">Everything a child does in Learning Folk, the sounds they have learned, the stories they have drawn, the recordings of your voice and theirs, is kept on the device in your home. None of it is sent to us or to anyone else.</p>
+    <div class="why-home">
+      <div><h3>It belongs to your family</h3><p>A child's first stories and the sound of them reading aloud belong in the house, like a drawing on the fridge, not in a company's database. We hold no accounts and keep no copies, so there is nothing of your children's for us to lose, sell or hand over.</p></div>
+      <div><h3>One child, one place</h3><p>Learning Folk is meant to be a small, settled part of the day. A young child who learns at one table, on one device, at one time, keeps the screen in its place. Learning that follows a child from tablet to laptop to phone is the opposite of what we want for them.</p></div>
+      <div><h3>It stays yours</h3><p>With nothing on our servers, there is nothing of yours for us to switch off or lose. Your children's work stays with you whatever happens to us, and the family file in Our family lets you keep your own copy.</p></div>
+    </div>
+    <div class="ask">
+      <h3>What this asks of you</h3>
+      <p>Because a child's work stays on the device where it was done, it does not follow them from one device to another. That is a real inconvenience, and we have chosen it on purpose. Give each child one home for their learning: one device, one place, one short time of day. Let the rest of the day be books, paper and people.</p>
+      <p>When you replace a device, or a child truly needs to move, <a href="family/">Our family</a> saves everything to one file that you carry to the new device yourself. It never passes through us.</p>
     </div>
   </section>
 
