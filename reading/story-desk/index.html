@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story Desk · Reading Folk</title>
+<meta name="description" content="Your child draws, tells, labels and writes their own stories. Finished stories go on their bookshelf and can be printed as a little book.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2F7D5B">
+<style>
+@font-face{font-family:Andika;src:url(../../little-books/vendor/Andika-Regular.ttf) format('truetype');font-display:swap}
+@font-face{font-family:Andika;font-weight:700;src:url(../../little-books/vendor/Andika-Bold.ttf) format('truetype');font-display:swap}
+:root{color-scheme:light;
+  --bg:#F6F1E7;--surface:#FFFFFF;--ink:#2B2B2B;--muted:#5E5E5E;--border:#DDD5C7;--green:#2F7D5B;--green-dark:#256449;
+  --green-soft:#DCEBDF;--brick:#9C3D2F;--gold:#D9A21B;--soft:#EDE6D6;--wood:#B98A5A;--wood-dark:#8A6340}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(3vw,14px) 40px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:14px 0}
+.brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.brand .home{font-family:Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:0}
+.brand .home svg{align-self:center}
+.brand b{color:var(--green);font-weight:400}
+.maker{font-size:13px;color:var(--muted);text-decoration:none}
+.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.who{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--border);border-radius:999px;padding:4px 14px 4px 4px;font-weight:700}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 16px Georgia,serif;flex:none}
+.quiet{background:none;border:0;color:var(--muted);text-decoration:underline;padding:6px 4px;font-size:16px}
+.btn{background:var(--green);color:#fff;border:0;border-radius:14px;padding:12px 20px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{background:var(--green-dark)}
+.btn.line{background:transparent;color:var(--green);border:2px solid var(--green);padding:10px 18px}
+.btn.line:hover{background:var(--green-soft)}
+.btn.big{font-size:21px;padding:16px 26px;border-radius:18px}
+.btn.soft{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:20px}
+.muted{color:var(--muted)}
+.eyebrow{font-weight:700;color:var(--green);font-size:15px;margin:0 0 2px}
+
+/* desk (home) */
+.hello{margin:10px 0 18px}
+.hello h1{font-size:clamp(32px,5vw,44px)}
+.starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:28px}
+.start{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:20px}
+.start.main{border-color:var(--green);background:var(--green-soft)}
+.start h2{font-size:26px}
+.start p{margin:0 0 8px;color:var(--muted)}
+h2.sec{font-size:26px;margin:22px 0 10px}
+.drafts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.drafts button{width:100%;background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:8px;text-align:left}
+.drafts img,.cover img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;display:block}
+.drafts span{display:block;font-weight:700;padding:6px 4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* editor */
+.edhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.edhead h1{font-size:30px}
+.titlebox{width:100%;font:22px/1.3 Andika,"Atkinson Hyperlegible",sans-serif;border:2px solid var(--border);border-radius:14px;padding:10px 14px;background:var(--surface);margin-bottom:12px}
+.titlebox:focus,.writebox:focus{outline:3px solid var(--green-soft);border-color:var(--green)}
+.panels{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:flex-end}
+.panels .grp{display:flex;flex-direction:column;gap:4px}
+.panels .grp small{font-weight:700;color:var(--muted);font-size:13px;padding-left:4px}
+.panels .row{display:flex;gap:6px}
+.panels button{width:64px;height:64px;border-radius:12px;border:2px solid var(--border);background:#fff center/cover no-repeat;font:700 18px Georgia,serif;color:var(--muted);padding:0}
+.panels button[aria-current=true]{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.editor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.drawcard{padding:14px}
+.canvaswrap{position:relative;border:2px dashed var(--border);border-radius:14px;overflow:hidden;background:#fff;touch-action:none}
+canvas#pad{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;cursor:crosshair}
+.labels{position:absolute;inset:0;pointer-events:none}
+.labels span{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 8px;font:700 20px/1.4 Andika,sans-serif;pointer-events:auto;cursor:pointer;white-space:nowrap}
+.placing .canvaswrap{outline:4px solid var(--gold);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.swatch{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--border);padding:0}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.tool{background:var(--soft);border:2px solid transparent;border-radius:12px;padding:6px 12px;font-size:16px;font-weight:700}
+.tool[aria-pressed=true]{border-color:var(--ink);background:#fff}
+.sizes{display:flex;gap:6px;margin-left:auto}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .card h2{font-size:22px;margin-bottom:8px}
+.writebox{width:100%;min-height:150px;resize:vertical;font:24px/1.5 Andika,"Atkinson Hyperlegible",sans-serif;border:2px solid var(--border);border-radius:14px;padding:12px 14px}
+.rec{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.recbtn{background:var(--brick);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:19px;display:inline-flex;align-items:center;gap:10px}
+.recbtn .r{width:16px;height:16px;border-radius:50%;background:#fff}
+.recbtn.on .r{border-radius:3px}
+.recbtn.huge{font-size:24px;padding:20px 30px}
+.time{font-variant-numeric:tabular-nums;color:var(--muted)}
+details.grown{border-top:2px solid var(--soft);padding-top:10px}
+details.grown summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:16px}
+.prompt{font:20px/1.3 Georgia,serif;color:var(--green);margin:0 0 6px}
+.foot{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px;align-items:center}
+.saved{color:var(--muted);font-size:15px;margin-right:auto}
+
+/* bookshelf */
+.shelfhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+.shelfhead h1{font-size:clamp(32px,5vw,44px)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;padding:18px 18px 0;background:linear-gradient(var(--bg),var(--bg));position:relative}
+.shelfrow{border-bottom:14px solid var(--wood);border-radius:0 0 4px 4px;box-shadow:0 10px 0 -4px var(--wood-dark);margin-bottom:34px}
+.cover{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column}
+.cover .bk{background:var(--surface);border:2px solid var(--border);border-left:8px solid var(--c,var(--green));border-radius:6px 12px 12px 6px;padding:8px;box-shadow:2px 3px 0 rgba(0,0,0,.08)}
+.cover b{display:block;font:700 17px/1.2 Andika,sans-serif;padding:8px 2px 2px}
+.cover small{display:block;color:var(--muted);font-size:13px;padding:0 2px 4px}
+.empty{padding:20px;color:var(--muted);text-align:center}
+
+/* reader */
+.reader{max-width:720px;margin:0 auto}
+.page{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:18px;text-align:center}
+.page img{width:100%;max-width:520px;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px}
+.page p{font:28px/1.4 Andika,sans-serif;margin:14px 0 4px;white-space:pre-wrap}
+.pagenav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.pagenav span{color:var(--muted)}
+
+/* dialogs */
+dialog{border:0;border-radius:22px;padding:22px 24px;max-width:560px;width:calc(100% - 28px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h2{font-size:28px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.field input,.field select{font:inherit;border:2px solid var(--border);border-radius:12px;padding:8px 12px;background:#fff}
+.stagepick{display:grid;gap:6px}
+.stagepick label{display:flex;gap:10px;align-items:center;border:2px solid var(--border);border-radius:12px;padding:6px 12px;cursor:pointer}
+.stagepick input{accent-color:var(--green)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kids{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.kids li{display:flex;gap:10px;align-items:center;border:2px solid var(--border);border-radius:14px;padding:8px 12px}
+.kids li .grow{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.tabs button{border:2px solid var(--border);background:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected=true]{border-color:var(--green);background:var(--green-soft)}
+.gp section{margin-bottom:18px}
+.gp h3{font-size:21px;margin-bottom:6px}
+.gp p{margin:4px 0 10px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:16px;max-width:90vw;z-index:9}
+footer{border-top:2px solid var(--border);margin-top:30px;padding-top:14px;color:var(--muted);font-size:14px}
+
+@media(max-width:820px){.editor{grid-template-columns:1fr}.sizes{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><button class="home" id="homeBtn" type="button"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="4" fill="#2F7D5B"/><path d="M9 23l6-7 4 5 3-3 5 5" stroke="#F6F1E7" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="12" r="2.6" fill="#D9A21B"/></svg>Story <b>Desk</b></button>
+      <a class="maker" href="../">Reading Folk · from Learning Folk</a></div>
+    <div class="right">
+      <button class="who" id="whoBtn" type="button" hidden><span class="dot" id="whoDot"></span><span id="whoName"></span></button>
+      <button class="btn line" id="shelfBtn" type="button">My bookshelf</button>
+      <button class="quiet" id="grownBtn" type="button">Grown-ups</button>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <footer>Story Desk is part of <a href="../">Reading Folk</a>. Everything your child makes stays on this device. Grown-ups can save a copy under Grown-ups.</footer>
+</div>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../../little-books/vendor/pdf-lib.min.js" defer></script>
+<script src="../../little-books/vendor/fontkit.umd.min.js" defer></script>
+<script src="../../little-books/print.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

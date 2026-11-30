@@ -4,10 +4,12 @@
 // Needs vendor/pdf-lib.min.js and vendor/fontkit.umd.min.js; uses Andika (SIL, OFL) when it loads.
 // @ts-nocheck
 
+// Fonts load relative to this script, so other Reading Folk pages (Story Desk) can use it too.
+const LB_BASE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '';
 const LB_FONTS = {};
 async function lbFontBytes(name) {
   if (!(name in LB_FONTS)) {
-    LB_FONTS[name] = fetch('vendor/' + name + '.ttf').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+    LB_FONTS[name] = fetch(LB_BASE + 'vendor/' + name + '.ttf').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
   }
   return LB_FONTS[name];
 }
@@ -52,6 +54,11 @@ async function downloadPDF(book, bookKey, bookType) {
         text(str, lx, ly, font, size, color = INK) { const p = at(lx, ly); page.drawText(str, { x: p.x, y: p.y, font, size, color, rotate: r }); },
         centered(str, cy, font, size, color = INK) { const w = font.widthOfTextAtSize(str, size); this.text(str, (CW - w) / 2, cy, font, size, color); },
         frame(lx, ly, w, h) { const p = at(lx, ly); page.drawRectangle({ x: p.x, y: p.y, width: w, height: h, borderColor: FRAME, borderWidth: 1, borderDashArray: [3, 3], rotate: r }); },
+        image(img, lx, ly, w, h) {
+          const sc = Math.min(w / img.width, h / img.height), iw = img.width * sc, ih = img.height * sc;
+          const bx = lx + (w - iw) / 2, by = ly + (h - ih) / 2, p = at(bx, by);
+          page.drawImage(img, { x: p.x, y: p.y, width: iw, height: ih, rotate: r });
+        },
         rule(lx, ly, w) { const a = at(lx, ly), b = at(lx + w, ly); page.drawLine({ start: a, end: b, thickness: 0.6, color: SOFT }); }
       };
     }
@@ -102,6 +109,8 @@ async function downloadPDF(book, bookKey, bookType) {
       const c = cell(String(i + 1));
       const text = book['Story' + i] || '';
       c.frame(M, FRAME_BOTTOM, CW - 2 * M, FRAME_TOP - FRAME_BOTTOM);
+      const pic = book.Images && book.Images[i - 1];
+      if (pic) c.image(await doc.embedPng(pic), M + 3, FRAME_BOTTOM + 3, CW - 2 * M - 6, FRAME_TOP - FRAME_BOTTOM - 6);
       if (isLetters) {
         const big = /→/.test(text) ? 26 : 46;
         block(c, text, bold, big, 18, FRAME_BOTTOM - 8, CH * 0.17, INK, 1.1);
@@ -118,16 +127,22 @@ async function downloadPDF(book, bookKey, bookType) {
     const cov = cell('cover');
     block(cov, book.Cover || 'My Little Book', bold, 22, 12, CH - M, CH - M - 70, INK, 1.15);
     cov.frame(M + 8, CH * 0.30, CW - 2 * M - 16, CH - M - 78 - CH * 0.30);
-    cov.text('Read by', M, CH * 0.20, reg, 10); cov.rule(M + 40, CH * 0.20 - 2, CW - 2 * M - 40);
-    cov.text('Pictures by', M, CH * 0.10, reg, 10); cov.rule(M + 56, CH * 0.10 - 2, CW - 2 * M - 56);
+    if (book.CoverImage) cov.image(await doc.embedPng(book.CoverImage), M + 11, CH * 0.30 + 3, CW - 2 * M - 22, CH - M - 84 - CH * 0.30);
+    const byA = book.ByLabel || 'Read by', byB = book.ByLabel2 || 'Pictures by';
+    cov.text(byA, M, CH * 0.20, reg, 10); cov.rule(M + reg.widthOfTextAtSize(byA, 10) + 6, CH * 0.20 - 2, CW - 2 * M - reg.widthOfTextAtSize(byA, 10) - 6);
+    if (book.ByName) cov.text(book.ByName, M + reg.widthOfTextAtSize(byA, 10) + 10, CH * 0.20 + 1, bold, 11);
+    cov.text(byB, M, CH * 0.10, reg, 10); cov.rule(M + reg.widthOfTextAtSize(byB, 10) + 6, CH * 0.10 - 2, CW - 2 * M - reg.widthOfTextAtSize(byB, 10) - 6);
+    if (book.ByName) cov.text(book.ByName, M + reg.widthOfTextAtSize(byB, 10) + 10, CH * 0.10 + 1, bold, 11);
 
     // back cover: a note for the grown-up
     const back = cell('back');
     let y = CH - M - 12;
-    back.text('For the grown-up', M, y, bold, 11); y -= 18;
+    back.text(book.BackTitle || 'For the grown-up', M, y, bold, 11); y -= 18;
     const notes = (typeof bookNotes !== 'undefined' && bookNotes[bookKey]) || null;
     const paras = [];
-    if (isLetters && book.Grown) {
+    if (book.Back) {
+      paras.push(...book.Back);
+    } else if (isLetters && book.Grown) {
       paras.push(book.Grown);
       paras.push('Read this book together. Your child draws a picture on each page.');
     } else {
