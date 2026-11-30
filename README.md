@@ -4,6 +4,7 @@ The site at **learningfolk.com**, served by Cloudflare (a Worker connected to th
 
 - `/` is the **Learning Folk** house page: the science of reading, with the family as the child's first teacher.
 - `/reading/` is **Reading Folk**, the learning-to-read program: the five-stage path plus Read to Me, Sound Games, Handwriting Sheets, Read It Again, Stage Check and First Real Books.
+- `/little-books/` is **Little Books**, the printable decodable books (formerly MiniBook), on its own and as part of Reading Folk. Open a stage with `?stage=1`…`5` (or `?shelf=together` / `draw`); add `&from=reading` for a link back to the path. `book-data.js` holds every book; `print.js` makes the one-sheet PDF with the bundled `vendor/pdf-lib.min.js` (MIT). `editor.html` is Make your own; `tracker.html` is the skills tracker for teachers.
 - `_redirects` forwards the older addresses (`/read-to-me/` and so on) to `/reading/…`.
 - Number Folk (math) and Writing Folk will follow under the same house.
 

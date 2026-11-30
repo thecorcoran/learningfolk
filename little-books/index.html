@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Books · Learning Folk</title>
+<meta name="description" content="Eight-page reading books on one sheet of paper. Print, cut once, fold. Every word in the stage books uses only the sounds your child has been taught.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="lf.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="./"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="7" width="28" height="22" rx="3" fill="#2F7D5B"/><path d="M18 9v18" stroke="#F6F1E7" stroke-width="2"/><path d="M8 13h7M8 17h7M21 13h7M21 17h7" stroke="#F6F1E7" stroke-width="2" stroke-linecap="round"/></svg>Little <b>Books</b></a> <a class="maker" href="../">from Learning Folk</a></div>
+    <nav aria-label="Main"><a href="./" aria-current="page">Books</a><button type="button" class="linkish" data-open-fold>How to fold</button><a href="editor.html">Make your own</a></nav>
+  </header>
+
+  <a class="back" id="back" href="../reading/#path" hidden>← Back to the Reading Folk path</a>
+
+  <section class="intro">
+    <h1>Little books</h1>
+    <p class="lede">Eight-page books on one sheet of paper. Print, cut once, fold. Every word in the stage books uses only sounds your child has been taught.</p>
+  </section>
+
+  <nav class="stages" aria-label="Choose a stage">
+    <p class="pick">Your child's stage</p>
+    <ol id="stagePick"></ol>
+    <p class="pick more">More to read together</p>
+    <div id="extraPick" class="extras"></div>
+  </nav>
+
+  <main id="shelf" aria-live="polite"></main>
+
+  <footer>
+    <p>Little Books is made by <a href="../">Learning Folk</a>, and is part of <a href="../reading/">Reading Folk</a>. Nothing you print or change leaves your device.</p>
+    <p class="teach">For teachers: <a href="tracker.html">Skills tracker</a> · <a href="../reading/#path">The stages, step by step</a></p>
+  </footer>
+</div>
+
+<dialog id="fold" aria-labelledby="fold-h">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="fold-h">How to fold a little book</h2>
+  <p class="muted">Print at actual size, landscape, on one sheet of US Letter paper. You'll need scissors for one cut.</p>
+  <ol class="foldsteps">
+    <li><b>Fold it the long way.</b> Bring the top edge down to the bottom edge. Crease firmly and unfold.</li>
+    <li><b>Fold it into quarters the short way.</b> Fold in half side to side, then fold each half in half again, so you have four columns. Crease and unfold flat.</li>
+    <li><b>Make the one cut.</b> Fold in half side to side again. Starting from the folded middle, cut along the center crease through the two inner columns only (the dashed line on the sheet). Stop at the fold lines.</li>
+    <li><b>Pop it open.</b> Unfold, then fold the long way along the middle crease. Hold both ends and push them toward the center. The slit opens into a plus sign.</li>
+    <li><b>Fold it into a book.</b> Press the leaves together and bring the cover (page 1) to the front. Done.</li>
+  </ol>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="book-data.js"></script>
+<script src="print.js"></script>
+<script src="library.js"></script>
+</body>
+</html>
