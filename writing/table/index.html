@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing Table · Writing Folk</title>
+<meta name="description" content="Writing Table: a short writing lesson twice a week, in order, for the grown-up to lead. Hear it, say it, write it, check it, and keep what was made.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<style>
+/* VOICE: a teacher's plan book handed to a parent: plain, short, in order.
+   IDEA: the kitchen table with paper and pencils; one card at a time, read from top to bottom: ear, mouth, hand, and something kept.
+   LAYOUT: who and where; the lesson card (gather, hear, say, write, check, keep, watch); done / again; the basket; every lesson. */
+:root{color-scheme:light;--bg:#F6F1E7;--surface:#FFFFFF;--ink:#2B2B2B;--muted:#5E5E5E;--border:#DDD5C7;--green:#2F7D5B;--green-soft:#DCEBDF;--gold:#D9A21B;--soft:#EDE6D6;--calm:#9C3D2F;--calm-soft:#F4E1DC}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:18px 0}
+.brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.brand a.home{font-family:Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--green);font-weight:400}
+.maker{font-size:13px;color:var(--muted);text-decoration:none}
+nav a{margin-left:14px;color:var(--muted);text-decoration:none;font-size:16px}nav a:hover{color:var(--green)}
+.where{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.eyebrow{font-weight:700;color:var(--calm);font-size:15px;margin:0 0 2px}
+h1{font-size:clamp(30px,5vw,42px)}
+.stagepick{display:inline-flex;background:#fff;border:2px solid var(--border);border-radius:999px;padding:3px}
+.stagepick button{border:0;background:none;border-radius:999px;padding:6px 14px;font:inherit;font-size:16px;font-weight:700;color:var(--muted);cursor:pointer}
+.stagepick button[aria-pressed=true]{background:var(--calm);color:#fff}
+.note{background:var(--soft);border-radius:16px;padding:12px 16px;font-size:16px;margin:0 0 14px}
+.lesson{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:22px 24px;margin-bottom:16px}
+.lesson .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lesson .num{color:var(--muted);font-size:15px;font-weight:700}
+.kind{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px;background:var(--calm-soft);color:var(--calm)}
+.kind.hand{background:#F6E7C8;color:#7A5A10}.kind.letter,.kind.poem{background:var(--green-soft);color:var(--green)}
+.lesson h2{font-size:32px;margin:6px 0 12px}
+.gather{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:16px;margin-bottom:16px}
+.gather b{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.gather ul{margin:4px 0 0;padding-left:20px}
+.part{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--border)}
+.part h3{font:700 15px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--calm);text-transform:uppercase;letter-spacing:.05em;padding-top:3px}
+.part p{margin:0}
+.part.say p{font-weight:700}
+.part.keep p{font-family:Georgia,serif;font-size:20px}
+.part.watch{color:var(--muted);font-size:16px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.line{background:transparent;color:var(--green);border:2px solid var(--green);padding:9px 16px}
+.quiet{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:16px;cursor:pointer;padding:4px}
+.msg{color:var(--green);font-weight:700;font-size:16px}
+details{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:12px 18px;margin-bottom:12px}
+summary{cursor:pointer;font-family:Georgia,serif;font-size:21px}
+details ul{margin:10px 0 4px;padding-left:20px;font-size:16px}
+ol.all{margin:10px 0 4px;padding-left:0;list-style:none;font-size:16px;columns:2;column-gap:24px}
+ol.all li{break-inside:avoid;padding:3px 0}
+ol.all button{background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+ol.all button:hover{color:var(--green);text-decoration:underline}
+ol.all .done{color:var(--green)}ol.all .now{font-weight:700}
+footer{border-top:2px solid var(--border);margin-top:26px;padding-top:14px;color:var(--muted);font-size:14px}
+@media(max-width:640px){.part{grid-template-columns:minmax(0,1fr);gap:2px}ol.all{columns:1}}
+@media print{body{background:#fff;font-size:13pt}header.top,.where .stagepick,.acts,details,footer,.note,.lf-fam-chip{display:none!important}.lesson{border:1px solid #999}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/table/">Writing <b>Table</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/writing/dictation/">Dictation</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading the lessons…</p></main>
+  <footer>For the grown-up. About ten minutes, twice a week, with paper and pencils. Read the card, then put it down: the talking comes before the writing. Everything stays on this device; what your child writes stays on paper.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script>
+'use strict';
+const KEY = 'learningfolk.writingtable.v1';
+const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's own place in the lessons
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const kid = window.LFFamily ? LFFamily.active() : null;
+let L = null, view = null, msg = '';
+const BLANK = () => ({ stage: null, at: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, done: { 1: {}, 2: {}, 3: {}, 4: {}, 5: {} } });
+let S = (() => { try { const b = BLANK(), v = JSON.parse(LS.getItem(KEY) || '{}'); return Object.assign(b, v, { at: Object.assign(b.at, v.at), done: Object.assign(b.done, v.done) }); } catch (e) { return BLANK(); } })();
+const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const READY = [1, 2, 3, 4, 5]; // stages with lessons so far
+
+// the stage: the one chosen here, else the child's writing stage (the reading stage, until they are a Reader)
+const wstage = () => kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : null;
+function stage() {
+  if (S.stage && READY.includes(S.stage)) return S.stage;
+  const m = wstage();
+  return READY.includes(m) ? m : m > 5 ? 5 : 1;
+}
+
+function lessonHtml(st, l, current) {
+  const parts = [['Hear it', 'hear'], ['Say it', 'say'], ['Write it', 'write'], ['Check it', 'check'], ['Keep it', 'keep'], ['Watch for', 'watch']]
+    .filter(([, f]) => l[f]).map(([h, f]) => `<div class="part ${f}"><h3>${h}</h3><p>${esc(l[f])}</p></div>`).join('');
+  const basket = Object.fromEntries(L.basket.map(b => [b.key, b.what]));
+  const total = L.stages[st].lessons.length, done = S.done[st] && S.done[st][l.n];
+  return `<article class="lesson">
+    <div class="top"><span class="num">Stage ${st} · lesson ${l.n} of ${total}${done ? ' · done ' + esc(new Date(done).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })) : ''}</span><span class="kind ${l.make}">${({ book: 'A book', letter: 'A letter', poem: 'A poem', story: 'A story', essay: 'An essay', hand: 'The hand' })[l.make]}</span></div>
+    <h2>${esc(l.title)}</h2>
+    <div class="gather"><b>Gather</b><ul>${l.need.map(n => `<li>${esc(basket[n] || n)}</li>`).join('')}</ul></div>
+    ${parts}
+    <div class="acts">${current
+      ? `<button class="btn" id="did">We did it: next lesson</button><button class="btn line" id="again">Again tomorrow</button>`
+      : `<button class="btn line" id="makeToday">Make this today's lesson</button><button class="quiet" id="back">Back to today's lesson</button>`}
+      <button class="quiet" id="print">Print this card</button><span class="msg" aria-live="polite">${esc(msg)}</span></div>
+  </article>`;
+}
+
+function render() {
+  const st = stage(), lessons = L.stages[st].lessons;
+  const at = Math.min(S.at[st] || 0, lessons.length - 1);
+  const finished = (S.at[st] || 0) >= lessons.length;
+  const shown = view != null ? lessons[view] : lessons[at];
+  const m = wstage();
+  const stageNote = m && !READY.includes(m)
+    ? `<p class="note">${esc(kid.name)} is at writing stage ${m}. Writing Table has lessons for stages 1 to 5 so far; until the next stages are written, their day has a writing exercise twice a week on <a href="/today/">Today</a>. You can still look through these.</p>` : '';
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Stage ${st} · ${esc(L.stages[st].name)}</p><h1>${finished && view == null ? 'Every lesson done' : view == null ? "Today's lesson" : 'Looking ahead'}</h1></div>
+      <div class="stagepick" role="group" aria-label="Stage">${READY.map(n => `<button data-stage="${n}" aria-pressed="${n === st}">${n}</button>`).join('')}</div></div>
+    ${stageNote}
+    ${finished && view == null
+      ? `<div class="lesson"><h2>All ${lessons.length} lessons of stage ${st} are done.</h2><p>Go back over any that were hard, keep up the letters, poems and Story Desk, and when the reading Stage Check says ready, writing moves up with reading in <a href="/family/">Our family</a>.</p><div class="acts"><button class="btn line" id="restart">Start the stage again</button></div></div>`
+      : lessonHtml(st, shown, view == null)}
+    <details><summary>The Writing Table basket</summary><p style="font-size:16px;margin:8px 0 0">Gather these once and keep them in one basket or box, with a folder for everything your child writes. Every lesson uses some of them.</p><ul>${L.basket.map(b => `<li>${esc(b.what)}</li>`).join('')}</ul></details>
+    <details ${view != null ? 'open' : ''}><summary>Every lesson in stage ${st}</summary><ol class="all">${lessons.map((l, i) => `<li><button data-view="${i}" class="${S.done[st] && S.done[st][l.n] ? 'done' : ''} ${i === at && !finished ? 'now' : ''}">${l.n}. ${esc(l.title)}${S.done[st] && S.done[st][l.n] ? ' ✓' : ''}${i === at && !finished ? ' · today' : ''}</button></li>`).join('')}</ol></details>`;
+  bind(st, lessons, at);
+}
+
+function bind(st, lessons, at) {
+  app.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { S.stage = +b.dataset.stage; save(); view = null; msg = ''; render(); });
+  app.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { const i = +b.dataset.view; view = i === at ? null : i; msg = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  const did = document.getElementById('did');
+  if (did) did.onclick = () => { S.done[st] = S.done[st] || {}; S.done[st][lessons[at].n] = today(); S.at[st] = at + 1; save(); msg = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const again = document.getElementById('again');
+  if (again) again.onclick = () => { msg = 'This lesson will be here again tomorrow.'; render(); };
+  const mk = document.getElementById('makeToday');
+  if (mk) mk.onclick = () => { S.at[st] = view; save(); view = null; msg = ''; render(); };
+  const back = document.getElementById('back');
+  if (back) back.onclick = () => { view = null; msg = ''; render(); };
+  const re = document.getElementById('restart');
+  if (re) re.onclick = () => { S.at[st] = 0; save(); render(); };
+  const pr = document.getElementById('print');
+  if (pr) pr.onclick = () => window.print();
+}
+
+fetch('/writing/table/lessons.json').then(r => r.json()).then(d => { L = d; render(); })
+  .catch(() => { app.innerHTML = '<p class="note">The lessons could not be loaded. If you are offline, open Writing Table once while online so it is saved on this device.</p>'; });
+if (window.LFFamily) LFFamily.chip();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

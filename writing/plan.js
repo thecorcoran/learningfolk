@@ -15,7 +15,7 @@
   const weekNo = d => Math.floor(mondayOf(d).getTime() / (7 * 864e5));
   const stageOf = kid => kid.stage <= 5 ? kid.stage : Math.min(13, Math.max(6, kid.wstage || 6));
 
-  // "Say it, then write it": a short Monday talk for stages 1-5, one a week in turn. Spoken first; written only as far as their hand can go.
+  // "Say it, then write it": short talks for stages 1-5, used only if Writing Table's lessons cannot be loaded.
   const TALKS = {
     1: [['Tell it to me', 'They tell you about something that happened today. Write down their words exactly, then read them back: "You said that!"'],
         ['Say a sentence', 'Point at something in the room. They say a whole sentence about it ("The cat is on the bed."). Clap once for each word.'],
@@ -96,10 +96,19 @@
     12: { goal: 50000, unit: 'words', what: 'a full novel' }, 13: { goal: 50000, unit: 'words', what: 'a new novel, or last year\'s revised and printed' }
   };
 
-  let RTM = null;
+  let RTM = null, LESSONS = null;
+  const TABLE_STAGES = [1, 2, 3, 4, 5]; // stages with Writing Table lessons so far
   async function load(kid) {
     if (!RTM) { try { RTM = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { RTM = null; } }
-    return { stage: stageOf(kid) };
+    const st = stageOf(kid), ctx = { stage: st };
+    if (TABLE_STAGES.includes(st)) {
+      if (!LESSONS) { try { LESSONS = await (await fetch('/writing/table/lessons.json')).json(); } catch (e) { LESSONS = null; } }
+      let at = 0;
+      try { const s = JSON.parse(LFFamily.storage(kid.id).getItem('learningfolk.writingtable.v1') || '{}'); at = (s.at && s.at[st]) || 0; } catch (e) {}
+      const list = LESSONS && LESSONS.stages[st] ? LESSONS.stages[st].lessons : null;
+      if (list) { ctx.lesson = list[at] || null; ctx.finished = at >= list.length; }
+    }
+    return ctx;
   }
   // this month's poem: from the Read to Me poems for their stage (Readers and up use stage 5's, until the later poems are chosen)
   function poemOf(st, d) {
@@ -120,11 +129,18 @@
     const told = (window.LFReading && LFReading.readAloud && reading) ? LFReading.readAloud(kid, DAYS[day - 1]) : null;
     const toldTitle = told && !/^This week's poem/.test(told.title) ? told.title.replace(/, part \d+$|, all of it again$/, '') : null;
     if (st <= 5) {
-      const t = TALKS[st][wk % TALKS[st].length];
-      if (day === 1 && !nov) add('afternoon', 'w-talk', 'together', 5, (st === 1 ? 'Tell it: ' : 'Say it, then write it: ') + t[0], t[1], null, null);
+      // Writing Table on Mondays and Thursdays (Thursdays only in November, when Monday is for the November book)
+      if ((day === 1 && !nov) || day === 4) {
+        const l = ctx && ctx.lesson;
+        if (l || (ctx && ctx.finished)) add('afternoon', 'w-table', 'together', 10, ctx.finished ? 'Writing Table: go back over a favourite' : 'Writing Table: ' + l.title,
+          ctx.finished ? 'Every lesson in this stage is done. Choose one to do again.' : 'Lesson ' + l.n + '. Hear it, say it, then write it: ' + ({ book: 'toward a book', letter: 'a letter', poem: 'a poem', story: 'a story', essay: 'telling back and giving reasons', hand: 'handwriting and spelling' })[l.make] + '.', '/writing/table/', 'Open');
+        else if (day === 1) { const t = TALKS[st][wk % TALKS[st].length]; add('afternoon', 'w-talk', 'together', 5, (st === 1 ? 'Tell it: ' : 'Say it, then write it: ') + t[0], t[1], null, null); }
+      }
       if (nov && (day === 1 || day === 3 || day === 5)) add('afternoon', 'w-nov', st <= 2 ? 'together' : 'alone', 10, 'November book: the next page', st <= 2 ? 'They tell the next page; you write it down. They draw.' : `Toward ${N.goal} ${N.unit}: ${N.what}. Count today's words when they finish.`, '/writing/november/', 'Open');
-      if (st <= 2 && (day === 2 || (st === 1 && day === 4))) add('afternoon', 'hand', 'together', 5, 'Handwriting', 'Write each letter while saying its sound.', '/writing/handwriting/', 'Print');
-      if ((st === 2 && day === 4) || (st >= 3 && (day === 2 || day === 4))) add('afternoon', 'w-dict', 'together', 5, 'Dictation' + (reading && reading.book && reading.book.book ? ': ' + reading.book.book.Cover : ''), 'You say it; they write it; then they check it against the book and fix it themselves.', '/writing/dictation/', 'Open');
+      // the hand on Tuesdays and on Fridays without a letter: handwriting at stage 1, then dictation (stage 2's Tuesday is still handwriting)
+      const handDay = day === 2 || (day === 5 && !letterWeek);
+      if (handDay && (st === 1 || (st === 2 && day === 2))) add('afternoon', 'hand', 'together', 5, 'Handwriting', 'Write each letter while saying its sound.', '/writing/handwriting/', 'Print');
+      if (handDay && (st >= 3 || (st === 2 && day === 5))) add('afternoon', 'w-dict', 'together', 5, 'Dictation' + (reading && reading.book && reading.book.book ? ': ' + reading.book.book.Cover : ''), 'You say it; they write it; then they check it against the book and fix it themselves.', '/writing/dictation/', 'Open');
       if (day === 3 && !nov) add('afternoon', 'desk', st === 1 ? 'together' : 'alone', 10, toldTitle ? 'Write it back: ' + toldTitle : 'Story Desk',
         (toldTitle ? 'Last night\'s story. ' : '') + (st === 1 ? 'Draw the best part and tell it.' : st === 2 ? 'Draw it, put words on it, and write a sentence.' : 'A story board: beginning, middle and end.'),
         '/writing/story-desk/' + (toldTitle ? '?title=' + encodeURIComponent(toldTitle) : ''), 'Open');
@@ -147,15 +163,15 @@
   function note(kid) {
     const n = esc(kid.name), st = stageOf(kid);
     if (new Date().getMonth() === 10) return `<b>Writing:</b> it is November, the month for a story or a novel. ${n}'s goal is ${NOVEMBER[st].goal.toLocaleString()} ${NOVEMBER[st].unit}: ${esc(NOVEMBER[st].what)}. <a href="/writing/november/">The November page</a> keeps the count.`;
-    if (st <= 5) return `<b>Writing</b> follows the reading stage until ${n} is a Reader. Every piece starts out loud: they say it, then write as much as their hand can. Writing Table lessons are being made; until then, a short talk each Monday.`;
+    if (st <= 5) return `<b>Writing</b> follows the reading stage until ${n} is a Reader. A <a href="/writing/table/">Writing Table</a> lesson on Mondays and Thursdays, in order; a lesson can take two days. Every piece starts out loud: they say it, then write as much as their hand can.`;
     return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> Writing Table lessons for this stage are being made; until then, an exercise on Mondays and Thursdays. Change the writing stage in <a href="/family/">Our family</a>.`;
   }
 
   // the tools a family can leave out, or pick on their own; key = the plan item's key
   const TOOLS = [
-    { key: 'w-talk', name: 'Say it, then write it', what: 'together, no screen, Mondays, stages 1–5' },
-    { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, stages 1–2' },
-    { key: 'w-dict', name: 'Dictation', what: 'together, on paper, twice a week, stages 2–5' },
+    { key: 'w-table', name: 'Writing Table', what: 'together, on paper, Mondays and Thursdays, stages 1–5' },
+    { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, Tuesdays (and some Fridays at stage 1), stages 1–2' },
+    { key: 'w-dict', name: 'Dictation', what: 'together, on paper, Tuesdays and some Fridays, stages 2–5' },
     { key: 'desk', name: 'Story Desk', what: 'drawing and writing stories, a screen' },
     { key: 'w-poem', name: 'Poem of the month', what: 'together, said aloud, twice a week' },
     { key: 'w-letter', name: 'Letters', what: 'together, on paper and mailed, every other Friday' },
@@ -164,5 +180,5 @@
     { key: 'w-copy', name: 'Commonplace book', what: 'on paper, Tuesdays, stages 6–13' }
   ];
 
-  window.LFWriting = { load, plan, note, stageOf, poemOf, TALKS, EXERCISES, NOVEMBER, TOOLS };
+  window.LFWriting = { load, plan, note, stageOf, poemOf, TALKS, EXERCISES, NOVEMBER, TOOLS, TABLE_STAGES };
 })();

@@ -1,0 +1,1427 @@
+{
+ "basket": [
+  {
+   "key": "paper",
+   "what": "Plain paper and crayons"
+  },
+  {
+   "key": "pencil",
+   "what": "Pencils (thick ones for small hands) and an eraser"
+  },
+  {
+   "key": "lined",
+   "what": "Lined handwriting paper (print it from Dictation or Handwriting Sheets)"
+  },
+  {
+   "key": "book",
+   "what": "This week's little book"
+  },
+  {
+   "key": "rtm",
+   "what": "A story or poem from Read to Me"
+  },
+  {
+   "key": "cards",
+   "what": "Index cards or slips of paper, and a marker"
+  },
+  {
+   "key": "mail",
+   "what": "Envelopes and stamps (and the paper from the Letter Box)"
+  },
+  {
+   "key": "stapler",
+   "what": "A stapler, or a needle and thread (the Bindery shows how)"
+  },
+  {
+   "key": "things",
+   "what": "A few things from around the house"
+  }
+ ],
+ "stages": {
+  "1": {
+   "name": "Letters and sounds",
+   "lessons": [
+    {
+     "title": "My name",
+     "make": "hand",
+     "need": [
+      "cards",
+      "pencil"
+     ],
+     "hear": "Write their name big on a card. Say it slowly, sound by sound, pointing to each letter.",
+     "say": "They say the first sound of their name, then of everyone else's in the family.",
+     "write": "They trace their name on the card, then write the first letter on their own, saying its sound.",
+     "check": "Point to the name together and read it. Which letter is the first?",
+     "keep": "The name card goes on their chair or their door. Their name goes on everything they make from now on.",
+     "watch": "A capital letter first, then small letters. Many children write it all in capitals: show them, once, without fuss.",
+     "n": 1
+    },
+    {
+     "title": "Tell me what happened",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Tell a tiny story of your own morning, in three sentences: \"I got up. I fed the cat. The cat was grumpy.\"",
+     "say": "They tell you about something that happened today. Ask \"And then what?\" once or twice.",
+     "write": "You write down their words exactly as they say them, while they draw the picture.",
+     "check": "Read it back, pointing to each word: \"You said that. Those are your words.\"",
+     "keep": "The first page of a \"Things that happened\" book. Keep the pages in a folder.",
+     "watch": "Write what they say, not a tidier version. It is their voice that is being kept.",
+     "n": 2
+    },
+    {
+     "title": "The sound, then the letter",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say a sound from this week's Sound Studio letters: /m/. Say it again.",
+     "say": "They say the sound back, and a word that starts with it.",
+     "write": "They write the letter for the sound, saying it as they form it. Four sounds, a few of each.",
+     "check": "They put a dot under the one they think is their best.",
+     "keep": "The page goes in the folder, dated. In a month, look back together.",
+     "watch": "Say the sound, not the letter's name: /mmm/, not \"em\". The name comes later.",
+     "n": 3
+    },
+    {
+     "title": "A card for someone",
+     "make": "letter",
+     "need": [
+      "paper",
+      "mail"
+     ],
+     "hear": "Talk about someone they love who lives somewhere else. What would make them smile?",
+     "say": "They tell you what the card should say.",
+     "write": "They draw the front. You write their words inside. They write their own name, or its first letter.",
+     "check": "They read it to you, with your finger under the words.",
+     "keep": "It goes in an envelope and in the mail. Log it in the Letter Box.",
+     "watch": "Let it be their picture and their words. A card from a four-year-old should look like one.",
+     "n": 4
+    },
+    {
+     "title": "Rhyming pairs",
+     "make": "poem",
+     "need": [
+      "rtm"
+     ],
+     "hear": "Say \"Hey, Diddle, Diddle\" together. Stop at \"spoon\" and \"moon\".",
+     "say": "Spoon, moon. What else sounds like that? Noon, soon, June. Then cat, hat, mat. Make silly ones too.",
+     "write": "No writing today. If they want to, they draw a cat in a hat.",
+     "check": "Say a pair that rhymes and a pair that does not. Can they tell which is which?",
+     "keep": "Rhymes kept in the head. Say them in the car.",
+     "watch": "Some children give a word that starts the same (cat, cup) instead of one that ends the same. Say both slowly, and listen to the ends.",
+     "n": 5
+    },
+    {
+     "title": "Tell back a fable",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "paper"
+     ],
+     "hear": "Read \"The Lion and the Mouse\" aloud.",
+     "say": "They tell it back in three parts: what happened first, then, and at the end. Then what the mouse learned, or the lion.",
+     "write": "You write their three parts as three sentences. They draw the best part.",
+     "check": "Read it back. Did they leave out anything important? Ask; don't tell.",
+     "keep": "Their first retelling. This is where essays begin: telling back what was read, in your own words.",
+     "watch": "If they start retelling the whole story word for word, help them choose: \"What happened first?\"",
+     "n": 6
+    },
+    {
+     "title": "Label it",
+     "make": "book",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Draw something yourself, a house, and write \"house\" beside it, saying the sounds.",
+     "say": "They choose something to draw and say its name slowly.",
+     "write": "They draw it and write the first sound of its name beside it. You write the rest of the word after their letter.",
+     "check": "They point to their letter and say its sound.",
+     "keep": "A picture with its first label. Put it on the fridge.",
+     "watch": "If they write a letter for a different sound, say the word again slowly and let them listen.",
+     "n": 7
+    },
+    {
+     "title": "Who, where, what happened",
+     "make": "story",
+     "need": [
+      "paper"
+     ],
+     "hear": "Tell a tiny made-up story: \"A fox lived in a hole. He was hungry. He found a big egg.\"",
+     "say": "Ask three questions and let them answer: Who is your story about? Where do they live? What happened?",
+     "write": "You write the three answers as three sentences. They draw the who.",
+     "check": "Read it back. Is that their story? Do they want to change anything?",
+     "keep": "Keep it. It may become their first little book next week.",
+     "watch": "Four-year-olds often give the story away in one breath. That is fine: ask the three questions anyway.",
+     "n": 8
+    },
+    {
+     "title": "A list",
+     "make": "hand",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Make your own shopping list aloud: \"Eggs, milk, apples.\"",
+     "say": "They choose four things to put on a list: for the shop, for a picnic, for a birthday.",
+     "write": "They draw each thing and write its first sound. You write the rest of the word.",
+     "check": "Take the list to the shop, or the picnic, and let them read it out.",
+     "keep": "A list that gets used. Writing is for something.",
+     "watch": "Keep it to four. A list of twenty is a chore.",
+     "n": 9
+    },
+    {
+     "title": "A thank-you",
+     "make": "letter",
+     "need": [
+      "paper",
+      "mail"
+     ],
+     "hear": "Remember something kind someone did, or a gift. \"Grandpa gave you a red ball.\"",
+     "say": "They say what they want to thank them for, and what they like about it.",
+     "write": "You write their words: \"Dear Grandpa, thank you for the ball.\" They draw it and sign their name.",
+     "check": "They read it to you, pointing.",
+     "keep": "Mailed or handed over. Log it in the Letter Box.",
+     "watch": "\"Thank you for the ball\" is enough. Their words matter more than many words.",
+     "n": 10
+    },
+    {
+     "title": "The rhyme that goes on",
+     "make": "poem",
+     "need": [
+      "rtm"
+     ],
+     "hear": "Say this month's poem or a nursery rhyme together.",
+     "say": "Change one word to make it silly: \"Hickory, dickory, dock, the cat ran up the clock.\" Then make up a new line together.",
+     "write": "You write the silly new line. They draw it.",
+     "check": "Say the new line out loud. Does it still sound like the poem?",
+     "keep": "The family's own version. Say it at dinner.",
+     "watch": "Laughing is the point. Let the silliest line win.",
+     "n": 11
+    },
+    {
+     "title": "My little book: the beginning",
+     "make": "book",
+     "need": [
+      "paper",
+      "stapler"
+     ],
+     "hear": "Look at a little book they have read. It has a cover, pages, and an end.",
+     "say": "They choose what their book will be about: the story from \"Who, where, what happened\", or a new one. They tell the first page.",
+     "write": "Fold two sheets into an eight-page booklet. They draw the first page; you write their words under it.",
+     "check": "Read the first page back.",
+     "keep": "The book waits for its next pages. Put it somewhere safe.",
+     "watch": "One page a day is plenty. Stop while they still want more.",
+     "n": 12
+    },
+    {
+     "title": "My little book: the middle",
+     "make": "book",
+     "need": [
+      "paper",
+      "stapler"
+     ],
+     "hear": "Read the first page of their book back to them.",
+     "say": "\"What happens next?\" They tell the next two or three pages.",
+     "write": "They draw; you write their words under each picture.",
+     "check": "Read the whole book so far. Does it make sense? They decide.",
+     "keep": "Nearly a book.",
+     "watch": "If they get stuck, offer two choices: \"Does the fox find the egg, or lose it?\"",
+     "n": 13
+    },
+    {
+     "title": "My little book: the end",
+     "make": "book",
+     "need": [
+      "paper",
+      "stapler",
+      "pencil"
+     ],
+     "hear": "Read their book from the start.",
+     "say": "They tell how it ends, and choose a title.",
+     "write": "They draw the last page and the cover. You write the title. They write their own name on the cover, after \"by\".",
+     "check": "Staple the fold. They read their book to you, telling it from the pictures.",
+     "keep": "Their first book, on the shelf with the others. A photo for the Paper Shelf.",
+     "watch": "\"Reading\" it from the pictures is exactly right at this stage.",
+     "n": 14
+    },
+    {
+     "title": "Why?",
+     "make": "essay",
+     "need": [
+      "rtm"
+     ],
+     "hear": "Read \"The Hare and the Tortoise\".",
+     "say": "Ask: why did the hare lose? They answer with \"because\": \"Because he went to sleep.\" Ask one more why.",
+     "write": "You write their \"because\" sentence. They draw the sleeping hare.",
+     "check": "Read it back. Is that the reason? Could there be another one?",
+     "keep": "A first reason given for a claim. Keep it in the folder.",
+     "watch": "\"Because he was slow\" means they are thinking of the tortoise. Read the part again together.",
+     "n": 15
+    },
+    {
+     "title": "Sounds in a word",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil",
+      "things"
+     ],
+     "hear": "Say a short word from things on the table: cat, pin, sun. Say it slowly: c-a-t.",
+     "say": "They say the sounds, holding up a finger for each.",
+     "write": "They write a letter for each sound they know. You fill in any they have not learned yet.",
+     "check": "They read it back by blending: c-a-t, cat.",
+     "keep": "Their first spelled words. Read them to someone else today.",
+     "watch": "This is the bridge to stage 2. If it is hard, go back to \"The sound, then the letter\" for a while.",
+     "n": 16
+    },
+    {
+     "title": "A poem by heart",
+     "make": "poem",
+     "need": [
+      "rtm"
+     ],
+     "hear": "Say this month's poem together, one more time.",
+     "say": "They say it on their own, standing up, for someone: a grandparent on the phone, the family at dinner.",
+     "write": "No writing. Afterwards they draw the poem.",
+     "check": "Did they say it all? Help with one word if they need it, and let them finish.",
+     "keep": "A poem kept for life. Tick it in Poem of the Month.",
+     "watch": "Standing up and saying it out loud is a real performance. Clap.",
+     "n": 17
+    },
+    {
+     "title": "Read me your book",
+     "make": "story",
+     "need": [
+      "paper"
+     ],
+     "hear": "Get out the things they have made this stage: the folder, their book, the cards.",
+     "say": "They read or tell their book to someone new, and choose their favourite page from the folder.",
+     "write": "They write their name and today's date on the folder, as well as they can.",
+     "check": "Look through the folder together. What can they do now that they could not do at the start?",
+     "keep": "The folder is kept. When the Stage Check says ready, writing moves up with reading.",
+     "watch": "Praise what they did, specifically: \"You wrote the m all by yourself.\"",
+     "n": 18
+    }
+   ]
+  },
+  "2": {
+   "name": "First words",
+   "lessons": [
+    {
+     "title": "Sound it, write it",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say a short word from this week's little book: pig. Say it slowly.",
+     "say": "They say the sounds, a finger for each: p-i-g.",
+     "write": "They write the word, a letter for each sound. Three or four words.",
+     "check": "They read each word back by blending, then find it in the little book and check.",
+     "keep": "The page goes in their folder.",
+     "watch": "Middle vowels are the hardest to hear. Stretch the word: piiiig.",
+     "n": 1
+    },
+    {
+     "title": "A label for every thing",
+     "make": "book",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Look at a picture in their little book. Name the things in it.",
+     "say": "They plan a picture with three things in it: a cat, a hat, a bed.",
+     "write": "They draw it and write a label beside each thing, sounding it out.",
+     "check": "They read each label to you.",
+     "keep": "A labelled picture for the fridge.",
+     "watch": "Spelling from sounds (\"bed\" as \"bd\") is right for now. Say it again slowly and see if they hear the e.",
+     "n": 2
+    },
+    {
+     "title": "I can see a…",
+     "make": "book",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Say: \"I can see a cat.\" Point to each word as you say it.",
+     "say": "They make the same sentence with something they can see.",
+     "write": "Write \"I can see a\" for them to copy or trace. They write the last word from its sounds.",
+     "check": "They read the whole sentence, pointing to each word.",
+     "keep": "The first page of an \"I can see\" book. Make another page next time.",
+     "watch": "Leave a finger space between words. Show them with your finger.",
+     "n": 3
+    },
+    {
+     "title": "A sentence",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say a whole sentence and a broken one: \"The dog ran.\" \"The dog.\" Which tells you something whole?",
+     "say": "They say three whole sentences about the room.",
+     "write": "They write one: a capital letter at the start, spaces between words, a full stop at the end.",
+     "check": "They check the three things: capital, spaces, full stop. Tick each one.",
+     "keep": "A sentence they can be proud of.",
+     "watch": "This lesson is about the sentence, not spelling. Leave misspellings alone today.",
+     "n": 4
+    },
+    {
+     "title": "Tell it, then write one sentence",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Fox and the Grapes\".",
+     "say": "They tell it back. Then they choose one sentence that tells the most important part.",
+     "write": "They write that one sentence, sounding out each word. You may write the hard words.",
+     "check": "Read it back. Does it tell what happened?",
+     "keep": "Their first written retelling. Into the folder.",
+     "watch": "Choosing the one sentence is the real work. Help them choose; don't choose for them.",
+     "n": 5
+    },
+    {
+     "title": "A thank-you note",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Think of a gift or a kindness. Who was it from?",
+     "say": "They say: \"Dear ___, thank you for the ___. I like it because ___.\"",
+     "write": "Print the thank-you paper from the Letter Box. They fill in the lines, sounding out the words.",
+     "check": "They read it to you, and sign it.",
+     "keep": "Addressed together and mailed. Logged in the Letter Box.",
+     "watch": "\"Because\" can be one word: \"Because it is red.\" That is a real reason.",
+     "n": 6
+    },
+    {
+     "title": "An acrostic",
+     "make": "poem",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Write your own name down the side of a page, and a word for each letter: J joyful, O orange…",
+     "say": "They say their name's letters and find a word for each, out loud first.",
+     "write": "They write their name down the side, then the words they can spell. You help with the rest.",
+     "check": "Read it down, then across.",
+     "keep": "A name poem for their door.",
+     "watch": "Any word that starts with the letter is fine, even a silly one.",
+     "n": 7
+    },
+    {
+     "title": "Heart words",
+     "make": "hand",
+     "need": [
+      "cards",
+      "pencil"
+     ],
+     "hear": "Some words do not follow the rules yet: the, I, is, to, said. They have to be learned by heart.",
+     "say": "Look at each card and say the word. Which part follows the sounds? Which part is tricky?",
+     "write": "They write each word three times, saying it, then once from memory with the card turned over.",
+     "check": "Turn the card back over and check.",
+     "keep": "The cards go in a pocket on the wall. One new one a week.",
+     "watch": "Word Castle practices these too. Here, the point is writing them by hand.",
+     "n": 8
+    },
+    {
+     "title": "Silly sentences",
+     "make": "poem",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Say one: \"A big pig sat in a pot.\"",
+     "say": "They make silly sentences using only words they can spell: short-vowel words and their heart words.",
+     "write": "They write their favourite and draw it.",
+     "check": "Read it aloud. Does every word sound right?",
+     "keep": "The silliest go on the fridge.",
+     "watch": "The fun of it is what keeps them writing. Laugh first; check spelling second.",
+     "n": 9
+    },
+    {
+     "title": "Who was right?",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Ant and the Grasshopper\".",
+     "say": "Who was right, the ant or the grasshopper? They say \"I think ___, because ___.\" Then they say what the other one would say.",
+     "write": "They write \"I think the ___.\" You write their \"because\" under it.",
+     "check": "Read it back. Is the reason from the story?",
+     "keep": "Their first opinion, with its reason. This is where argument begins.",
+     "watch": "There is no wrong answer. A child who sides with the grasshopper and gives a reason has done the lesson.",
+     "n": 10
+    },
+    {
+     "title": "A book of things I like",
+     "make": "book",
+     "need": [
+      "paper",
+      "stapler",
+      "pencil"
+     ],
+     "hear": "Read a little book with a pattern, where every page starts the same way.",
+     "say": "They name four things they like.",
+     "write": "Fold an eight-page booklet. On four pages they write \"I like ___.\" and draw it.",
+     "check": "They read the whole book to you.",
+     "keep": "Stapled and on the shelf. A photo for the Paper Shelf.",
+     "watch": "The same sentence on every page is the point: it lets them write a whole book.",
+     "n": 11
+    },
+    {
+     "title": "Plan a story in three pictures",
+     "make": "story",
+     "need": [
+      "paper"
+     ],
+     "hear": "Remember \"Who, where, what happened\". Every story has those three.",
+     "say": "They tell a story of their own, in three parts.",
+     "write": "They fold a paper in three and draw a picture for each part. No words yet.",
+     "check": "They tell the story from the pictures. Is it all there?",
+     "keep": "The plan for their next book.",
+     "watch": "Drawing first is planning. Many writers plan with pictures.",
+     "n": 12
+    },
+    {
+     "title": "Write the beginning",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Look at the first picture of their plan.",
+     "say": "They say the sentence that goes with it.",
+     "write": "They write it under the picture, sounding out each word.",
+     "check": "They read it back and fix one thing: a capital, a space, a full stop.",
+     "keep": "One part written.",
+     "watch": "Let the sentence be short. \"A cat had a hat.\" is a fine beginning.",
+     "n": 13
+    },
+    {
+     "title": "Write the middle and end",
+     "make": "book",
+     "need": [
+      "paper",
+      "pencil",
+      "stapler"
+     ],
+     "hear": "Read the beginning back to them.",
+     "say": "They say the sentences for the other two pictures.",
+     "write": "They write them, then make a cover with a title and \"by\" and their name.",
+     "check": "They read the whole story to you. Staple it.",
+     "keep": "Their first book written in their own hand. On the shelf.",
+     "watch": "If it takes two sittings, that is right. Writing is slow at this age.",
+     "n": 14
+    },
+    {
+     "title": "Add a line",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say: \"A cat sat.\" What could come next that rhymes? \"On a mat.\"",
+     "say": "They make two lines that rhyme, using words they can spell.",
+     "write": "They write the two lines, one under the other.",
+     "check": "Read it aloud. Do the ends rhyme?",
+     "keep": "Their first written poem. Copy it fair and keep it.",
+     "watch": "Writing it as two lines, not one, is what makes it look like a poem.",
+     "n": 15
+    },
+    {
+     "title": "A note in the house",
+     "make": "letter",
+     "need": [
+      "cards",
+      "pencil"
+     ],
+     "hear": "Leave a note for them first: \"Look in the box.\"",
+     "say": "They decide whom to write a note to, and what it should say.",
+     "write": "They write it on a card and leave it where it will be found.",
+     "check": "They watch it being read. Did it work?",
+     "keep": "Answer their note with one of your own.",
+     "watch": "This works best as a game. Keep it light.",
+     "n": 16
+    },
+    {
+     "title": "Read it back, fix one thing",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Write a sentence of your own with one mistake: no full stop.",
+     "say": "They find your mistake. Then they read a sentence of their own from the folder.",
+     "write": "They copy their sentence fair, fixing one thing: a spelling of a short-vowel word, a capital, a space.",
+     "check": "Put the old and new side by side.",
+     "keep": "The fixed copy goes on top in the folder.",
+     "watch": "One fix is enough. Six red marks teach a child to stop writing.",
+     "n": 17
+    },
+    {
+     "title": "The author's chair",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "Gather the family. The author sits in a special chair.",
+     "say": "They read their best book aloud. Everyone says one thing they liked.",
+     "write": "They write the date and \"read to the family\" on the back of the book.",
+     "check": "Look through the folder. What can they write now that they could not at the start of the stage?",
+     "keep": "The book goes on the family shelf. When the Stage Check says ready, writing moves up with reading.",
+     "watch": "Only kind words in the author's chair. Fixing happens at the table, not here.",
+     "n": 18
+    }
+   ]
+  },
+  "3": {
+   "name": "Blends and digraphs",
+   "lessons": [
+    {
+     "title": "Two sentences",
+     "make": "essay",
+     "need": [
+      "things",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Hold up a spoon. Say two sentences about it: \"This is a spoon. It is shiny.\"",
+     "say": "They choose a thing and say two sentences about it.",
+     "write": "They write both: a capital at the start of each, a full stop at the end of each.",
+     "check": "They count: two capitals, two full stops.",
+     "keep": "Into the folder.",
+     "watch": "Watch for one long sentence joined with \"and and and\". Two short ones are better today.",
+     "n": 1
+    },
+    {
+     "title": "Make it bigger",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Write \"The dog ran.\" Ask: what dog? Where did it run? Why?",
+     "say": "They say a bigger sentence: \"The big brown dog ran to the pond.\"",
+     "write": "They write the bigger sentence. You write any word with sounds they have not learned.",
+     "check": "Read both. Which tells you more?",
+     "keep": "A sentence that paints a picture.",
+     "watch": "Bigger is not always better. Two or three new words are enough.",
+     "n": 2
+    },
+    {
+     "title": "First, next, last",
+     "make": "essay",
+     "need": [
+      "things",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Make toast or a sandwich together. Talk through each step.",
+     "say": "They tell how to do it: first, next, last.",
+     "write": "They write three short lines starting First, Next, Last.",
+     "check": "You follow their steps exactly as written. Does it work?",
+     "keep": "Their first how-to. Pin it in the kitchen.",
+     "watch": "Children skip steps they think are obvious. Following the words exactly shows them.",
+     "n": 3
+    },
+    {
+     "title": "Plan a story board",
+     "make": "story",
+     "need": [
+      "rtm",
+      "paper"
+     ],
+     "hear": "Read \"Little Red-Cap\", or another tale from Read to Me this week.",
+     "say": "They tell it back in six parts: two for the beginning, two for the middle, two for the end.",
+     "write": "Fold a paper into six boxes. They draw a quick picture in each. No words yet.",
+     "check": "They tell the story from the six pictures.",
+     "keep": "The plan for Write it back in Story Desk this week.",
+     "watch": "Most children spend all six boxes on the beginning. Mark the boxes \"beginning, middle, end\" first.",
+     "n": 4
+    },
+    {
+     "title": "A sentence under every picture",
+     "make": "book",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Look at their six-picture plan.",
+     "say": "They say a sentence for each picture before writing any.",
+     "write": "They write a sentence under each picture, or make it in Story Desk as a story board.",
+     "check": "They read it all aloud. Is anything missing?",
+     "keep": "Printed or folded as a little book, and on the shelf.",
+     "watch": "It may take two or three sittings. Stop each time at a natural place.",
+     "n": 5
+    },
+    {
+     "title": "A question",
+     "make": "letter",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Ask them a question, and write it down with its question mark.",
+     "say": "They think of a question to ask someone far away: Grandma, a cousin, a friend.",
+     "write": "They write the question, with a capital and a question mark.",
+     "check": "Read it aloud. Does your voice go up at the end?",
+     "keep": "It goes into their next letter.",
+     "watch": "\"Do you have a dog\" without a question mark is the usual slip. Ask how the reader will know it is a question.",
+     "n": 6
+    },
+    {
+     "title": "A three-sentence letter",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Read a short letter aloud, maybe one the family has received.",
+     "say": "They plan three sentences: something to tell, something they did, and their question.",
+     "write": "On the first-letter paper from the Letter Box: \"Dear ___,\" three sentences, \"Love,\" and their name.",
+     "check": "They read it to you and check the capital at the start of each sentence.",
+     "keep": "Ready for an envelope.",
+     "watch": "The question is what gets a letter answered. Make sure it is in.",
+     "n": 7
+    },
+    {
+     "title": "Address an envelope",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Show where the name, the address and the stamp go, on a real envelope.",
+     "say": "They read the address aloud from your list.",
+     "write": "They copy the name and address onto the envelope, and their own in the corner.",
+     "check": "Compare it with the address. Every number right?",
+     "keep": "The letter goes in the mail. Log it in the Letter Box.",
+     "watch": "Addresses are hard to fit. A pencil line to write on helps.",
+     "n": 8
+    },
+    {
+     "title": "The couplet",
+     "make": "poem",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Find two lines that rhyme in this month's poem.",
+     "say": "They make two lines of their own that rhyme: \"I saw a frog / asleep on a log.\"",
+     "write": "They write their couplet, one line under the other.",
+     "check": "Read it aloud and listen for the rhyme.",
+     "keep": "Copied fair, into a poem book they keep.",
+     "watch": "Let the rhyme come from the meaning, not the other way round. Silly is allowed.",
+     "n": 9
+    },
+    {
+     "title": "A list poem",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say a list poem: \"Things that are cold: snow, ice, my nose, the moon.\"",
+     "say": "They choose a topic and say five things for it.",
+     "write": "They write a title and five lines, one thing to a line.",
+     "check": "Read it like a poem, with a pause at the end of each line.",
+     "keep": "Into the poem book.",
+     "watch": "No rhyme needed. The pause at the end of each line is what makes it a poem.",
+     "n": 10
+    },
+    {
+     "title": "Fix it",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Write a sentence with two mistakes: \"the fish swam in the pond\" (no capital, no full stop).",
+     "say": "They find and say the two mistakes.",
+     "write": "They copy one of their own sentences from the folder, fixing any spelling of the sh, ch, th and ck words they now know.",
+     "check": "Old beside new. What changed?",
+     "keep": "The fixed copy goes on top.",
+     "watch": "Only fix patterns they have been taught. A word they have not learned yet is not a mistake.",
+     "n": 11
+    },
+    {
+     "title": "The lesson of the story",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"Belling the Cat\".",
+     "say": "What is the lesson? They say it in their own words before you read the moral.",
+     "write": "They write their lesson as one sentence. Then compare it with the book's.",
+     "check": "Are they the same? Is theirs true too?",
+     "keep": "Into the folder, under the title of the fable.",
+     "watch": "A lesson in their own words, even a clumsy one, beats a copied moral.",
+     "n": 12
+    },
+    {
+     "title": "Use your senses",
+     "make": "essay",
+     "need": [
+      "things",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Put an apple on the table. Look, touch, smell, listen as you bite.",
+     "say": "They say one sentence for how it looks, one for how it feels, one for how it tastes.",
+     "write": "They write the three sentences.",
+     "check": "Read it to someone with their eyes shut. Can they picture it?",
+     "keep": "Their first description.",
+     "watch": "\"It is good\" is the usual first try. Ask \"Good how?\"",
+     "n": 13
+    },
+    {
+     "title": "A character who wants something",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Remember a story. What did the fox want? What did the hare want?",
+     "say": "They invent a character and say what the character wants more than anything.",
+     "write": "They draw the character and write two sentences: who they are, and what they want.",
+     "check": "Read it back. Do we know what they want?",
+     "keep": "The start of a story, kept for next time.",
+     "watch": "Wanting something is what makes a story go. If they choose a character who wants nothing, ask what would make them happy.",
+     "n": 14
+    },
+    {
+     "title": "Something goes wrong",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "In every story something goes wrong. The wolf is waiting. The grapes are too high.",
+     "say": "They say what goes wrong for their character, and what the character tries.",
+     "write": "They write the middle: two or three sentences.",
+     "check": "Read the beginning and the middle together.",
+     "keep": "Two parts done.",
+     "watch": "Let it be a real problem. Children often fix it in the same sentence; ask them to wait.",
+     "n": 15
+    },
+    {
+     "title": "How it ends",
+     "make": "book",
+     "need": [
+      "paper",
+      "pencil",
+      "stapler"
+     ],
+     "hear": "Read their beginning and middle aloud.",
+     "say": "They say how it ends.",
+     "write": "They write the ending, then copy all three parts into a stapled booklet from the Bindery, a page each, with pictures.",
+     "check": "They read the whole book to you.",
+     "keep": "A book they wrote from their own idea. On the shelf, and a photo for the Paper Shelf.",
+     "watch": "Copying it fair may take a few days. Five minutes at a time.",
+     "n": 16
+    },
+    {
+     "title": "Copy a line beautifully",
+     "make": "poem",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say this month's poem together.",
+     "say": "They choose the line they like best and say why.",
+     "write": "They copy it in their very best writing, slowly, on good paper.",
+     "check": "Compare it with the poem. Every word and every capital?",
+     "keep": "The first entry in what will become their commonplace book.",
+     "watch": "Slow is the point. One beautiful line beats a rushed page.",
+     "n": 17
+    },
+    {
+     "title": "Author's evening",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "Gather the family. The author sits in the special chair.",
+     "say": "They read the book they wrote, and one poem from their poem book.",
+     "write": "They write the date on the back: \"Read to the family.\"",
+     "check": "Look through the folder from the start of the stage. What can they do now?",
+     "keep": "On the family shelf. When the Stage Check says ready, writing moves up with reading.",
+     "watch": "Only kind words in the chair. One thing each person liked.",
+     "n": 18
+    }
+   ]
+  },
+  "4": {
+   "name": "Silent e, vowel teams, bossy r",
+   "lessons": [
+    {
+     "title": "Because",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say: \"I like rain because it makes puddles.\"",
+     "say": "They finish three sentences aloud: \"I like ___ because ___.\"",
+     "write": "They write the best one.",
+     "check": "Read it back. Does the because-part really say why?",
+     "keep": "Into the folder.",
+     "watch": "\"Because I like it\" goes in a circle. Ask \"But why do you like it?\"",
+     "n": 1
+    },
+    {
+     "title": "But",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say: \"I wanted to go out, but it was raining.\"",
+     "say": "They make three \"but\" sentences, where the second part turns against the first.",
+     "write": "They write the best one.",
+     "check": "Does the \"but\" part turn things around?",
+     "keep": "Into the folder.",
+     "watch": "\"I like cats but I like dogs\" does not turn. Talk about what but means: it changes direction.",
+     "n": 2
+    },
+    {
+     "title": "So",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say: \"It was cold, so I wore my coat.\"",
+     "say": "They make \"so\" sentences: something happens, so something follows.",
+     "write": "They write one \"so\" sentence about a story they know: \"The tortoise kept going, so he won.\"",
+     "check": "Is the second part caused by the first?",
+     "keep": "Because, but and so: the three joins that make thinking show on paper.",
+     "watch": "Mixing up \"so\" and \"because\" is common. Act it out: which came first?",
+     "n": 3
+    },
+    {
+     "title": "When and where",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say a sentence, then add when and where: \"We had lunch. This morning, in the garden, we had lunch.\"",
+     "say": "They say a sentence about their day and add when or where at the front.",
+     "write": "They write it, with a comma after the when or where part.",
+     "check": "Read it aloud with a little pause at the comma.",
+     "keep": "Into the folder.",
+     "watch": "The comma is new. Show it once, and let them find the pause by ear.",
+     "n": 4
+    },
+    {
+     "title": "Show it",
+     "make": "story",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say: \"It was a good day.\" Then: \"We ate cake on the beach and the waves chased us.\"",
+     "say": "They choose a feeling (happy, scared, cross) and say what someone does that shows it.",
+     "write": "They write two sentences that show the feeling without naming it.",
+     "check": "Read it to someone. Can they guess the feeling?",
+     "keep": "Into the folder.",
+     "watch": "This is hard. One good showing sentence is a success.",
+     "n": 5
+    },
+    {
+     "title": "Join two sentences",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Write: \"The cat ran. The cat hid.\" Say it as one: \"The cat ran and hid.\"",
+     "say": "Give them three pairs of short sentences. They join each pair aloud.",
+     "write": "They write the joined sentences.",
+     "check": "Read both versions. Which sounds better?",
+     "keep": "Into the folder.",
+     "watch": "Joining everything makes one endless sentence. Two joined is enough.",
+     "n": 6
+    },
+    {
+     "title": "A letter that asks",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Read a letter someone has sent the family, if you have one.",
+     "say": "They plan a letter: news, something they made, and two questions.",
+     "write": "On first-letter paper from the Letter Box: greeting, sentences, closing, name.",
+     "check": "They read it aloud and check for two question marks.",
+     "keep": "Addressed and mailed. Logged in the Letter Box.",
+     "watch": "Spelling stays as it is: a letter from a six-year-old should sound like one.",
+     "n": 7
+    },
+    {
+     "title": "Answer a letter",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Read a letter they have received, together, slowly. (If none has come yet, do another lesson and come back.)",
+     "say": "They say how they will answer each question in it.",
+     "write": "They write back, answering the questions and asking one of their own.",
+     "check": "Did they answer every question?",
+     "keep": "Mailed. Log the answer and the reply. A correspondence has begun.",
+     "watch": "Waiting for a letter is part of it. Talk about the mail.",
+     "n": 8
+    },
+    {
+     "title": "Clap the beats",
+     "make": "poem",
+     "need": [
+      "rtm"
+     ],
+     "hear": "Say this month's poem slowly, clapping on the strong beats.",
+     "say": "They clap it with you. Then find the words that rhyme at the ends of the lines.",
+     "write": "They write the rhyming pairs they found.",
+     "check": "Which lines rhyme: the first and second, or the second and fourth?",
+     "keep": "A poem understood from the inside.",
+     "watch": "Clapping every syllable is a fine start. Strong beats come with practice.",
+     "n": 9
+    },
+    {
+     "title": "A rhyming poem",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read two lines of this month's poem again.",
+     "say": "They make a four-line poem about something they love, where at least two lines rhyme.",
+     "write": "They write it, one line under another.",
+     "check": "Read it aloud, clapping. Does it bounce?",
+     "keep": "Copied fair into their poem book.",
+     "watch": "Forcing a rhyme makes nonsense. \"Does that say what you mean?\" is the question.",
+     "n": 10
+    },
+    {
+     "title": "Retell a fairy tale in five sentences",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Fisherman and His Wife\", or this week's fairy tale.",
+     "say": "They tell it back in five sentences: one beginning, three middle, one end.",
+     "write": "They write the five sentences.",
+     "check": "Read it back. What did they leave out? Was it important?",
+     "keep": "A retelling: the first exercise of the old writing schools.",
+     "watch": "Choosing what to leave out is the skill. Praise good choices.",
+     "n": 11
+    },
+    {
+     "title": "Plan a longer book",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "Look at one of their favourite little books. How many pages? What happens on each?",
+     "say": "They plan their own book: six pages, a beginning, a middle with a problem, an end.",
+     "write": "They fold paper into six boxes and draw a quick plan, with a word or two in each box.",
+     "check": "They tell the whole story from the plan.",
+     "keep": "The plan for the next three lessons.",
+     "watch": "Let the problem be big enough to need the middle pages.",
+     "n": 12
+    },
+    {
+     "title": "Write the first pages",
+     "make": "book",
+     "need": [
+      "stapler",
+      "pencil"
+     ],
+     "hear": "Read their plan back to them.",
+     "say": "They say the sentences for the first two pages.",
+     "write": "In a stapled booklet from the Bindery, they write pages one and two and draw the pictures.",
+     "check": "They read it back and fix one thing.",
+     "keep": "Two pages done.",
+     "watch": "Writing and drawing together takes time. Two pages is plenty.",
+     "n": 13
+    },
+    {
+     "title": "Write the middle pages",
+     "make": "story",
+     "need": [
+      "stapler",
+      "pencil"
+     ],
+     "hear": "Read pages one and two aloud.",
+     "say": "They say the sentences for the middle pages. Use because, but or so at least once.",
+     "write": "They write pages three and four.",
+     "check": "Read the book so far. Does the problem get worse before it gets better?",
+     "keep": "Nearly done.",
+     "watch": "If they rush to the end, ask what the character tries first and why it does not work.",
+     "n": 14
+    },
+    {
+     "title": "Write the end and the title page",
+     "make": "book",
+     "need": [
+      "stapler",
+      "pencil"
+     ],
+     "hear": "Read the book so far.",
+     "say": "They say the ending, and a title, and whom it is for.",
+     "write": "They write the last pages, the cover, a title page, and a dedication: \"For ___.\"",
+     "check": "They read the whole book aloud to you.",
+     "keep": "On the shelf. A photo for the Paper Shelf.",
+     "watch": "The dedication matters to children. Let them choose.",
+     "n": 15
+    },
+    {
+     "title": "Words that tell how",
+     "make": "hand",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Find \"said\" in a story. Then read it with other words: shouted, whispered, cried, laughed.",
+     "say": "They say the same sentence three ways: \"Come here,\" whispered Mom. \"Come here,\" shouted Mom.",
+     "write": "They write two sentences with someone talking, using a word that tells how.",
+     "check": "Read it aloud the way the word says.",
+     "keep": "A list of \"said\" words for the wall.",
+     "watch": "Not every \"said\" needs replacing. Said is often best. This is about choosing.",
+     "n": 16
+    },
+    {
+     "title": "A thank-you to a helper",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Talk about someone outside the family who helps: the librarian, a neighbour, the mail carrier.",
+     "say": "They say what that person does and why it matters to them.",
+     "write": "They write a short thank-you letter, with a picture.",
+     "check": "They read it to you and check the closing and their name.",
+     "keep": "Delivered by hand. Logged in the Letter Box.",
+     "watch": "Writing to someone outside the family is a step up. It makes the words matter.",
+     "n": 17
+    },
+    {
+     "title": "Read it to someone new",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "Choose someone new to hear their book: a grandparent on the phone, a neighbour, a friend.",
+     "say": "They read their longer book and one poem to them.",
+     "write": "They write the date and who heard it on the back.",
+     "check": "Look through the folder from the start of the stage. What is different?",
+     "keep": "On the shelf. When the Stage Check says ready, writing moves up with reading.",
+     "watch": "Reading to a stranger is brave. Practise once at home first.",
+     "n": 18
+    }
+   ]
+  },
+  "5": {
+   "name": "Syllables and word parts",
+   "lessons": [
+    {
+     "title": "Retell a fable in four sentences",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Tree and the Reed\".",
+     "say": "They tell it back in four sentences. The last one tells the lesson.",
+     "write": "They write the four sentences on their own.",
+     "check": "They read it back. Did they keep what matters and leave out what doesn't?",
+     "keep": "Into the folder, titled.",
+     "watch": "Four sentences is a limit, not a goal. The limit makes them choose.",
+     "n": 1
+    },
+    {
+     "title": "The lesson in your own words",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Two Fellows and the Bear\". Don't read the moral yet.",
+     "say": "They say the lesson, then an example of it from real life.",
+     "write": "They write the lesson and their example: \"This is like when ___.\"",
+     "check": "Read the book's moral. Do they agree with it?",
+     "keep": "A lesson explained with an example: the next exercise in the old order.",
+     "watch": "The example is the hard part. Help them remember a real time.",
+     "n": 2
+    },
+    {
+     "title": "Who said it",
+     "make": "hand",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Find a line of speech in a story. Show the quotation marks around the words someone says.",
+     "say": "They act out a short conversation between two characters.",
+     "write": "They write two lines of it with quotation marks: \"Let me go,\" said the mouse.",
+     "check": "Do the marks go around only the spoken words?",
+     "keep": "Into the folder.",
+     "watch": "Marks around \"said the mouse\" too is the usual slip. Ask: which words came out of his mouth?",
+     "n": 3
+    },
+    {
+     "title": "A paragraph",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read a short paragraph aloud. It is about one thing, from start to end.",
+     "say": "They choose one thing (their dog, the creek, snow) and say four sentences all about it.",
+     "write": "They write the four sentences together as one paragraph, starting a little in from the edge.",
+     "check": "Is every sentence about the one thing?",
+     "keep": "Their first paragraph.",
+     "watch": "A sentence that wanders off topic is a good thing to find and cross out.",
+     "n": 4
+    },
+    {
+     "title": "Describe a place",
+     "make": "essay",
+     "need": [
+      "paper",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Close your eyes and describe a place you both know, so they can picture it.",
+     "say": "They describe a place they love: what you see, hear and smell there.",
+     "write": "They write a paragraph about it, and draw a small map.",
+     "check": "Read it to someone who does not know the place. Can they picture it?",
+     "keep": "Into the folder.",
+     "watch": "Ask for one detail no one else would notice.",
+     "n": 5
+    },
+    {
+     "title": "A letter to someone far away",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Find on a map where the person lives. How far is it?",
+     "say": "They plan the letter: news, something they have been reading, a question.",
+     "write": "They write it on their own, on first-letter paper or letter paper, and address the envelope.",
+     "check": "They read it aloud and check every sentence ends with a mark.",
+     "keep": "Mailed and logged. They may be beginning a correspondence that lasts years.",
+     "watch": "A letter is better with one real piece of news than with a list.",
+     "n": 6
+    },
+    {
+     "title": "Chapter one: who and where",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Read the first page of a chapter book together. Who is in it? Where are they?",
+     "say": "They plan a three-chapter book: who, where, what goes wrong, how it ends. They say chapter one.",
+     "write": "They write chapter one: a short paragraph or two.",
+     "check": "They read it back and fix one thing.",
+     "keep": "Chapter one done. This is the November story, practised.",
+     "watch": "Keep the plan short: three chapters, a paragraph or two each.",
+     "n": 7
+    },
+    {
+     "title": "Chapter two: the problem",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Read chapter one aloud.",
+     "say": "They say what goes wrong, and what the character tries.",
+     "write": "They write chapter two.",
+     "check": "Read both chapters. Does the trouble grow?",
+     "keep": "Two chapters done.",
+     "watch": "Let the first try fail. Stories need it.",
+     "n": 8
+    },
+    {
+     "title": "Chapter three: how it ends",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Read chapters one and two aloud.",
+     "say": "They say how it ends, and how the character has changed.",
+     "write": "They write chapter three.",
+     "check": "They read the whole story to you.",
+     "keep": "A whole story, ready to become a book.",
+     "watch": "\"And then I woke up\" is the classic ending to avoid. Ask what the character does.",
+     "n": 9
+    },
+    {
+     "title": "Title page, contents, dedication",
+     "make": "book",
+     "need": [
+      "stapler",
+      "pencil"
+     ],
+     "hear": "Look at the front pages of a real chapter book: title page, dedication, contents.",
+     "say": "They choose the title, chapter titles, and whom it is for.",
+     "write": "They copy the story fair into a stapled booklet from the Bindery, with a title page, a contents page, a dedication and pictures.",
+     "check": "They read it aloud from the finished book.",
+     "keep": "A three-chapter book on the shelf, and a photo for the Paper Shelf.",
+     "watch": "Copying fair takes several sittings. That is the work of a real book.",
+     "n": 10
+    },
+    {
+     "title": "The quatrain",
+     "make": "poem",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say this month's poem. Count its lines in each verse, and find which lines rhyme.",
+     "say": "They make four lines where the second and fourth rhyme, about something they saw this week.",
+     "write": "They write it, clapping the beats as they go.",
+     "check": "Read it aloud. Do lines two and four rhyme? Does it keep its beat?",
+     "keep": "Copied fair into their poem book.",
+     "watch": "Lines one and three do not need to rhyme. That freedom helps.",
+     "n": 11
+    },
+    {
+     "title": "A poem for the season",
+     "make": "poem",
+     "need": [
+      "things",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Go outside, or to a window. What has the season brought?",
+     "say": "They say five things they notice, the smaller the better.",
+     "write": "They turn them into a short poem, with or without rhyme.",
+     "check": "Read it aloud. Which line is the best? Why?",
+     "keep": "Into the poem book. Read it at dinner.",
+     "watch": "\"Leaves fall\" is general. \"A yellow leaf on the dog's back\" is a poem.",
+     "n": 12
+    },
+    {
+     "title": "A new ending",
+     "make": "story",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read a fairy tale from Read to Me, but stop before the ending.",
+     "say": "They tell a different ending. Then read the real one.",
+     "write": "They write their ending as a paragraph.",
+     "check": "Does their ending fit the beginning of the story?",
+     "keep": "Into the folder.",
+     "watch": "A new ending still has to make sense of the characters.",
+     "n": 13
+    },
+    {
+     "title": "Agree or disagree",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Man, the Boy, and the Donkey\".",
+     "say": "Should the man have listened to everyone? They say what they think, and give two reasons from the story.",
+     "write": "They write: what they think, reason one, reason two.",
+     "check": "Is each reason from the story? Read it to someone who disagrees.",
+     "keep": "A first argument with reasons. In a few years: both sides of a question.",
+     "watch": "Two reasons that say the same thing are one reason. Help them find a different one.",
+     "n": 14
+    },
+    {
+     "title": "Endings that change words",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Say: jump, jumped, jumping. Hop, hopped, hopping. Listen to what changes.",
+     "say": "They say five verbs, then each with -ed and -ing.",
+     "write": "They write them, using the doubling they learned in Sound Studio where it fits.",
+     "check": "Check the spellings against this week's little book or Sound Studio's patterns.",
+     "keep": "Then they find one of these words in their own writing and check it.",
+     "watch": "Only expect the patterns they have been taught.",
+     "n": 15
+    },
+    {
+     "title": "Make it better",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read a sentence aloud from their book, slowly.",
+     "say": "They choose one word to make more exact, and one sentence to make clearer.",
+     "write": "They write the better versions above the old ones.",
+     "check": "Read old and new aloud. Which is better, and why?",
+     "keep": "The habit of revising, started small.",
+     "watch": "Two changes, chosen by them. Not ten, chosen by you.",
+     "n": 16
+    },
+    {
+     "title": "An invitation",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Look at an invitation the family has received. What does it tell you?",
+     "say": "They plan an invitation to hear their book read: who, what, when, where.",
+     "write": "They write the invitations, one for each guest.",
+     "check": "Does each one say when and where?",
+     "keep": "Delivered. The reading is the next lesson.",
+     "watch": "This is a letter with a job to do. Every detail must be there.",
+     "n": 17
+    },
+    {
+     "title": "A family reading",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "The guests come. The author sits in the special chair.",
+     "say": "They read their chapter book, a poem by heart, and a paragraph from the folder.",
+     "write": "They write the date and the guests' names on the back of the book.",
+     "check": "Look through the folder from the start of stage 1, if you have kept it. Look how far they have come.",
+     "keep": "When the Stage Check says Reader, writing moves on to stage 6: retelling in paragraphs.",
+     "watch": "Make it a real occasion: cocoa, a candle, applause.",
+     "n": 18
+    }
+   ]
+  }
+ }
+}

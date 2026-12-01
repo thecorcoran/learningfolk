@@ -189,6 +189,14 @@ async function render() {
     parts.push(`<section class="sh"><h2>Lessons at the Number Table</h2><p class="sub">${ntDone.length} Number Table lesson${ntDone.length === 1 ? '' : 's'} done together, with real things in hand.</p><div class="tiles">${Object.keys(byStage).sort().map(stg => `<span>Stage ${esc(stg)}: ${byStage[stg]}</span>`).join('')}</div></section>`);
   }
 
+  // 7c. Writing Table lessons done
+  const wt = json(st, 'learningfolk.writingtable.v1');
+  const wtDone = wt && wt.done ? Object.keys(wt.done).flatMap(stg => Object.keys(wt.done[stg] || {}).map(n => ({ stg, n: +n }))) : [];
+  if (wtDone.length) {
+    const byStage = {}; wtDone.forEach(d => { byStage[d.stg] = (byStage[d.stg] || 0) + 1; });
+    parts.push(`<section class="sh"><h2>Lessons at the Writing Table</h2><p class="sub">${wtDone.length} Writing Table lesson${wtDone.length === 1 ? '' : 's'} done together: heard, said, then written.</p><div class="tiles">${Object.keys(byStage).sort().map(stg => `<span>Stage ${esc(stg)}: ${byStage[stg]}</span>`).join('')}</div></section>`);
+  }
+
   // 8. Stage checks
   const ch = json(st, 'learningfolk.check.v1');
   const ready = ch ? Object.keys(ch).filter(s => (ch[s] || []).some(r => r.ready)).sort() : [];

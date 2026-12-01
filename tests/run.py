@@ -255,6 +255,18 @@ def browser_checks():
         ok('Tuesday at stage 3: Dictation from this week\'s little book') if any(t.startswith('WRITINGDictation:') for t in tue) else fail(f'Tuesday, stage 3: {tue}')
         sat = day_at('2026-10-17T09:00:00', three)
         ok('Saturday: Friday night\'s fable written back') if any(t.startswith('WRITINGWrite it back') for t in sat) else fail(f'Saturday, stage 3: {sat}')
+        thu3 = day_at('2026-10-15T09:00:00', three)
+        ok('Thursday at stage 3: the first Writing Table lesson') if 'WRITINGWriting Table: Two sentences' in thu3 else fail(f'Thursday, stage 3: {thu3}')
+        pg.goto(B + '/writing/table/'); pg.wait_for_timeout(600)
+        h = pg.locator('.lesson h2').inner_text()
+        pg.click('#did'); pg.wait_for_timeout(300)
+        h2 = pg.locator('.lesson h2').inner_text()
+        saved = pg.evaluate("JSON.parse(localStorage.getItem('learningfolk.writingtable.v1@w1') || '{}')")
+        if h == 'Two sentences' and h2 == 'Make it bigger' and saved.get('at', {}).get('3') == 1: ok('Writing Table moves to the next lesson and saves it for this child')
+        else: fail(f'Writing Table: showed "{h}", then "{h2}", saved {saved}')
+        pg.goto(B + '/today/'); pg.wait_for_timeout(600)
+        nxt = [t.replace('\n', ' ') for t in pg.locator('.item .what b').all_inner_texts()]
+        ok('Today follows Writing Table') if 'WRITINGWriting Table: Make it bigger' in nxt else fail(f'Today after Writing Table: {nxt}')
         reader = {'version': 3, 'children': [{'id': 'w2', 'name': 'Ann', 'stage': 6, 'wstage': 8, 'color': '#9C3D2F'}], 'active': 'w2'}
         thu = day_at('2026-10-15T09:00:00', reader)
         txt = pg.locator('#app').inner_text()

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copybook · Writing Folk</title>
+<meta name="description" content="Copybook: handwriting pages made from your child's own reading. Sentences from this week's little book, lines of this month's poem, or your own words, to trace and then copy.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: plain, a teacher's note clipped to a page of practice.
+   IDEA: the old copybook: a good line at the top, written slowly and beautifully, then written again underneath.
+   LAYOUT: where the words come from (little book, poem, your own); how many to trace; the page, as it will print. */
+@font-face{font-family:Andika;src:url(/little-books/vendor/Andika-Regular.ttf) format('truetype');font-display:swap}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.src button{border:2px solid var(--border);background:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:16px;cursor:pointer}
+.src button[aria-pressed=true]{border-color:var(--brick);background:var(--brick-soft)}
+textarea{width:100%;min-height:90px;font:inherit;border:2px solid var(--border);border-radius:12px;padding:8px 12px}
+.page{background:#fff;border:2px solid var(--border);border-radius:8px;padding:28px 34px;max-width:720px;margin:12px auto 0}
+.page h2{font:400 22px Georgia,serif;margin:0 0 4px}.page .who{font-size:14px;color:#777;margin:0 0 14px}
+/* three-line ruling: top line, dashed middle, red base line; the model is set in Andika so a and g are the single-storey kind children are taught */
+.rl{position:relative;height:var(--h,64px);margin:0 0 calc(var(--h,64px) * .32);border-bottom:2px solid #9C3D2F;font-family:Andika,"Atkinson Hyperlegible",sans-serif;font-size:calc(var(--h,64px) * .78);line-height:1;display:flex;align-items:flex-end;white-space:nowrap;overflow:hidden}
+.rl::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid #aaa}
+.rl::after{content:"";position:absolute;left:0;right:0;top:46%;border-top:1px dashed #c8c8c8}
+.rl span{position:relative;z-index:1;display:inline-block;padding-bottom:calc(var(--h,64px) * .02)}
+.rl.trace span{color:#cfc8bc}
+.rl.model span{color:#2B2B2B}
+@media print{@page{size:letter;margin:.5in}.page{border:0;padding:0;max-width:none;margin:0}main>*:not(.page){display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/copybook/">Copy<b>book</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/writing/handwriting/">Handwriting Sheets</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading…</p></main>
+  <footer>A copybook page is for slow, careful writing, not speed. One beautiful line beats a rushed page. The words come from your child's own reading, so copying them is reading them again.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script src="/little-books/book-data.js"></script>
+<script src="/reading/plan.js"></script>
+<script>
+'use strict';
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BOOKS = { 2: learnToReadBooks, 3: blendsAndSegmentsBooks, 4: advancedPhonicsBooks, 5: tier5Books };
+const kid = window.LFFamily ? LFFamily.active() : null;
+const wst = kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : 3;
+let src = wst >= 2 && wst <= 5 ? 'book' : 'poem', own = '', trace = wst <= 3 ? 2 : 1, D = null, book = null;
+
+async function load() {
+  try { D = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { D = null; }
+  if (kid && window.LFReading && wst <= 5 && wst >= 2) { try { const c = await LFReading.load(kid); book = c.book && c.book.book; } catch (e) {} }
+  if (!book) { const st = Math.min(5, Math.max(2, wst)); book = BOOKS[st][Object.keys(BOOKS[st])[0]]; }
+}
+function lines() {
+  if (src === 'book') return { title: book.Cover, from: 'From the little book', list: [1, 2, 3, 4, 5, 6].map(i => book['Story' + i]).filter(Boolean).slice(0, wst <= 3 ? 3 : 4) };
+  if (src === 'poem' && D) { const l = D.order[Math.min(5, Math.max(1, wst))].poem; const p = D.pieces[l[new Date().getMonth() % l.length]];
+    return { title: p.title, from: p.source, list: p.lines.map(x => x.trim()).filter(Boolean).slice(0, wst <= 3 ? 2 : 4) }; }
+  return { title: 'My words', from: '', list: own.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 6) };
+}
+let shrink = 1; // set after drawing, so the longest line fits the page
+function render() {
+  const L = lines(), h = Math.round((wst <= 2 ? 72 : wst <= 5 ? 58 : 40) * shrink);
+  const rows = L.list.map(t => `<div class="rl model" style="--h:${h}px"><span>${esc(t)}</span></div>${Array.from({ length: trace }, () => `<div class="rl trace" style="--h:${h}px"><span>${esc(t)}</span></div>`).join('')}<div class="rl" style="--h:${h}px"><span></span></div>`).join('');
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Writing stage ${wst}</p><h1>A page to copy</h1></div></div>
+    <p class="lead">Each line is written once in dark letters, then in light letters to trace, then left empty to copy on their own. Say the words aloud before writing them.</p>
+    <div class="card"><div class="src" role="group" aria-label="Where the words come from">
+      <button data-src="book" aria-pressed="${src === 'book'}">This week's little book</button><button data-src="poem" aria-pressed="${src === 'poem'}">This month's poem</button><button data-src="own" aria-pressed="${src === 'own'}">Our own words</button></div>
+      ${src === 'own' ? `<label for="own" class="lead" style="font-size:15px;margin:0">One line per sentence: a line of their own story, a Bible verse, a saying, a line of a letter.</label><textarea id="own">${esc(own)}</textarea>` : ''}
+      <div class="row"><div class="field"><label for="tr">Lines to trace</label><select id="tr">${[0, 1, 2].map(n => `<option value="${n}" ${n === trace ? 'selected' : ''}>${n === 0 ? 'None: copy only' : n}</option>`).join('')}</select></div><button class="btn" id="print">Print</button></div></div>
+    <div class="page"><h2>${esc(L.title)}</h2><p class="who">${esc(L.from)}${kid ? ' · copied by ' + esc(kid.name) : ''}</p>${rows || '<p class="lead">Type some words above.</p>'}</div>`;
+  // one size for the whole page: shrink until the longest model line fits (never below about half)
+  const over = Math.max(0, ...[...app.querySelectorAll('.rl.model')].map(r => r.firstChild.scrollWidth / r.clientWidth));
+  if (over > 1 && shrink > .5) { shrink = Math.max(.5, shrink / over * .97); return render(); }
+  app.querySelectorAll('[data-src]').forEach(b => b.onclick = () => { src = b.dataset.src; shrink = 1; render(); });
+  document.getElementById('tr').onchange = e => { trace = +e.target.value; render(); };
+  document.getElementById('print').onclick = () => window.print();
+  const o = document.getElementById('own'); if (o) { o.oninput = e => { own = e.target.value; clearTimeout(o._t); o._t = setTimeout(() => { shrink = 1; const pos = o.selectionStart; render(); const n = document.getElementById('own'); n.focus(); n.selectionStart = n.selectionEnd = pos; }, 600); }; }
+}
+// measure only once the handwriting font is in, or the lines are measured too narrow
+load().then(() => (document.fonts && document.fonts.load ? document.fonts.load('40px Andika').catch(() => {}) : null)).then(render);
+if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>
