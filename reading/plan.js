@@ -53,7 +53,7 @@
     const plan = [['Monday', 'fable', 0], ['Tuesday', 'tale', 0], ['Wednesday', 'tale', 1], ['Thursday', 'tale', 2], ['Friday', 'fable', 1]];
     const d = plan.find(p => p[0] === dayName);
     if (!d) {
-      if (dayName === 'Saturday') { const poem = o.poem[w % o.poem.length]; return { id: poem, part: 0, title: 'This week\'s poem: ' + RTM.pieces[poem].title }; }
+      if (dayName === 'Saturday') { const poem = o.poem[new Date().getMonth() % o.poem.length]; return { id: poem, part: 0, title: 'This month\'s poem: ' + RTM.pieces[poem].title, sub: 'Say it together. It is the same poem all month.' }; }
       return null;
     }
     if (d[1] === 'fable') { const id = o.fable[(2 * w + d[2]) % o.fable.length]; return { id, part: 0, title: RTM.pieces[id].title, sub: 'A fable. Then they tell it back.' }; }
@@ -94,7 +94,8 @@
       'Story Desk', st === 1 ? 'Draw a picture and tell the story.' : st === 2 ? 'Draw a picture and put words on it.' : 'Make a story board: beginning, middle and end.', '/writing/story-desk/', 'Open');
     if (st >= 2 && day === 5) add('afternoon', 'cave', 'alone', 10, 'Story Cave', 'A reading adventure.', '/reading/story-cave/', 'Open');
     const ra = readAloud(kid, dn);
-    if (ra) add('evening', 'rtm', 'together', 10, 'Read to Me: ' + ra.title, ra.sub || 'Read it aloud, a little at a time.', '/reading/read-to-me/#/read/' + ra.id + '/' + ra.part, 'Read');
+    // a Reader in Writing Folk has their own poem of the month there, so Saturday's stage 5 poem would be a second one
+    if (ra && !(day === 6 && st >= 6 && writes)) add('evening', 'rtm', 'together', 10, 'Read to Me: ' + ra.title, ra.sub || 'Read it aloud, a little at a time.', '/reading/read-to-me/#/read/' + ra.id + '/' + ra.part, 'Read');
     return items;
   }
 

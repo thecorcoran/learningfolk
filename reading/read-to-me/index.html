@@ -102,7 +102,7 @@ const CHILD = window.LFFamily && LFFamily.active() ? LFFamily.active().id : null
 const mine = x => !CHILD || x.child === CHILD || (!x.child && LFFamily.first() && LFFamily.first().id === CHILD);
 const KIND = { fable: 'Fable', tale: 'Fairy tale', poem: 'Poem' };
 
-// ---- the week: Monday and Friday fables, the tale across Tue–Thu, a poem all week
+// ---- the week: Monday and Friday fables, the tale across Tue–Thu; and the month's poem
 function weeksIn(stage) { const o = D.order[stage]; return o ? o.poem.length : 0; }
 function weekPlan(stage, w) {
   const o = D.order[stage];
@@ -110,7 +110,7 @@ function weekPlan(stage, w) {
   const tale = o.tale[w % o.tale.length];
   const tparts = D.pieces[tale].parts.length;
   return {
-    poem: o.poem[w % o.poem.length],
+    poem: o.poem[new Date().getMonth() % o.poem.length], // the month's poem, the same one Writing Folk's Poem of the Month uses
     days: DAYS.map(([day, kind, i]) => kind === 'fable'
       ? { day, id: fab(i), part: 0, label: D.pieces[fab(i)].title, sub: 'Fable, then tell it back' }
       : { day, id: tale, part: i < tparts ? i : 0,
@@ -134,10 +134,10 @@ function viewWeek() {
         <button data-done="${d.day}" aria-pressed="${!!S.done[doneKey(st, w, d.day)]}">${S.done[doneKey(st, w, d.day)] ? 'Done' : 'Mark done'}</button>
       </div>`).join('')}
     </div>
-    <h2>Poem of the week</h2>
+    <h2>Poem of the month</h2>
     <div class="card">
       <a href="#/read/${plan.poem}/0" style="text-decoration:none;color:inherit"><h3 style="font-size:24px">${esc(poem.title)}</h3></a>
-      <p class="muted" style="margin:4px 0 10px">Read it once a day. Don't ask your child to memorize it; most children have it by Thursday. On Sunday, they can say it to the family.</p>
+      <p class="muted" style="margin:4px 0 10px">Read it together a few times a week. Don't ask your child to memorize it; by the end of the month most children have it by heart, and they can say it to the family. It is the same poem as Writing Folk's Poem of the Month.</p>
       <a class="btn primary" href="#/read/${plan.poem}/0">Read the poem</a>
       ${S.poems[plan.poem] ? '<span class="muted" style="margin-left:8px">✓ Learned by heart</span>' : ''}
     </div>`;

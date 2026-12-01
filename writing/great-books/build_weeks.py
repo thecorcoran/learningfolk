@@ -30,6 +30,12 @@ def form(q):
     return 'explain'
 
 LENGTH = {'9': 'one page', '10': 'one to two pages', '11': 'two pages', '12': 'two to three pages'}
+def span(week):
+    """How many weeks a reading takes: "Week 6" -> 1, "Weeks 2-3" -> 2, "Weeks 3-7" -> 5, "Weeks 14 & 16" -> 2."""
+    m = re.search(r'(\d+)\s*-\s*(\d+)', week)
+    if m: return int(m.group(2)) - int(m.group(1)) + 1
+    return max(1, len(re.findall(r'\d+', week)))
+
 def task(grade, f):
     n = LENGTH[grade]
     cite = 'each with a short passage cited by book and line (or chapter and page)'
@@ -52,7 +58,7 @@ for grade, g in data.items():
         if not qs: continue
         pick = sorted(range(len(qs)), key=lambda i: ORDER[form(qs[i])])[0]
         f = form(qs[pick])
-        books.append({'week': b['week'], 'semester': b.get('semester', ''), 'author': b['author'], 'title': b['title'],
+        books.append({'week': b['week'], 'weeks': span(b['week']), 'semester': b.get('semester', ''), 'author': b['author'], 'title': b['title'],
                       'translator': b.get('translator', ''), 'scope': b.get('scope', ''), 'focus': b.get('citationRef', ''),
                       'about': b.get('desc', ''), 'question': qs[pick], 'form': f, 'task': task(grade, f),
                       'talk': qs[1 - pick] if len(qs) > 1 else '', 'text': b.get('textUrl', ''),

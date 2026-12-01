@@ -6,6 +6,7 @@
    "books": [
     {
      "week": "Week 1",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Hesiod & Aeschylus",
      "title": "Theogony & Prometheus Bound",
@@ -22,6 +23,7 @@
     },
     {
      "week": "Weeks 2-3",
+     "weeks": 2,
      "semester": "Semester I",
      "author": "Homer",
      "title": "The Iliad",
@@ -38,6 +40,7 @@
     },
     {
      "week": "Weeks 4-5",
+     "weeks": 2,
      "semester": "Semester I",
      "author": "Homer",
      "title": "The Odyssey",
@@ -54,6 +57,7 @@
     },
     {
      "week": "Week 6",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Aeschylus",
      "title": "The Oresteia (Agamemnon, Libation Bearers, Eumenides)",
@@ -70,6 +74,7 @@
     },
     {
      "week": "Week 7",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Euripides",
      "title": "The Trojan Women & Alcestis",
@@ -86,6 +91,7 @@
     },
     {
      "week": "Week 8",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Aesop",
      "title": "Aesop's Fables",
@@ -102,6 +108,7 @@
     },
     {
      "week": "Week 9",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Sophocles",
      "title": "Oedipus Rex & Oedipus at Colonus",
@@ -118,6 +125,7 @@
     },
     {
      "week": "Week 10",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Sophocles & Euripides",
      "title": "Antigone & Hippolytus",
@@ -134,6 +142,7 @@
     },
     {
      "week": "Weeks 11-14",
+     "weeks": 4,
      "semester": "Semester I",
      "author": "Herodotus",
      "title": "The Histories",
@@ -150,6 +159,7 @@
     },
     {
      "week": "Week 15",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Plutarch",
      "title": "Greek Lives (Lycurgus, Solon, Pericles, Alcibiades)",
@@ -166,6 +176,7 @@
     },
     {
      "week": "Week 16",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Euripides",
      "title": "Medea & The Bacchae",
@@ -182,6 +193,7 @@
     },
     {
      "week": "Weeks 18-19",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Thucydides",
      "title": "The Peloponnesian War",
@@ -198,6 +210,7 @@
     },
     {
      "week": "Week 20",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Presocratic Philosophers",
      "title": "Fragments (Heraclitus, Parmenides, Anaxagoras)",
@@ -214,6 +227,7 @@
     },
     {
      "week": "Weeks 21-22",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Plato",
      "title": "Ion, Meno, & Gorgias",
@@ -230,6 +244,7 @@
     },
     {
      "week": "Weeks 23-24",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Plato",
      "title": "The Republic",
@@ -246,6 +261,7 @@
     },
     {
      "week": "Week 25",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Plato",
      "title": "Symposium",
@@ -262,6 +278,7 @@
     },
     {
      "week": "Weeks 26-27",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Plato",
      "title": "Trial & Death of Socrates (Apology, Euthyphro, Crito, Phaedo)",
@@ -278,6 +295,7 @@
     },
     {
      "week": "Weeks 28-29",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Aristotle",
      "title": "Poetics, Nicomachean Ethics, & On the Soul",
@@ -294,6 +312,7 @@
     },
     {
      "week": "Week 31",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Plutarch",
      "title": "Lives (Aristides & Alexander the Great)",
@@ -310,6 +329,7 @@
     },
     {
      "week": "Weeks 32-33",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Hippocrates & Euclid",
      "title": "The Oath, Ancient Medicine, & Elements",
@@ -331,6 +351,7 @@
    "books": [
     {
      "week": "Weeks 1-2",
+     "weeks": 2,
      "semester": "Semester I",
      "author": "Virgil",
      "title": "The Aeneid",
@@ -347,6 +368,7 @@
     },
     {
      "week": "Weeks 3-4",
+     "weeks": 2,
      "semester": "Semester I",
      "author": "Livy",
      "title": "History of Rome (Ab Urbe Condita)",
@@ -363,6 +385,7 @@
     },
     {
      "week": "Week 5",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Plutarch",
      "title": "Roman Lives (Romulus, Numa Pompilius, Coriolanus, Caesar)",
@@ -379,6 +402,7 @@
     },
     {
      "week": "Week 6",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Julius Caesar",
      "title": "The Conquest of Gaul (Commentaries)",
@@ -395,6 +419,7 @@
     },
     {
      "week": "Week 7",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Plutarch",
      "title": "Late Republic Lives (Cato the Younger, Antony, Brutus, Cicero)",
@@ -411,6 +436,7 @@
     },
     {
      "week": "Week 8",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Cicero",
      "title": "On Duties (De Officiis) & On Friendship (Laelius)",
@@ -427,6 +453,7 @@
     },
     {
      "week": "Week 9",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Tacitus",
      "title": "The Annals of Imperial Rome",
@@ -443,6 +470,7 @@
     },
     {
      "week": "Week 10",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Lucretius",
      "title": "On the Nature of Things (De Rerum Natura)",
@@ -459,6 +487,7 @@
     },
     {
      "week": "Week 11",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Epictetus & Marcus Aurelius",
      "title": "Discourses & Meditations",
@@ -475,6 +504,7 @@
     },
     {
      "week": "Weeks 12-14",
+     "weeks": 3,
      "semester": "Semester I",
      "author": "Ptolemy, Galen, & Plotinus",
      "title": "Almagest, Natural Faculties, & The Enneads",
@@ -491,6 +521,7 @@
     },
     {
      "week": "Weeks 17-18",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Sacred Scripture",
      "title": "The New Testament & The Apocalypse of St. John",
@@ -507,6 +538,7 @@
     },
     {
      "week": "Weeks 19-20",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "St. Augustine",
      "title": "The Confessions",
@@ -523,6 +555,7 @@
     },
     {
      "week": "Week 21",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Boethius",
      "title": "The Consolation of Philosophy",
@@ -539,6 +572,7 @@
     },
     {
      "week": "Weeks 22-23",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "St. Augustine",
      "title": "The City of God (De Civitate Dei)",
@@ -555,6 +589,7 @@
     },
     {
      "week": "Week 24",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "The Qur'an",
      "title": "The Qur'an (Selected Surahs)",
@@ -571,6 +606,7 @@
     },
     {
      "week": "Week 25",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "St. Bede the Venerable",
      "title": "Ecclesiastical History of the English People",
@@ -587,6 +623,7 @@
     },
     {
      "week": "Week 26",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Anonymous & Alfred Lord Tennyson",
      "title": "Sir Gawain and the Green Knight & Sir Galahad",
@@ -603,6 +640,7 @@
     },
     {
      "week": "Week 28",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Thomas à Kempis",
      "title": "The Imitation of Christ",
@@ -619,6 +657,7 @@
     },
     {
      "week": "Weeks 30-32",
+     "weeks": 3,
      "semester": "Semester II",
      "author": "Dante Alighieri",
      "title": "The Divine Comedy (Inferno, Purgatorio, Paradiso)",
@@ -640,6 +679,7 @@
    "books": [
     {
      "week": "Weeks 1-2",
+     "weeks": 2,
      "semester": "Semester I",
      "author": "Geoffrey Chaucer",
      "title": "The Canterbury Tales",
@@ -656,6 +696,7 @@
     },
     {
      "week": "Weeks 3-7",
+     "weeks": 5,
      "semester": "Semester I",
      "author": "St. Thomas Aquinas",
      "title": "Summa Theologiae (Treatise on God & Treatise on Law)",
@@ -672,6 +713,7 @@
     },
     {
      "week": "Week 8",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Niccolò Machiavelli",
      "title": "The Prince (Il Principe)",
@@ -688,6 +730,7 @@
     },
     {
      "week": "Week 9",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Sir Thomas More",
      "title": "Utopia",
@@ -704,6 +747,7 @@
     },
     {
      "week": "Week 10",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Desiderius Erasmus",
      "title": "The Praise of Folly (Moriae Encomium)",
@@ -720,6 +764,7 @@
     },
     {
      "week": "Week 11",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Nicolaus Copernicus & Francis Bacon",
      "title": "Revolutions of Heavenly Spheres & Novum Organum",
@@ -736,6 +781,7 @@
     },
     {
      "week": "Week 12",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Michel de Montaigne",
      "title": "Essays (Essais)",
@@ -752,6 +798,7 @@
     },
     {
      "week": "Weeks 14 & 16",
+     "weeks": 2,
      "semester": "Semesters I & II",
      "author": "Miguel de Cervantes",
      "title": "Don Quixote (Parts I & II)",
@@ -768,6 +815,7 @@
     },
     {
      "week": "Weeks 17-19",
+     "weeks": 3,
      "semester": "Semester II",
      "author": "William Shakespeare",
      "title": "A Midsummer Night's Dream & Coriolanus",
@@ -784,6 +832,7 @@
     },
     {
      "week": "Week 20",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "St. Teresa of Ávila",
      "title": "The Life of St. Teresa of Jesus (Autobiography)",
@@ -800,6 +849,7 @@
     },
     {
      "week": "Weeks 21-24",
+     "weeks": 4,
      "semester": "Semester II",
      "author": "William Shakespeare",
      "title": "Julius Caesar, Othello, & Henry V",
@@ -816,6 +866,7 @@
     },
     {
      "week": "Week 25",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "René Descartes",
      "title": "Discourse on Method & Meditations on First Philosophy",
@@ -832,6 +883,7 @@
     },
     {
      "week": "Week 26",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Thomas Hobbes",
      "title": "Leviathan",
@@ -848,6 +900,7 @@
     },
     {
      "week": "Weeks 29-30",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "John Milton",
      "title": "Paradise Lost",
@@ -864,6 +917,7 @@
     },
     {
      "week": "Weeks 31-32",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Blaise Pascal & William Shakespeare",
      "title": "Pensées & Romeo and Juliet",
@@ -885,6 +939,7 @@
    "books": [
     {
      "week": "Weeks 1-3",
+     "weeks": 3,
      "semester": "Semester I",
      "author": "William Shakespeare",
      "title": "Hamlet, Macbeth, & King Lear",
@@ -901,6 +956,7 @@
     },
     {
      "week": "Week 4",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Molière & Jean Racine",
      "title": "Tartuffe & Phaedra",
@@ -917,6 +973,7 @@
     },
     {
      "week": "Week 5",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "William Shakespeare",
      "title": "The Tempest",
@@ -933,6 +990,7 @@
     },
     {
      "week": "Week 6",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Jonathan Swift",
      "title": "Gulliver's Travels",
@@ -949,6 +1007,7 @@
     },
     {
      "week": "Weeks 7-8",
+     "weeks": 2,
      "semester": "Semester I",
      "author": "John Locke",
      "title": "Second Treatise of Government & Human Understanding",
@@ -965,6 +1024,7 @@
     },
     {
      "week": "Weeks 9-10",
+     "weeks": 2,
      "semester": "Semester I",
      "author": "James Boswell & David Hume",
      "title": "Life of Samuel Johnson & Enquiry Concerning Human Understanding",
@@ -981,6 +1041,7 @@
     },
     {
      "week": "Week 11",
+     "weeks": 1,
      "semester": "Semester I",
      "author": "Jean-Jacques Rousseau",
      "title": "The Social Contract & Discourse on Inequality",
@@ -997,6 +1058,7 @@
     },
     {
      "week": "Weeks 12 & 14",
+     "weeks": 2,
      "semester": "Semester I",
      "author": "Founding Fathers & Alexis de Tocqueville",
      "title": "The Constitution, Federalist Papers, & Democracy in America",
@@ -1013,6 +1075,7 @@
     },
     {
      "week": "Week 17",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Jane Austen",
      "title": "Emma",
@@ -1029,6 +1092,7 @@
     },
     {
      "week": "Week 18",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Immanuel Kant",
      "title": "Critique of Pure Reason & Metaphysics of Morals",
@@ -1045,6 +1109,7 @@
     },
     {
      "week": "Week 19",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Johann Wolfgang von Goethe",
      "title": "Faust (Part One)",
@@ -1061,6 +1126,7 @@
     },
     {
      "week": "Week 20",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "G.W.F. Hegel",
      "title": "The Philosophy of History & Philosophy of Right",
@@ -1077,6 +1143,7 @@
     },
     {
      "week": "Weeks 21-22",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Leo Tolstoy",
      "title": "War and Peace",
@@ -1093,6 +1160,7 @@
     },
     {
      "week": "Weeks 23-24",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Fyodor Dostoevsky",
      "title": "The Brothers Karamazov",
@@ -1109,6 +1177,7 @@
     },
     {
      "week": "Week 25",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Adam Smith & Karl Marx",
      "title": "The Wealth of Nations & The Communist Manifesto",
@@ -1125,6 +1194,7 @@
     },
     {
      "week": "Weeks 26-27",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Mark Twain",
      "title": "Adventures of Huckleberry Finn",
@@ -1141,6 +1211,7 @@
     },
     {
      "week": "Week 28",
+     "weeks": 1,
      "semester": "Semester II",
      "author": "Abraham Lincoln & Henry David Thoreau",
      "title": "Gettysburg Address, Second Inaugural, & Civil Disobedience",
@@ -1157,6 +1228,7 @@
     },
     {
      "week": "Weeks 30-31",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Charles Darwin & Albert Einstein",
      "title": "The Origin of Species & Relativity",
@@ -1173,6 +1245,7 @@
     },
     {
      "week": "Weeks 32-33",
+     "weeks": 2,
      "semester": "Semester II",
      "author": "Willa Cather",
      "title": "My Ántonia",

@@ -13,6 +13,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function mondayOf(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
   const weekNo = d => Math.floor(mondayOf(d).getTime() / (7 * 864e5));
+  const isoDay = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const stageOf = kid => kid.stage <= 5 ? kid.stage : Math.min(13, Math.max(6, kid.wstage || 6));
 
   // "Say it, then write it": short talks for stages 1-5, used only if Writing Table's lessons cannot be loaded.
@@ -114,7 +115,18 @@
       if (!GB) { try { GB = await (await fetch('/writing/great-books/weeks.json')).json(); } catch (e) { GB = null; } }
       let s = {}; try { s = JSON.parse(LFFamily.storage(kid.id).getItem('learningfolk.greatbooks.v1') || '{}'); } catch (e) {}
       const g = String(st - 1), books = GB && GB.grades[g] ? GB.grades[g].books : null, at = (s.at && s.at[g]) || 0;
-      if (books) ctx.gb = { grade: g, book: books[at] || null, finished: at >= books.length };
+      if (books) {
+        ctx.gb = { grade: g, book: books[at] || null, finished: at >= books.length };
+        // a reading can take one to five weeks: which week of it is this? (the start is kept with the child's place)
+        if (ctx.gb.book) {
+          s.start = s.start || {}; s.start[g] = s.start[g] || {};
+          const mon = mondayOf(new Date());
+          // first seen Friday to Sunday: it starts properly next Monday
+          if (!s.start[g][at]) { const d = new Date(), st0 = new Date(mon); if ([0, 5, 6].includes(d.getDay())) st0.setDate(st0.getDate() + 7); s.start[g][at] = isoDay(st0); try { LFFamily.storage(kid.id).setItem('learningfolk.greatbooks.v1', JSON.stringify(s)); } catch (e) {} }
+          const n = ctx.gb.book.weeks || 1, k = Math.max(1, Math.round((mon - mondayOf(new Date(s.start[g][at] + 'T12:00'))) / (7 * 864e5)) + 1);
+          Object.assign(ctx.gb, { week: k, weeks: n, last: k >= n });
+        }
+      }
     }
     return ctx;
   }
@@ -136,7 +148,7 @@
     const reading = all && all.reading;
     // yesterday's read-aloud, so Wednesday's story can grow from it
     const told = (window.LFReading && LFReading.readAloud && reading) ? LFReading.readAloud(kid, DAYS[day - 1]) : null;
-    const toldTitle = told && !/^This week's poem/.test(told.title) ? told.title.replace(/, part \d+$|, all of it again$/, '') : null;
+    const toldTitle = told && !/^This month's poem/.test(told.title) ? told.title.replace(/, part \d+$|, all of it again$/, '') : null;
     if (st <= 5) {
       // Writing Table on Mondays and Thursdays (Thursdays only in November, when Monday is for the November book)
       if ((day === 1 && !nov) || day === 4) {
@@ -163,11 +175,16 @@
       const l = ctx && ctx.lesson;
       const gb = ctx && ctx.gb;
       if (gb) {
-        // the Great Books track: read all week with the audio and a pencil, talk it over on Wednesday, write on Thursday
+        // the Great Books track: read each weekday with the audio and a pencil; in a reading's last week, talk it over on Wednesday and write on Thursday
         const b = gb.book;
-        if (b && day >= 1 && day <= 5) add('morning', 'w-gbread', 'alone', 45, 'Great Books: ' + b.title, b.author + '. The book open, the recording playing, a pencil in hand: mark five things with their lines.', '/writing/great-books/', 'Open');
-        if (b && b.talk && day === 3) add('evening', 'w-gbtalk', 'together', 15, 'At dinner: talk it over', b.talk, '/writing/great-books/', 'Open');
-        if (b && day === 4) add('afternoon', 'w-gbessay', 'alone', 45, 'Write: ' + b.title, b.question, '/writing/great-books/', 'Open');
+        const wk = gb.weeks > 1 ? ` Week ${Math.min(gb.week, gb.weeks)} of ${gb.weeks}.` : '';
+        if (b && day >= 1 && day <= 5) add('morning', 'w-gbread', 'alone', 45, 'Great Books: ' + b.title, b.author + '.' + wk + ' The book open, the recording playing, a pencil in hand: mark five things with their lines.', '/writing/great-books/', 'Open');
+        // talk it over and write in the reading's last week; in the weeks before, tell the family where they are in it
+        if (b && day === 3) {
+          if (gb.last && b.talk) add('evening', 'w-gbtalk', 'together', 15, 'At dinner: talk it over', b.talk, '/writing/great-books/', 'Open');
+          else if (!gb.last) add('evening', 'w-gbtalk', 'together', 10, 'At dinner: where are you in it?', 'They tell what has happened so far in ' + b.title + ', and read one passage they marked.', '/writing/great-books/', 'Open');
+        }
+        if (b && day === 4 && gb.last) add('afternoon', 'w-gbessay', 'alone', 45, 'Write: ' + b.title, b.question, '/writing/great-books/', 'Open');
         if (!b && gb.finished && day === 1) add('afternoon', 'w-gbessay', 'alone', 45, 'Great Books: the year\'s best essays', 'Every reading is written. Choose the best three, revise them, and bind them.', '/writing/great-books/', 'Open');
       }
       const hs = st >= 10;
@@ -194,7 +211,7 @@
     const n = esc(kid.name), st = stageOf(kid);
     if (new Date().getMonth() === 10) return `<b>Writing:</b> it is November, the month for a story or a novel. ${n}'s goal is ${NOVEMBER[st].goal.toLocaleString()} ${NOVEMBER[st].unit}: ${esc(NOVEMBER[st].what)}. <a href="/writing/november/">The November page</a> keeps the count.`;
     if (st <= 5) return `<b>Writing</b> follows the reading stage until ${n} is a Reader. A <a href="/writing/table/">Writing Table</a> lesson on Mondays and Thursdays, in order; a lesson can take two days. Every piece starts out loud: they say it, then write as much as their hand can.`;
-    if (st >= 10 && kid.track !== 'own') return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on the Great Books track.</b> A reading a week from <a href="/writing/great-books/">Great Books</a>: read with the audio and a pencil, talk it over on Wednesday, write the answer on Thursday. On Mondays, a <a href="/writing/table/">Writing Table</a> lesson for the other makings. Choose another track in <a href="/family/">Our family</a>.`;
+    if (st >= 10 && kid.track !== 'own') return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on the Great Books track.</b> A reading at a time from <a href="/writing/great-books/">Great Books</a>, a week or more each: read with the audio and a pencil, then in its last week talk it over on Wednesday and write the answer on Thursday. On Mondays, a <a href="/writing/table/">Writing Table</a> lesson for the other makings. Choose another track in <a href="/family/">Our family</a>.`;
     if (st >= 10) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on your own reading.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays, and an essay on Thursdays from what they are reading. Choose the Great Books track in <a href="/family/">Our family</a>.`;
     if (TABLE_STAGES.includes(st)) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays and Thursdays, in order. When they can do the stage's work on their own (the last lesson says what that looks like), move them to stage ${st + 1} in <a href="/family/">Our family</a>.`;
     return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> A writing exercise on Mondays and Thursdays. Change the writing stage in <a href="/family/">Our family</a>.`;
@@ -213,7 +230,7 @@
     { key: 'w-copy', name: 'Commonplace book', what: 'on paper, Tuesdays, stages 6–13' },
     { key: 'w-gbread', name: 'Great Books reading', what: 'on their own, with audio and a pencil, weekdays, high school' },
     { key: 'w-gbtalk', name: 'Great Books talk', what: 'together, at dinner, Wednesdays, high school' },
-    { key: 'w-gbessay', name: 'Great Books essay', what: 'on their own, on paper, Thursdays, high school' }
+    { key: 'w-gbessay', name: 'Great Books essay', what: 'on their own, on paper, Thursday of each reading\'s last week, high school' }
   ];
 
   window.LFWriting = { load, plan, note, stageOf, poemOf, TALKS, EXERCISES, NOVEMBER, TOOLS, TABLE_STAGES };
