@@ -273,7 +273,10 @@ def browser_checks():
         reader = {'version': 3, 'children': [{'id': 'w2', 'name': 'Ann', 'stage': 6, 'wstage': 8, 'color': '#9C3D2F'}], 'active': 'w2'}
         thu = day_at('2026-10-15T09:00:00', reader)
         txt = pg.locator('#app').inner_text()
-        ok('a Reader at writing stage 8 has a writing exercise') if any(t.startswith('WRITINGWriting:') for t in thu) and 'Comparing and weighing' in txt else fail(f'Thursday, writing stage 8: {thu}')
+        ok('a Reader at writing stage 8 has Writing Table') if 'WRITINGWriting Table: Compare two characters' in thu and 'Comparing and weighing' in txt else fail(f'Thursday, writing stage 8: {thu}')
+        ten = {'version': 3, 'children': [{'id': 'w5', 'name': 'Max', 'stage': 6, 'wstage': 10, 'color': '#9C3D2F'}], 'active': 'w5'}
+        thu10 = day_at('2026-10-15T09:00:00', ten)
+        ok('writing stage 10 has a writing exercise until its lessons are written') if any(t.startswith('WRITINGWriting:') for t in thu10) else fail(f'Thursday, writing stage 10: {thu10}')
         nowrite = {'version': 3, 'children': [{'id': 'w3', 'name': 'Bo', 'stage': 3, 'color': '#2F7D5B', 'writing': False}], 'active': 'w3'}
         wed2 = day_at('2026-10-14T09:00:00', nowrite)
         ok('a child not doing Writing Folk keeps Story Desk in their reading') if 'READINGStory Desk' in ' '.join(wed2) and not any(t.startswith('WRITING') for t in wed2) else fail(f'not writing: {wed2}')
