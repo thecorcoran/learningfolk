@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Great Books track · Writing Folk</title>
-<meta name="description" content="The Great Books track for high school: the four-year Great Books reading sequence, read with audio and a pencil, talked over at dinner, and answered in writing each week.">
+<meta name="description" content="The Great Books track for high school: the Angelicum Academy's four-year Great Books sequence, through Angelicum or with our free guide, read with audio and a pencil, talked over at dinner, and answered in writing each week.">
 <link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/writing/wf.css">
 <style>
@@ -38,7 +38,7 @@ ol.all .done{color:var(--green)}ol.all .now{font-weight:700}
     <nav aria-label="Main"><a href="/today/">Today</a><a href="/writing/table/">Writing Table</a><a href="/writing/everything/">Writing Folk</a></nav>
   </header>
   <main id="app"><p>Loading the readings…</p></main>
-  <footer>The reading list, translations and recordings come from our Great Books program (<a href="https://github.com/thecorcoran/GreatBooks">github.com/thecorcoran/GreatBooks</a>), which follows the Angelicum Academy's four-year sequence. Each reading here has one question to write and one to talk over. Your place stays on this device; the writing stays on paper.</footer>
+  <footer>The reading list follows the Angelicum Academy's four-year Great Books sequence. The texts, translations and recordings linked here come from our free Great Books guide, a separate program (<a href="https://github.com/thecorcoran/GreatBooks">github.com/thecorcoran/GreatBooks</a>). Families enrolled with Angelicum Academy can use this page alongside their own course. Learning Folk is not connected with Angelicum Academy. Each reading here has one question to write and one to talk over. Your place stays on this device; the writing stays on paper.</footer>
 </div>
 <script src="/family/family.js"></script>
 <script>
@@ -86,6 +86,7 @@ function render() {
   app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Grade ${esc(g)}</p><h1>${finished && view == null ? 'The year is done' : view == null ? 'This week\'s reading' : 'Looking ahead'}</h1></div>
       <div class="years" role="group" aria-label="Year">${['9', '10', '11', '12'].map(n => `<button data-g="${n}" aria-pressed="${n === g}">${n}</button>`).join('')}</div></div>
     ${note}<p class="lead">${esc(Y.title)}. About one reading a week: read all week with the audio and a pencil, talk it over at dinner, then write.</p>
+    ${S.seen ? '' : `<div class="note" id="about"><b>Where the reading comes from.</b> This is the four-year Great Books sequence of the Angelicum Academy. A family can follow it through <b>Angelicum Academy</b> itself, or on their own with our free <b>Great Books guide</b>, a separate program with each text, a matching translation and a free recording (<a href="${'https://github.com/thecorcoran/GreatBooks'}">github.com/thecorcoran/GreatBooks</a>). Either way, this page adds only Writing Folk's part: a question to talk over and one to write each week. Learning Folk is not connected with Angelicum Academy. <button class="quiet" id="seen">Got it</button></div>`}
     ${finished && view == null ? `<div class="card"><h2>Every reading of grade ${esc(g)} is written.</h2><p>Gather the year's essays. Choose the best three, revise them, and bind them with the <a href="/writing/bindery/">Bindery</a>. Then move up a writing stage in <a href="/family/">Our family</a>.</p><div class="acts"><button class="btn line" id="restart">Start the year again</button></div></div>` : card(g, books[shown], shown, view == null)}
     <details ${view != null ? 'open' : ''}><summary>Every reading in grade ${esc(g)}</summary><ol class="all">${books.map((b, i) => { const d = S.done[g] && S.done[g][i]; return `<li><span class="wk">${esc(b.week)}</span><button data-view="${i}" class="${d ? 'done' : ''} ${i === at && !finished ? 'now' : ''}">${esc(b.title)}${d ? ' ✓' : ''}${i === at && !finished ? ' · now' : ''}</button></li>`; }).join('')}</ol></details>`;
   app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.grade = b.dataset.g; save(); view = null; msg = ''; render(); });
@@ -97,6 +98,7 @@ function render() {
   on('back', () => { view = null; msg = ''; render(); });
   on('restart', () => { S.at[g] = 0; save(); render(); });
   on('print', () => window.print());
+  on('seen', () => { S.seen = 1; save(); render(); });
 }
 fetch('/writing/great-books/weeks.json').then(r => r.json()).then(d => { D = d; render(); })
   .catch(() => { app.innerHTML = '<p class="note">The readings could not be loaded. If you are offline, open this page once while online so it is saved on this device.</p>'; });
