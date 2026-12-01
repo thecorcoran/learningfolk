@@ -117,12 +117,8 @@ function render() {
   const at = Math.min(S.at[st] || 0, lessons.length - 1);
   const finished = (S.at[st] || 0) >= lessons.length;
   const shown = view != null ? lessons[view] : lessons[at];
-  const m = wstage();
-  const stageNote = m && !READY.includes(m)
-    ? `<p class="note">${esc(kid.name)} is at writing stage ${m}. Writing Table has lessons for stages 1 to 13; until the next stages are written, their day has a writing exercise twice a week on <a href="/today/">Today</a>. You can still look through these.</p>` : '';
   app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Stage ${st} · ${esc(L.stages[st].name)}</p><h1>${finished && view == null ? 'Every lesson done' : view == null ? "Today's lesson" : 'Looking ahead'}</h1></div>
       <div class="stagepick" role="group" aria-label="Stage">${READY.map(n => `<button data-stage="${n}" aria-pressed="${n === st}">${n}</button>`).join('')}</div></div>
-    ${stageNote}
     ${finished && view == null
       ? `<div class="lesson"><h2>All ${lessons.length} lessons of stage ${st} are done.</h2><p>Go back over any that were hard, keep up the letters and poems, and ${st <= 5 ? 'when the reading Stage Check says ready, writing moves up with reading' : 'when they can do this stage\'s work without help, move their writing stage up'} in <a href="/family/">Our family</a>.</p><div class="acts"><button class="btn line" id="restart">Start the stage again</button></div></div>`
       : lessonHtml(st, shown, view == null)}

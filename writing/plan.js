@@ -49,7 +49,7 @@
         ['Read it aloud', 'They read their best sentence from the week aloud to someone. Then they choose one word to make better.']]
   };
 
-  // Stages 6-13: a writing exercise on Mondays and Thursdays, one in turn each time, until Writing Table's lessons are written.
+  // Stages 6-13: writing exercises. Thursday's essay on the own-reading high school track, and the fallback if Writing Table's lessons cannot be loaded.
   // The old school order: retell, describe and explain, compare and weigh, then the question; in high school, essays from what they read.
   const EXERCISES = {
     6: [['Retell it', 'They tell back a chapter or a fable, then write the retelling as one paragraph: who, where, what happened, how it ended.'],
@@ -159,7 +159,7 @@
         '/writing/story-desk/' + (toldTitle ? '?title=' + encodeURIComponent(toldTitle) : ''), 'Open');
     } else {
       const ex = EXERCISES[st][Math.floor(wk * 2 + (day === 4 ? 1 : 0)) % EXERCISES[st].length];
-      // Writing Table where its lessons are written (high school: Mondays only, beside the weekly essay); an exercise for the stages still to come
+      // Writing Table (high school: Mondays only, beside the weekly essay); an exercise if its lessons cannot be loaded
       const l = ctx && ctx.lesson;
       const gb = ctx && ctx.gb;
       if (gb) {
@@ -197,9 +197,7 @@
     if (st >= 10 && kid.track !== 'own') return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on the Great Books track.</b> A reading a week from <a href="/writing/great-books/">Great Books</a>: read with the audio and a pencil, talk it over on Wednesday, write the answer on Thursday. On Mondays, a <a href="/writing/table/">Writing Table</a> lesson for the other makings. Choose another track in <a href="/family/">Our family</a>.`;
     if (st >= 10) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on your own reading.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays, and an essay on Thursdays from what they are reading. Choose the Great Books track in <a href="/family/">Our family</a>.`;
     if (TABLE_STAGES.includes(st)) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays and Thursdays, in order. When they can do the stage's work on their own (the last lesson says what that looks like), move them to stage ${st + 1} in <a href="/family/">Our family</a>.`;
-    if (st >= 10 && kid.track !== 'own') return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on the Great Books track.</b> A reading a week from <a href="/writing/great-books/">Great Books</a>: read with the audio and a pencil, talk it over on Wednesday, write the answer on Thursday. On Mondays, a <a href="/writing/table/">Writing Table</a> lesson for the other makings. Choose another track in <a href="/family/">Our family</a>.`;
-    if (st >= 10) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on your own reading.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays, and an essay on Thursdays from what they are reading. Choose the Great Books track in <a href="/family/">Our family</a>.`;
-    return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> Writing Table lessons for this stage are being made; until then, an exercise on Mondays and Thursdays. Change the writing stage in <a href="/family/">Our family</a>.`;
+    return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> A writing exercise on Mondays and Thursdays. Change the writing stage in <a href="/family/">Our family</a>.`;
   }
 
   // the tools a family can leave out, or pick on their own; key = the plan item's key

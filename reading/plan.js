@@ -79,8 +79,9 @@
     if (st === 1 && weekday) add('afternoon', 'book', 'together', 5, 'Little book: ' + book.book.Cover, 'You say each sound, they say it back and draw.', bookUrl, 'Open');
     if (st >= 2 && st <= 5) {
       if (day === 1) add('afternoon', 'book', 'together', 5, "This week's little book: " + book.book.Cover, 'Print it, fold it, and read it together. They draw a picture on each page.', bookUrl, 'Print');
-      if (day === 2 || day === 4) add('afternoon', 'book', 'together', 5, 'Read ' + book.book.Cover + ' again', 'They read; you sit beside them.', bookUrl, 'Open');
-      if (day === 3 || day === 5) add('afternoon', 'ria', 'together', 5, 'Read It Again: ' + book.book.Cover, 'Record this reading, then listen to how much smoother it is.', '/reading/read-it-again/', 'Record');
+      // three recorded readings a week (Tuesday, Wednesday, Friday), so the little book moves on each Monday
+      if (day === 4) add('afternoon', 'book', 'together', 5, 'Read ' + book.book.Cover + ' again', 'They read; you sit beside them.', bookUrl, 'Open');
+      if (day === 2 || day === 3 || day === 5) add('afternoon', 'ria', 'together', 5, 'Read It Again: ' + book.book.Cover, day === 2 ? 'Record the first reading of the week.' : day === 3 ? 'Record it again.' : 'Record the third reading, then listen to how much smoother it is.', '/reading/read-it-again/', 'Record');
     }
     if (st === 6 && weekday) add('afternoon', 'real', 'together', 15, 'A real book', 'They read aloud to you for fifteen minutes, from a library book of their choosing.', '/reading/real-books/', 'Ideas');
     if (st <= 2 && weekday) add('anytime', 'games', 'together', 2, 'Sound Games', 'Listening only, no letters. The car, the table, the walk.', '/reading/sound-games/', 'Open');
@@ -110,7 +111,7 @@
   const TOOLS = [
     { key: 'ss', name: 'Sound Studio', what: 'on their own, a screen, 5 min on weekdays' },
     { key: 'book', name: 'Little books', what: 'together, printed' },
-    { key: 'ria', name: 'Read It Again', what: 'together, recorded, twice a week' },
+    { key: 'ria', name: 'Read It Again', what: 'together, recorded, three times a week' },
     { key: 'rtm', name: 'Read to Me', what: 'together, read aloud each evening' },
     { key: 'games', name: 'Sound Games', what: 'together, no screen, stages 1–2' },
     { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, stages 1–2 (with Writing Folk when it is on)' },
