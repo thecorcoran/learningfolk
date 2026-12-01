@@ -92,7 +92,8 @@
     if (st === 6 && (day === 1 || day === 3 || day === 5)) add('morning', 'wc', 'alone', 5, 'Word Castle', 'Spelling practice.', '/reading/word-castle/', 'Open');
     if (!writes && ((st <= 5 && (day === 3 || day === 6)) || (st === 6 && (day === 2 || day === 4)))) add('afternoon', 'desk', st === 1 ? 'together' : 'alone', 10,
       'Story Desk', st === 1 ? 'Draw a picture and tell the story.' : st === 2 ? 'Draw a picture and put words on it.' : 'Make a story board: beginning, middle and end.', '/writing/story-desk/', 'Open');
-    if (st >= 2 && day === 5) add('afternoon', 'cave', 'alone', 10, 'Story Cave', 'A reading adventure.', '/reading/story-cave/', 'Open');
+    // Story Cave is for stages 2-5; it leaves Today once a child is a Reader (it stays on the shelf for a child who loves it)
+    if (st >= 2 && st <= 5 && day === 5) add('afternoon', 'cave', 'alone', 10, 'Story Cave', 'A reading adventure.', '/reading/story-cave/', 'Open');
     const ra = readAloud(kid, dn);
     // a Reader in Writing Folk has their own poem of the month there, so Saturday's stage 5 poem would be a second one
     if (ra && !(day === 6 && st >= 6 && writes)) add('evening', 'rtm', 'together', 10, 'Read to Me: ' + ra.title, ra.sub || 'Read it aloud, a little at a time.', '/reading/read-to-me/#/read/' + ra.id + '/' + ra.part, 'Read');
@@ -118,7 +119,7 @@
     { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, stages 1–2 (with Writing Folk when it is on)' },
     { key: 'wc', name: 'Word Castle', what: 'on their own, a screen, spelling' },
     { key: 'desk', name: 'Story Desk', what: 'drawing and writing stories, a screen (with Writing Folk when it is on)' },
-    { key: 'cave', name: 'Story Cave', what: 'on their own, a screen, reading adventures' },
+    { key: 'cave', name: 'Story Cave', what: 'on their own, a screen, reading adventures, stages 2–5' },
     { key: 'real', name: 'A real book', what: 'together, for Readers' }
   ];
 
