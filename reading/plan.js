@@ -61,9 +61,17 @@
     return { id, part: d[2] < parts ? d[2] : 0, title: RTM.pieces[id].title + (parts > 1 ? (d[2] < parts ? ', part ' + (d[2] + 1) : ', all of it again') : ''), sub: 'A fairy tale. Then they tell it back.' };
   }
 
+  // Word Castle teaches Fry's 1,000 words (998 in its pack); a word is learned once it reaches box 4, as on the Bookshelf
+  const FRY_WORDS = 998;
+  function castle(kid) {
+    const wc = json(LFFamily.storage(kid.id), 'word-castle:state');
+    const learned = wc && wc.items ? Object.keys(wc.items).filter(k => /^fry:/.test(k) && wc.items[k].box >= 4).length : 0;
+    return { learned, done: learned >= FRY_WORDS };
+  }
+
   async function load(kid) {
     if (!RTM) { try { RTM = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { RTM = null; } }
-    return { book: await weekBook(kid, Math.min(5, kid.stage)) };
+    return { book: await weekBook(kid, Math.min(5, kid.stage)), castle: castle(kid) };
   }
 
   // the outline for one child on one day
@@ -88,8 +96,10 @@
     // Handwriting Sheets and Story Desk belong to Writing Folk now; Reading Folk shows them only for a child not doing Writing Folk
     const writes = window.LFFamily && LFFamily.uses(kid, 'writing');
     if (!writes && st <= 2 && (day === 2 || day === 4)) add('afternoon', 'hand', 'together', 5, 'Handwriting', 'Write each letter while saying its sound.', '/writing/handwriting/', 'Print');
-    if (st >= 2 && st <= 5 && (day === 2 || day === 4)) add('morning', 'wc', 'alone', 5, 'Word Castle', 'Spelling practice.', '/reading/word-castle/', 'Open');
-    if (st === 6 && (day === 1 || day === 3 || day === 5)) add('morning', 'wc', 'alone', 5, 'Word Castle', 'Spelling practice.', '/reading/word-castle/', 'Open');
+    // Word Castle until Fry's 1,000 words are learned; after that, spelling grows through copying and dictation in Writing Folk
+    const castleOn = !(ctx.castle && ctx.castle.done);
+    if (castleOn && st >= 2 && st <= 5 && (day === 2 || day === 4)) add('morning', 'wc', 'alone', 5, 'Word Castle', 'Spelling practice.', '/reading/word-castle/', 'Open');
+    if (castleOn && st === 6 && (day === 1 || day === 3 || day === 5)) add('morning', 'wc', 'alone', 5, 'Word Castle', ctx.castle && ctx.castle.learned ? `Spelling practice: ${ctx.castle.learned} of the 1,000 words learned.` : 'Spelling practice.', '/reading/word-castle/', 'Open');
     if (!writes && ((st <= 5 && (day === 3 || day === 6)) || (st === 6 && (day === 2 || day === 4)))) add('afternoon', 'desk', st === 1 ? 'together' : 'alone', 10,
       'Story Desk', st === 1 ? 'Draw a picture and tell the story.' : st === 2 ? 'Draw a picture and put words on it.' : 'Make a story board: beginning, middle and end.', '/writing/story-desk/', 'Open');
     // Story Cave is for stages 2-5; it leaves Today once a child is a Reader (it stays on the shelf for a child who loves it)
@@ -106,7 +116,7 @@
     if (kid.stage >= 6 && window.LFFamily && LFFamily.uses(kid, 'writing') && (kid.wstage || 6) >= 10) return `<b>Reading:</b> ${n} reads through their high school track in Writing Folk.`;
     return kid.stage <= 5
       ? `<b>Reading: when ${n} seems ready to move on</b>, take the three-minute <a href="/reading/check/">Stage Check</a> together. If it says ready, move them up in <a href="/family/">Our family</a>, and the outline changes with them.`
-      : `<b>Reading: ${n} is a Reader.</b> Phonics practice is done; now it is books, stories and writing. <a href="/reading/real-books/">Good first real books</a>.`;
+      : `<b>Reading: ${n} is a Reader.</b> Phonics practice is done; now it is books, stories and writing. <a href="/reading/real-books/">Good first real books</a>. Word Castle stays until the 1,000 most common words are learned; then it leaves the day.`;
   }
 
   // the tools a family can leave out, or pick on their own ("just some tools"); key = the plan item's key
@@ -117,7 +127,7 @@
     { key: 'rtm', name: 'Read to Me', what: 'together, read aloud each evening' },
     { key: 'games', name: 'Sound Games', what: 'together, no screen, stages 1–2' },
     { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, stages 1–2 (with Writing Folk when it is on)' },
-    { key: 'wc', name: 'Word Castle', what: 'on their own, a screen, spelling' },
+    { key: 'wc', name: 'Word Castle', what: 'on their own, a screen, spelling Fry\'s 1,000 words, until they are learned' },
     { key: 'desk', name: 'Story Desk', what: 'drawing and writing stories, a screen (with Writing Folk when it is on)' },
     { key: 'cave', name: 'Story Cave', what: 'on their own, a screen, reading adventures, stages 2–5' },
     { key: 'real', name: 'A real book', what: 'together, for Readers' }
