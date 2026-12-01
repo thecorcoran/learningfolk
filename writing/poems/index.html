@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poem of the Month · Writing Folk</title>
+<meta name="description" content="Poem of the month: one poem to learn by heart, a page to copy and illustrate it, and one poem form to try, from rhyming pairs at four to sonnets in high school.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: plain and warm, a parent reading over a child's shoulder.
+   IDEA: a poem pinned to the kitchen wall for a month, said at breakfast until everyone knows it.
+   LAYOUT: this month's poem, big; how to learn it; this month's form to try; a page to print; every month. */
+.poem{font-family:Georgia,serif;font-size:clamp(22px,3.4vw,30px);line-height:1.5;white-space:pre-wrap;margin:6px 0 10px}
+.src{color:var(--muted);font-size:15px}
+.months{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.months button{border:2px solid var(--border);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:15px;cursor:pointer}
+.months button[aria-pressed=true]{border-color:var(--brick);background:var(--brick-soft)}
+.form h3{font-size:24px;margin:0 0 6px}
+.ladder{list-style:none;padding:0;margin:8px 0 0;font-size:15px;columns:2;column-gap:20px}
+.ladder li{padding:2px 0;break-inside:avoid}.ladder li.now{font-weight:700;color:var(--brick)}
+.learned[aria-pressed=true]{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+/* the printed page */
+.sheet{font-family:Georgia,serif}
+.sheet h2{font-size:24pt;margin:0 0 2mm}.sheet .src{font-size:11pt;margin:0 0 6mm}
+.sheet .poem{font-size:17pt;color:#444}
+.sheet .frame{border:2px solid #9C3D2F;border-radius:12px;height:95mm;margin-top:6mm}
+.sheet .wl{height:17mm;border-bottom:1.5px solid #9C3D2F;position:relative;margin-bottom:3mm}
+.sheet .wl::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid #aaa}
+.sheet .wl::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #ccc}
+.sheet .pl{height:9mm;border-bottom:1px solid #b9b2a6}
+@media print{main>*:not(.printonly){display:none!important}}
+@media(max-width:600px){.ladder{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/poems/">Poem of the <b>Month</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/reading/read-to-me/">Read to Me</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading the poem…</p></main>
+  <footer>The poems are from Read to Me: Stevenson, Rossetti, Lear, Blake, Tennyson, de la Mare, the nursery rhymes and others, all out of copyright. What your child has learned by heart stays on this device.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script>
+'use strict';
+const KEY = 'learningfolk.poems.v1';
+const LS = window.LFFamily ? LFFamily.storage() : localStorage;
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let state = {}; try { state = JSON.parse(LS.getItem(KEY) || '{}') || {}; } catch (e) {}
+const save = () => { try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const kid = window.LFFamily ? LFFamily.active() : null;
+let stage = kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : 1;
+let month = new Date().getMonth();
+let D = null;
+
+// one form a stage, a ladder from rhyming aloud to the sonnet
+const FORMS = {
+  1: ['Rhyming pairs, out loud', 'Pick a word from the poem: dock. How many words can they find that rhyme with it? Say them, don\'t write them.'],
+  2: ['Add a line', 'Make up one more line that sounds like the poem. You write it down; they write the last word. Or an acrostic: their name down the side, a word for each letter.'],
+  3: ['A couplet', 'Two lines that rhyme: "I saw a frog / Asleep on a log." They say it first, then write it.'],
+  4: ['A list poem', 'A topic (things in the rain, things at night) and five lines, one thing to a line. No rhyme needed. Read it aloud like a poem.'],
+  5: ['The quatrain', 'Four lines, where the second and fourth rhyme, like most of this month\'s poems. Count the beats with a clap.'],
+  6: ['Same shape, new poem', 'Write a new poem with exactly the shape of this month\'s: the same number of lines, the same rhymes in the same places.'],
+  7: ['A poem that describes', 'One thing seen closely: a shell, a puddle, a cat asleep. Every line shows something; no line tells how to feel.'],
+  8: ['The ballad stanza', 'Four lines: four beats, three, four, three, with lines 2 and 4 rhyming. Then iambic lines: da-DUM da-DUM da-DUM da-DUM.'],
+  9: ['Blank verse, then a sonnet', 'Five iambic beats a line, unrhymed. Then the sonnet: fourteen lines, a turn near the end.'],
+  10: ['The epigram and the simile', 'A sharp two-line epigram; then a long Homeric simile ("As when a…, so…") about something from their own life.'],
+  11: ['The ode and the hymn', 'An ode in the manner of Horace, to a season, a friend or a place; and a hymn in common metre.'],
+  12: ['A sonnet sequence', 'Three or more sonnets on one subject, each answering the last.'],
+  13: ['Collected poems', 'Choose the best poems of all the years, revise them, and make them into a book (see the Bindery).']
+};
+
+async function load() { try { D = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { D = null; } }
+function poemFor(st, m) { const list = D.order[Math.min(5, st)].poem; const id = list[m % list.length]; return Object.assign({ id }, D.pieces[id]); }
+
+function render() {
+  if (!D) { app.innerHTML = '<p>The poems could not be loaded. Open this page once while online, and it will work offline after that.</p>'; return; }
+  const p = poemFor(stage, month), learned = state.learned && state.learned[p.id];
+  const F = FORMS[stage];
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Stage ${stage} · ${MONTHS[month]}</p><h1>${esc(p.title)}</h1></div>
+      <div class="stagepick" role="group" aria-label="Stage">${Array.from({ length: 13 }, (_, i) => i + 1).map(n => `<button data-st="${n}" aria-pressed="${n === stage}">${n}</button>`).join('')}</div></div>
+    <div class="card"><div class="poem">${esc(p.lines.join('\n'))}</div><p class="src">${esc(p.source)}</p>
+      <div class="acts"><button class="btn line learned" id="learned" aria-pressed="${!!learned}">${learned ? '✓ Learned by heart' : 'They can say it by heart'}</button><button class="btn line" id="print">Print a page to ${stage <= 2 ? 'draw' : 'copy it'} on</button></div></div>
+    <div class="card"><h2>Learning it by heart</h2><ol class="steps">
+      <li>Say it aloud together once a day for the month: at breakfast, in the car, at bedtime. Two minutes.</li>
+      <li>${stage <= 2 ? 'Say a line; they say it back. Then stop before the last word of a line and let them say it.' : 'Read it together, then let them say it while you follow. Leave out a line and let them fill it.'}</li>
+      <li>${stage <= 2 ? 'They draw a picture for it on the printed page.' : stage <= 5 ? 'On Thursdays they copy a line of it in their best writing.' : 'By the end of the month they say it alone, standing up, to someone.'}</li></ol></div>
+    <div class="card form"><span class="kind">This month's form</span><h3 style="margin-top:8px">${esc(F[0])}</h3><p style="margin:0">${esc(F[1])}</p>
+      <details style="margin-top:10px"><summary>The whole ladder of forms</summary><ol class="ladder">${Object.entries(FORMS).map(([n, f]) => `<li class="${+n === stage ? 'now' : ''}">${n}. ${esc(f[0])}</li>`).join('')}</ol></details></div>
+    <div class="card"><h2>Other months</h2><div class="months" role="group" aria-label="Month">${MONTHS.map((m, i) => `<button data-m="${i}" aria-pressed="${i === month}">${m.slice(0, 3)}</button>`).join('')}</div>
+      <p class="lead" style="margin:10px 0 0;font-size:15px">For stages 6 and up these are the Readers' poems for now; the later stages' poems are being chosen.</p></div>
+    <div class="printonly sheet"><h2>${esc(p.title)}</h2><p class="src">${esc(p.source)}${kid ? ' · copied by ' + esc(kid.name) : ''}</p>
+      <div class="poem">${esc(p.lines.join('\n'))}</div>
+      ${stage <= 2 ? '<div class="frame"></div>' : stage <= 5 ? Array.from({ length: Math.min(8, p.lines.length + 2) }, () => '<div class="wl"></div>').join('') : Array.from({ length: 16 }, () => '<div class="pl"></div>').join('')}</div>`;
+  app.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { stage = +b.dataset.st; render(); });
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { month = +b.dataset.m; render(); });
+  document.getElementById('print').onclick = () => window.print();
+  document.getElementById('learned').onclick = () => { state.learned = state.learned || {}; if (state.learned[p.id]) delete state.learned[p.id]; else state.learned[p.id] = new Date().toISOString().slice(0, 10); save(); render(); };
+}
+load().then(render);
+if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

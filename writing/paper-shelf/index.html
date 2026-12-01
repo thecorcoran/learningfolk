@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Shelf · Writing Folk</title>
+<meta name="description" content="Paper Shelf: take a photo of a finished piece of writing done on paper (a letter, a poem, a book, a chapter) so it sits on the family bookshelf. Kept on this device.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: plain, for a grown-up with a phone in one hand and the page in the other.
+   IDEA: a corkboard where finished pages are pinned, dated, under the child's name.
+   LAYOUT: put a piece on the shelf (what, a title, the photo); what is on the shelf, newest first. */
+.kinds{display:flex;flex-wrap:wrap;gap:6px}
+.kinds label{border:2px solid var(--border);border-radius:999px;padding:4px 12px;background:#fff;cursor:pointer;font-size:16px}
+.kinds label:has(input:checked){border-color:var(--brick);background:var(--brick-soft)}
+.kinds input{position:absolute;opacity:0;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.piece{background:#fff;border:2px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.piece img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft);cursor:zoom-in}
+.piece div{padding:8px 10px;font-size:15px}.piece b{display:block;font:400 18px Georgia,serif}
+.piece small{color:var(--muted)}
+dialog.big{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}dialog.big img{max-width:96vw;max-height:92vh;display:block;border-radius:8px}
+dialog.big::backdrop{background:rgba(0,0,0,.7)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/paper-shelf/">Paper <b>Shelf</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/family/shelf/">Bookshelf</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading…</p></main>
+  <footer>The photos stay on this device and go into "Save everything to a file" in Our family. The paper itself is the real thing: keep it in a folder or a box.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script>
+'use strict';
+const DB = 'learningfolk-papershelf';
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KINDS = [['book', 'A book'], ['letter', 'A letter'], ['poem', 'A poem'], ['story', 'A story or chapter'], ['essay', 'An essay'], ['other', 'Something else']];
+const kid = window.LFFamily ? LFFamily.active() : null;
+const open = () => new Promise((res, rej) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore('pieces', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function tx(mode, fn) { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('pieces', mode); const out = fn(t.objectStore('pieces')); t.oncomplete = () => { db.close(); res(out && 'result' in out ? out.result : out); }; t.onerror = () => { db.close(); rej(t.error); }; }); }
+const all = () => tx('readonly', s => s.getAll());
+// a phone photo is large; keep a copy about 1600 pixels on its long side, which still reads clearly
+function shrink(file) {
+  return new Promise(res => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => res(b || file), 'image/jpeg', 0.85); };
+    img.onerror = () => { URL.revokeObjectURL(u); res(file); };
+    img.src = u;
+  });
+}
+const urls = [];
+async function render(msg) {
+  urls.splice(0).forEach(u => URL.revokeObjectURL(u));
+  const mine = (await all()).filter(p => !kid || p.child === kid.id).sort((a, b) => b.date.localeCompare(a.date));
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) : 'Paper Shelf'}</p><h1>Finished on paper</h1></div></div>
+    <p class="lead">Most writing in Writing Folk is done on paper, as it should be. When a piece is finished, take its picture here so it takes its place on the family bookshelf beside everything else.</p>
+    <div class="card"><h2>Put a piece on the shelf</h2>
+      <fieldset class="kinds" style="border:0;padding:0;margin:0 0 8px"><legend class="lead" style="margin:0 0 4px;font-size:15px">What is it?</legend>${KINDS.map(([k, n], i) => `<label><input type="radio" name="kind" value="${k}" ${i === 0 ? 'checked' : ''}>${n}</label>`).join('')}</fieldset>
+      <div class="row"><div class="field" style="flex:1 1 240px"><label for="ti">Title</label><input id="ti" autocomplete="off" placeholder="My letter to Grandpa"></div>
+      <div class="field"><label for="dt">Finished on</label><input id="dt" type="date" value="${new Date().toISOString().slice(0, 10)}"></div></div>
+      <div class="acts"><label class="btn" for="ph" style="cursor:pointer">Take or choose a photo</label><input id="ph" type="file" accept="image/*" capture="environment" hidden><span class="msg" aria-live="polite">${msg ? esc(msg) : ''}</span></div>
+      ${kid ? '' : '<p class="note" style="margin-top:10px">Add your children in <a href="/family/">Our family</a> so each piece goes on the right child\'s shelf.</p>'}</div>
+    <h2 style="margin:20px 0 10px">${mine.length ? 'On the shelf' : 'Nothing here yet'}</h2>
+    <div class="grid">${mine.map(p => { const u = URL.createObjectURL(p.blob); urls.push(u); return `<div class="piece"><img src="${u}" alt="${esc(p.title)}" data-big="${u}"><div><b>${esc(p.title || 'Untitled')}</b><small>${esc((KINDS.find(k => k[0] === p.kind) || KINDS[5])[1])} · ${esc(p.date)}</small><br><button class="quiet" data-del="${esc(p.id)}">Remove</button></div></div>`; }).join('')}</div>`;
+  document.getElementById('ph').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const blob = await shrink(f);
+    const kind = (app.querySelector('input[name=kind]:checked') || {}).value || 'other';
+    await tx('readwrite', s => s.put({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), child: kid ? kid.id : null, kind, title: document.getElementById('ti').value.trim(), date: document.getElementById('dt').value || new Date().toISOString().slice(0, 10), blob }));
+    render('On the shelf.');
+  };
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; return; } await tx('readwrite', s => s.delete(b.dataset.del)); render(); });
+  app.querySelectorAll('[data-big]').forEach(im => im.onclick = () => { const d = document.createElement('dialog'); d.className = 'big'; d.innerHTML = `<img src="${im.dataset.big}" alt="">`; d.onclick = () => d.close(); d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal(); });
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+render();
+if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

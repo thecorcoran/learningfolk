@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bindery · Writing Folk</title>
+<meta name="description" content="Bindery: how a child's writing becomes a real book, one step at a time: the one-sheet little book, the stapled booklet, the sewn pamphlet, sewn sections in a hard cover. Blank pages to print for each stage.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: a maker's notes on the shop wall: plain steps, what you need, what to watch for.
+   IDEA: a workbench with paper, a bone folder, an awl and thread; each rung of book a little harder to make.
+   LAYOUT: the four books, a ladder; blank pages to print for this stage; the steps for each book. */
+.rungs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 16px}
+.rung{background:#fff;border:2px solid var(--border);border-radius:18px;padding:12px 14px}
+.rung.now{border-color:var(--brick);background:var(--brick-soft)}
+.rung b{display:block;font:400 21px Georgia,serif}.rung small{color:var(--muted);font-size:14px}
+.need{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px;margin:0 0 10px}
+.preview{display:flex;gap:4px;background:#fff;border:2px solid var(--border);border-radius:8px;max-width:520px;aspect-ratio:11/8.5;margin:6px auto 0;padding:14px}
+.preview .half{flex:1;border-right:1px dashed #ccc;padding:6px 10px;display:flex;flex-direction:column;gap:6px}
+.preview .half:last-child{border-right:0}
+.preview .fr{border:2px solid #9C3D2F;border-radius:6px;flex:1}
+.preview .ln{height:12px;border-bottom:1px solid #9C3D2F}
+.preview .pln{height:7px;border-bottom:1px solid #b9b2a6}
+/* the printed sheets: landscape letter, two half-letter pages side by side */
+.sheet{width:11in;height:8.5in;display:flex;page-break-after:always}
+.sheet .half{width:5.5in;height:8.5in;padding:.45in .5in;display:flex;flex-direction:column;gap:.12in}
+.sheet .fr{border:2px solid #9C3D2F;border-radius:10px;flex:1}
+.sheet .wl{height:.62in;border-bottom:1.5px solid #9C3D2F;position:relative;flex:none}
+.sheet .wl::before{content:"";position:absolute;left:0;right:0;top:.08in;border-top:1px solid #aaa}
+.sheet .wl::after{content:"";position:absolute;left:0;right:0;top:.35in;border-top:1px dashed #ccc}
+.sheet .pl{height:.32in;border-bottom:1px solid #b9b2a6;flex:none}
+.sheet .cover{font:20pt Georgia,serif;color:#888;justify-content:center;gap:.4in}
+#printArea{display:none}
+@media print{@page{size:letter landscape;margin:0}.wrap>*:not(main),main>*:not(#printArea){display:none!important}#printArea{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/bindery/">Bind<b>ery</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/little-books/">Little Books</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading…</p></main>
+  <footer>A book your child made with their own hands goes on a real shelf. Take a photo of it for the <a href="/writing/paper-shelf/">Paper Shelf</a>, so it shows on the family bookshelf here too.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script>
+'use strict';
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const kid = window.LFFamily ? LFFamily.active() : null;
+let stage = kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : 3;
+let sheets = 3;
+
+const RUNGS = [
+  { id: 'little', name: 'The one-sheet little book', who: 'Stages 1–4', from: 1, to: 4 },
+  { id: 'staple', name: 'The stapled booklet', who: 'Stages 3–7', from: 3, to: 7 },
+  { id: 'sewn', name: 'The sewn pamphlet', who: 'Stages 6–10', from: 6, to: 10 },
+  { id: 'hard', name: 'Sewn sections in a hard cover', who: 'Stage 9 and up', from: 9, to: 13 }
+];
+// what goes on each blank page, by stage: a big picture space at first, then lines take over
+function half(st) {
+  if (st === 1) return '<div class="fr"></div>';
+  if (st === 2) return '<div class="fr"></div><div class="wl"></div>';
+  if (st <= 5) return '<div class="fr" style="flex:1.1"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div>';
+  return '<div class="fr" style="flex:.6"></div>' + Array.from({ length: 11 }, () => '<div class="pl"></div>').join('');
+}
+function miniHalf(st) {
+  if (st === 1) return '<div class="fr"></div>';
+  if (st === 2) return '<div class="fr"></div><div class="ln"></div>';
+  if (st <= 5) return '<div class="fr"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>';
+  return '<div class="fr" style="flex:.5"></div>' + Array.from({ length: 10 }, () => '<div class="pln"></div>').join('');
+}
+
+function render() {
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Writing stage ${stage}</p><h1>Making it a book</h1></div>
+      <div class="stagepick" role="group" aria-label="Stage">${Array.from({ length: 13 }, (_, i) => i + 1).map(n => `<button data-st="${n}" aria-pressed="${n === stage}">${n}</button>`).join('')}</div></div>
+    <p class="lead">Every stage ends in books a child can hold. The books get harder to make as the child grows: a folded sheet at four, a sewn book in a hard cover by high school.</p>
+    <div class="rungs">${RUNGS.map(r => `<a class="rung ${stage >= r.from && stage <= r.to ? 'now' : ''}" href="#${r.id}" style="text-decoration:none;color:inherit"><b>${r.name}</b><small>${r.who}</small></a>`).join('')}</div>
+    <div class="card"><h2>Blank pages for stage ${stage}</h2>
+      <p style="margin:0 0 8px">${stage <= 2 ? 'A big space to draw' + (stage === 2 ? ', and one wide line for a sentence.' : '; you write their words under it.') : stage <= 5 ? 'A picture space and three wide lines with a dashed middle line for their sentences.' : 'A small picture space and ruled lines.'} Each sheet makes four pages. The first sheet has a cover.</p>
+      <div class="preview" aria-hidden="true"><div class="half">${miniHalf(stage)}</div><div class="half">${miniHalf(stage)}</div></div>
+      <div class="row" style="margin-top:12px"><div class="field"><label for="n">Sheets</label><select id="n">${[1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option value="${n}" ${n === sheets ? 'selected' : ''}>${n} (${n * 4} pages)</option>`).join('')}</select></div><button class="btn" id="print">Print</button></div>
+      <p class="lead" style="font-size:15px;margin:8px 0 0">Print on both sides, flipping on the short edge. The pages start blank, so the order does not matter: write in it after it is folded.</p></div>
+    <div class="card" id="little"><span class="kind">Stages 1–4</span><h2 style="margin-top:6px">The one-sheet little book</h2>
+      <p class="need"><b>You need:</b> one sheet of paper and scissors.</p>
+      <ol class="steps"><li>Make it in <a href="/writing/story-desk/">Story Desk</a> (a story board prints as a little book), or type the words into <a href="/little-books/editor.html">Make your own little book</a>.</li>
+      <li>Print it, then fold, cut once and fold again, as the sheet shows. Eight small pages from one piece of paper.</li><li>They draw the pictures and write their name on the cover. Read it aloud to someone the same day.</li></ol></div>
+    <div class="card" id="staple"><span class="kind">Stages 3–7</span><h2 style="margin-top:6px">The stapled booklet</h2>
+      <p class="need"><b>You need:</b> the blank pages above (or plain paper folded in half), a stapler, a piece of cardboard.</p>
+      <ol class="steps"><li>Fold each sheet in half, crease it hard, and tuck the sheets inside each other.</li>
+      <li>Open the stack flat on the cardboard, open the stapler, and put two staples through the fold from the outside. Bend the points over with a spoon.</li>
+      <li>They plan the pages first: what goes on each page? Then write and draw, a page or two a day.</li><li>A title page, a dedication ("For Grandma"), and "The End".</li></ol></div>
+    <div class="card" id="sewn"><span class="kind">Stages 6–10</span><h2 style="margin-top:6px">The sewn pamphlet</h2>
+      <p class="need"><b>You need:</b> folded pages, a cover of heavier paper or card, a needle, strong thread (linen or embroidery thread), a pushpin or awl.</p>
+      <ol class="steps"><li>Fold the pages and the cover, and nest the pages inside the cover.</li>
+      <li>Open to the middle. Poke three holes along the fold: one in the centre, one an inch from each end.</li>
+      <li>From inside, go out through the centre hole. Come back in through one end hole. Go all the way along the inside and out through the other end hole.</li>
+      <li>Come back in through the centre hole. Tie the two ends in a knot across the long stitch, and trim.</li>
+      <li>Write the fair copy in it, or sew the pages after writing them. The finished story, letters or poems of a season fit well.</li></ol></div>
+    <div class="card" id="hard"><span class="kind">Stage 9 and up</span><h2 style="margin-top:6px">Sewn sections in a hard cover</h2>
+      <p class="need"><b>You need:</b> several pamphlet sections, two pieces of grey board, cloth or paper to cover them, glue (PVA), a strip of cloth for the spine.</p>
+      <ol class="steps"><li>Sew several sections as pamphlets. Glue their spines together with a strip of cloth that overlaps both sides.</li>
+      <li>Cut two boards a little bigger than the pages, and a thin spine strip. Lay them on the covering cloth with small gaps, glue, and wrap the edges.</li>
+      <li>Glue the first and last pages of the book to the inside of the boards. Press it under heavy books overnight.</li>
+      <li>This is the book for a finished novel, a collection of poems, or a senior thesis. Print it in a clear type, wide margins, and give it a title page.</li></ol></div>`;
+  app.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { stage = +b.dataset.st; render(); });
+  document.getElementById('n').onchange = e => { sheets = +e.target.value; };
+  document.getElementById('print').onclick = () => {
+    let pa = document.getElementById('printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; app.append(pa); }
+    const cover = `<div class="half cover"><div>Title</div><div style="border-bottom:1.5px solid #9C3D2F;height:.6in"></div><div>by</div><div style="border-bottom:1.5px solid #9C3D2F;height:.6in"></div></div>`;
+    // each sheet has two sides, each side two pages; the first side's right page is the cover
+    pa.innerHTML = Array.from({ length: sheets * 2 }, (_, i) => `<div class="sheet"><div class="half">${half(stage)}</div>${i === 0 ? cover : `<div class="half">${half(stage)}</div>`}</div>`).join('');
+    window.print();
+  };
+}
+render();
+if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

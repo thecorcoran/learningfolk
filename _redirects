@@ -3,11 +3,15 @@
 /read-to-me/*   /reading/read-to-me/:splat   301
 /sound-games    /reading/sound-games/    301
 /sound-games/*  /reading/sound-games/:splat  301
-/handwriting    /reading/handwriting/    301
-/handwriting/*  /reading/handwriting/:splat  301
+/handwriting    /writing/handwriting/    301
+/handwriting/*  /writing/handwriting/:splat  301
 /read-it-again  /reading/read-it-again/  301
 /read-it-again/*  /reading/read-it-again/:splat  301
 /check          /reading/check/          301
 /check/*        /reading/check/:splat    301
 /real-books     /reading/real-books/     301
 /real-books/*   /reading/real-books/:splat   301
+# Handwriting Sheets moved into Writing Folk (Nov 2026). Story Desk moved too, but /reading/story-desk/ is a
+# real page (it replaces the old offline worker registered there), so it is not redirected here.
+/reading/handwriting    /writing/handwriting/    301
+/reading/handwriting/*  /writing/handwriting/:splat  301

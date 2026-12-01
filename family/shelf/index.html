@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Family Bookshelf · Learning Folk</title>
 <meta name="description" content="What each child has made and read in Learning Folk, on one shelf.">
-<link rel="icon" href="/reading/story-desk/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Andika;src:url(/little-books/vendor/Andika-Regular.ttf) format('truetype');font-display:swap}
 @font-face{font-family:Andika;font-weight:700;src:url(/little-books/vendor/Andika-Bold.ttf) format('truetype');font-display:swap}
@@ -99,7 +99,28 @@ async function render() {
     const blobs = {};
     for (const b of await idbAll('lf-story-desk', 'blobs')) blobs[b.id] = b.blob;
     parts.push(`<section class="sh"><h2>Stories ${esc(kid.name)} made</h2><p class="sub">Drawn, told and written in Story Desk.</p>
-      <div class="row">${stories.map(s => { const b = blobs[s.panels[0] && s.panels[0].draw]; return `<a class="bk" style="--c:${esc(kid.color)}" href="/reading/story-desk/">${b ? `<img alt="" src="${URL.createObjectURL(b)}">` : ''}<b>${esc(s.title || 'Untitled')}</b><small>${s.kind === 'board' ? 'Story board' : s.kind === 'tell' ? 'Told aloud' : 'Picture and words'}</small></a>`; }).join('')}</div></section>`);
+      <div class="row">${stories.map(s => { const b = blobs[s.panels[0] && s.panels[0].draw]; return `<a class="bk" style="--c:${esc(kid.color)}" href="/writing/story-desk/">${b ? `<img alt="" src="${URL.createObjectURL(b)}">` : ''}<b>${esc(s.title || 'Untitled')}</b><small>${s.kind === 'board' ? 'Story board' : s.kind === 'tell' ? 'Told aloud' : 'Picture and words'}</small></a>`; }).join('')}</div></section>`);
+  }
+
+  // 1b. Finished on paper (Writing Folk's Paper Shelf): books, letters, poems, stories and essays, photographed
+  const paper = (await idbAll('learningfolk-papershelf', 'pieces')).filter(p => p.child === kid.id).sort((a, b) => a.date.localeCompare(b.date));
+  if (paper.length) {
+    const KIND = { book: 'A book', letter: 'A letter', poem: 'A poem', story: 'A story', essay: 'An essay', other: 'On paper' };
+    parts.push(`<section class="sh"><h2>Made on paper</h2><p class="sub">Books, letters, poems and stories ${esc(kid.name)} finished by hand, from the Paper Shelf.</p>
+      <div class="row">${paper.map(p => `<a class="bk" style="--c:${esc(kid.color)}" href="/writing/paper-shelf/"><img alt="" src="${URL.createObjectURL(p.blob)}"><b>${esc(p.title || 'Untitled')}</b><small>${esc(KIND[p.kind] || 'On paper')} · ${esc(p.date)}</small></a>`).join('')}</div></section>`);
+  }
+  // 1c. Letters sent and answered (Letter Box), November stories, poems learned by heart
+  let lb = null; try { lb = JSON.parse(localStorage.getItem('learningfolk.letterbox.v1') || 'null'); } catch (e) {}
+  const letters = lb && lb.log ? lb.log.filter(l => l.child === kid.id) : [];
+  const nov = json(st, 'learningfolk.november.v1') || {};
+  const novs = Object.keys(nov).filter(y => nov[y] && nov[y].days && Object.keys(nov[y].days).length).sort();
+  const learned = (json(st, 'learningfolk.poems.v1') || {}).learned || {};
+  if (letters.length || novs.length || Object.keys(learned).length) {
+    const content = Object.keys(learned).length ? await getJSON('/reading/read-to-me/content.json') : null;
+    const sent = letters.filter(l => l.kind === 'sent').length, got = letters.length - sent;
+    parts.push(`<section class="sh"><h2>${esc(kid.name)}'s writing year</h2><p class="sub">${[sent ? `${sent} letter${sent === 1 ? '' : 's'} mailed${got ? `, ${got} answer${got === 1 ? '' : 's'} back` : ''}` : '', novs.length ? `November stories: ${novs.map(y => `${y}${nov[y].title ? ' (' + esc(nov[y].title) + ')' : ''}`).join(', ')}` : '', Object.keys(learned).length ? `${Object.keys(learned).length} poem${Object.keys(learned).length === 1 ? '' : 's'} learned by heart` : ''].filter(Boolean).join('. ')}.</p>
+      ${novs.length ? `<div class="row">${novs.map(y => { const t = Object.values(nov[y].days).reduce((a, n) => a + (+n || 0), 0); return `<a class="spine" style="--c:#9C3D2F" href="/writing/november/"><span>${esc(nov[y].title || 'November ' + y)}</span><small>${t.toLocaleString()} · ${y}</small></a>`; }).join('')}</div>` : ''}
+      ${Object.keys(learned).length ? `<div class="tiles words">${Object.keys(learned).map(id => `<span>${esc(content && content.pieces[id] ? content.pieces[id].title : id)}</span>`).join('')}</div>` : ''}</section>`);
   }
 
   // 2. Little books read aloud (Read It Again)
@@ -175,8 +196,8 @@ async function render() {
 
   app.innerHTML = `<div class="kids">${kids.map(c => `<a href="?child=${encodeURIComponent(c.id)}" ${c.id === kid.id ? 'aria-current="page"' : ''}><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>${esc(c.name)}</a>`).join('')}</div>
     <h1>${esc(kid.name)}'s bookshelf</h1>
-    <p class="lead">${kid.stage >= 6 ? 'A Reader' : 'Stage ' + kid.stage} in Reading Folk${kid.math != null ? `, stage ${kid.math} in Number Folk` : ''}. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
-    ${parts.join('') || `<div class="note">Nothing on ${esc(kid.name)}'s shelf yet. Stories from <a href="/reading/story-desk/">Story Desk</a>, little books read in <a href="/reading/read-it-again/">Read It Again</a>, and sounds from <a href="/reading/sound-studio/">Sound Studio</a> will gather here.</div>`}`;
+    <p class="lead">${kid.stage >= 6 ? 'A Reader' : 'Stage ' + kid.stage} in Reading Folk${LFFamily.uses(kid, 'writing') ? `, stage ${kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)} in Writing Folk` : ''}${kid.math != null ? `, stage ${kid.math} in Number Folk` : ''}. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
+    ${parts.join('') || `<div class="note">Nothing on ${esc(kid.name)}'s shelf yet. Stories from <a href="/writing/story-desk/">Story Desk</a>, little books read in <a href="/reading/read-it-again/">Read It Again</a>, and sounds from <a href="/reading/sound-studio/">Sound Studio</a> will gather here.</div>`}`;
 }
 render();
 </script>

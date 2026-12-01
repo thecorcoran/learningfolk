@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing Folk · Learning to Write at Home · Learning Folk</title>
+<meta name="description" content="Writing at home, from a four-year-old's first marks to a high schooler's essays and novel. Every stage ends in real things a child makes: books, letters, poems, a November story, essays.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<style>
+/*
+VOICE: warm, plain, unhurried; written by a teacher-parent to other parents.
+IDEA: the same trail map as Reading Folk and Number Folk: thirteen stops from first marks to the senior thesis, in three parts, ending at the shelf of books a child has made.
+PICTURE: the trail itself, a winding path with five numbered stops, drawn in SVG at the top.
+COLOUR and TYPE: the Learning Folk family look (cream paper, deep green, brick-red vowels, gold heart words); Georgia titles, Atkinson-style sans body.
+LAYOUT: title and promise, trail picture; start-here box; a day; the five stages; tools grouped by who; approach; footer.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#6B6B6B,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--path:light-dark(#C9C2B6,#55524B);--soft:light-dark(#EDE6D6,#33363A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px}
+.brand b{color:var(--green);font-weight:400}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted)}
+nav a[aria-current]{color:var(--ink);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding:20px 0 36px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;max-width:34em;margin:0 0 18px}
+.promise{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.promise li{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:15px}
+.trail{width:100%;height:auto;display:block}
+.trail text{font-family:Georgia,serif;font-size:22px;fill:var(--surface)}
+.trail .lbl{font-family:inherit;font-size:15px;fill:var(--ink)}
+.start{background:var(--green);color:#fff;border-radius:22px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 40px}
+.start h2{margin:0 0 4px;font-family:Georgia,serif;font-weight:400;font-size:26px}
+.start p{margin:0}
+.btn{display:inline-block;background:#fff;color:#2F7D5B;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 22px;white-space:nowrap}
+.tools{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tools a{display:block;height:100%;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.tools a:hover{border-color:var(--green)}
+.tools b{display:block;font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--green)}
+.tools span{color:var(--muted);font-size:15px}
+h2.sec{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+ol.path{list-style:none;margin:0 0 48px;padding:0;position:relative}
+ol.path::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:4px dotted var(--path)}
+.stage{position:relative;padding-left:76px;margin-bottom:22px}
+.num{position:absolute;left:0;top:6px;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:26px;box-shadow:0 0 0 6px var(--bg)}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:18px 22px}
+.card h3{margin:0;font-size:22px}
+.card .ages{color:var(--muted);font-size:15px;margin:2px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:700}
+.cols p{margin:0;font-size:16px}
+.letters{font-size:20px;font-weight:700;letter-spacing:.04em}
+.v{color:var(--brick)}
+.soon{color:var(--muted);font-size:14px}
+.maker{font-family:"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;font-size:13px;font-weight:400;color:var(--muted);text-decoration:none;margin-left:6px;letter-spacing:0}
+.maker:hover{color:var(--green)}
+.tag{display:inline-block;font-size:13px;background:var(--green-soft);border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 48px}
+.why div{border-top:4px solid var(--green);padding-top:10px}
+.why h3{margin:0 0 4px;font-size:18px}
+.why p{margin:0;font-size:16px}
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 44px}
+.slot{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px}
+.slot.quiet{background:transparent;border-style:dashed}
+.slot b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px;margin:6px 0 2px}
+.slot p{margin:0;font-size:16px}
+.who{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--muted)}
+.who.alone{background:var(--green-soft);color:var(--green)}
+.who.together{background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)}
+.who.grown{background:light-dark(#E1E8F1,#2C3644);color:light-dark(#4F7096,#8FB0D6)}
+h3.grp{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools{margin-bottom:26px}
+.tools .meta{display:block;font-size:13px;font-weight:700;color:var(--ink);opacity:.75;margin:2px 0 4px}
+footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.cols,.why{grid-template-columns:minmax(0,1fr)}.start{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{margin:0 14px 0 0}ol.path::before{left:21px}.stage{padding-left:60px}.num{width:46px;height:46px;font-size:21px}}
+</style>
+<script src="/family/family.js"></script>
+<script>
+// Families with a child in Writing Folk go straight to their day. (?about shows this page anyway.)
+if (window.LFFamily && LFFamily.children().some(c => LFFamily.uses(c, 'writing')) && !/[?&]about\b/.test(location.search)) location.replace('/today/');
+</script>
+<style>
+.doors{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px;align-items:center}
+.doors .btn{font-size:18px}
+.doors .quietlink{color:var(--muted);font-size:16px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 8px}
+.part{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:16px}
+.part h3{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:0 0 2px}
+.part .ages{color:var(--muted);font-size:15px;margin:0 0 8px}
+.part ol{margin:0;padding-left:22px;font-size:16px}
+.part.p1{border-top:6px solid var(--green)}.part.p2{border-top:6px solid var(--brick)}.part.p3{border-top:6px solid var(--gold)}
+.makings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.making{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px}
+.making b{display:block;font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--brick)}
+.making p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.making p i{font-style:normal;color:var(--ink)}
+.promises3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.promises3 div{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:16px}
+.promises3 h3{font-size:20px;margin:0 0 4px}.promises3 p{margin:0;color:var(--muted);font-size:16px}
+.building{background:var(--soft);border-radius:18px;padding:16px 20px;margin:0 0 40px;font-size:16px}
+.building b{color:var(--ink)}
+.trail .bookend{fill:var(--brick)}
+@media(max-width:900px){.makings{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.parts,.promises3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Writing <b>Folk</b> <a class="maker" href="/">from Learning Folk</a></div>
+    <nav aria-label="Main"><a href="/writing/try/">Try a day</a><a href="/writing/everything/">The whole path</a><a href="/">Learning Folk</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Writing at home, from first marks to the senior essay</h1>
+      <p class="lede">Writing Folk is for families teaching writing at home, from age four to eighteen. A child writes about what they read and reads what they write, so it walks beside Reading Folk every day. Every stage ends in real things your child makes and keeps: books, letters, poems, a story every November, and essays.</p>
+      <div class="doors">
+        <a class="btn" href="/writing/try/">Try a day as your child would</a>
+        <a class="btn" href="/family/" style="background:transparent;color:var(--green);border:2px solid var(--green)">Add your child to begin</a>
+      </div>
+      <p class="doors"><a class="quietlink" href="/writing/everything/">Or see the whole path</a></p>
+    </div>
+    <svg class="trail" viewBox="0 0 520 340" role="img" aria-label="A winding trail with thirteen stops in three parts: first makings, growing, and high school, ending at a shelf of books">
+      <path d="M30 304 C 110 304, 120 250, 190 250 S 300 290, 330 236 S 230 178, 270 150 S 380 170, 400 120 S 360 70, 430 60" fill="none" stroke="var(--path)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+      <g fill="var(--green)"><circle cx="30" cy="304" r="15"/><circle cx="78" cy="300" r="15"/><circle cx="124" cy="276" r="15"/><circle cx="160" cy="254" r="15"/><circle cx="208" cy="252" r="15"/></g>
+      <g fill="var(--brick)"><circle cx="262" cy="272" r="15"/><circle cx="318" cy="252" r="15"/><circle cx="300" cy="200" r="15"/><circle cx="262" cy="160" r="15"/></g>
+      <g fill="var(--gold)"><circle cx="318" cy="150" r="15"/><circle cx="380" cy="146" r="15"/><circle cx="396" cy="104" r="15"/><circle cx="388" cy="70" r="15"/></g>
+      <text x="30" y="310" text-anchor="middle" style="font-size:16px">1</text><text x="208" y="258" text-anchor="middle" style="font-size:16px">5</text>
+      <text x="262" y="278" text-anchor="middle" style="font-size:16px">6</text><text x="262" y="166" text-anchor="middle" style="font-size:16px">9</text>
+      <text x="318" y="156" text-anchor="middle" style="font-size:16px">10</text><text x="388" y="76" text-anchor="middle" style="font-size:16px">13</text>
+      <text class="lbl" x="40" y="336">first makings · ages 4–7</text>
+      <text class="lbl" x="336" y="286">growing · grades 2–8</text>
+      <text class="lbl" x="120" y="128">high school · 9–12</text>
+      <g transform="translate(430,22)"><rect class="bookend" x="0" y="10" width="12" height="44" rx="2"/><rect x="14" y="4" width="12" height="50" rx="2" fill="var(--green)"/><rect x="28" y="14" width="12" height="40" rx="2" fill="var(--gold)"/><rect x="42" y="8" width="12" height="46" rx="2" fill="var(--brick)" opacity=".7"/><rect x="-4" y="54" width="64" height="5" rx="2" fill="var(--path)"/></g>
+      <text class="lbl" x="414" y="102">their own</text><text class="lbl" x="414" y="120">shelf</text>
+    </svg>
+  </section>
+
+  <div class="building"><b>Writing Folk is new, and being built from the youngest stages up.</b> Ready now for stages 1 to 5: <a href="/writing/story-desk/">Story Desk</a>, <a href="/writing/handwriting/">Handwriting Sheets</a>, <a href="/writing/dictation/">Dictation</a> from your child's own little books, the <a href="/writing/letters/">Letter Box</a>, <a href="/writing/poems/">Poem of the Month</a>, <a href="/writing/november/">November</a>, the <a href="/writing/bindery/">Bindery</a> and the <a href="/writing/paper-shelf/">Paper Shelf</a>. Stages 6 to 13 have a writing exercise twice a week on Today while their lessons are written. <a href="/writing/everything/#tools">What's ready and what's coming</a>.</div>
+
+  <h2 class="sec" id="day">A day in Writing Folk</h2>
+  <p class="sub">A few minutes, most of it on paper, and nearly always growing out of something your child read or heard.</p>
+  <div class="day">
+    <div class="slot"><span class="who together">Together</span><b>5 minutes</b><p><b>Say it, then write it.</b> Your child says it first, out loud. Then they write as much of it as their hand can manage, and you write the rest.</p></div>
+    <div class="slot"><span class="who together">Together</span><b>5 minutes, twice a week</b><p><a href="/writing/dictation/">Dictation</a> from this week's little book: you say it, they write it, then they check it against the book and fix it.</p></div>
+    <div class="slot"><span class="who alone">Your child, on their own</span><b>10 minutes</b><p><b>Write it back</b> in <a href="/writing/story-desk/">Story Desk</a>: last night's fable, drawn and written in their own words.</p></div>
+    <div class="slot quiet"><span class="who">Through the week</span><b>2 minutes</b><p>This month's <a href="/writing/poems/">poem</a>, said together; every other Friday, a <a href="/writing/letters/">letter</a> to someone who will write back.</p></div>
+  </div>
+
+  <h2 class="sec">Five kinds of making</h2>
+  <p class="sub">Each one is a ladder from the first year to the last. Find your child's stage, and the next step up is the one to take.</p>
+  <div class="makings">
+    <div class="making"><b>Books</b><p><i>4:</i> a told little book. <i>8:</i> a hand-sewn picture book. <i>15:</i> a printed chapbook of poems. <i>17:</i> a bound senior thesis.</p></div>
+    <div class="making"><b>Letters</b><p><i>4:</i> a drawn card, signed. <i>6:</i> a thank-you. <i>10:</i> a letter to an author. <i>17:</i> letters of application.</p></div>
+    <div class="making"><b>Poems</b><p><i>4:</i> rhymes said aloud. <i>7:</i> the quatrain. <i>12:</i> the ballad stanza. <i>16:</i> a sonnet sequence.</p></div>
+    <div class="making"><b>November</b><p>A story every November. <i>5:</i> 8 told pages. <i>7:</i> 500 words. <i>10:</i> a novella. <i>16:</i> a 50,000-word novel.</p></div>
+    <div class="making"><b>Essays</b><p><i>4:</i> a fable told back. <i>7:</i> a fable retold in writing. <i>12:</i> a comparison. <i>14:</i> both sides of a question.</p></div>
+  </div>
+
+  <h2 class="sec" id="stages">Thirteen stages, in three parts</h2>
+  <p class="sub">Until your child is a Reader, writing follows the reading stage: they spell with the sounds they can read. After that, writing has its own stage, set in Our family.</p>
+  <div class="parts">
+    <div class="part p1"><h3>First makings</h3><p class="ages">Stages 1–5 · ages 4–7</p><ol><li>Letters and sounds</li><li>First words</li><li>Blends and digraphs</li><li>Silent e, vowel teams, bossy r</li><li>Syllables and word parts</li></ol></div>
+    <div class="part p2"><h3>Growing</h3><p class="ages">Stages 6–9 · grades 2–8</p><ol start="6"><li>Retelling</li><li>Describing and explaining</li><li>Comparing and weighing</li><li>The question</li></ol></div>
+    <div class="part p3"><h3>High school</h3><p class="ages">Stages 10–13 · grades 9–12</p><ol start="10"><li>Year 1</li><li>Year 2</li><li>Year 3</li><li>Year 4</li></ol><p style="font-size:15px;color:var(--muted);margin:8px 0 0">One serious track runs with our Great Books reading program; others can sit beside it.</p></div>
+  </div>
+  <p class="sub"><a href="/writing/everything/#path">The whole path, step by step</a>.</p>
+
+  <h2 class="sec">What we promise</h2>
+  <div class="promises3">
+    <div><h3>Kept at home</h3><p>Your child's work stays on paper and on the device in your home. No accounts, nothing sent to us. <a href="/#home">Why</a></p></div>
+    <div><h3>No ads, no streaks</h3><p>Nothing is built to keep your child on a screen. Most of Writing Folk is a pencil, paper and you.</p></div>
+    <div><h3>Real things, really finished</h3><p>Books that go on a shelf, letters that go in the mail, poems said by heart, a story every November.</p></div>
+  </div>
+
+  <footer>Writing Folk is made by <a href="/">Learning Folk</a>. <a href="/writing/everything/">Everything in Writing Folk</a> · <a href="/family/">Our family</a></footer>
+</div>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

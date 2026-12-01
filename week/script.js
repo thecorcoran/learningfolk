@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // most of the week is reading together and on paper.
     const LF_APPS = {
         sound: '/reading/sound-studio/', castle: '/reading/word-castle/', garden: '/number/fact-garden/',
-        cave: '/reading/story-cave/', desk: '/reading/story-desk/', books: '/little-books/',
+        cave: '/reading/story-cave/', desk: '/writing/story-desk/', books: '/little-books/',
         readToMe: '/reading/read-to-me/'
     };
     const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];

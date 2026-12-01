@@ -1,4 +1,4 @@
-// Story Desk · Reading Folk
+// Story Desk · Writing Folk (moved from /reading/story-desk/ in Nov 2026; saved stories stay, since the database belongs to the whole site)
 // Children draw, tell, label and write their own stories. Finished stories go on their bookshelf,
 // and a story board prints as a little book. Everything is kept in this browser (IndexedDB).
 // The kind of story follows the child's Reading Folk stage:
@@ -49,7 +49,7 @@ async function putKid(k) { if (FAM) FAM.save({ id: k.id, name: k.name, stage: k.
 function chooseKid(id) { S.kidId = id; setPref('kid', id); if (FAM) FAM.setActive(id); }
 
 // ---------- state ----------
-const S = { kids: [], kidId: null, story: null, panel: 0, view: 'desk', urls: [] };
+const S = { kids: [], kidId: null, story: null, panel: 0, view: 'desk', urls: [], backTitle: (new URLSearchParams(location.search).get('title') || '').slice(0, 80).trim() || null };
 const kid = () => S.kids.find(k => k.id === S.kidId) || null;
 
 // ---------- small helpers ----------
@@ -94,7 +94,10 @@ async function renderDesk() {
   const kind = kindForStage(k.stage);
   app.append(h('div', { class: 'hello' }, h('p', { class: 'eyebrow' }, (k.stage >= 6 ? 'Reader' : 'Stage ' + k.stage + ' · ' + STAGES[k.stage])), h('h1', {}, 'Hello, ' + k.name + '.')));
   const starts = h('div', { class: 'starts' });
-  starts.append(h('button', { class: 'start main', type: 'button', onclick: () => newStory(kind) }, h('h2', {}, KINDS[kind].name), h('p', {}, KINDS[kind].blurb), h('span', { class: 'btn big' }, 'Start a new story')));
+  // "Write it back": Today and Read to Me open Story Desk with the title of a story the child has just heard
+  const back = S.backTitle && !(await db.all('stories')).some(s => s.kid === k.id && s.title === S.backTitle && !s.finished);
+  if (back) starts.append(h('button', { class: 'start main', type: 'button', onclick: () => { const t = S.backTitle; S.backTitle = null; newStory(kind, t); } }, h('h2', {}, 'Write it back: ' + S.backTitle), h('p', {}, k.stage <= 1 ? 'The story you heard. Draw the best part, then tell it.' : 'The story you heard. Draw it and write it in your own words.'), h('span', { class: 'btn big' }, 'Start')));
+  starts.append(h('button', { class: 'start' + (back ? '' : ' main'), type: 'button', onclick: () => newStory(kind) }, h('h2', {}, KINDS[kind].name), h('p', {}, KINDS[kind].blurb), h('span', { class: back ? 'btn line' : 'btn big' }, 'Start a new story')));
   if (k.stage >= 3) starts.append(h('button', { class: 'start', type: 'button', onclick: () => newStory('label') }, h('h2', {}, 'One picture'), h('p', {}, 'Just one picture with words on it.'), h('span', { class: 'btn line' }, 'Start')));
   app.append(starts);
   const all = (await db.all('stories')).filter(s => s.kid === k.id && !s.finished).sort((a, b) => b.updated.localeCompare(a.updated));
@@ -112,9 +115,9 @@ async function renderDesk() {
 
 // ---------- stories ----------
 function blankPanel() { return { draw: null, text: '', labels: [], audio: null, audioSec: 0 }; }
-async function newStory(kind) {
+async function newStory(kind, title = '') {
   const k = kid(); const now = new Date().toISOString();
-  const s = { id: uid('s'), kid: k.id, kind, title: '', created: now, updated: now, finished: false, panels: Array.from({ length: KINDS[kind].panels }, blankPanel) };
+  const s = { id: uid('s'), kid: k.id, kind, title, created: now, updated: now, finished: false, panels: Array.from({ length: KINDS[kind].panels }, blankPanel) };
   await db.put('stories', s);
   openStory(s.id);
 }

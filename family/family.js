@@ -3,6 +3,8 @@
 //     stage:   the reading stage, 1-5, or 6 = Reader
 //     reading: false when the child is not doing Reading Folk (their stage is kept)
 //     math:    the Number Folk stage, 1-6, or null when the child is not doing Number Folk
+//     writing: false when the child is not doing Writing Folk
+//     wstage:  the Writing Folk stage once the child is a Reader, 6-13 (until then writing follows the reading stage)
 //   LFFamily.active()            -> the child using the tools right now (or null if no family yet)
 //   LFFamily.setActive(id)
 //   LFFamily.save(child)         -> add or update a child
@@ -15,7 +17,7 @@
   'use strict';
   const KEY = 'lf-family';
   // what "just some tools" starts with, until a family picks
-  const DEFAULT_INCLUDE = { reading: ['rtm', 'book'], number: ['n-games', 'n-fg'] };
+  const DEFAULT_INCLUDE = { reading: ['rtm', 'book'], number: ['n-games', 'n-fg'], writing: ['desk', 'w-letter'] };
   const COLORS = ['#2F7D5B', '#9C3D2F', '#5B7FA6', '#B7860F', '#7A5AA6', '#8A6340'];
   const ls = (() => { try { const t = '__lf'; localStorage.setItem(t, t); localStorage.removeItem(t); return localStorage; } catch (e) { return null; } })();
   const mem = {};
@@ -28,8 +30,9 @@
   // The family record carries a version, so a later change can upgrade what is saved on the device.
   //   1: { children, active }                      (before Nov 30 2026; no version field)
   //   2: + child.reading, child.math, settings      (all optional, so version 1 reads as version 2 unchanged)
-  const VERSION = 2;
-  function upgrade(f) { if (!f.version || f.version < 2) f.version = 2; return f; }
+  //   3: + child.writing, child.wstage              (Writing Folk; optional too: writing is on and follows reading)
+  const VERSION = 3;
+  function upgrade(f) { if (!f.version || f.version < 3) f.version = 3; return f; }
   function load() { try { const f = JSON.parse(raw.get(KEY) || 'null'); if (f && Array.isArray(f.children)) return upgrade(f); } catch (e) {} return { version: VERSION, children: [], active: null }; }
   function store(f) { f.version = VERSION; raw.set(KEY, JSON.stringify(f)); }
   const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -51,6 +54,8 @@
       c.stage = Math.min(6, Math.max(1, Number(c.stage) || 1)); // 6 = Reader: reads on their own, past stage 5
       if ('math' in child) c.math = child.math == null || child.math === '' || child.math === 'off' ? null : Math.min(6, Math.max(1, Number(child.math) || 1));
       if ('reading' in child) c.reading = child.reading !== false;
+      if ('writing' in child) c.writing = child.writing !== false;
+      if ('wstage' in child) c.wstage = child.wstage == null || child.wstage === '' ? null : Math.min(13, Math.max(6, Number(child.wstage) || 6));
       const i = f.children.findIndex(x => x.id === c.id);
       if (i >= 0) f.children[i] = Object.assign(f.children[i], c); else f.children.push(c);
       if (!f.active) f.active = c.id;
@@ -66,11 +71,15 @@
     // Number Folk: its own stage for each child, apart from the reading stage
     mathStage(id) { const c = id ? F.get(id) : F.active(); return c && c.math != null ? c.math : null; },
     mathStageName(n) { return ({ 1: 'Counting and quantity', 2: 'Adding and taking away', 3: 'Tens and ones', 4: 'Bigger numbers', 5: 'Times and sharing', 6: 'Parts of the whole' })[n] || ''; },
+    // Writing Folk: stages 1-5 are the reading stage (a child spells with the code they read); once a child is a
+    // Reader (reading stage 6), writing has its own stage, 6-13, set in Our family (6 until then)
+    writingStage(id) { const c = id ? F.get(id) : F.active(); if (!c) return null; return c.stage <= 5 ? c.stage : Math.min(13, Math.max(6, c.wstage || 6)); },
+    writingStageName(n) { return ({ 1: 'Letters and sounds', 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts', 6: 'Retelling', 7: 'Describing and explaining', 8: 'Comparing and weighing', 9: 'The question', 10: 'High school, year 1', 11: 'High school, year 2', 12: 'High school, year 3', 13: 'High school, year 4' })[n] || ''; },
     // ---- how this family uses each program (one setting for the whole family) ----
     //   mode: 'path'  = our program: the full daily plan, minus any tools left out
     //         'tools' = just some tools, alongside another curriculum: only the tools picked, on Today
     //         'off'   = not using: hidden everywhere; nothing is deleted
-    PROGRAMS: ['reading', 'number'],
+    PROGRAMS: ['reading', 'writing', 'number'],
     settings() {
       const f = load(), s = f.settings || {};
       const out = { programs: {}, leaveOut: {}, include: {} };
@@ -92,11 +101,12 @@
       return !s.leaveOut[program].includes(key);
     },
     // which programs a child is doing: the family uses the program, and the child is in it
-    // ('reading': on unless turned off for that child; 'number': on once the child has a math stage)
+    // ('reading' and 'writing': on unless turned off for that child; 'number': on once the child has a math stage)
     uses(child, program) {
       if (!child || F.mode(program) === 'off') return false;
       if (program === 'reading') return child.reading !== false;
       if (program === 'number') return child.math != null;
+      if (program === 'writing') return child.writing !== false;
       return false;
     },
 

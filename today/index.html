@@ -41,7 +41,7 @@ h1{font-size:clamp(32px,5vw,44px)}
 .tag.alone{background:var(--green-soft);color:var(--green)}
 .tag.together{background:#F6E7C8;color:#7A5A10}
 .prog{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:8px;vertical-align:2px}
-.prog.reading{color:#2F7D5B}.prog.number{color:#4F7096}
+.prog.reading{color:#2F7D5B}.prog.writing{color:#9C3D2F}.prog.number{color:#4F7096}
 .what b .prog{font-size:12px}
 .stages{color:var(--muted);font-size:16px;margin:0 0 2px}
 .stages b{color:var(--ink)}
@@ -72,14 +72,15 @@ footer{border-top:2px solid var(--border);margin-top:30px;padding-top:14px;color
 <div class="wrap">
   <header class="top">
     <div class="brand"><a class="home" href="/today/">Today</a> <a class="maker" href="/">Learning Folk</a></div>
-    <nav aria-label="Main"><a href="/reading/everything/" data-prog="reading">Reading Folk</a><a href="/number/everything/" data-prog="number">Number Folk</a><a href="/family/shelf/">Bookshelf</a><a href="/family/">Our family</a></nav>
+    <nav aria-label="Main"><a href="/reading/everything/" data-prog="reading">Reading Folk</a><a href="/writing/everything/" data-prog="writing">Writing Folk</a><a href="/number/everything/" data-prog="number">Number Folk</a><a href="/family/shelf/">Bookshelf</a><a href="/family/">Our family</a></nav>
   </header>
   <main id="app"></main>
-  <footer>One plan for the whole day, reading and math together, from each child's stages in <a href="/family/">Our family</a>. It is a suggestion, not a rule: skip, swap or stop whenever the day needs it.</footer>
+  <footer>One plan for the whole day, reading, writing and math together, from each child's stages in <a href="/family/">Our family</a>. It is a suggestion, not a rule: skip, swap or stop whenever the day needs it.</footer>
 </div>
 <script src="/family/family.js"></script>
 <script src="/little-books/book-data.js"></script>
 <script src="/reading/plan.js"></script>
+<script src="/writing/plan.js"></script>
 <script src="/number/plan.js"></script>
 <script>
 'use strict';
@@ -90,6 +91,7 @@ const WEEK = [1, 2, 3, 4, 5, 6, 0]; // Monday first
 const SLOTS = [['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening'], ['anytime', 'Anytime']];
 const PROGRAMS = [
   { id: 'reading', label: 'Reading', api: () => window.LFReading },
+  { id: 'writing', label: 'Writing', api: () => window.LFWriting },
   { id: 'number', label: 'Math', api: () => window.LFNumber }
 ];
 let view = 'today';
@@ -100,7 +102,8 @@ const json = (st, k) => { try { return JSON.parse(st.getItem(k) || 'null'); } ca
 // the day for one child: every program they do, in one list
 function dayPlan(kid, day, ctx) {
   const items = [];
-  PROGRAMS.forEach(p => { if (ctx[p.id]) p.api().plan(kid, day, ctx[p.id]).filter(i => LFFamily.toolOn(p.id, i.key)).forEach(i => items.push(Object.assign({ program: p.id, plabel: p.label }, i))); });
+  // each program gets every program's context too, so writing can grow from what was read
+  PROGRAMS.forEach(p => { if (ctx[p.id]) p.api().plan(kid, day, ctx[p.id], ctx).filter(i => LFFamily.toolOn(p.id, i.key)).forEach(i => items.push(Object.assign({ program: p.id, plabel: p.label }, i))); });
   return items;
 }
 
@@ -121,20 +124,21 @@ async function render() {
   const now = new Date(), today = now.getDay(), date = ymd(now);
   const lines = [];
   if (ctx.reading) lines.push(`<b>Reading</b> ${esc(kid.stage >= 6 ? 'Reader · reads on their own' : 'Stage ' + kid.stage + ' · ' + LFFamily.stageName(kid.stage))}`);
+  if (ctx.writing) { const ws = LFWriting.stageOf(kid); lines.push(`<b>Writing</b> ${esc('Stage ' + ws + ' · ' + LFFamily.writingStageName(ws))}`); }
   if (ctx.number) lines.push(`<b>Math</b> ${esc('Stage ' + kid.math + ' · ' + LFFamily.mathStageName(kid.math))}`);
-  const noneMsg = LFFamily.mode('reading') === 'off' && LFFamily.mode('number') === 'off'
+  const noneMsg = LFFamily.PROGRAMS.every(p => LFFamily.mode(p) === 'off')
     ? 'Your family has every program turned off. Turn one on under <a href="/family/#how">How we use Learning Folk</a>.'
-    : `${esc(kid.name)} isn't doing ${['reading', 'number'].filter(p => LFFamily.mode(p) !== 'off').map(p => p === 'reading' ? 'Reading Folk' : 'Number Folk').join(' or ')} yet. Choose a stage in <a href="/family/">Our family</a>, and their day will appear here.`;
+    : `${esc(kid.name)} isn't doing ${LFFamily.PROGRAMS.filter(p => LFFamily.mode(p) !== 'off').map(p => ({ reading: 'Reading Folk', writing: 'Writing Folk', number: 'Number Folk' })[p]).join(' or ')} yet. Choose a stage in <a href="/family/">Our family</a>, and their day will appear here.`;
   const kidsHtml = kids.length > 1 ? `<div class="kids" role="group" aria-label="Whose day">${kids.map(c => `<button data-kid="${esc(c.id)}" aria-pressed="${c.id === kid.id}"><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>${esc(c.name)}</button>`).join('')}</div>` : '';
 
-  if (!ctx.reading && !ctx.number) {
+  if (!ctx.reading && !ctx.writing && !ctx.number) {
     app.innerHTML = `${kidsHtml}<div class="head"><div><h1>${esc(kid.name)}'s ${DAYS[today]}</h1></div></div>
       <div class="rest">${noneMsg}</div>`;
     bind(kid, date); return;
   }
 
   const items = dayPlan(kid, today, ctx), done = getDone(kid)[date] || {};
-  const order = { reading: 0, number: 1 };
+  const order = { reading: 0, writing: 1, number: 2 };
   const slotHtml = SLOTS.map(([slot, label]) => {
     const its = items.filter(i => i.slot === slot).sort((a, b) => order[a.program] - order[b.program]); if (!its.length) return '';
     return `<section class="slot"><h2>${label}</h2>${its.map(i => `<div class="item ${done[i.key] ? 'done' : ''}">
@@ -145,7 +149,7 @@ async function render() {
   const mins = items.reduce((a, i) => a + i.mins, 0);
   const screen = items.filter(i => i.who === 'alone' && i.url).reduce((a, i) => a + i.mins, 0);
   const notes = PROGRAMS.filter(p => ctx[p.id]).map(p => LFFamily.mode(p.id) === 'tools'
-    ? `<p><b>${p.label}:</b> just the tools you picked, alongside your own ${p.id === 'number' ? 'math' : 'reading'} curriculum. Change them in <a href="/family/#how">Our family</a>.</p>`
+    ? `<p><b>${p.label}:</b> just the tools you picked, alongside your own ${({ number: 'math', writing: 'writing', reading: 'reading' })[p.id]} curriculum. Change them in <a href="/family/#how">Our family</a>.</p>`
     : `<p>${p.api().note(kid)}</p>`).join('');
 
   const weekRows = WEEK.map(d => ({ d, items: dayPlan(kid, d, ctx) }));

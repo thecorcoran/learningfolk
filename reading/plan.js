@@ -82,11 +82,13 @@
     }
     if (st === 6 && weekday) add('afternoon', 'real', 'together', 15, 'A real book', 'They read aloud to you for fifteen minutes, from a library book of their choosing.', '/reading/real-books/', 'Ideas');
     if (st <= 2 && weekday) add('anytime', 'games', 'together', 2, 'Sound Games', 'Listening only, no letters. The car, the table, the walk.', '/reading/sound-games/', 'Open');
-    if (st <= 2 && (day === 2 || day === 4)) add('afternoon', 'hand', 'together', 5, 'Handwriting', 'Write each letter while saying its sound.', '/reading/handwriting/', 'Print');
+    // Handwriting Sheets and Story Desk belong to Writing Folk now; Reading Folk shows them only for a child not doing Writing Folk
+    const writes = window.LFFamily && LFFamily.uses(kid, 'writing');
+    if (!writes && st <= 2 && (day === 2 || day === 4)) add('afternoon', 'hand', 'together', 5, 'Handwriting', 'Write each letter while saying its sound.', '/writing/handwriting/', 'Print');
     if (st >= 2 && st <= 5 && (day === 2 || day === 4)) add('morning', 'wc', 'alone', 5, 'Word Castle', 'Spelling practice.', '/reading/word-castle/', 'Open');
     if (st === 6 && (day === 1 || day === 3 || day === 5)) add('morning', 'wc', 'alone', 5, 'Word Castle', 'Spelling practice.', '/reading/word-castle/', 'Open');
-    if ((st <= 5 && (day === 3 || day === 6)) || (st === 6 && (day === 2 || day === 4))) add('afternoon', 'desk', st === 1 ? 'together' : 'alone', 10,
-      'Story Desk', st === 1 ? 'Draw a picture and tell the story.' : st === 2 ? 'Draw a picture and put words on it.' : 'Make a story board: beginning, middle and end.', '/reading/story-desk/', 'Open');
+    if (!writes && ((st <= 5 && (day === 3 || day === 6)) || (st === 6 && (day === 2 || day === 4)))) add('afternoon', 'desk', st === 1 ? 'together' : 'alone', 10,
+      'Story Desk', st === 1 ? 'Draw a picture and tell the story.' : st === 2 ? 'Draw a picture and put words on it.' : 'Make a story board: beginning, middle and end.', '/writing/story-desk/', 'Open');
     if (st >= 2 && day === 5) add('afternoon', 'cave', 'alone', 10, 'Story Cave', 'A reading adventure.', '/reading/story-cave/', 'Open');
     const ra = readAloud(kid, dn);
     if (ra) add('evening', 'rtm', 'together', 10, 'Read to Me: ' + ra.title, ra.sub || 'Read it aloud, a little at a time.', '/reading/read-to-me/#/read/' + ra.id + '/' + ra.part, 'Read');
@@ -108,12 +110,12 @@
     { key: 'ria', name: 'Read It Again', what: 'together, recorded, twice a week' },
     { key: 'rtm', name: 'Read to Me', what: 'together, read aloud each evening' },
     { key: 'games', name: 'Sound Games', what: 'together, no screen, stages 1–2' },
-    { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, stages 1–2' },
+    { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, stages 1–2 (with Writing Folk when it is on)' },
     { key: 'wc', name: 'Word Castle', what: 'on their own, a screen, spelling' },
-    { key: 'desk', name: 'Story Desk', what: 'drawing and writing stories, a screen' },
+    { key: 'desk', name: 'Story Desk', what: 'drawing and writing stories, a screen (with Writing Folk when it is on)' },
     { key: 'cave', name: 'Story Cave', what: 'on their own, a screen, reading adventures' },
     { key: 'real', name: 'A real book', what: 'together, for Readers' }
   ];
 
-  window.LFReading = { load, plan, note, TOOLS };
+  window.LFReading = { load, plan, note, readAloud, TOOLS };
 })();

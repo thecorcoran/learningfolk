@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letter Box · Writing Folk</title>
+<meta name="description" content="Letter Box: real letters to real people, on paper and mailed. Cards and letter paper to print for each stage, and a list of who wrote to whom.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: a teacher-parent's note: plain and warm.
+   IDEA: the family's letter box by the door: paper, envelopes, stamps, and a list of who wrote back.
+   LAYOUT: the paper for this stage (preview, print); what goes in a letter; our letters (sent and answered); our people. */
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:0 0 12px}
+.papers button{border:2px solid var(--border);border-radius:16px;background:#fff;padding:10px 12px;text-align:left;font:inherit;font-size:16px;cursor:pointer}
+.papers button[aria-pressed=true]{border-color:var(--brick);background:var(--brick-soft)}
+.papers b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px}
+.papers small{color:var(--muted)}
+.preview{background:#fff;border:2px solid var(--border);border-radius:8px;padding:0;overflow:hidden;margin:0 auto;max-width:520px;aspect-ratio:8.5/11;position:relative}
+.preview.land{aspect-ratio:11/8.5;max-width:620px}
+.preview .pg{transform-origin:top left;position:absolute;left:0;top:0}
+.log{width:100%;border-collapse:collapse;font-size:16px}.log th,.log td{text-align:left;padding:6px 8px;border-top:1px solid var(--border)}.log th{color:var(--muted);font-weight:700;font-size:14px}
+/* the printed papers, in inches so they print true */
+.pg{width:8.5in;height:11in;padding:.6in;background:#fff;color:#222;font-family:Georgia,serif;position:relative}
+.pg.land{width:11in;height:8.5in}
+.frame{border:2.5px solid #9C3D2F;border-radius:14px;position:relative}
+.frame span{position:absolute;left:12px;top:8px;font:14px "Atkinson Hyperlegible",system-ui,sans-serif;color:#aaa}
+.wl{height:.9in;border-bottom:1.5px solid #9C3D2F;position:relative;font-size:30pt;display:flex;align-items:flex-end;padding-bottom:4px}
+.wl::before{content:"";position:absolute;left:0;right:0;top:.12in;border-top:1px solid #bbb}
+.wl::after{content:"";position:absolute;left:0;right:0;top:.51in;border-top:1px dashed #ccc}
+.wl i{font-style:normal;color:#c9c2b6;position:relative;z-index:1}
+.wl b{font-weight:400;position:relative;z-index:1}
+.pl{height:.36in;border-bottom:1px solid #b9b2a6}
+.trace{color:#c9c2b6}
+.checks{font:12pt "Atkinson Hyperlegible",system-ui,sans-serif;color:#777;margin-top:.15in}
+.env{width:9.5in;height:4.125in;border:1px dashed #bbb;position:relative;margin:.4in auto 0;font:14pt "Atkinson Hyperlegible",system-ui,sans-serif}
+.env .from{position:absolute;left:.3in;top:.25in;width:3.4in}
+.env .to{position:absolute;left:4in;top:1.7in;width:4.8in}
+.env .stamp{position:absolute;right:.3in;top:.25in;width:.9in;height:1in;border:1.5px dashed #bbb;font-size:10pt;color:#aaa;display:grid;place-items:center}
+.env .pl{height:.42in}
+@media print{
+  @page{size:letter;margin:0}
+  .wrap>*:not(main),main>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printArea .pg{page-break-after:always}
+}
+#printArea{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/letters/">Letter <b>Box</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading…</p></main>
+  <footer>Letters are written by hand on paper and mailed: the paper here is only for printing. Your list of people and letters stays on this device.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script>
+'use strict';
+const KEY = 'learningfolk.letterbox.v1'; // one list for the whole family: people, and letters sent and received by each child
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let box = { people: [], log: [] }; try { box = Object.assign(box, JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(box)); } catch (e) {} };
+const kid = window.LFFamily ? LFFamily.active() : null;
+const wstage = kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : 1;
+const NAME = kid ? kid.name : '';
+const uid = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+
+const PAPERS = [
+  { id: 'card', name: 'A card', who: 'Stage 1', land: true, about: 'Fold in half. A big space to draw on the front; inside, "To" and their name to trace.' },
+  { id: 'thanks', name: 'A thank-you', who: 'Stage 2', about: 'A picture, then three lines to finish: Dear…, Thank you for the…, Love, and their name.' },
+  { id: 'letter3', name: 'A first letter', who: 'Stages 3–5', about: 'The date, "Dear", six wide lines with a middle line, and the closing.' },
+  { id: 'letter', name: 'Letter paper', who: 'Stage 6 and up', about: 'Plain ruled letter paper with a margin, for a letter that runs a page or two.' },
+  { id: 'env', name: 'An envelope guide', who: 'Every stage', land: true, about: 'Where the address, their own address and the stamp go. Lay it under a plain envelope, or print onto one.' }
+];
+let paper = wstage === 1 ? 'card' : wstage === 2 ? 'thanks' : wstage <= 5 ? 'letter3' : 'letter';
+
+const wls = (n, first = []) => Array.from({ length: n }, (_, i) => `<div class="wl">${first[i] || ''}</div>`).join('');
+function page(id) {
+  const nm = esc(NAME || '');
+  if (id === 'card') return `<div class="pg land" style="display:grid;grid-template-columns:1fr 1fr;gap:.8in">
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:.2in">${wls(1, ['<i>To</i>'])}${wls(2)}${wls(1, ['<i>From</i>'])}${wls(1, [nm ? `<i class="trace">${nm}</i>` : ''])}</div>
+      <div class="frame" style="height:100%"><span>Draw your picture here</span></div></div>`;
+  if (id === 'thanks') return `<div class="pg"><div class="frame" style="height:3.6in;margin-bottom:.3in"><span>Draw what you are thankful for</span></div>
+      ${wls(1, ['<i>Dear</i>'])}${wls(1, ['<i>Thank you for the</i>'])}${wls(1, ['<i>I like it because</i>'])}${wls(1)}${wls(1, ['<i>Love,</i>' + (nm ? `&nbsp; <i class="trace">${nm}</i>` : '')])}</div>`;
+  if (id === 'letter3') return `<div class="pg"><div style="text-align:right;font:14pt 'Atkinson Hyperlegible',sans-serif;color:#999">Date: ____________________</div>
+      ${wls(1, ['<i>Dear</i>'])}${wls(6)}${wls(1, ['<i>Love,</i>'])}${wls(1, [nm ? `<i class="trace">${nm}</i>` : ''])}
+      <p class="checks">A letter says who it is for, tells them something, asks them one question, and ends with your name.</p></div>`;
+  if (id === 'letter') return `<div class="pg" style="padding-left:1in"><div style="height:.6in"></div>${Array.from({ length: 24 }, () => '<div class="pl"></div>').join('')}</div>`;
+  return `<div class="pg land"><div class="env"><div class="from">${nm ? nm + '<br>' : ''}<div class="pl"></div><div class="pl"></div></div><div class="stamp">stamp</div>
+      <div class="to"><div class="pl"></div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div></div>
+      <p style="text-align:center;font:13pt 'Atkinson Hyperlegible',sans-serif;color:#777;margin-top:.4in">Their name and address go in the middle. Yours goes in the top left corner. The stamp goes top right.</p></div>`;
+}
+
+function render() {
+  const P = PAPERS.find(p => p.id === paper);
+  const mine = box.log.filter(l => !kid || l.child === kid.id).sort((a, b) => b.date.localeCompare(a.date));
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Writing stage ${wstage}</p><h1>Real letters, really mailed</h1></div></div>
+    <p class="lead">A letter is the first writing a child does for someone else to read. A grandparent who writes back is the best teacher there is.</p>
+    <div class="card"><h2>Paper to print</h2>
+      <div class="papers" role="group" aria-label="Which paper">${PAPERS.map(p => `<button data-paper="${p.id}" aria-pressed="${p.id === paper}"><b>${esc(p.name)}</b><small>${esc(p.who)}</small></button>`).join('')}</div>
+      <p style="margin:0 0 10px">${esc(P.about)}</p>
+      <div class="preview ${P.land ? 'land' : ''}" id="pv">${page(paper)}</div>
+      <div class="acts"><button class="btn" id="print">Print</button><span class="msg" aria-live="polite"></span></div></div>
+    <div class="card"><h2>How it goes</h2><ol class="steps">
+      ${wstage <= 2 ? '<li>Choose someone together: a grandparent, a cousin, a neighbour.</li><li>They draw; you ask what they want to say, and they say it. At stage 2 they write the words they can.</li><li>They sign their own name. Address the envelope together and let them put the stamp on.</li><li>Walk it to the mailbox.</li>'
+        : wstage <= 5 ? '<li>Talk first: who is it for? What do you want to tell them? What will you ask them?</li><li>They write it, sounding out the words. Spelling can be fixed in a second copy, or left as it is: it is their letter.</li><li>They address the envelope themselves, with you beside them.</li><li>Log it below. When an answer comes, log that too and read it together.</li>'
+        : '<li>One real correspondent at a time, written to each month, is worth more than many.</li><li>A letter has a reason: news, a question, thanks, a case to make. They draft it, read it aloud, and copy it fair.</li><li>From stage 8, a letter to an editor or a council; in high school, letters of business and application.</li><li>Keep a copy, or a photo on the <a href="/writing/paper-shelf/">Paper Shelf</a>, before it goes.</li>'}</ol></div>
+    <div class="card"><h2>${kid ? esc(kid.name) + "'s letters" : 'Our letters'}</h2>
+      ${mine.length ? `<table class="log"><thead><tr><th>Date</th><th></th><th>With</th><th>About</th><th></th></tr></thead><tbody>${mine.map(l => `<tr><td>${esc(l.date)}</td><td>${l.kind === 'sent' ? 'Sent to' : 'Answer from'}</td><td>${esc(l.to)}</td><td>${esc(l.note || '')}</td><td><button class="quiet" data-del="${esc(l.id)}" aria-label="Remove">×</button></td></tr>`).join('')}</tbody></table>` : '<p class="lead" style="margin:0">No letters logged yet.</p>'}
+      <div class="row" style="margin-top:10px">
+        <div class="field"><label for="lk">What</label><select id="lk"><option value="sent">Sent a letter</option><option value="received">Got an answer</option></select></div>
+        <div class="field" style="flex:1 1 160px"><label for="lt">With whom</label><input id="lt" list="people" autocomplete="off"><datalist id="people">${box.people.map(p => `<option value="${esc(p)}">`).join('')}</datalist></div>
+        <div class="field" style="flex:2 1 200px"><label for="ln">About (a few words)</label><input id="ln" autocomplete="off"></div>
+        <button class="btn" id="add">Log it</button></div>
+      ${kid ? '' : '<p class="note" style="margin-top:10px">Add your children in <a href="/family/">Our family</a> to keep each child\'s letters apart.</p>'}</div>`;
+  fit();
+  app.querySelectorAll('[data-paper]').forEach(b => b.onclick = () => { paper = b.dataset.paper; render(); });
+  document.getElementById('print').onclick = () => { let pa = document.getElementById('printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; app.append(pa); } pa.innerHTML = page(paper); window.print(); };
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { box.log = box.log.filter(l => l.id !== b.dataset.del); save(); render(); });
+  document.getElementById('add').onclick = () => {
+    const to = document.getElementById('lt').value.trim(); if (!to) { document.getElementById('lt').focus(); return; }
+    box.log.push({ id: uid(), child: kid ? kid.id : null, kind: document.getElementById('lk').value, to, note: document.getElementById('ln').value.trim(), date: new Date().toISOString().slice(0, 10) });
+    if (!box.people.includes(to)) box.people.push(to);
+    save(); render();
+  };
+}
+// scale the inch-sized page into the preview box
+function fit() { const pv = document.getElementById('pv'), pg = pv && pv.querySelector('.pg'); if (!pg) return; pg.style.transform = `scale(${pv.clientWidth / pg.offsetWidth})`; }
+window.addEventListener('resize', fit);
+render();
+if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

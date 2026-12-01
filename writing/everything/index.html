@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything in Writing Folk · Learning Folk</title>
+<meta name="description" content="The whole Writing Folk path: thirteen stages from a four-year-old's first marks to the senior thesis, with books, letters, poems, a November story and essays at every stage.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<style>
+/*
+VOICE: warm, plain, unhurried; written by a teacher-parent to other parents.
+IDEA: a hand-drawn trail map pinned to a schoolroom wall: thirteen stops from first marks to the senior thesis, in three parts.
+PICTURE: the trail itself, a winding path with five numbered stops, drawn in SVG at the top.
+COLOUR and TYPE: the Learning Folk family look (cream paper, deep green, brick-red vowels, gold heart words); Georgia titles, Atkinson-style sans body.
+LAYOUT: title and promise; what is ready; a day; the five makings; the thirteen stages (hand, voice, makes); high school tracks; tools grouped by ready and coming; approach; footer.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#6B6B6B,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--path:light-dark(#C9C2B6,#55524B);--soft:light-dark(#EDE6D6,#33363A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px}
+.brand b{color:var(--green);font-weight:400}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted)}
+nav a[aria-current]{color:var(--ink);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding:20px 0 36px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;max-width:34em;margin:0 0 18px}
+.promise{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.promise li{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:15px}
+.trail{width:100%;height:auto;display:block}
+.trail text{font-family:Georgia,serif;font-size:22px;fill:var(--surface)}
+.trail .lbl{font-family:inherit;font-size:15px;fill:var(--ink)}
+.start{background:var(--green);color:#fff;border-radius:22px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 40px}
+.start h2{margin:0 0 4px;font-family:Georgia,serif;font-weight:400;font-size:26px}
+.start p{margin:0}
+.btn{display:inline-block;background:#fff;color:#2F7D5B;font-weight:700;text-decoration:none;border-radius:14px;padding:14px 22px;white-space:nowrap}
+.tools{list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tools a{display:block;height:100%;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.tools a:hover{border-color:var(--green)}
+.tools b{display:block;font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--green)}
+.tools span{color:var(--muted);font-size:15px}
+h2.sec{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+ol.path{list-style:none;margin:0 0 48px;padding:0;position:relative}
+ol.path::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:4px dotted var(--path)}
+.stage{position:relative;padding-left:76px;margin-bottom:22px}
+.num{position:absolute;left:0;top:6px;width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:26px;box-shadow:0 0 0 6px var(--bg)}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:18px 22px}
+.card h3{margin:0;font-size:22px}
+.card .ages{color:var(--muted);font-size:15px;margin:2px 0 12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:700}
+.cols p{margin:0;font-size:16px}
+.letters{font-size:20px;font-weight:700;letter-spacing:.04em}
+.v{color:var(--brick)}
+.soon{color:var(--muted);font-size:14px}
+.maker{font-family:"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;font-size:13px;font-weight:400;color:var(--muted);text-decoration:none;margin-left:6px;letter-spacing:0}
+.maker:hover{color:var(--green)}
+.tag{display:inline-block;font-size:13px;background:var(--green-soft);border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 48px}
+.why div{border-top:4px solid var(--green);padding-top:10px}
+.why h3{margin:0 0 4px;font-size:18px}
+.why p{margin:0;font-size:16px}
+.day{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 44px}
+.slot{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:14px 16px}
+.slot.quiet{background:transparent;border-style:dashed}
+.slot b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px;margin:6px 0 2px}
+.slot p{margin:0;font-size:16px}
+.who{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--muted)}
+.who.alone{background:var(--green-soft);color:var(--green)}
+.who.together{background:light-dark(#F6E7C8,#4A3E22);color:light-dark(#7A5A10,#E6C77A)}
+.who.grown{background:light-dark(#E1E8F1,#2C3644);color:light-dark(#4F7096,#8FB0D6)}
+h3.grp{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools{margin-bottom:26px}
+.tools .meta{display:block;font-size:13px;font-weight:700;color:var(--ink);opacity:.75;margin:2px 0 4px}
+footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.cols,.why{grid-template-columns:minmax(0,1fr)}.start{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{margin:0 14px 0 0}ol.path::before{left:21px}.stage{padding-left:60px}.num{width:46px;height:46px;font-size:21px}}
+.trail .river{fill:none;stroke:light-dark(#5B7FA6,#8FB0D6);stroke-width:6;stroke-linecap:round}
+.cols h4 .soon{font-weight:400}
+.tools .later{display:block;height:100%;background:transparent;border:2px dashed var(--border);border-radius:18px;padding:14px 16px;color:var(--ink)}
+.tools .later b{display:block;font-family:Georgia,serif;font-weight:400;font-size:21px;color:var(--muted)}
+.why{grid-template-columns:repeat(3,minmax(0,1fr))}
+.river-end{background:light-dark(#E1E8F1,#2C3644);border-radius:20px;padding:18px 22px;margin:-24px 0 48px 76px}
+.river-end h3{margin:0 0 4px;font-size:22px}.river-end p{margin:0;font-size:16px}
+@media(max-width:600px){.river-end{margin-left:0}}
+.num.g2{background:var(--brick)}.num.g3{background:var(--gold)}
+.partline{margin:8px 0 18px 76px;font-family:Georgia,serif;font-size:24px;color:var(--brick)}
+.track{background:light-dark(#F4E1DC,#3E2A26);border-radius:20px;padding:18px 22px;margin:-6px 0 26px 76px}
+.track h3{margin:0 0 4px;font-size:22px}.track p{margin:0 0 6px;font-size:16px}
+.makings{width:100%;border-collapse:collapse;margin:0 0 40px;font-size:15px;background:var(--surface);border-radius:16px;overflow:hidden}
+.makings th,.makings td{padding:8px 10px;border-top:1px solid var(--border);text-align:left;vertical-align:top}
+.makings thead th{background:var(--soft);font-size:13px;color:var(--muted);border-top:0}
+.makings tbody th{font-weight:700;white-space:nowrap}
+.tablewrap{overflow-x:auto;margin:0 0 40px}.tablewrap .makings{margin:0;min-width:820px}
+@media(max-width:600px){.partline,.track{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a href="/writing/?about" style="color:inherit;text-decoration:none">Writing <b>Folk</b></a> <a class="maker" href="/">from Learning Folk</a></div>
+    <nav aria-label="Main"><a href="/today/" id="todayLink" hidden>Today</a><a href="#path">The path</a><a href="#tools">Every tool</a><a href="#why">Our approach</a><a href="/">Learning Folk</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Everything in Writing Folk</h1>
+      <p class="lede">A path for families teaching writing at home, from a four-year-old's first marks to a high schooler's essays and novel. Every stage ends in real things your child makes and keeps, and every piece grows out of something they read or heard.</p>
+      <ul class="promise" aria-label="Our promise">
+        <li>Say it, then write it</li><li>Mostly on paper, mostly together</li><li>No ads or streaks</li><li>Kept at home</li>
+      </ul>
+    </div>
+    <svg class="trail" viewBox="0 0 520 340" role="img" aria-label="A winding trail with thirteen stops in three parts: first makings, growing, and high school">
+      <path d="M30 304 C 110 304, 120 250, 190 250 S 300 290, 330 236 S 230 178, 270 150 S 380 170, 400 120 S 360 70, 430 60" fill="none" stroke="var(--path)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+      <g fill="var(--green)"><circle cx="30" cy="304" r="15"/><circle cx="78" cy="300" r="15"/><circle cx="124" cy="276" r="15"/><circle cx="160" cy="254" r="15"/><circle cx="208" cy="252" r="15"/></g>
+      <g fill="var(--brick)"><circle cx="262" cy="272" r="15"/><circle cx="318" cy="252" r="15"/><circle cx="300" cy="200" r="15"/><circle cx="262" cy="160" r="15"/></g>
+      <g fill="var(--gold)"><circle cx="318" cy="150" r="15"/><circle cx="380" cy="146" r="15"/><circle cx="396" cy="104" r="15"/><circle cx="388" cy="70" r="15"/></g>
+      <text x="30" y="310" text-anchor="middle" style="font-size:16px">1</text><text x="208" y="258" text-anchor="middle" style="font-size:16px">5</text>
+      <text x="262" y="278" text-anchor="middle" style="font-size:16px">6</text><text x="262" y="166" text-anchor="middle" style="font-size:16px">9</text>
+      <text x="318" y="156" text-anchor="middle" style="font-size:16px">10</text><text x="388" y="76" text-anchor="middle" style="font-size:16px">13</text>
+      <text class="lbl" x="40" y="336">first makings · ages 4–7</text>
+      <text class="lbl" x="336" y="286">growing · grades 2–8</text>
+      <text class="lbl" x="120" y="128">high school · 9–12</text>
+    </svg>
+  </section>
+
+  <section class="start" aria-labelledby="start-h">
+    <div>
+      <h2 id="start-h">Writing Folk is new, and being built from the youngest stages up.</h2>
+      <p>Ready now for stages 1 to 5: Story Desk, Handwriting Sheets, Dictation, the Letter Box, Poem of the Month, November, the Bindery and the Paper Shelf, all planned on Today. Stages 6 to 13 have a writing exercise twice a week while their lessons are written.</p>
+    </div>
+    <a class="btn" href="/family/">Add your child</a>
+  </section>
+
+  <h2 class="sec" id="day">A day in Writing Folk</h2>
+  <p class="sub">A few minutes, most of it on paper, nearly always growing out of what your child read or heard that week.</p>
+  <div class="day">
+    <div class="slot"><span class="who together">Together</span><b>5 minutes</b><p><b>Say it, then write it</b> on Mondays. At stage 6 and up, a writing exercise twice a week.</p></div>
+    <div class="slot"><span class="who together">Together</span><b>5 minutes, twice a week</b><p><a href="/writing/dictation/">Dictation</a> from this week's little book (stages 2 to 5).</p></div>
+    <div class="slot"><span class="who alone">Your child, on their own</span><b>10 minutes, twice a week</b><p><b>Write it back</b> in <a href="/writing/story-desk/">Story Desk</a>: the story they heard the night before.</p></div>
+    <div class="slot quiet"><span class="who">Through the week</span><b>A few minutes</b><p>The month's <a href="/writing/poems/">poem</a>; a <a href="/writing/letters/">letter</a> every other Friday; in <a href="/writing/november/">November</a>, the story.</p></div>
+  </div>
+
+  <h2 class="sec" id="makings">The five makings</h2>
+  <p class="sub">The same five kinds of making run the whole way. Each row is a few stages; each column is a ladder.</p>
+  <div class="tablewrap"><table class="makings"><thead><tr><th>Stages</th><th>Books</th><th>Letters</th><th>Poems</th><th>November</th><th>Essays</th></tr></thead><tbody><tr><th>1–2</th><td>A told little book</td><td>A drawn card; a thank-you</td><td>Rhymes aloud; a new line</td><td>8 told pages</td><td>A fable told back</td></tr><tr><th>3–5</th><td>Story boards printed as books; a stapled chapter book</td><td>Short letters, mailed and answered</td><td>Couplet, list poem, quatrain</td><td>50 to 500 words</td><td>A fable retold in writing</td></tr><tr><th>6–7</th><td>Hand-sewn picture book; book of retold myths</td><td>A correspondent; a letter to an author</td><td>Imitation; description; one by heart a month</td><td>2,000 to 5,000 words</td><td>Retelling; description; summary</td></tr><tr><th>8–9</th><td>The family anthology; a bound collection</td><td>Letters to the editor; a letter that argues</td><td>Ballad stanza; blank verse; a sonnet</td><td>10,000 to 20,000 words</td><td>Comparison; both sides of a question</td></tr><tr><th>10–13</th><td>Chapbook; printed novel; journal; senior thesis</td><td>Moral letters; business; application</td><td>Epigram, ode, sonnet sequence, collected poems</td><td>25,000 to 50,000 words</td><td>Weekly essays; research paper; disputed question; thesis</td></tr></tbody></table></div>
+  <p class="sub" style="margin-top:-26px">And a year of making the whole family shares: November for stories, December for letters, spring for poems, and May for binding the year's best into a family anthology.</p>
+
+  <h2 class="sec" id="path">The path</h2>
+  <p class="sub">Writing has two halves, as reading does: getting words onto paper (<b>hand</b>: handwriting and spelling) and having something to say (<b>voice</b>: telling, ordering, explaining, arguing). Young children can say far more than they can write, so the voice starts out loud, and you write down what their hand cannot yet. Until your child is a Reader, writing follows the reading stage. After that, choose the writing stage in <a href="/family/">Our family</a>.</p>
+  <ol class="path">
+    <li class="partline" style="margin-top:0">First makings · stages 1–5</li>
+    <li class="stage"><span class="num" aria-hidden="true">1</span>
+      <div class="card"><h3>Letters and sounds</h3><div class="ages">Usually ages 4–6</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Forms each letter while saying its sound.</p></div>
+          <div><h4>Voice</h4><p>Tells stories aloud; you write their words down and read them back.</p></div>
+          <div><h4>Makes</h4><p>A drawn card, signed; a told story made into a little book; rhymes said aloud.</p><h4 style="margin-top:8px">Ready now</h4><p><a href="/writing/handwriting/">Handwriting Sheets</a>, <a href="/writing/story-desk/">Story Desk</a> (draw and tell), a Monday talk on <a href="/today/">Today</a>.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">2</span>
+      <div class="card"><h3>First words</h3><div class="ages">About kindergarten to grade 1</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Spells short-vowel words from their sounds; writes a dictated word.</p></div>
+          <div><h4>Voice</h4><p>Labels a picture; says a sentence, then writes it.</p></div>
+          <div><h4>Makes</h4><p>A little book with a sentence on each page; a thank-you note; an acrostic of their name.</p><h4 style="margin-top:8px">Ready now</h4><p><a href="/writing/dictation/">Dictation</a>, <a href="/writing/story-desk/">Story Desk</a> (draw and label), <a href="/writing/letters/">Letter Box</a>.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">3</span>
+      <div class="card"><h3>Blends and digraphs</h3><div class="ages">About grade 1</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Writes a dictated sentence from this week's little book; a capital and a full stop.</p></div>
+          <div><h4>Voice</h4><p>Beginning, middle and end; two sentences about one thing.</p></div>
+          <div><h4>Makes</h4><p>A six-picture story board printed as a book; a three-sentence letter; a couplet.</p><h4 style="margin-top:8px">Ready now</h4><p><a href="/writing/dictation/">Dictation</a>, Write it back in <a href="/writing/story-desk/">Story Desk</a>, <a href="/writing/poems/">Poem of the Month</a>.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">4</span>
+      <div class="card"><h3>Silent e, vowel teams, bossy r</h3><div class="ages">About grades 1–2</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Dictated sentences with the new patterns; copies a line of the month's poem.</p></div>
+          <div><h4>Voice</h4><p>Joins ideas with <i>and</i>, <i>but</i>, <i>because</i>.</p></div>
+          <div><h4>Makes</h4><p>Their own longer little book; a letter that asks a question and gets an answer; a list poem.</p><h4 style="margin-top:8px">Ready now</h4><p>The same, plus <a href="/writing/november/">November</a>: about 150 words.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num" aria-hidden="true">5</span>
+      <div class="card"><h3>Syllables and word parts</h3><div class="ages">About grade 2</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Two-syllable words and endings in dictation.</p></div>
+          <div><h4>Voice</h4><p>Retells a whole fable in writing, ending with its lesson.</p></div>
+          <div><h4>Makes</h4><p>A three-chapter stapled book; a letter to someone far away; the quatrain; 500 words in November.</p><h4 style="margin-top:8px">Ready now</h4><p>The same, plus the stapled booklet in the <a href="/writing/bindery/">Bindery</a>.</p></div>
+        </div></div></li>
+<li class="partline">Growing · stages 6–9</li>
+    <li class="stage"><span class="num g2" aria-hidden="true">6</span>
+      <div class="card"><h3>Retelling</h3><div class="ages">About grades 2–3</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Handwriting becomes easy; weekly copying into a commonplace book.</p></div>
+          <div><h4>Voice</h4><p>A written retelling in a paragraph; the moral in their own words.</p></div>
+          <div><h4>Makes</h4><p>A hand-sewn picture book; a monthly letter to one correspondent; a poem in the shape of a poem they love; 2,000 words in November.</p><h4 style="margin-top:8px">Ready now</h4><p>A writing exercise twice a week on <a href="/today/">Today</a>; <a href="/writing/bindery/">Bindery</a>; <a href="/writing/paper-shelf/">Paper Shelf</a>.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num g2" aria-hidden="true">7</span>
+      <div class="card"><h3>Describing and explaining</h3><div class="ages">About grades 4–5</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Joined writing, if your family wants it; passages from real books.</p></div>
+          <div><h4>Voice</h4><p>Description; summary; explaining a saying; how to do something.</p></div>
+          <div><h4>Makes</h4><p>A book of retold myths; a letter to an author; a poem learned each month; a 5,000-word novella.</p><h4 style="margin-top:8px">Ready now</h4><p>The same.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num g2" aria-hidden="true">8</span>
+      <div class="card"><h3>Comparing and weighing</h3><div class="ages">About grades 6–7</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Copies a passage exactly and says where it is from.</p></div>
+          <div><h4>Voice</h4><p>Comparing two characters; arguing that a story could, or could not, be true.</p></div>
+          <div><h4>Makes</h4><p>The family's yearly anthology; a letter to the editor or the council; the ballad stanza; 10,000 words.</p><h4 style="margin-top:8px">Ready now</h4><p>The same.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num g2" aria-hidden="true">9</span>
+      <div class="card"><h3>The question</h3><div class="ages">About grade 8</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Two or three pages by hand without tiring.</p></div>
+          <div><h4>Voice</h4><p>A question argued from both sides, with passages; the disputed question in a child's form: "It seems that… On the other hand… I answer that…"</p></div>
+          <div><h4>Makes</h4><p>A bound collection of their own stories; a letter that argues a case; a first sonnet; a 20,000-word novel.</p><h4 style="margin-top:8px">Ready now</h4><p>The same.</p></div>
+        </div></div></li>
+<li class="track"><h3>High school: tracks</h3><p>From stage 10, the books, letters, poems and November novel are the same for every family. What changes with the track is the reading and the essays.</p><p><b>The Great Books track</b> follows the four-year Great Books sequence (Greeks, Romans and the early Church, the Middle Ages to the Renaissance, the modern age), with a written answer each week to the reading's questions, the disputed question, and a senior thesis. Other tracks can sit beside it, keeping the same five makings and the same steps of essay.</p></li>
+<li class="partline">High school · stages 10–13</li>
+    <li class="stage"><span class="num g3" aria-hidden="true">10</span>
+      <div class="card"><h3>High school, year 1</h3><div class="ages">Grade 9</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Notes in the margins and a commonplace book, reading with a pencil.</p></div>
+          <div><h4>Voice</h4><p>A written answer each week to a question from what they read.</p></div>
+          <div><h4>Makes</h4><p>A printed chapbook of poems; letters on their reading to a mentor or grandparent; 25,000 words.</p><h4 style="margin-top:8px">Ready now</h4><p>A weekly essay on <a href="/today/">Today</a>; the track's reading list is being made.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num g3" aria-hidden="true">11</span>
+      <div class="card"><h3>High school, year 2</h3><div class="ages">Grade 10</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>Sources cited in a consistent form.</p></div>
+          <div><h4>Voice</h4><p>The argument with its strongest objection answered; the first research paper.</p></div>
+          <div><h4>Makes</h4><p>Their November novel revised and printed; moral letters after Seneca; an ode; 35,000 words.</p><h4 style="margin-top:8px">Ready now</h4><p>The same.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num g3" aria-hidden="true">12</span>
+      <div class="card"><h3>High school, year 3</h3><div class="ages">Grade 11</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>A long piece planned, drafted and revised.</p></div>
+          <div><h4>Voice</h4><p>The disputed question in full; the personal essay after Montaigne.</p></div>
+          <div><h4>Makes</h4><p>A literary journal with siblings and friends; a letter of real business; a sonnet sequence; a 50,000-word novel.</p><h4 style="margin-top:8px">Ready now</h4><p>The same.</p></div>
+        </div></div></li>
+    <li class="stage"><span class="num g3" aria-hidden="true">13</span>
+      <div class="card"><h3>High school, year 4</h3><div class="ages">Grade 12</div>
+        <div class="cols">
+          <div><h4>Hand</h4><p>A senior thesis of 15 to 20 pages.</p></div>
+          <div><h4>Voice</h4><p>Defending their own writing aloud, and answering questions.</p></div>
+          <div><h4>Makes</h4><p>A bound senior thesis; letters of application; their collected poems; a finished novel, printed.</p><h4 style="margin-top:8px">Ready now</h4><p>The same.</p></div>
+        </div></div></li>
+  </ol>
+
+  <h2 class="sec" id="tools">Every tool</h2>
+  <p class="sub">What is ready now, and what is being made. Nothing is listed as ready until it is.</p>
+  <h3 class="grp"><span class="who together">Together</span> Ready now</h3>
+  <ul class="tools">
+    <li><a href="/writing/dictation/"><b>Dictation</b><span class="meta">Together · 5 min, twice a week · stages 1–5</span><span>You say a word or sentence from this week's little book; they write it, then check it against the book and fix it themselves. At stage 1, a sound for each letter.</span></a></li>
+    <li><a href="/writing/handwriting/"><b>Handwriting Sheets</b><span class="meta">Together · 5 min · stages 1–2</span><span>Write each letter while saying its sound, following the Sound Studio letter groups. Printable.</span></a></li>
+    <li><a href="/writing/letters/"><b>Letter Box</b><span class="meta">Together · every other Friday · every stage</span><span>A card, a thank-you, a first letter, letter paper and an envelope guide to print; and a list of letters sent and answered.</span></a></li>
+    <li><a href="/writing/poems/"><b>Poem of the Month</b><span class="meta">Together · 2 min, twice a week · every stage</span><span>One poem to learn by heart, a page to copy or illustrate it, and one form to try at each stage, from rhyming pairs to the sonnet.</span></a></li>
+    <li><a href="/writing/bindery/"><b>Bindery</b><span class="meta">Together · printed · every stage</span><span>How each book is made: the one-sheet little book, the stapled booklet, the sewn pamphlet, sewn sections in a hard cover. Blank pages for each stage.</span></a></li>
+  </ul>
+  <h3 class="grp"><span class="who alone">Child alone</span> Ready now</h3>
+  <ul class="tools">
+    <li><a href="/writing/story-desk/"><b>Story Desk</b><span class="meta">Child alone · 10 min, twice a week · stages 1–5</span><span>Draw and tell, then label, then six-picture story boards that print as their own little book. Opens with last night's story waiting to be written back.</span></a></li>
+    <li><a href="/writing/november/"><b>November</b><span class="meta">Child, with you · each November · every stage</span><span>A story every November: a goal for their stage, a calendar to colour in by hand, and a small question for each day.</span></a></li>
+  </ul>
+  <h3 class="grp"><span class="who grown">Grown-up</span> Ready now</h3>
+  <ul class="tools">
+    <li><a href="/writing/paper-shelf/"><b>Paper Shelf</b><span class="meta">Grown-up · 1 min</span><span>A photo of each finished paper piece (a letter, a poem, a book) so it sits on the family bookshelf beside everything else.</span></a></li>
+    <li><a href="/little-books/editor.html"><b>Make your own little book</b><span class="meta">Grown-up, with your child</span><span>Type your child's own story into the little-book maker and print it on one sheet.</span></a></li>
+  </ul>
+  <h3 class="grp"><span class="who">Coming</span> Being made</h3>
+  <ul class="tools">
+    <li><span class="later"><b>Writing Table</b><span class="meta">Together · 10 min, 2–3 days a week · every stage</span><span>Writing Folk's lessons, in order, like Number Table: one old exercise at a time, each ending in a piece toward one of the five makings.</span></span></li>
+    <li><span class="later"><b>Copybook</b><span class="meta">Together · printed · stages 1–8</span><span>Handwriting Sheets grown up: words and sentences from this week's book, lines of poems, then passages; joined writing as an option.</span></span></li>
+    <li><span class="later"><b>Now your page</b><span class="meta">In every little book · stages 2–5</span><span>The last page of each little book left for your child to write a sentence of their own, with the book's words.</span></span></li>
+    <li><span class="later"><b>Reading lists and poems for stages 6–13</b><span class="meta">Every stage after Reader</span><span>What each stage reads and writes about, from Aesop and Kingsley's <i>Heroes</i> to Homer; and the high school tracks.</span></span></li>
+  </ul>
+
+  <h2 class="sec" id="why">Our approach</h2>
+  <p class="sub">Made by a teacher and homeschooling dad, first for his own children.</p>
+  <div class="why">
+    <div><h3>Say it, then write it</h3><p>Writing is two jobs at once: forming letters and spelling, and having something to say. A young child's hand can't keep up with their voice, so the voice goes first, out loud, and you write what their hand can't yet. Handwriting and spelling are practised until they cost no thought.</p></div>
+    <div><h3>Read, then write</h3><p>Children write about what they read and read what they write. The fable told back on Friday night is written back on Saturday; the little book read this week gives the dictation. Later, the essays answer questions from real books.</p></div>
+    <div><h3>The old order of lessons</h3><p>After Reader, the stages follow the school exercises used for two thousand years: retell a fable, describe, explain a saying, compare, confirm and refute, and argue a question from both sides. They lead straight to the great books.</p></div>
+  </div>
+
+  <footer>
+    Writing Folk is made by <a href="/">Learning Folk</a> · Olympia, Washington · Also from Learning Folk: <a href="/reading/">Reading Folk</a> and <a href="/number/">Number Folk</a>.
+  </footer>
+</div>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+<script src="/family/family.js"></script>
+<script>if (window.LFFamily && LFFamily.children().length) document.getElementById('todayLink').hidden = false;</script>
+</body>
+</html>

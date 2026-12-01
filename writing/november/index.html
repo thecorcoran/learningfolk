@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>November · Writing Folk</title>
+<meta name="description" content="November: a story or a novel each year, at every age. A goal for each child's stage, a calendar to colour in by hand, and a small question for each day.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: plain and warm, with a little ceremony: November is the family's writing month.
+   IDEA: a calendar on the fridge, one cell coloured in for each day's writing, every child's at once.
+   LAYOUT: the goal and the count; today's question; log today's writing; the calendar to print; when it is done: make it a book. */
+.goal{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.goal b{font:400 46px/1 Georgia,serif;color:var(--brick)}
+.bar{height:16px;border-radius:999px;background:var(--soft);overflow:hidden;margin:10px 0 4px}
+.bar span{display:block;height:100%;background:var(--brick);border-radius:999px}
+.q{font-family:Georgia,serif;font-size:26px;margin:4px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.cal .h{font-size:13px;color:var(--muted);text-align:center;font-weight:700}
+.cal .d{aspect-ratio:1;border:2px solid var(--border);border-radius:12px;background:#fff;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:4px 6px;font-size:13px}
+.cal .d.done{background:var(--brick-soft);border-color:var(--brick)}
+.cal .d.today{outline:3px solid var(--gold)}
+.cal .d small{color:var(--muted);font-size:11px;line-height:1.2}
+.cal .d b{font-size:15px}
+.cal .x{visibility:hidden}
+@media print{
+  @page{size:letter landscape;margin:.4in}
+  main>*:not(.printonly){display:none!important}
+  .printonly h2{font-size:24pt;margin:0}.printonly p{margin:2mm 0 4mm;font-size:12pt}
+  .printonly .cal{gap:2mm}.printonly .cal .d{border:1.5px solid #9C3D2F;aspect-ratio:auto;height:21mm;background:#fff!important;outline:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/november/">Novem<b>ber</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading…</p></main>
+  <footer>Write first, count after. The words are written on paper (or typed, for older writers) and stay with your child; only the count is kept here, on this device.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script src="/writing/plan.js"></script>
+<script>
+'use strict';
+const KEY = 'learningfolk.november.v1';
+const LS = window.LFFamily ? LFFamily.storage() : localStorage;
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const kid = window.LFFamily ? LFFamily.active() : null;
+const stage = kid ? LFWriting.stageOf(kid) : 3;
+const G = LFWriting.NOVEMBER[stage];
+let state = {}; try { state = JSON.parse(LS.getItem(KEY) || '{}') || {}; } catch (e) {}
+const save = () => { try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const now = new Date();
+// the November being written: this one in November, otherwise the next one
+const year = now.getMonth() === 10 ? now.getFullYear() : now.getMonth() < 10 ? now.getFullYear() : now.getFullYear() + 1;
+const inNov = now.getMonth() === 10, today = inNov ? now.getDate() : 0;
+const Y = () => (state[year] = state[year] || { days: {}, title: '' });
+// a small question for each writing day, for the youngest writers (and a nudge for anyone stuck)
+const QS = ['Who is your story about? Draw them.', 'Where do they live? What is it like there?', 'What do they want more than anything?', 'Who is their friend, and who is not?',
+  'What goes wrong?', 'What do they try first? Does it work?', 'Who helps them?', 'Something surprising happens. What?', 'What are they afraid of?',
+  'The hardest moment. What do they do?', 'How does it turn out?', 'What did they learn?', 'Read it all aloud. What is missing?', 'Draw the cover and give it a title.', 'Make it into a book.'];
+const days = Array.from({ length: 30 }, (_, i) => i + 1);
+const weekday = d => new Date(year, 10, d).getDay();
+const writingDays = days.filter(d => (stage <= 5 ? [1, 3, 5].includes(weekday(d)) : weekday(d) >= 1 && weekday(d) <= 5));
+const per = Math.ceil(G.goal / writingDays.length);
+// what one session asks: a page for the youngest, a sentence or two for stages 3-5, then a word count
+const each = G.unit === 'pages' ? 'a page' : stage <= 5 ? 'a sentence or two' : per.toLocaleString() + ' words';
+const cell = G.unit === 'pages' ? '1 page' : stage <= 5 ? 'a sentence' : per.toLocaleString() + ' words';
+const qFor = d => QS[Math.min(QS.length - 1, Math.max(0, writingDays.filter(x => x <= d).length - 1))];
+
+function render() {
+  const y = Y(), total = Object.values(y.days).reduce((a, n) => a + (+n || 0), 0), pct = Math.min(100, Math.round(100 * total / G.goal));
+  const first = weekday(1);
+  const cal = (print) => `<div class="cal">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="h">${d}</div>`).join('')}${Array.from({ length: first }, () => '<div class="d x"></div>').join('')}${days.map(d => {
+    const w = writingDays.includes(d), n = y.days[d];
+    return `<div class="d ${!print && n ? 'done' : ''} ${!print && d === today ? 'today' : ''}"><b>${d}</b>${w ? `<small>${print || !n ? cell : (+n).toLocaleString() + ' ' + (G.unit === 'pages' ? (n == 1 ? 'page' : 'pages') : 'words')}</small>` : '<small>rest</small>'}</div>`;
+  }).join('')}</div>`;
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Writing stage ${stage} · November ${year}</p><h1>${y.title ? esc(y.title) : inNov ? 'The November story' : 'November is for a story'}</h1></div></div>
+    ${inNov ? '' : `<p class="note">Every November, everyone in the family writes a story: a told little book at four, a novel at sixteen. This page is ready for November ${year}. Talk about ideas in October; the writing starts on the first.</p>`}
+    <div class="card"><div class="goal"><b>${total.toLocaleString()}</b><span>of ${G.goal.toLocaleString()} ${G.unit}: ${esc(G.what)}</span></div>
+      <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
+      <p class="lead" style="margin:0;font-size:15px">${stage <= 5 ? 'Three short sessions a week: Monday, Wednesday, Friday.' : 'A session each weekday. Weekends are for reading.'} About ${each} each time.${total >= G.goal ? ' <b>Done!</b> Now make it a book.' : ''}</p>
+      <div class="row" style="margin-top:10px"><div class="field" style="flex:1 1 220px"><label for="ti">Title (it can change)</label><input id="ti" value="${esc(y.title)}" autocomplete="off"></div></div></div>
+    ${stage <= 9 ? `<div class="card"><span class="kind">${inNov ? 'Today\'s question' : 'The first question'}</span><p class="q">${esc(qFor(today || 1))}</p>
+      <p class="lead" style="margin:0;font-size:15px">${stage <= 2 ? 'They answer out loud and draw; you write their words under the picture. That is the page.' : 'Talk about it for a minute, then write. Spelling waits until the story is done.'}</p></div>` : ''}
+    <div class="card"><h2>${inNov ? 'Today' : 'Log a day'}</h2>
+      <div class="row"><div class="field"><label for="dd">Day</label><select id="dd">${days.map(d => `<option value="${d}" ${d === (today || 1) ? 'selected' : ''}>November ${d}</option>`).join('')}</select></div>
+      <div class="field"><label for="nn">${G.unit === 'pages' ? 'Pages' : 'Words'} written</label><input id="nn" type="number" min="0" inputmode="numeric" style="width:9rem" value="${y.days[today || 1] || ''}"></div>
+      <button class="btn" id="log">Colour it in</button></div>
+      ${G.unit === 'words' ? '<p class="lead" style="font-size:15px;margin:6px 0 0">Counting on paper: count the words on one full line, then multiply by the number of lines. Close is good enough.</p>' : ''}
+      ${cal(false)}
+      <div class="acts"><button class="btn line" id="print">Print the calendar for the fridge</button></div></div>
+    <div class="card"><h2>When it is done: make it a book</h2><ul class="steps">
+      ${stage <= 2 ? '<li>Put the pages in order, punch two holes and tie them with yarn. Or make it a <a href="/writing/story-desk/">Story Desk</a> story board and print it as a little book.</li>' : stage <= 5 ? '<li>Copy it fair into a stapled booklet from the <a href="/writing/bindery/">Bindery</a>, a page for each part, with pictures.</li><li>Or type it into <a href="/little-books/editor.html">Make your own little book</a> and print it.</li>' : '<li>Read it aloud to the family in December.</li><li>Revise it in January; bind it with the <a href="/writing/bindery/">Bindery</a> by spring.</li>'}
+      <li>Take a photo for the <a href="/writing/paper-shelf/">Paper Shelf</a>, so it sits on the family bookshelf.</li></ul></div>
+    <div class="printonly"><h2>${kid ? esc(kid.name) + "'s " : ''}November ${year}${y.title ? ': ' + esc(y.title) : ''}</h2><p>Goal: ${G.goal.toLocaleString()} ${G.unit}. Colour in a day when the writing is done.</p>${cal(true)}</div>`;
+  document.getElementById('ti').oninput = e => { Y().title = e.target.value.slice(0, 80); save(); };
+  document.getElementById('dd').onchange = e => { document.getElementById('nn').value = Y().days[e.target.value] || ''; };
+  document.getElementById('log').onclick = () => { const d = document.getElementById('dd').value, n = Math.max(0, parseInt(document.getElementById('nn').value, 10) || 0); if (n) Y().days[d] = n; else delete Y().days[d]; save(); render(); };
+  document.getElementById('print').onclick = () => window.print();
+}
+render();
+if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

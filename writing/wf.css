@@ -1,0 +1,45 @@
+/* Writing Folk tools: the Learning Folk family look (cream paper, deep green, brick, gold; Georgia titles,
+   Atkinson-style sans body). Writing Folk's own colour is the brick red, as Number Folk's is the calm blue. */
+:root{color-scheme:light;--bg:#F6F1E7;--surface:#FFFFFF;--ink:#2B2B2B;--muted:#5E5E5E;--border:#DDD5C7;--green:#2F7D5B;--green-soft:#DCEBDF;--gold:#D9A21B;--soft:#EDE6D6;--brick:#9C3D2F;--brick-soft:#F4E1DC}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:18px 0}
+.brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.brand a.home{font-family:Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--brick);font-weight:400}
+.maker{font-size:13px;color:var(--muted);text-decoration:none}
+nav a{margin-left:14px;color:var(--muted);text-decoration:none;font-size:16px}nav a:hover{color:var(--green)}
+.where{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.eyebrow{font-weight:700;color:var(--brick);font-size:15px;margin:0 0 2px}
+h1{font-size:clamp(30px,5vw,42px)}
+.lead{color:var(--muted);max-width:40em;margin:6px 0 16px}
+.stagepick{display:inline-flex;flex-wrap:wrap;background:#fff;border:2px solid var(--border);border-radius:22px;padding:3px}
+.stagepick button{border:0;background:none;border-radius:999px;padding:6px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.stagepick button[aria-pressed=true]{background:var(--brick);color:#fff}
+.note{background:var(--soft);border-radius:16px;padding:12px 16px;font-size:16px;margin:0 0 14px}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:24px;padding:20px 22px;margin-bottom:16px}
+.card h2{font-size:28px;margin:0 0 10px}
+.steps{margin:0;padding-left:22px}.steps li{margin:4px 0}
+.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.line{background:transparent;color:var(--green);border:2px solid var(--green);padding:9px 16px}
+.btn.small{padding:6px 12px;font-size:15px}
+.quiet{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:16px;cursor:pointer;padding:4px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.msg{color:var(--green);font-weight:700;font-size:16px}
+.field{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.field input,.field select,.field textarea{font:inherit;border:2px solid var(--border);border-radius:12px;padding:8px 12px;background:#fff;color:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.kind{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px;background:var(--brick-soft);color:var(--brick)}
+footer{border-top:2px solid var(--border);margin-top:26px;padding-top:14px;color:var(--muted);font-size:14px}
+.printonly{display:none}
+@media print{
+  body{background:#fff;font-size:13pt}
+  .noprint,header.top,footer,.lf-fam-chip,nav{display:none!important}
+  .printonly{display:block}
+  .wrap{max-width:none;padding:0}
+  .card{border:0;padding:0;border-radius:0}
+}

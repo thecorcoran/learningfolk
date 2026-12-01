@@ -142,7 +142,8 @@ def serve():
 
 FAMILY = {'version': 2, 'children': [{'id': 'c1', 'name': 'Lucy', 'stage': 4, 'color': '#2F7D5B', 'reading': True, 'math': 5},
                                       {'id': 'c2', 'name': 'Tom', 'stage': 1, 'color': '#9C3D2F', 'reading': True, 'math': 1}], 'active': 'c1'}
-MONDAY = "(()=>{const T=new Date('2026-11-30T09:00:00').getTime();const D=Date;class F extends D{constructor(...a){super(...(a.length?a:[T]));} static now(){return T;}};window.Date=F;})()"
+def AT(when): return "(()=>{const T=new Date('" + when + "').getTime();const D=Date;class F extends D{constructor(...a){super(...(a.length?a:[T]));} static now(){return T;}};window.Date=F;})()"
+MONDAY = AT('2026-11-30T09:00:00')   # a Monday in November: Writing Folk's November story is on
 
 def browser_checks():
     try:
@@ -200,20 +201,21 @@ def browser_checks():
             return [t.replace('\n', ' ') for t in pg.locator('.item .what b').all_inner_texts()], pg.locator('#app').inner_text()
         def expect(name, got, want_titles, want_text=None):
             titles, text = got
-            short = [re.sub(r'^(READING|MATH)', '', t).split(':')[0].strip() for t in titles]
+            short = [re.sub(r'^(READING|MATH|WRITING)', '', t).split(':')[0].strip() for t in titles]
             if short != want_titles: fail(f'Today, {name}: got {short}, expected {want_titles}')
             elif want_text and want_text not in text: fail(f'Today, {name}: missing "{want_text}"')
             else: ok(f'Today, {name}')
-        setup(); expect('reading 4 + math 5, Monday', today(), ['Sound Studio', 'Fact Garden', "This week's little book", 'Number talk', 'Read to Me'], 'About 30 minutes')
-        setup({'programs': {'reading': 'path', 'number': 'path'}, 'leaveOut': {'reading': ['ss'], 'number': []}}); expect('Sound Studio left out', today(), ['Fact Garden', "This week's little book", 'Number talk', 'Read to Me'], 'About 25 minutes')
-        setup({'programs': {'reading': 'path', 'number': 'tools'}, 'include': {'number': ['n-fg']}}); expect('math: just Fact Garden', today(), ['Sound Studio', 'Fact Garden', "This week's little book", 'Read to Me'])
-        setup({'programs': {'reading': 'off', 'number': 'path'}}); expect('reading not used', today(), ['Fact Garden', 'Number talk'])
-        setup({'programs': {'reading': 'off', 'number': 'off'}}); expect('every program off', today(), [], 'every program turned off')
-        setup(fam={'children': [{'id': 'c1', 'name': 'Old', 'stage': 2, 'color': '#2F7D5B'}], 'active': 'c1'}); expect('a family saved before math stages', today(), ['Sound Studio', "This week's little book", 'Read to Me', 'Sound Games'])
+        NOV = ['November book', 'Poem of the month']  # Writing Folk on a Monday in November, stages 1-5
+        setup(); expect('reading 4 + writing 4 + math 5, Monday', today(), ['Sound Studio', 'Fact Garden', "This week's little book", 'November book', 'Number talk', 'Read to Me', 'Poem of the month'], 'About 42 minutes')
+        setup({'programs': {'reading': 'path', 'number': 'path'}, 'leaveOut': {'reading': ['ss'], 'number': []}}); expect('Sound Studio left out', today(), ['Fact Garden', "This week's little book", 'November book', 'Number talk', 'Read to Me', 'Poem of the month'], 'About 37 minutes')
+        setup({'programs': {'reading': 'path', 'number': 'tools', 'writing': 'off'}, 'include': {'number': ['n-fg']}}); expect('math: just Fact Garden, writing off', today(), ['Sound Studio', 'Fact Garden', "This week's little book", 'Read to Me'])
+        setup({'programs': {'reading': 'off', 'number': 'path', 'writing': 'tools'}, 'include': {'writing': ['w-poem']}}); expect('reading not used; writing: just the poem', today(), ['Fact Garden', 'Number talk', 'Poem of the month'])
+        setup({'programs': {'reading': 'off', 'number': 'off', 'writing': 'off'}}); expect('every program off', today(), [], 'every program turned off')
+        setup(fam={'children': [{'id': 'c1', 'name': 'Old', 'stage': 2, 'color': '#2F7D5B'}], 'active': 'c1'}); expect('a family saved before math and writing', today(), ['Sound Studio', "This week's little book", 'November book', 'Read to Me', 'Sound Games', 'Poem of the month'])
         # Number Table: today's lesson moves on, Today follows it, and each child keeps their own place
         tom = {'version': 2, 'children': [{'id': 't1', 'name': 'Tom', 'stage': 1, 'color': '#9C3D2F', 'reading': False, 'math': 1},
                                            {'id': 't2', 'name': 'Ann', 'stage': 1, 'color': '#2F7D5B', 'reading': False, 'math': 2}], 'active': 't1'}
-        setup(fam=tom); expect('math stage 1, Monday', today(), ['Number Table'], 'One for each')
+        setup(fam=tom); expect('math stage 1, Monday', today(), ['Number Table'] + NOV, 'One for each')
         pg.goto(B + '/number/table/'); pg.wait_for_timeout(600)
         h = pg.locator('.lesson h2').inner_text()
         if h != 'One for each': fail(f'Number Table: first lesson shows "{h}"')
@@ -222,7 +224,7 @@ def browser_checks():
         saved = pg.evaluate("JSON.parse(localStorage.getItem('learningfolk.numbertable.v1@t1') || '{}')")
         if h2 == 'One touch, one number' and saved.get('at', {}).get('1') == 1: ok('Number Table moves to the next lesson and saves it for this child')
         else: fail(f'Number Table after "We did it": shows "{h2}", saved {saved}')
-        expect('Today follows Number Table', today(), ['Number Table'], 'One touch, one number')
+        expect('Today follows Number Table', today(), ['Number Table'] + NOV, 'One touch, one number')
         pg.evaluate("LFFamily.setActive('t2')"); pg.goto(B + '/number/table/'); pg.wait_for_timeout(500)
         h3 = pg.locator('.lesson h2').inner_text()
         ok('a second child starts Number Table at their own stage') if h3 == 'Five in two hands' else fail(f'second child sees "{h3}"')
@@ -239,6 +241,45 @@ def browser_checks():
         for x in sorted(set(log['err'])): fail('Today: script error: ' + x)
         ctx.close()
 
+        # Writing Folk on ordinary October days: writing grows from the reading; Readers have their own writing stage
+        ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
+        def day_at(when, fam):
+            pg.add_init_script(AT(when)); pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(fam))})")
+            pg.goto(B + '/today/'); pg.wait_for_timeout(700)
+            return [t.replace('\n', ' ') for t in pg.locator('.item .what b').all_inner_texts()]
+        three = {'version': 3, 'children': [{'id': 'w1', 'name': 'Sam', 'stage': 3, 'color': '#2F7D5B'}], 'active': 'w1'}
+        wed = day_at('2026-10-14T09:00:00', three)
+        wb = [t for t in wed if t.startswith('WRITING') and 'Write it back' in t]
+        ok('Wednesday at stage 3: Write it back, from last night\'s read-aloud') if wb and not any('Story Desk' in t and t.startswith('READING') for t in wed) else fail(f'Wednesday, stage 3: {wed}')
+        tue = day_at('2026-10-13T09:00:00', three)
+        ok('Tuesday at stage 3: Dictation from this week\'s little book') if any(t.startswith('WRITINGDictation:') for t in tue) else fail(f'Tuesday, stage 3: {tue}')
+        sat = day_at('2026-10-17T09:00:00', three)
+        ok('Saturday: Friday night\'s fable written back') if any(t.startswith('WRITINGWrite it back') for t in sat) else fail(f'Saturday, stage 3: {sat}')
+        reader = {'version': 3, 'children': [{'id': 'w2', 'name': 'Ann', 'stage': 6, 'wstage': 8, 'color': '#9C3D2F'}], 'active': 'w2'}
+        thu = day_at('2026-10-15T09:00:00', reader)
+        txt = pg.locator('#app').inner_text()
+        ok('a Reader at writing stage 8 has a writing exercise') if any(t.startswith('WRITINGWriting:') for t in thu) and 'Comparing and weighing' in txt else fail(f'Thursday, writing stage 8: {thu}')
+        nowrite = {'version': 3, 'children': [{'id': 'w3', 'name': 'Bo', 'stage': 3, 'color': '#2F7D5B', 'writing': False}], 'active': 'w3'}
+        wed2 = day_at('2026-10-14T09:00:00', nowrite)
+        ok('a child not doing Writing Folk keeps Story Desk in their reading') if 'READINGStory Desk' in ' '.join(wed2) and not any(t.startswith('WRITING') for t in wed2) else fail(f'not writing: {wed2}')
+        for x in sorted(set(log['err'])): fail('Writing days: script error: ' + x)
+        ctx.close()
+
+        # Story Desk moved to /writing/story-desk/: the old address forwards, and saved stories are still there
+        ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
+        pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(FAMILY))})")
+        pg.evaluate("""new Promise(res => { const r = indexedDB.open('lf-story-desk', 1); r.onupgradeneeded = () => ['kids','stories','blobs','meta'].forEach(n => r.result.createObjectStore(n, { keyPath: 'id' }));
+          r.onsuccess = () => { const t = r.result.transaction('stories', 'readwrite'); t.objectStore('stories').put({ id: 's_old', kid: 'c1', kind: 'board', title: 'The Old Story', created: '2026-01-01', updated: '2026-01-01', finished: true, panels: [] }); t.oncomplete = () => { r.result.close(); res(); }; }; })""")
+        pg.goto(B + '/reading/story-desk/?title=The%20Fox'); pg.wait_for_timeout(1200)
+        if '/writing/story-desk/' in pg.url and 'title=The%20Fox' in pg.url: ok('the old Story Desk address forwards to /writing/story-desk/')
+        else: fail(f'old Story Desk address went to {pg.url}')
+        if 'Write it back: The Fox' in pg.locator('#app').inner_text(): ok('Story Desk offers "Write it back" for the story named in the link')
+        else: fail('Story Desk does not offer Write it back')
+        pg.goto(B + '/family/shelf/?child=c1'); pg.wait_for_timeout(800)
+        ok('a story saved before the move is still on the bookshelf') if 'The Old Story' in pg.locator('#app').inner_text() else fail('a story saved before the move is missing from the bookshelf')
+        for x in sorted(set(log['err'])): fail('Story Desk move: script error: ' + x)
+        ctx.close()
+
         # Our family: stages and settings save
         ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
         pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()')
@@ -250,7 +291,10 @@ def browser_checks():
         pg.check('input[name=m-number][value=tools]'); pg.wait_for_timeout(200)
         st = pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).settings")
         ok('Our family saves How we use Learning Folk') if st and st['programs']['number'] == 'tools' else fail(f'Our family settings: {st}')
-        if pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).version") != 2: fail('the family record has no version 2')
+        if pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).version") != 3: fail('the family record has no version 3')
+        pg.click('[data-edit="c1"]'); pg.select_option('#ws', '8'); pg.click('#save'); pg.wait_for_timeout(200)
+        c = pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).children[0]")
+        ok('Our family saves a writing stage') if c.get('wstage') == 8 and c.get('writing') is True and c.get('math') == 3 else fail(f'Our family writing stage: saved child is {c}')
 
         # Save everything to a file, then bring it back
         keys = {}

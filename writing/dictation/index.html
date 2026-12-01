@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dictation · Writing Folk</title>
+<meta name="description" content="Dictation: you say a word or sentence from this week's little book; your child writes it, then checks it against the book and fixes it. Five minutes, on paper.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: a teacher's plan book handed to a parent: plain, short, in order.
+   IDEA: the kitchen table, a pencil and a lined page; you say it, they write it, the book checks it.
+   LAYOUT: who and which book; how it goes (four steps); today's words and sentences, one per line; done; a lined page to print. */
+.items{list-style:none;margin:0;padding:0;counter-reset:n}
+.items li{counter-increment:n;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--border);font-family:Georgia,serif;font-size:26px}
+.items li::before{content:counter(n) ".";color:var(--muted);font:700 16px/2.2 "Atkinson Hyperlegible",system-ui,sans-serif}
+.items li div small{display:block;font:15px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--muted)}
+.sets{display:flex;gap:8px;margin:0 0 10px}
+select{font:inherit;border:2px solid var(--border);border-radius:12px;padding:6px 10px;background:#fff}
+/* the child's page: handwriting lines, three-line ruling with a dashed middle */
+.sheet .line{height:22mm;border-bottom:1.5px solid #9C3D2F;position:relative;margin-bottom:6mm}
+.sheet .line::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid #999}
+.sheet .line::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #bbb}
+.sheet .line span{position:absolute;left:-7mm;bottom:2mm;font-size:11pt;color:#666}
+.sheet h2{font-size:20pt;margin-bottom:4mm}
+.sheet{padding-left:8mm}
+@media print{.items,.sets,.where,.how{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/dictation/">Dict<b>ation</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading…</p></main>
+  <footer>For the grown-up. Five minutes, twice a week, with a pencil and paper. The words come from the little book your child is reading this week, so every word uses only sounds they have been taught. Everything stays on this device.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script src="/little-books/book-data.js"></script>
+<script src="/reading/plan.js"></script>
+<script>
+'use strict';
+const KEY = 'learningfolk.dictation.v1';
+const LS = window.LFFamily ? LFFamily.storage() : localStorage;
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BOOKS = { 1: foundationsBooks, 2: learnToReadBooks, 3: blendsAndSegmentsBooks, 4: advancedPhonicsBooks, 5: tier5Books };
+const ORDER = { 4: shelfOrder.advancedPhonicsBooks };
+const keysOf = st => (ORDER[st] || Object.keys(BOOKS[st])).filter(k => BOOKS[st][k]);
+let state = {}; try { state = JSON.parse(LS.getItem(KEY) || '{}') || {}; } catch (e) {}
+const save = () => { try { LS.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const kid = window.LFFamily ? LFFamily.active() : null;
+const wstage = kid ? Math.min(5, kid.stage) : 2;
+let stage = wstage, bookKey = null, set = 0;
+
+// words and sentences to say, from one little book: set 0 from its first pages, set 1 from its last
+function items(st, book) {
+  const lines = [1, 2, 3, 4, 5, 6].map(i => book['Story' + i]).filter(Boolean);
+  const half = set === 0 ? lines.slice(0, 3) : lines.slice(3);
+  // words to say on their own; names (always written with a capital, like Josh) are left for the sentences
+  const raw = half.join(' ').replace(/[^A-Za-z' ]/g, ' ').split(/\s+/).filter(w => w.length >= 2);
+  const named = w => raw.filter(x => x.toLowerCase() === w).every(x => /^[A-Z]/.test(x));
+  const words = [...new Set(raw.map(w => w.toLowerCase()))].filter(w => !named(w));
+  const nWords = st === 2 ? 5 : st === 3 ? 4 : 3, nSent = st === 2 ? 1 : 2;
+  const pick = words.sort((a, b) => (st === 2 ? a.length - b.length : b.length - a.length)).slice(0, nWords);
+  const sents = half.flatMap(l => l.split(/(?<=[.!?])\s+/)).filter(Boolean).sort((a, b) => a.length - b.length).slice(0, nSent);
+  return [...pick.map(w => ({ t: w, kind: 'word' })), ...sents.map(s => ({ t: s, kind: 'sentence' }))];
+}
+// stage 1: a sound for each letter they are learning
+function letters() {
+  let g = 1; try { const ss = JSON.parse(LS.getItem('learningfolk.soundstudio.v1') || 'null'); g = Math.min(6, Math.max(1, (ss && ss.unlockedGroup) || 1)); } catch (e) {}
+  const b = BOOKS[1]['letters_group' + g]; return { b, list: [1, 2, 3, 4].map(i => b['Story' + i]).filter(Boolean).map(x => x.slice(-1)) };
+}
+
+async function render() {
+  if (!bookKey && stage >= 2) {
+    if (window.LFReading && kid && stage === wstage) { try { const c = await LFReading.load(kid); bookKey = c.book && c.book.key; } catch (e) {} }
+    if (!bookKey || !BOOKS[stage][bookKey]) bookKey = keysOf(stage)[0];
+  }
+  const head = `<div class="where noprint"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Stage ${stage}</p><h1>Say it, write it, check it</h1></div>
+    <div class="stagepick" role="group" aria-label="Stage">${[1, 2, 3, 4, 5].map(n => `<button data-st="${n}" aria-pressed="${n === stage}">${n}</button>`).join('')}</div></div>`;
+  if (stage === 1) {
+    const L = letters();
+    app.innerHTML = head + `<div class="card how"><h2>At stage 1: the sound, then the letter</h2>
+      <p>Dictation proper starts at stage 2. For now, say a sound and let them write the letter for it, saying the sound as they write. These are the letters Sound Studio is teaching now:</p>
+      <ol class="items">${L.list.map(x => `<li><div>/${esc(x)}/<small>Say the sound, not the letter's name. They write <b>${esc(x)}</b>.</small></div></li>`).join('')}</ol>
+      <p class="note" style="margin-top:12px">Then show them the <a href="/writing/handwriting/">handwriting sheet</a> for these letters to check against. A few good letters beat a page of rushed ones.</p></div>`;
+    bind(); return;
+  }
+  const book = BOOKS[stage][bookKey], list = items(stage, book);
+  const done = (state.done && state.done[bookKey]) || [];
+  app.innerHTML = head + `
+    <div class="card how noprint"><h2>How it goes</h2>
+      <ol class="steps"><li>Turn the screen away. Say the word or sentence once, clearly, at an ordinary speed.</li>
+      <li>They say it back to you. That is half the work: holding it in their head.</li>
+      <li>They write it, saying the sounds as they go. No help while they write.</li>
+      <li>Then they open the little book, find it, and check every word themselves. They fix what is wrong. Praise the fixing.</li></ol></div>
+    <div class="card"><div class="row noprint" style="justify-content:space-between;align-items:center">
+      <label>From <select id="book">${keysOf(stage).map(k => `<option value="${esc(k)}" ${k === bookKey ? 'selected' : ''}>${esc(BOOKS[stage][k].Cover)}</option>`).join('')}</select></label>
+      <div class="sets" role="group" aria-label="Which time this week"><button class="btn small ${set === 0 ? '' : 'line'}" data-set="0">First time${done.includes(0) ? ' ✓' : ''}</button><button class="btn small ${set === 1 ? '' : 'line'}" data-set="1">Second time${done.includes(1) ? ' ✓' : ''}</button></div></div>
+      <ol class="items">${list.map(i => `<li><div>${esc(i.t)}<small>${i.kind === 'word' ? 'A word' : 'A sentence: capital at the start, full stop at the end'}</small></div></li>`).join('')}</ol>
+      <div class="acts noprint"><button class="btn" id="did">We did it</button><button class="btn line" id="print">Print a page to write on</button><span class="msg" id="msg" aria-live="polite"></span></div></div>
+    <div class="printonly sheet"><h2>Dictation${kid ? ' · ' + esc(kid.name) : ''} · ${esc(book.Cover)}</h2>${list.map((_, i) => `<div class="line"><span>${i + 1}</span></div>`).join('')}</div>`;
+  bind();
+  document.getElementById('book').onchange = e => { bookKey = e.target.value; set = 0; render(); };
+  app.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { set = +b.dataset.set; render(); });
+  document.getElementById('print').onclick = () => window.print();
+  document.getElementById('did').onclick = () => {
+    state.done = state.done || {}; state.done[bookKey] = [...new Set([...(state.done[bookKey] || []), set])]; save();
+    if (set === 0) { set = 1; render(); document.getElementById('msg').textContent = 'Saved. The second time is ready for later in the week.'; }
+    else { render(); document.getElementById('msg').textContent = 'Saved. Both times done for this book.'; }
+  };
+}
+function bind() { app.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { stage = +b.dataset.st; bookKey = null; set = 0; render(); }); }
+render();
+if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

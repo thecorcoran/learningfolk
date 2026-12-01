@@ -187,6 +187,7 @@ async function viewRead(id, part) {
         <label for="noteBox" class="muted">Or write down what they said:</label>
         <textarea id="noteBox" placeholder="In their own words…">${esc(S.notes[id] || '')}</textarea>
         <div class="tellings" id="tellings"></div>
+        ${p.kind === 'poem' ? '' : `<p class="note noprint"><b>Then write it back.</b> Tomorrow, or now: they draw the best part and write it in their own words. <a href="/writing/story-desk/?title=${encodeURIComponent(p.title)}">Open Story Desk with this story</a></p>`}
         <div class="rec noprint"><button id="printBtn">Print this ${p.kind === 'poem' ? 'poem' : many ? 'part' : 'story'}</button></div>
       </div>
     </div>`;
