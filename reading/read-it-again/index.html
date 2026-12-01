@@ -68,7 +68,7 @@ const LS = window.LFFamily ? LFFamily.storage() : localStorage; // each child's 
 let S = (() => { try { return Object.assign({ stage: Math.max(2, (window.LFFamily && LFFamily.toolStage()) || 2) }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { stage: 2 }; } })();
 const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let B = null;
-const NAMES = { 2: 'First words', 3: 'sh, ch, th and blends', 4: 'Vowel teams', 5: 'Long words' };
+const NAMES = { 2: 'First words', 3: 'Blends and digraphs', 4: 'Silent e, vowel teams, bossy r', 5: 'Syllables and word parts' };
 const db = (() => {
   let p = null; const open = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('learningfolk-readitagain', 1); r.onupgradeneeded = () => r.result.createObjectStore('takes', { keyPath: 'key' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
   const tx = async (mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction('takes', mode); const r = fn(t.objectStore('takes')); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); };

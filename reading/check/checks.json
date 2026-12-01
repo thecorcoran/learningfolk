@@ -41,7 +41,7 @@
   "pass": "At least 23 of the 26 sounds and 4 of the 5 words"
  },
  "2": {
-  "title": "Ready for sh, ch, th and blends?",
+  "title": "Ready for blends and digraphs?",
   "what": "Ten real words and ten made-up words, all with short vowels.",
   "real": [
    "cat",
@@ -70,7 +70,7 @@
   "pass": "9 of the 10 real words and 8 of the 10 made-up words"
  },
  "3": {
-  "title": "Ready for vowel teams?",
+  "title": "Ready for silent e, vowel teams and bossy r?",
   "what": "Words with sh, ch, th, ck, wh, ng, nk and blends.",
   "real": [
    "ship",
@@ -99,7 +99,7 @@
   "pass": "9 of the 10 real words and 8 of the 10 made-up words"
  },
  "4": {
-  "title": "Ready for long words?",
+  "title": "Ready for syllables and word parts?",
   "what": "Silent e, vowel teams and bossy r.",
   "real": [
    "cake",

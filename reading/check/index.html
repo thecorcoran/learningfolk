@@ -120,7 +120,7 @@ function finish() {
   else ready = done && count('real') >= 9 && count('made') >= 8;
   const r = { at: Date.now(), ready, real: [count('real'), total('real')], made: [count('made'), total('made')], sound: [count('sound'), total('sound')], missed: missed.map(x => x.w) };
   if (m.length) { (H[run.st] = H[run.st] || []).push(r); save(); }
-  const nextName = { 1: 'stage 2: first words', 2: 'stage 3: sh, ch, th and blends', 3: 'stage 4: vowel teams', 4: 'stage 5: long words', 5: 'real books' }[run.st];
+  const nextName = { 1: 'stage 2: first words', 2: 'stage 3: blends and digraphs', 3: 'stage 4: silent e, vowel teams, bossy r', 4: 'stage 5: syllables and word parts', 5: 'real books' }[run.st];
   $('#app').innerHTML = `<h1>${ready ? 'Ready for the next step' : done ? 'A little more practice' : 'Stopped early'}</h1>
     <div class="result ${ready ? '' : 'more'}">
       ${run.st === '1' ? `<p>Letter sounds: <b>${r.sound[0]} of ${r.sound[1]}</b> · Words: <b>${r.real[0]} of ${r.real[1]}</b></p>` : `<p>Real words: <b>${r.real[0]} of ${r.real[1]}</b> · Made-up words: <b>${r.made[0]} of ${r.made[1]}</b></p>`}

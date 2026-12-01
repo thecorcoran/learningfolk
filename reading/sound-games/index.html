@@ -68,7 +68,7 @@ const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let G = null;
-const STAGES = [[1, 'Letters'], [2, 'First words'], [3, 'sh, ch, th, blends'], [4, 'Vowel teams'], [5, 'Long words']];
+const STAGES = [[1, 'Letters and sounds'], [2, 'First words'], [3, 'Blends and digraphs'], [4, 'Silent e, vowel teams, bossy r'], [5, 'Syllables and word parts']];
 // a small seeded random number generator, so each day is always the same set
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 const pick = (r, a) => a[Math.floor(r() * a.length)];

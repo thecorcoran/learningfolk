@@ -16,7 +16,7 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height
 header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:18px 0}
 .brand{font-family:Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none}
 .brand b{color:var(--green);font-weight:400}
-nav a{margin-left:16px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--green)}
+nav a{margin-left:16px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--green)}nav a[aria-current]{color:var(--green);font-weight:700}
 h1{font-size:clamp(34px,5vw,44px);margin:6px 0 8px}
 .lead{color:var(--muted);max-width:40em;margin:0 0 20px}
 .card{background:#fff;border:2px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:14px}
@@ -52,15 +52,17 @@ h1{font-size:clamp(34px,5vw,44px);margin:6px 0 8px}
 .gate input{font-size:24px;width:6rem;text-align:center;border:2px solid var(--border);border-radius:12px;padding:6px}
 footer{border-top:2px solid var(--border);margin-top:30px;padding-top:14px;color:var(--muted);font-size:14px}
 @media(max-width:600px){.kid{grid-template-columns:auto minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start}}
+nav a{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Learning <b>Folk</b></a><nav><a href="/today/">Today</a><a href="/reading/">Reading Folk</a><a href="/writing/">Writing Folk</a><a href="shelf/">Bookshelf</a></nav></header>
+<header class="top"><a class="brand" href="/">Learning <b>Folk</b></a><nav aria-label="Main"><a href="/today/">Today</a><a href="/reading/everything/" data-prog="reading">Reading Folk</a><a href="/writing/everything/" data-prog="writing">Writing Folk</a><a href="/number/everything/" data-prog="number">Number Folk</a><a href="/family/shelf/">Bookshelf</a><a href="/family/" aria-current="page">Our family</a></nav></header>
 <main id="app"></main>
 <footer>Your family list stays on this device. Every tool in Learning Folk uses it: Today, Sound Studio, Word Castle, Story Cave, Read to Me, Little Books, Story Desk and the other Writing Folk tools, Fact Garden and On The Frig.</footer>
 </div>
 <script src="family.js"></script>
+<script>document.querySelectorAll('nav [data-prog]').forEach(a => { a.hidden = LFFamily.mode(a.dataset.prog) === 'off'; });</script>
 <script src="apps.js"></script>
 <script src="/reading/plan.js"></script>
 <script src="/writing/plan.js"></script>

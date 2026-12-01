@@ -72,13 +72,14 @@ h2.sec{font-size:clamp(30px,4vw,40px);margin:0 0 10px}
 footer{border-top:1px solid var(--border);padding:24px 0 44px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:860px){.hero,.two,.about{grid-template-columns:minmax(0,1fr)}.programs{grid-template-columns:minmax(0,1fr)}.promises{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){nav a{margin:0 14px 0 0}.btn.ghost{margin:10px 0 0}.promises{grid-template-columns:minmax(0,1fr)}}
+nav a{display:inline-block;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
-    <nav aria-label="Main"><a href="reading/">Reading Folk</a><a href="#approach">Our approach</a><a href="#about">About</a><a href="family/shelf/">Bookshelf</a><a href="family/">Our family</a></nav>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/reading/everything/" data-prog="reading">Reading Folk</a><a href="/writing/everything/" data-prog="writing">Writing Folk</a><a href="/number/everything/" data-prog="number">Number Folk</a><a href="/family/shelf/">Bookshelf</a><a href="/family/">Our family</a></nav>
   </header>
 
   <section class="hero" aria-labelledby="h1">
