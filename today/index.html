@@ -147,7 +147,7 @@ async function render() {
       ${i.url ? `<a class="go${i.key === 'rtm' || i.key === 'real' ? ' line' : ''}" href="${esc(i.url)}">${esc(i.cta)}</a>` : '<span class="go none" aria-hidden="true"></span>'}</div>`).join('')}</section>`;
   }).join('');
   const mins = items.reduce((a, i) => a + i.mins, 0);
-  const screen = items.filter(i => i.who === 'alone' && i.url).reduce((a, i) => a + i.mins, 0);
+  const screen = items.filter(i => i.who === 'alone' && i.url && !i.paper).reduce((a, i) => a + i.mins, 0); // paper work with a page to open is not screen time
   const notes = PROGRAMS.filter(p => ctx[p.id]).map(p => LFFamily.mode(p.id) === 'tools'
     ? `<p><b>${p.label}:</b> just the tools you picked, alongside your own ${({ number: 'math', writing: 'writing', reading: 'reading' })[p.id]} curriculum. Change them in <a href="/family/#how">Our family</a>.</p>`
     : `<p>${p.api().note(kid)}</p>`).join('');

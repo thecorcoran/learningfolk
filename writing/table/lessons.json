@@ -2529,6 +2529,741 @@
      "n": 18
     }
    ]
+  },
+  "10": {
+   "name": "High school, year 1",
+   "lessons": [
+    {
+     "title": "A reading notebook",
+     "make": "hand",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Show them a notebook used for reading: the book and line of each note, a sentence copied, a question in the margin.",
+     "say": "They say what a note needs so they can find it again in a year: book, line or page, a few words.",
+     "write": "They set up a notebook for this year's Great Books: a page per reading, five notes each, a copied sentence, one question of their own.",
+     "check": "Pick a note at random. Can they find the line in the book?",
+     "keep": "The notebook for the year. It is where every Thursday essay begins.",
+     "watch": "Pages of copied text are not notes. Five marks a reading, each with a reason.",
+     "n": 1
+    },
+    {
+     "title": "The Homeric simile",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read two of Homer's long similes aloud: \"As when a fire…, so the armies…\"",
+     "say": "They choose something from their own life (a storm, a market, the barn at night) to compare to a moment in the Iliad or Odyssey.",
+     "write": "They write a simile of their own in Homer's shape, six to ten lines: \"As when…, so…\".",
+     "check": "Does the picture really match the moment?",
+     "keep": "Into the poem book, for the chapbook at the end of the year.",
+     "watch": "The joy of a Homeric simile is how far it wanders before it comes back. Let it wander.",
+     "n": 2
+    },
+    {
+     "title": "The epigram",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read a few short Greek epigrams in translation: two to four lines, sharp, often with a turn at the end.",
+     "say": "They think of something true and small: about a friend, a tool, a lesson learned.",
+     "write": "They write three epigrams of two to four lines each.",
+     "check": "Which one has the sharpest last line?",
+     "keep": "The best into the poem book.",
+     "watch": "An epigram is short on purpose. Cut until it stings.",
+     "n": 3
+    },
+    {
+     "title": "A letter on your reading",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Choose a mentor who reads: a grandparent, a godparent, a teacher, a priest.",
+     "say": "They say what they are reading, what struck them, and one question they cannot answer yet.",
+     "write": "They write a letter of a page or two about this month's reading, with the question, and mail it.",
+     "check": "Would someone who has not read the book follow it?",
+     "keep": "Logged in the Letter Box. Write to this mentor once a month all year.",
+     "watch": "A letter about a book should still sound like a letter, not an essay.",
+     "n": 4
+    },
+    {
+     "title": "Answer the reply",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Read the mentor's reply together, if it has come. (If not, do another lesson and return.)",
+     "say": "They say what they agree with, what they would push back on, and what they want to ask next.",
+     "write": "They write back, granting what is true before answering what is not.",
+     "check": "Is it courteous? Did they answer every question asked?",
+     "keep": "Keep both letters together. A correspondence on books is a lifelong gift.",
+     "watch": "Disagreeing with an elder by letter takes tact. Read it aloud before it goes.",
+     "n": 5
+    },
+    {
+     "title": "A chorus",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read a choral ode from a Greek tragedy: the chorus stepping back to sing about what has happened.",
+     "say": "They choose an event (from a book or from life) and say what a chorus would sing about it: fate, pride, grief, hope.",
+     "write": "They write a short choral ode of their own, twelve to twenty lines, in two answering parts.",
+     "check": "Does the second part answer or turn the first?",
+     "keep": "Into the poem book.",
+     "watch": "Grand subjects tempt grand words. Plain words carry more.",
+     "n": 6
+    },
+    {
+     "title": "Revise for a reader",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Gather the month's Thursday essays.",
+     "say": "They choose the best and say who should read it and what that reader needs.",
+     "write": "They revise it for that reader: a clearer first sentence, better passages, cut what wanders. Then a fair copy.",
+     "check": "The reader reads it and asks one question. Does the essay answer it?",
+     "keep": "The revised essay goes in the year's folder of best work.",
+     "watch": "Revising means changing the argument where it is weak, not only the spelling.",
+     "n": 7
+    },
+    {
+     "title": "A dialogue",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read a page of Plato: Socrates asking, someone answering, an idea tested.",
+     "say": "They choose a question (What is friendship? Is it ever right to lie?) and act it out with you: one asks, one answers.",
+     "write": "They write a short dialogue of two or three pages that tests one answer and finds its weakness.",
+     "check": "Does the questioner really listen and follow the answers?",
+     "keep": "Into the folder.",
+     "watch": "A dialogue where one side is a fool teaches nothing. Give both sides a good mind.",
+     "n": 8
+    },
+    {
+     "title": "Reversal and recognition",
+     "make": "story",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Aristotle says the best tragedies turn on a reversal (things go the opposite way) and a recognition (someone learns the truth). Talk about Oedipus.",
+     "say": "They plan a short story with both, on a small scale: a lost thing, a misjudged friend.",
+     "write": "They write the story, three to five pages.",
+     "check": "Where exactly is the reversal? The recognition?",
+     "keep": "For the bound collection of stories, or the novel.",
+     "watch": "The turn must be prepared for. A reader should feel it was coming only afterwards.",
+     "n": 9
+    },
+    {
+     "title": "Plan the November novel",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "In October: talk about what makes a novel go. Someone wants something; something stands in the way; it costs them.",
+     "say": "They describe their main character, what they want, what stands in the way, and how it might end.",
+     "write": "They write a one-page plan and a list of ten scenes. Their goal this November: 25,000 words.",
+     "check": "Does each scene move the character toward or away from what they want?",
+     "keep": "Pinned up for November. The November page keeps the count.",
+     "watch": "A plan is a map, not a cage. They may leave it.",
+     "n": 10
+    },
+    {
+     "title": "Choose the chapbook",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "Gather every poem they have written this year: similes, epigrams, the chorus, poems of the month.",
+     "say": "They choose the best ten or twelve and an order, and a title.",
+     "write": "They revise each poem as they copy or type it fair, one to a page, with a title page.",
+     "check": "Read the whole chapbook aloud. Does the order make it better?",
+     "keep": "Ready to print and fold.",
+     "watch": "Fewer, better poems make a better book.",
+     "n": 11
+    },
+    {
+     "title": "Print and stitch the chapbook",
+     "make": "book",
+     "need": [
+      "stapler",
+      "paper"
+     ],
+     "hear": "Look at the Bindery's sewn pamphlet again.",
+     "say": "They plan the printing: pages in order, a cover on card.",
+     "write": "They print it, fold it, and stitch it. Then they write a short note on the last page: when and why.",
+     "check": "They read three poems from it to the family, or at a gathering.",
+     "keep": "A first printed book of poems. Give one copy away.",
+     "watch": "Printing double-sided in the right order is fiddly. Do a test with scrap paper.",
+     "n": 12
+    }
+   ]
+  },
+  "11": {
+   "name": "High school, year 2",
+   "lessons": [
+    {
+     "title": "A moral letter",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Read one of Seneca's letters to Lucilius: a friend writing to a friend about how to live.",
+     "say": "They choose a question of how to live (on time, on friendship, on fear) and what they would say to a friend about it.",
+     "write": "They write a letter of a page or two to a real friend or correspondent on that question, in their own voice.",
+     "check": "Is it advice they would take themselves?",
+     "keep": "Mailed and logged. Ask the friend to answer in kind.",
+     "watch": "Seneca is warm, not preachy. Aim for warmth.",
+     "n": 1
+    },
+    {
+     "title": "A second moral letter",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Read the friend's reply, or another of Seneca's letters if none has come.",
+     "say": "They say what they learned from the reply and what they would add.",
+     "write": "They write a second letter that takes up the friend's point and goes further.",
+     "check": "Does it build on the first exchange rather than repeat it?",
+     "keep": "Keep the letters together: a small book of moral letters by the end of the year.",
+     "watch": "Let it be a real exchange, not two essays mailed past each other.",
+     "n": 2
+    },
+    {
+     "title": "The ode",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read an ode of Horace in translation: to a friend, a season, a spring of water.",
+     "say": "They choose what to address: a place, a season, a friend, a tool they love.",
+     "write": "They write an ode of four to six stanzas, speaking to it directly.",
+     "check": "Does it praise by noticing, not by piling up adjectives?",
+     "keep": "Into the poem book.",
+     "watch": "Addressing the thing (\"O river…\") feels odd at first. Let it.",
+     "n": 3
+    },
+    {
+     "title": "The hymn",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Sing or say a hymn in common metre: four lines of eight, six, eight, six syllables.",
+     "say": "They choose a subject of praise or thanks and say a stanza aloud, counting syllables.",
+     "write": "They write three or four stanzas in common metre, singable to a tune they know.",
+     "check": "Sing it. Does every line fit the tune?",
+     "keep": "Into the poem book. Sing it at a family occasion.",
+     "watch": "Forced rhymes show more in a hymn than anywhere. Change the line, not the sense.",
+     "n": 4
+    },
+    {
+     "title": "Research: the question",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Talk about a question that cannot be answered from one book: How did the Romans build roads? Why did the Republic fall?",
+     "say": "They choose a question they care about and say why it matters and where they might look.",
+     "write": "They write the question, why it matters, and a list of five possible sources, at least one of them old.",
+     "check": "Is the question narrow enough to answer in five pages?",
+     "keep": "The start of their first research paper.",
+     "watch": "Most first questions are too big. Narrow it together.",
+     "n": 5
+    },
+    {
+     "title": "Research: notes",
+     "make": "hand",
+     "need": [
+      "cards",
+      "pencil"
+     ],
+     "hear": "Show how to take notes from a source: one idea per card, the source and page on every card, quotation marks around exact words.",
+     "say": "They read their first source and say the three ideas they will keep.",
+     "write": "They make note cards from three sources over a week or two.",
+     "check": "Can they tell their own words from the source's on every card?",
+     "keep": "The cards, sorted by idea.",
+     "watch": "Copying without quotation marks is how plagiarism happens by accident. Check every card.",
+     "n": 6
+    },
+    {
+     "title": "Research: the draft",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Lay out the cards by idea. Each pile is a section.",
+     "say": "They say the answer to their question in one sentence, then the sections that show it.",
+     "write": "They draft the paper, four to six pages, citing each source where they use it.",
+     "check": "Does every paragraph serve the answer?",
+     "keep": "A draft, for revising next time.",
+     "watch": "Stringing quotations together is not research. Their own sentences carry the argument.",
+     "n": 7
+    },
+    {
+     "title": "Research: revise and list the sources",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Someone reads the draft and asks three questions.",
+     "say": "They say how they will answer each question in the paper.",
+     "write": "They revise it, then write the list of sources in one consistent form.",
+     "check": "Every source cited is on the list; every source on the list is cited.",
+     "keep": "Their first research paper, bound into the year's best work.",
+     "watch": "The form of a citation matters less than being consistent and honest.",
+     "n": 8
+    },
+    {
+     "title": "Read the novel through",
+     "make": "story",
+     "need": [
+      "pencil",
+      "paper"
+     ],
+     "hear": "In January, take out last November's novel. Read it straight through, as a reader would.",
+     "say": "They say what works, what drags, and what the story is really about.",
+     "write": "They write a one-page revision plan: what to cut, what to add, what to change.",
+     "check": "Does the plan serve what the story is really about?",
+     "keep": "The plan for revising.",
+     "watch": "The first read of your own draft is painful. That is a sign of good judgment.",
+     "n": 9
+    },
+    {
+     "title": "Rewrite a chapter",
+     "make": "story",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Choose the chapter that most needs work.",
+     "say": "They say what the chapter must do for the story.",
+     "write": "They rewrite it from a blank page, not by patching. Then the next chapter, one a week.",
+     "check": "Read old and new side by side. Which would a reader keep reading?",
+     "keep": "Chapter by chapter, a revised novel.",
+     "watch": "Rewriting from blank is faster in the end than patching. Trust it.",
+     "n": 10
+    },
+    {
+     "title": "Set the novel in type",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "Look at how a real novel is laid out: margins, chapter openings, a title page.",
+     "say": "They choose a size, a typeface, and what goes on the title page and the dedication.",
+     "write": "They type the revised novel (Morada or any plain editor), lay it out, and print it in sections for sewing.",
+     "check": "Read the first chapter in print. Errors look different on paper; fix them.",
+     "keep": "The printed pages, ready to bind.",
+     "watch": "Proofreading on paper catches what the screen hides.",
+     "n": 11
+    },
+    {
+     "title": "Bind the novel",
+     "make": "book",
+     "need": [
+      "stapler",
+      "paper"
+     ],
+     "hear": "Follow the Bindery's steps for sewn sections in a hard cover.",
+     "say": "They say the steps, then do them over a weekend.",
+     "write": "They write a short note at the back: when it was written, and who helped.",
+     "check": "They read the opening chapter to the family from the bound book.",
+     "keep": "Their novel, bound, on the shelf.",
+     "watch": "A bound book a teenager made by hand is worth every hour.",
+     "n": 12
+    }
+   ]
+  },
+  "12": {
+   "name": "High school, year 3",
+   "lessons": [
+    {
+     "title": "The disputed question in full",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read one article of the Summa together: the question, the objections, \"On the contrary\", \"I answer that\", and the replies.",
+     "say": "They choose a question from this year's reading and say three real objections to their answer.",
+     "write": "They write a full article: question, three objections, on the contrary, I answer that, three replies.",
+     "check": "Does each reply answer its objection on its own ground?",
+     "keep": "Into the year's folder. Write one each month.",
+     "watch": "The objections must be strong enough that a thoughtful person might hold them.",
+     "n": 1
+    },
+    {
+     "title": "The personal essay",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read a short essay of Montaigne. He turns a question over honestly, using his own life.",
+     "say": "They choose a question from their own life (Of boredom, Of work, Of brothers) and say what they actually think.",
+     "write": "They write an essay of two to four pages, honest, wandering where the thought goes, in their own voice.",
+     "check": "Is there a sentence in it that surprised them as they wrote it?",
+     "keep": "Into the year's folder.",
+     "watch": "A personal essay is not a diary. It thinks.",
+     "n": 2
+    },
+    {
+     "title": "Of a common thing",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Talk about how Montaigne writes about small things (thumbs, smells, sleep) and finds large ones in them.",
+     "say": "They choose a common thing (bread, a fence, the kitchen table) and say what it opens onto.",
+     "write": "They write a short essay: \"Of\" their common thing.",
+     "check": "Does the essay find something true in a small subject?",
+     "keep": "For the literary journal.",
+     "watch": "Resist the big conclusion at the end. Let the thing speak.",
+     "n": 3
+    },
+    {
+     "title": "A letter of business",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Look at a real business letter: who it is from, whom it is to, what is asked, by when.",
+     "say": "They choose a real piece of business: a request to a library, a complaint about a product, an offer of work.",
+     "write": "They write it in proper form, one page, typed or handwritten neatly, and send it.",
+     "check": "Is what they ask clear in the first paragraph?",
+     "keep": "Logged in the Letter Box, with the answer when it comes.",
+     "watch": "Courtesy and clarity get answers. Length does not.",
+     "n": 4
+    },
+    {
+     "title": "A proposal",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Talk about something they could start or offer: a reading group, a service at the parish, a summer job.",
+     "say": "They say what they propose, why, what it needs, and what they will do.",
+     "write": "They write the proposal as a letter to the person who can say yes.",
+     "check": "Would that person know exactly what saying yes means?",
+     "keep": "Sent. Whatever the answer, they have made a real proposal.",
+     "watch": "Proposals win by being specific: dates, numbers, names.",
+     "n": 5
+    },
+    {
+     "title": "A sonnet sequence: the first",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read two sonnets from a sequence (Shakespeare, Sidney) that speak to each other.",
+     "say": "They choose a subject large enough for three or more sonnets: a year, a person, a place, a question.",
+     "write": "They write the first sonnet of their sequence.",
+     "check": "Does it end on something the next sonnet could answer?",
+     "keep": "Into the poem book.",
+     "watch": "The first sonnet only needs to begin. The sequence does the rest.",
+     "n": 6
+    },
+    {
+     "title": "A sonnet sequence: the answers",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read their first sonnet aloud.",
+     "say": "They say what the next sonnet answers, questions or turns.",
+     "write": "They write two or more sonnets that answer the first and each other.",
+     "check": "Read the sequence aloud. Does it move, from the first to the last?",
+     "keep": "The sequence, for the literary journal or their collected poems.",
+     "watch": "Each sonnet still needs its own turn.",
+     "n": 7
+    },
+    {
+     "title": "Plan a full novel",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "This November the goal is 50,000 words: a full novel. Talk about its shape: beginning, middle that turns, end.",
+     "say": "They describe the story in three sentences, then in a page.",
+     "write": "They write a chapter list with a sentence for each chapter, and a page about each main character.",
+     "check": "Does the middle turn? Does the end answer the beginning?",
+     "keep": "Pinned up for November.",
+     "watch": "Fifty thousand words is 1,700 a day. Plan the days as well as the chapters.",
+     "n": 8
+    },
+    {
+     "title": "A chapter read aloud",
+     "make": "story",
+     "need": [
+      "paper"
+     ],
+     "hear": "Choose a reader they trust: a parent, a sibling, a friend who writes.",
+     "say": "They read a chapter aloud to the reader, and the reader says what they remember, what confused them, and what they wanted more of.",
+     "write": "They revise the chapter from what they heard.",
+     "check": "Read the revision aloud. What changed?",
+     "keep": "A habit for life: writing is read aloud before it is finished.",
+     "watch": "They listen and take notes; they do not argue. Arguing comes later, if at all.",
+     "n": 9
+    },
+    {
+     "title": "A literary journal: gather and edit",
+     "make": "book",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Talk about starting a small literary journal with siblings, cousins and friends: poems, stories, essays, drawings.",
+     "say": "They plan it: a name, who to invite, a deadline, how many pages.",
+     "write": "They write the invitation, gather the pieces, and edit them: a kind note to each writer with one suggestion.",
+     "check": "Did every writer get a kind, specific note?",
+     "keep": "The pieces for the first issue.",
+     "watch": "An editor serves the writers. Keep notes kind and few.",
+     "n": 10
+    },
+    {
+     "title": "The journal: lay it out and print it",
+     "make": "book",
+     "need": [
+      "stapler",
+      "paper"
+     ],
+     "hear": "Look at a few small journals or magazines: contents, a short editor's note, the pieces, the contributors.",
+     "say": "They choose the order and write the editor's note.",
+     "write": "They lay it out, print it, and stitch or staple each copy.",
+     "check": "Every name spelled right? Every piece in order?",
+     "keep": "The first issue, one for each contributor.",
+     "watch": "Done is better than perfect. Print it.",
+     "n": 11
+    },
+    {
+     "title": "The journal: a reading",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "Invite the contributors and their families.",
+     "say": "Each contributor reads a piece; the editor introduces each one.",
+     "write": "They write a short thank-you to each contributor afterwards.",
+     "check": "What would they do differently in the next issue?",
+     "keep": "A second issue next year, if they wish. When the year's work is done, move up to stage 13.",
+     "watch": "A reading makes writing public. Celebrate it.",
+     "n": 12
+    }
+   ]
+  },
+  "13": {
+   "name": "High school, year 4",
+   "lessons": [
+    {
+     "title": "The thesis: the question",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Talk about the questions from four years of reading that still trouble them.",
+     "say": "They choose one question for a senior thesis and say why it matters to them and which books bear on it.",
+     "write": "They write a one-page proposal: the question, why it matters, the books, and a first guess at the answer.",
+     "check": "Can it be answered in fifteen to twenty pages with the books they named?",
+     "keep": "The proposal, kept on the first page of the thesis folder.",
+     "watch": "The best questions are ones they genuinely do not know the answer to yet.",
+     "n": 1
+    },
+    {
+     "title": "The thesis: sources and notes",
+     "make": "hand",
+     "need": [
+      "cards",
+      "pencil"
+     ],
+     "hear": "Look at their reading notebooks from all four years: the notes on these books are already there.",
+     "say": "They plan the reading: which books again, which passages, which other sources.",
+     "write": "They gather notes on cards or in the notebook, with book and line on every note, over several weeks.",
+     "check": "Choose a card at random: can they find the passage?",
+     "keep": "The notes, sorted by part of the argument.",
+     "watch": "Re-reading a great book for a question is a different reading. Let them enjoy it.",
+     "n": 2
+    },
+    {
+     "title": "The thesis: the outline",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Lay out the notes by part of the argument.",
+     "say": "They say the answer in one sentence, then the parts that show it, and the strongest objection.",
+     "write": "They write an outline of two pages: the answer, each section with its passages, the objection and the reply.",
+     "check": "Does every section serve the answer? Is the objection really the strongest?",
+     "keep": "The map for the draft.",
+     "watch": "Most of the thinking happens here. Spend the time.",
+     "n": 3
+    },
+    {
+     "title": "The thesis: a section",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Choose the section they are most sure of.",
+     "say": "They say what the section must prove and how.",
+     "write": "They draft it: three to five pages. Then the next section, one a week or two.",
+     "check": "A reader reads the section and says what it proved.",
+     "keep": "Section by section, a draft.",
+     "watch": "Starting with the surest section builds momentum. The opening is written last.",
+     "n": 4
+    },
+    {
+     "title": "The thesis: the whole draft",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read the sections in order, aloud, in one sitting.",
+     "say": "They say where the argument is weak and what is missing.",
+     "write": "They write the opening and the ending, then revise the whole, cutting what does not serve the answer.",
+     "check": "Someone else reads the whole thing and asks three hard questions.",
+     "keep": "A finished draft, ready to defend.",
+     "watch": "The last revision is about cutting. A thesis is better at fifteen strong pages than at twenty-five.",
+     "n": 5
+    },
+    {
+     "title": "The defence",
+     "make": "essay",
+     "need": [
+      "paper"
+     ],
+     "hear": "Invite the family and two or three readers: a parent, a mentor, a grandparent.",
+     "say": "They present the thesis in ten minutes, then answer questions for twenty.",
+     "write": "Afterwards they write a page: what they would now change, and what they still do not know.",
+     "check": "Did they answer every question honestly, including \"I do not know yet\"?",
+     "keep": "The thesis and the page, bound together.",
+     "watch": "A good defence is a good conversation. Help the questioners ask real questions.",
+     "n": 6
+    },
+    {
+     "title": "A letter of application",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Read the request they are answering: a college, a job, an apprenticeship, a program.",
+     "say": "They say who they are, what they have done, and why this place, in five minutes, aloud.",
+     "write": "They write the letter or essay: true, specific, in their own voice. Then revise it twice.",
+     "check": "Would a stranger know them a little after reading it?",
+     "keep": "Sent. Copies kept.",
+     "watch": "Specific memories beat general claims. One real story is worth a list of virtues.",
+     "n": 7
+    },
+    {
+     "title": "A letter for later",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Talk about what they wish someone had told them at twelve.",
+     "say": "They choose a younger brother, sister or cousin, and what to tell them.",
+     "write": "They write a letter to be opened when that child turns sixteen, sealed and dated.",
+     "check": "Is it kind, honest, and their own?",
+     "keep": "Kept safe in the family. A gift that arrives years later.",
+     "watch": "This one is not read by you unless they want it to be.",
+     "n": 8
+    },
+    {
+     "title": "Collected poems: choose",
+     "make": "poem",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Gather every poem from all the years: the poem books, the chapbook, the sequence.",
+     "say": "They choose the poems that should last and the order they belong in.",
+     "write": "They revise each one a last time.",
+     "check": "Read them aloud in order. Is anything missing? Is anything weak?",
+     "keep": "The contents of their collected poems.",
+     "watch": "It is all right to leave out early poems. It is also all right to keep a favourite from age seven.",
+     "n": 9
+    },
+    {
+     "title": "Collected poems: the last poem",
+     "make": "poem",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read the first poem in their collection and the last.",
+     "say": "They say what a new last poem could do: look back, look forward, give thanks.",
+     "write": "They write the poem that ends the collection.",
+     "check": "Does it close the book well?",
+     "keep": "The collected poems, ready to print.",
+     "watch": "Let it be simple.",
+     "n": 10
+    },
+    {
+     "title": "The finished novel",
+     "make": "story",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Take out the best novel from the high school years.",
+     "say": "They say what a last revision should do: sharpen the opening, mend the middle, earn the end.",
+     "write": "They revise it a last time and print it.",
+     "check": "Read the first and last chapters aloud. Do they answer each other?",
+     "keep": "A finished novel, ready to bind.",
+     "watch": "Finishing is a skill of its own. Help them stop.",
+     "n": 11
+    },
+    {
+     "title": "The last binding",
+     "make": "book",
+     "need": [
+      "stapler",
+      "paper"
+     ],
+     "hear": "Lay out everything made in Writing Folk that was kept: the first told book, the folders, the books, the letters, the anthologies.",
+     "say": "They choose what to bind: the thesis, the collected poems, the novel.",
+     "write": "They bind them with the Bindery's hard cover, and write a short preface for each.",
+     "check": "A family reading: a poem, a page of the novel, the thesis in a sentence.",
+     "keep": "On the family shelf, beside the little books they made at four.",
+     "watch": "Take a photograph of the whole shelf. It is a life of writing begun.",
+     "n": 12
+    }
+   ]
   }
  }
 }

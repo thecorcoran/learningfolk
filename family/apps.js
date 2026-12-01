@@ -27,6 +27,7 @@
     // Writing Folk (Story Desk moved here from /reading/story-desk/ in Nov 2026; its keys and database are unchanged)
     { id: 'storydesk', name: 'Story Desk', path: '/writing/story-desk/', program: 'writing', worker: true, ls: ['lf-sd-'], idb: ['lf-story-desk'] },
     { id: 'writingtable', name: 'Writing Table', path: '/writing/table/', program: 'writing', worker: false, ls: ['learningfolk.writingtable.'], idb: [] },
+    { id: 'greatbooks', name: 'Great Books track', path: '/writing/great-books/', program: 'writing', worker: false, ls: ['learningfolk.greatbooks.'], idb: [] },
     { id: 'dictation', name: 'Dictation', path: '/writing/dictation/', program: 'writing', worker: false, ls: ['learningfolk.dictation.'], idb: [] },
     { id: 'letterbox', name: 'Letter Box', path: '/writing/letters/', program: 'writing', worker: false, ls: ['learningfolk.letterbox.'], idb: [] },
     { id: 'poems', name: 'Poem of the Month', path: '/writing/poems/', program: 'writing', worker: false, ls: ['learningfolk.poems.'], idb: [] },

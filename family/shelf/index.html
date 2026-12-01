@@ -197,6 +197,11 @@ async function render() {
     parts.push(`<section class="sh"><h2>Lessons at the Writing Table</h2><p class="sub">${wtDone.length} Writing Table lesson${wtDone.length === 1 ? '' : 's'} done together: heard, said, then written.</p><div class="tiles">${Object.keys(byStage).sort().map(stg => `<span>Stage ${esc(stg)}: ${byStage[stg]}</span>`).join('')}</div></section>`);
   }
 
+  // 7d. Great Books essays written
+  const gbs = json(st, 'learningfolk.greatbooks.v1');
+  const gbDone = gbs && gbs.done ? Object.keys(gbs.done).map(g => [g, Object.keys(gbs.done[g] || {}).length]).filter(x => x[1]) : [];
+  if (gbDone.length) parts.push(`<section class="sh"><h2>Great Books</h2><p class="sub">Readings read with a pencil, talked over, and answered in writing.</p><div class="tiles">${gbDone.map(([g, n]) => `<span>Grade ${esc(g)}: ${n}</span>`).join('')}</div></section>`);
+
   // 8. Stage checks
   const ch = json(st, 'learningfolk.check.v1');
   const ready = ch ? Object.keys(ch).filter(s => (ch[s] || []).some(r => r.ready)).sort() : [];

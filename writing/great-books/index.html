@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Great Books track · Writing Folk</title>
+<meta name="description" content="The Great Books track for high school: the four-year Great Books reading sequence, read with audio and a pencil, talked over at dinner, and answered in writing each week.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: a tutor's note to a high schooler and their parent: plain, serious, short.
+   IDEA: the reading table: the book open, the recording playing, a pencil, a notebook; the question talked over at dinner, then written.
+   LAYOUT: which year and which reading; read it (what, how, where to find it); talk it over; write it (the question, the form, the steps); done; every reading this year. */
+.reading h2{font-size:32px;margin:4px 0 2px}
+.reading .by{color:var(--muted);margin:0 0 10px}
+.part{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--border)}
+.part h3{font:700 14px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--brick);text-transform:uppercase;letter-spacing:.05em;padding-top:4px}
+.part p{margin:0 0 6px}
+.q{font-family:Georgia,serif;font-size:22px;line-height:1.35}
+.forms{font-size:15px;color:var(--muted)}
+ol.all{list-style:none;padding:0;margin:8px 0 0;font-size:16px}
+ol.all li{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--border)}
+ol.all .wk{color:var(--muted);min-width:7.5em;font-size:14px;padding-top:2px}
+ol.all button{background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+ol.all button:hover{color:var(--green);text-decoration:underline}
+ol.all .done{color:var(--green)}ol.all .now{font-weight:700}
+.years{display:inline-flex;flex-wrap:wrap;background:#fff;border:2px solid var(--border);border-radius:22px;padding:3px}
+.years button{border:0;background:none;border-radius:999px;padding:6px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.years button[aria-pressed=true]{background:var(--brick);color:#fff}
+@media(max-width:640px){.part{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media print{.acts,details,.years,.note{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/writing/great-books/">Great <b>Books</b></a> <a class="maker" href="/writing/everything/">a Writing Folk track</a></div>
+    <nav aria-label="Main"><a href="/today/">Today</a><a href="/writing/table/">Writing Table</a><a href="/writing/everything/">Writing Folk</a></nav>
+  </header>
+  <main id="app"><p>Loading the readings…</p></main>
+  <footer>The reading list, translations and recordings come from our Great Books program (<a href="https://github.com/thecorcoran/GreatBooks">github.com/thecorcoran/GreatBooks</a>), which follows the Angelicum Academy's four-year sequence. Each reading here has one question to write and one to talk over. Your place stays on this device; the writing stays on paper.</footer>
+</div>
+<script src="/family/family.js"></script>
+<script>
+'use strict';
+const KEY = 'learningfolk.greatbooks.v1';
+const LS = window.LFFamily ? LFFamily.storage() : localStorage;
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => new Date().toISOString().slice(0, 10);
+const kid = window.LFFamily ? LFFamily.active() : null;
+// writing stages 10-13 are grades 9-12
+const wst = kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : 10;
+let S = (() => { try { return Object.assign({ grade: null, at: {}, done: {} }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { grade: null, at: {}, done: {} }; } })();
+const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+let D = null, view = null, msg = '';
+const grade = () => S.grade || (wst >= 10 ? String(wst - 1) : '9');
+const FORM = { both: 'Both sides of a question', compare: 'A comparison', define: 'Define, then answer', explain: 'An answer with reasons' };
+const ext = (u, t) => u ? `<a href="${esc(u)}" rel="noopener">${t}</a>` : '';
+
+function card(g, b, i, current) {
+  const done = S.done[g] && S.done[g][i];
+  return `<article class="card reading">
+    <p class="eyebrow">${esc(b.week)} · ${esc(b.semester)}${done ? ' · written ' + esc(done) : ''}</p>
+    <h2>${esc(b.title)}</h2><p class="by">${esc(b.author)}${b.translator ? ' · translated by ' + esc(b.translator) : ''}</p>
+    <div class="part"><h3>Read it</h3><div><p>${esc(b.about)}</p>
+      ${b.focus ? `<p><b>Read closely:</b> ${esc(b.focus)}.</p>` : ''}
+      <p>The book open, the recording playing, a pencil in hand. Mark five things that matter, each with its book and line or chapter and page, and copy one sentence worth keeping into the commonplace book.</p>
+      <p class="forms">${[ext(b.text, 'The text'), ext(b.audio, 'The recording'), ext('https://github.com/thecorcoran/GreatBooks', 'The Great Books guide')].filter(Boolean).join(' · ')}</p></div></div>
+    ${b.talk ? `<div class="part"><h3>Talk it over</h3><div><p class="q">${esc(b.talk)}</p><p class="forms">At dinner, before writing. Ask for reasons; give yours last.</p></div></div>` : ''}
+    <div class="part"><h3>Write it</h3><div><p class="q">${esc(b.question)}</p><p><span class="kind">${esc(FORM[b.form])}</span></p><p>${esc(b.task)}</p>
+      <p class="forms">On paper, by hand. Then someone else reads it and asks one question about it.</p></div></div>
+    <div class="acts">${current
+      ? `<button class="btn" id="did">Written: the next reading</button><button class="btn line" id="again">Not yet</button>`
+      : `<button class="btn line" id="makeNow">Make this the current reading</button><button class="quiet" id="back">Back to the current reading</button>`}
+      <button class="quiet" id="print">Print this</button><span class="msg" aria-live="polite">${esc(msg)}</span></div>
+  </article>`;
+}
+
+function render() {
+  const g = grade(), Y = D.grades[g], books = Y.books;
+  const at = Math.min(S.at[g] || 0, books.length - 1), finished = (S.at[g] || 0) >= books.length;
+  const shown = view != null ? view : at;
+  const note = kid && wst < 10 ? `<p class="note">${esc(kid.name)} is at writing stage ${wst}. The Great Books track begins in high school, at stage 10. You can look through it now.</p>`
+    : kid && kid.track === 'own' ? `<p class="note">${esc(kid.name)} is on your own high school track (in Our family), so this does not appear on Today. You can still use it.</p>` : '';
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Grade ${esc(g)}</p><h1>${finished && view == null ? 'The year is done' : view == null ? 'This week\'s reading' : 'Looking ahead'}</h1></div>
+      <div class="years" role="group" aria-label="Year">${['9', '10', '11', '12'].map(n => `<button data-g="${n}" aria-pressed="${n === g}">${n}</button>`).join('')}</div></div>
+    ${note}<p class="lead">${esc(Y.title)}. About one reading a week: read all week with the audio and a pencil, talk it over at dinner, then write.</p>
+    ${finished && view == null ? `<div class="card"><h2>Every reading of grade ${esc(g)} is written.</h2><p>Gather the year's essays. Choose the best three, revise them, and bind them with the <a href="/writing/bindery/">Bindery</a>. Then move up a writing stage in <a href="/family/">Our family</a>.</p><div class="acts"><button class="btn line" id="restart">Start the year again</button></div></div>` : card(g, books[shown], shown, view == null)}
+    <details ${view != null ? 'open' : ''}><summary>Every reading in grade ${esc(g)}</summary><ol class="all">${books.map((b, i) => { const d = S.done[g] && S.done[g][i]; return `<li><span class="wk">${esc(b.week)}</span><button data-view="${i}" class="${d ? 'done' : ''} ${i === at && !finished ? 'now' : ''}">${esc(b.title)}${d ? ' ✓' : ''}${i === at && !finished ? ' · now' : ''}</button></li>`; }).join('')}</ol></details>`;
+  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.grade = b.dataset.g; save(); view = null; msg = ''; render(); });
+  app.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { const i = +b.dataset.view; view = i === at ? null : i; msg = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+  on('did', () => { S.done[g] = S.done[g] || {}; S.done[g][at] = today(); S.at[g] = at + 1; save(); msg = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  on('again', () => { msg = 'It stays here until it is written.'; render(); });
+  on('makeNow', () => { S.at[g] = view; save(); view = null; msg = ''; render(); });
+  on('back', () => { view = null; msg = ''; render(); });
+  on('restart', () => { S.at[g] = 0; save(); render(); });
+  on('print', () => window.print());
+}
+fetch('/writing/great-books/weeks.json').then(r => r.json()).then(d => { D = d; render(); })
+  .catch(() => { app.innerHTML = '<p class="note">The readings could not be loaded. If you are offline, open this page once while online so it is saved on this device.</p>'; });
+if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

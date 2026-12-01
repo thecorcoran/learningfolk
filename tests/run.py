@@ -276,7 +276,15 @@ def browser_checks():
         ok('a Reader at writing stage 8 has Writing Table') if 'WRITINGWriting Table: Compare two characters' in thu and 'Comparing and weighing' in txt else fail(f'Thursday, writing stage 8: {thu}')
         ten = {'version': 3, 'children': [{'id': 'w5', 'name': 'Max', 'stage': 6, 'wstage': 10, 'color': '#9C3D2F'}], 'active': 'w5'}
         thu10 = day_at('2026-10-15T09:00:00', ten)
-        ok('writing stage 10 has a writing exercise until its lessons are written') if any(t.startswith('WRITINGWriting:') for t in thu10) else fail(f'Thursday, writing stage 10: {thu10}')
+        mon10 = day_at('2026-10-12T09:00:00', ten)
+        if 'WRITINGWrite: Theogony & Prometheus Bound' in thu10 and 'WRITINGGreat Books: Theogony & Prometheus Bound' in mon10 and 'WRITINGWriting Table: A reading notebook' in mon10: ok('high school on the Great Books track: read all week, Writing Table on Monday, write on Thursday')
+        else: fail(f'Great Books track: Monday {mon10}, Thursday {thu10}')
+        pg.goto(B + '/writing/great-books/'); pg.wait_for_timeout(600); pg.click('#did'); pg.wait_for_timeout(300)
+        nxt = pg.locator('.reading h2').inner_text()
+        ok('Great Books moves to the next reading') if nxt == 'The Iliad' else fail(f'Great Books after "Written": {nxt}')
+        own = {'version': 3, 'children': [{'id': 'w6', 'name': 'Lou', 'stage': 6, 'wstage': 11, 'track': 'own', 'color': '#9C3D2F'}], 'active': 'w6'}
+        thu11 = day_at('2026-10-15T09:00:00', own)
+        ok('high school on its own track: an essay exercise on Thursday') if any(t.startswith('WRITINGWriting:') for t in thu11) and not any('Great Books' in t for t in thu11) else fail(f'own track, Thursday: {thu11}')
         nowrite = {'version': 3, 'children': [{'id': 'w3', 'name': 'Bo', 'stage': 3, 'color': '#2F7D5B', 'writing': False}], 'active': 'w3'}
         wed2 = day_at('2026-10-14T09:00:00', nowrite)
         ok('a child not doing Writing Folk keeps Story Desk in their reading') if 'READINGStory Desk' in ' '.join(wed2) and not any(t.startswith('WRITING') for t in wed2) else fail(f'not writing: {wed2}')

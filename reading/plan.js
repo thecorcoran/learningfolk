@@ -73,6 +73,8 @@
     const weekday = day >= 1 && day <= 5;
     const bookUrl = '/little-books/?stage=' + Math.min(5, st) + '&book=' + encodeURIComponent(book.key) + '&from=reading';
     if (day === 0) return items; // Sunday: rest
+    // a high schooler in Writing Folk (writing stage 10+) reads through their track (Great Books, or the family's own), not here
+    if (st >= 6 && window.LFFamily && LFFamily.uses(kid, 'writing') && (kid.wstage || 6) >= 10) return items;
     if (st <= 5 && weekday) add('morning', 'ss', 'alone', 5, 'Sound Studio', "Today's lesson. It ends by itself.", '/reading/sound-studio/', 'Open');
     if (st === 1 && weekday) add('afternoon', 'book', 'together', 5, 'Little book: ' + book.book.Cover, 'You say each sound, they say it back and draw.', bookUrl, 'Open');
     if (st >= 2 && st <= 5) {
@@ -98,6 +100,7 @@
   // what to show under the day, for a grown-up
   function note(kid) {
     const n = String(kid.name).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    if (kid.stage >= 6 && window.LFFamily && LFFamily.uses(kid, 'writing') && (kid.wstage || 6) >= 10) return `<b>Reading:</b> ${n} reads through their high school track in Writing Folk.`;
     return kid.stage <= 5
       ? `<b>Reading: when ${n} seems ready to move on</b>, take the three-minute <a href="/reading/check/">Stage Check</a> together. If it says ready, move them up in <a href="/family/">Our family</a>, and the outline changes with them.`
       : `<b>Reading: ${n} is a Reader.</b> Phonics practice is done; now it is books, stories and writing. <a href="/reading/real-books/">Good first real books</a>.`;

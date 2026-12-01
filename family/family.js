@@ -5,6 +5,7 @@
 //     math:    the Number Folk stage, 1-6, or null when the child is not doing Number Folk
 //     writing: false when the child is not doing Writing Folk
 //     wstage:  the Writing Folk stage once the child is a Reader, 6-13 (until then writing follows the reading stage)
+//     track:   the high school track (writing stages 10-13): 'greatbooks' (the default) or 'own'
 //   LFFamily.active()            -> the child using the tools right now (or null if no family yet)
 //   LFFamily.setActive(id)
 //   LFFamily.save(child)         -> add or update a child
@@ -30,7 +31,7 @@
   // The family record carries a version, so a later change can upgrade what is saved on the device.
   //   1: { children, active }                      (before Nov 30 2026; no version field)
   //   2: + child.reading, child.math, settings      (all optional, so version 1 reads as version 2 unchanged)
-  //   3: + child.writing, child.wstage              (Writing Folk; optional too: writing is on and follows reading)
+  //   3: + child.writing, child.wstage, child.track (Writing Folk; optional too: writing is on and follows reading)
   const VERSION = 3;
   function upgrade(f) { if (!f.version || f.version < 3) f.version = 3; return f; }
   function load() { try { const f = JSON.parse(raw.get(KEY) || 'null'); if (f && Array.isArray(f.children)) return upgrade(f); } catch (e) {} return { version: VERSION, children: [], active: null }; }
@@ -55,6 +56,7 @@
       if ('math' in child) c.math = child.math == null || child.math === '' || child.math === 'off' ? null : Math.min(6, Math.max(1, Number(child.math) || 1));
       if ('reading' in child) c.reading = child.reading !== false;
       if ('writing' in child) c.writing = child.writing !== false;
+      if ('track' in child) c.track = child.track === 'own' ? 'own' : 'greatbooks';
       if ('wstage' in child) c.wstage = child.wstage == null || child.wstage === '' ? null : Math.min(13, Math.max(6, Number(child.wstage) || 6));
       const i = f.children.findIndex(x => x.id === c.id);
       if (i >= 0) f.children[i] = Object.assign(f.children[i], c); else f.children.push(c);

@@ -96,8 +96,8 @@
     12: { goal: 50000, unit: 'words', what: 'a full novel' }, 13: { goal: 50000, unit: 'words', what: 'a new novel, or last year\'s revised and printed' }
   };
 
-  let RTM = null, LESSONS = null;
-  const TABLE_STAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9]; // stages with Writing Table lessons so far
+  let RTM = null, LESSONS = null, GB = null;
+  const TABLE_STAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; // stages with Writing Table lessons so far
   async function load(kid) {
     if (!RTM) { try { RTM = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { RTM = null; } }
     const st = stageOf(kid), ctx = { stage: st };
@@ -107,6 +107,13 @@
       try { const s = JSON.parse(LFFamily.storage(kid.id).getItem('learningfolk.writingtable.v1') || '{}'); at = (s.at && s.at[st]) || 0; } catch (e) {}
       const list = LESSONS && LESSONS.stages[st] ? LESSONS.stages[st].lessons : null;
       if (list) { ctx.lesson = list[at] || null; ctx.finished = at >= list.length; }
+    }
+    // high school on the Great Books track: this week's reading, from the child's place in /writing/great-books/
+    if (st >= 10 && kid.track !== 'own') {
+      if (!GB) { try { GB = await (await fetch('/writing/great-books/weeks.json')).json(); } catch (e) { GB = null; } }
+      let s = {}; try { s = JSON.parse(LFFamily.storage(kid.id).getItem('learningfolk.greatbooks.v1') || '{}'); } catch (e) {}
+      const g = String(st - 1), books = GB && GB.grades[g] ? GB.grades[g].books : null, at = (s.at && s.at[g]) || 0;
+      if (books) ctx.gb = { grade: g, book: books[at] || null, finished: at >= books.length };
     }
     return ctx;
   }
@@ -150,19 +157,34 @@
         '/writing/story-desk/' + (toldTitle ? '?title=' + encodeURIComponent(toldTitle) : ''), 'Open');
     } else {
       const ex = EXERCISES[st][Math.floor(wk * 2 + (day === 4 ? 1 : 0)) % EXERCISES[st].length];
-      // Writing Table where its lessons are written (stages 6-9 so far); an exercise for the stages still to come
+      // Writing Table where its lessons are written (high school: Mondays only, beside the weekly essay); an exercise for the stages still to come
       const l = ctx && ctx.lesson;
-      if (!nov && (day === 1 || day === 4)) {
-        if (l || (ctx && ctx.finished)) add('afternoon', 'w-table', 'together', 15, ctx.finished ? 'Writing Table: go back over a favourite' : 'Writing Table: ' + l.title,
-          ctx.finished ? 'Every lesson in this stage is done. Choose one to do again.' : 'Lesson ' + l.n + '. You start it together; they write on their own.', '/writing/table/', 'Open');
-        else add('afternoon', 'w-ex', 'alone', st <= 9 ? 15 : 30, 'Writing: ' + ex[0], ex[1], null, null);
+      const gb = ctx && ctx.gb;
+      if (gb) {
+        // the Great Books track: read all week with the audio and a pencil, talk it over on Wednesday, write on Thursday
+        const b = gb.book;
+        if (b && day >= 1 && day <= 5) add('morning', 'w-gbread', 'alone', 45, 'Great Books: ' + b.title, b.author + '. The book open, the recording playing, a pencil in hand: mark five things with their lines.', '/writing/great-books/', 'Open');
+        if (b && b.talk && day === 3) add('evening', 'w-gbtalk', 'together', 15, 'At dinner: talk it over', b.talk, '/writing/great-books/', 'Open');
+        if (b && day === 4) add('afternoon', 'w-gbessay', 'alone', 45, 'Write: ' + b.title, b.question, '/writing/great-books/', 'Open');
+        if (!b && gb.finished && day === 1) add('afternoon', 'w-gbessay', 'alone', 45, 'Great Books: the year\'s best essays', 'Every reading is written. Choose the best three, revise them, and bind them.', '/writing/great-books/', 'Open');
+      }
+      const hs = st >= 10;
+      // high school on its own track: the weekly essay on Thursdays comes from the exercises, on the family's own reading
+      if (hs && !gb && !nov && day === 4) add('afternoon', 'w-ex', 'alone', 30, 'Writing: ' + ex[0], ex[1], null, null);
+      if (!nov && (day === 1 || (day === 4 && !hs))) {
+        if (l || (ctx && ctx.finished)) add('afternoon', 'w-table', hs ? 'alone' : 'together', hs ? 30 : 15, ctx.finished ? 'Writing Table: go back over a favourite' : 'Writing Table: ' + l.title,
+          ctx.finished ? 'Every lesson in this stage is done. Choose one to do again.' : 'Lesson ' + l.n + (hs ? '. One a week; many take two or three.' : '. You start it together; they write on their own.'), '/writing/table/', 'Open');
+        else if (!gb) add('afternoon', 'w-ex', 'alone', st <= 9 ? 15 : 30, 'Writing: ' + ex[0], ex[1], null, null);
       }
       if (nov && day >= 1 && day <= 5) add('afternoon', 'w-nov', 'alone', st <= 7 ? 15 : st <= 9 ? 25 : 40, 'November novel', `Toward ${N.goal.toLocaleString()} ${N.unit}: ${N.what}. Write first; count after.`, '/writing/november/', 'Open');
       if (day === 2) add('afternoon', 'w-copy', 'alone', 5, 'Commonplace book', 'Copy one sentence worth keeping from what they are reading, by hand, with where it came from.', null, null);
       if (day === 6) add('afternoon', 'desk', 'alone', 20, 'A story of their own', 'On paper, or in Story Desk. Finished pieces go on the shelf.', '/writing/story-desk/', 'Open');
     }
-    if (poem && (day === 1 || day === 4)) add('anytime', 'w-poem', 'together', 2, 'Poem of the month: ' + poem.title, st <= 2 ? 'Say it together until they can say it with you.' : st <= 5 ? 'Say it together; on Thursday they copy a line.' : 'Say it by heart, then try this month\'s form.', '/writing/poems/', 'Open');
+    if (poem && (day === 1 || (day === 4 && st < 10))) add('anytime', 'w-poem', 'together', 2, 'Poem of the month: ' + poem.title, st <= 2 ? 'Say it together until they can say it with you.' : st <= 5 ? 'Say it together; on Thursday they copy a line.' : 'Say it by heart, then try this month\'s form.', '/writing/poems/', 'Open');
     if (day === 5 && letterWeek) add('afternoon', 'w-letter', 'together', 10, st === 1 ? 'A card for someone' : 'A letter', st === 1 ? 'They draw it and sign their name. Mail it or hand it over.' : st <= 3 ? 'A short letter to someone they love. Address the envelope together and post it.' : 'A real letter to a real person, mailed. Log it in the Letter Box.', '/writing/letters/', 'Open');
+    // what is done on paper, not on a screen, even when it has a page to open (Today counts screen time from this)
+    const PAPER = ['w-gbread', 'w-gbessay', 'w-gbtalk', 'w-table', 'w-nov', 'w-ex', 'w-copy', 'w-dict', 'hand', 'w-letter', 'w-poem', 'w-talk'];
+    items.forEach(i => { if (PAPER.includes(i.key) && !(i.key === 'w-nov' && st >= 10)) i.paper = true; });
     return items;
   }
 
@@ -170,21 +192,28 @@
     const n = esc(kid.name), st = stageOf(kid);
     if (new Date().getMonth() === 10) return `<b>Writing:</b> it is November, the month for a story or a novel. ${n}'s goal is ${NOVEMBER[st].goal.toLocaleString()} ${NOVEMBER[st].unit}: ${esc(NOVEMBER[st].what)}. <a href="/writing/november/">The November page</a> keeps the count.`;
     if (st <= 5) return `<b>Writing</b> follows the reading stage until ${n} is a Reader. A <a href="/writing/table/">Writing Table</a> lesson on Mondays and Thursdays, in order; a lesson can take two days. Every piece starts out loud: they say it, then write as much as their hand can.`;
+    if (st >= 10 && kid.track !== 'own') return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on the Great Books track.</b> A reading a week from <a href="/writing/great-books/">Great Books</a>: read with the audio and a pencil, talk it over on Wednesday, write the answer on Thursday. On Mondays, a <a href="/writing/table/">Writing Table</a> lesson for the other makings. Choose another track in <a href="/family/">Our family</a>.`;
+    if (st >= 10) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on your own reading.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays, and an essay on Thursdays from what they are reading. Choose the Great Books track in <a href="/family/">Our family</a>.`;
     if (TABLE_STAGES.includes(st)) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays and Thursdays, in order. When they can do the stage's work on their own (the last lesson says what that looks like), move them to stage ${st + 1} in <a href="/family/">Our family</a>.`;
+    if (st >= 10 && kid.track !== 'own') return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on the Great Books track.</b> A reading a week from <a href="/writing/great-books/">Great Books</a>: read with the audio and a pencil, talk it over on Wednesday, write the answer on Thursday. On Mondays, a <a href="/writing/table/">Writing Table</a> lesson for the other makings. Choose another track in <a href="/family/">Our family</a>.`;
+    if (st >= 10) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}, on your own reading.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays, and an essay on Thursdays from what they are reading. Choose the Great Books track in <a href="/family/">Our family</a>.`;
     return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> Writing Table lessons for this stage are being made; until then, an exercise on Mondays and Thursdays. Change the writing stage in <a href="/family/">Our family</a>.`;
   }
 
   // the tools a family can leave out, or pick on their own; key = the plan item's key
   const TOOLS = [
-    { key: 'w-table', name: 'Writing Table', what: 'together, on paper, Mondays and Thursdays, stages 1–9' },
+    { key: 'w-table', name: 'Writing Table', what: 'together, on paper, Mondays and Thursdays (Mondays in high school), stages 1–13' },
     { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, Tuesdays (and some Fridays at stage 1), stages 1–2' },
     { key: 'w-dict', name: 'Dictation', what: 'together, on paper, Tuesdays and some Fridays, stages 2–5' },
     { key: 'desk', name: 'Story Desk', what: 'drawing and writing stories, a screen' },
     { key: 'w-poem', name: 'Poem of the month', what: 'together, said aloud, twice a week' },
     { key: 'w-letter', name: 'Letters', what: 'together, on paper and mailed, every other Friday' },
     { key: 'w-nov', name: 'November', what: 'a story or a novel each November' },
-    { key: 'w-ex', name: 'Writing exercises', what: 'on their own, on paper, stages 10–13 until their lessons are written' },
-    { key: 'w-copy', name: 'Commonplace book', what: 'on paper, Tuesdays, stages 6–13' }
+    { key: 'w-ex', name: 'Writing exercises', what: 'on their own, on paper, Thursdays in high school on your own track' },
+    { key: 'w-copy', name: 'Commonplace book', what: 'on paper, Tuesdays, stages 6–13' },
+    { key: 'w-gbread', name: 'Great Books reading', what: 'on their own, with audio and a pencil, weekdays, high school' },
+    { key: 'w-gbtalk', name: 'Great Books talk', what: 'together, at dinner, Wednesdays, high school' },
+    { key: 'w-gbessay', name: 'Great Books essay', what: 'on their own, on paper, Thursdays, high school' }
   ];
 
   window.LFWriting = { load, plan, note, stageOf, poemOf, TALKS, EXERCISES, NOVEMBER, TOOLS, TABLE_STAGES };

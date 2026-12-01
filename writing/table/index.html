@@ -85,14 +85,14 @@ let L = null, view = null, msg = '';
 const BLANK = () => ({ stage: null, at: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, done: { 1: {}, 2: {}, 3: {}, 4: {}, 5: {} } });
 let S = (() => { try { const b = BLANK(), v = JSON.parse(LS.getItem(KEY) || '{}'); return Object.assign(b, v, { at: Object.assign(b.at, v.at), done: Object.assign(b.done, v.done) }); } catch (e) { return BLANK(); } })();
 const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const READY = [1, 2, 3, 4, 5, 6, 7, 8, 9]; // stages with lessons so far
+const READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; // stages with lessons so far
 
 // the stage: the one chosen here, else the child's writing stage (the reading stage, until they are a Reader)
 const wstage = () => kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : null;
 function stage() {
   if (S.stage && READY.includes(S.stage)) return S.stage;
   const m = wstage();
-  return READY.includes(m) ? m : m > 9 ? 9 : 1;
+  return READY.includes(m) ? m : 1;
 }
 
 function lessonHtml(st, l, current) {
@@ -119,7 +119,7 @@ function render() {
   const shown = view != null ? lessons[view] : lessons[at];
   const m = wstage();
   const stageNote = m && !READY.includes(m)
-    ? `<p class="note">${esc(kid.name)} is at writing stage ${m}. Writing Table has lessons for stages 1 to 9 so far; until the next stages are written, their day has a writing exercise twice a week on <a href="/today/">Today</a>. You can still look through these.</p>` : '';
+    ? `<p class="note">${esc(kid.name)} is at writing stage ${m}. Writing Table has lessons for stages 1 to 13; until the next stages are written, their day has a writing exercise twice a week on <a href="/today/">Today</a>. You can still look through these.</p>` : '';
   app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Stage ${st} · ${esc(L.stages[st].name)}</p><h1>${finished && view == null ? 'Every lesson done' : view == null ? "Today's lesson" : 'Looking ahead'}</h1></div>
       <div class="stagepick" role="group" aria-label="Stage">${READY.map(n => `<button data-stage="${n}" aria-pressed="${n === st}">${n}</button>`).join('')}</div></div>
     ${stageNote}
