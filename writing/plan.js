@@ -96,11 +96,12 @@
     12: { goal: 50000, unit: 'words', what: 'a full novel' }, 13: { goal: 50000, unit: 'words', what: 'a new novel, or last year\'s revised and printed' }
   };
 
-  let RTM = null, LESSONS = null, GB = null;
+  let RTM = null, LESSONS = null, GB = null, POEMS = null;
   const TABLE_STAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; // stages with Writing Table lessons so far
   async function load(kid) {
     if (!RTM) { try { RTM = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { RTM = null; } }
     const st = stageOf(kid), ctx = { stage: st };
+    if (st >= 6 && !POEMS) { try { POEMS = await (await fetch('/writing/poems/poems.json')).json(); } catch (e) { POEMS = null; } }
     if (TABLE_STAGES.includes(st)) {
       if (!LESSONS) { try { LESSONS = await (await fetch('/writing/table/lessons.json')).json(); } catch (e) { LESSONS = null; } }
       let at = 0;
@@ -117,8 +118,9 @@
     }
     return ctx;
   }
-  // this month's poem: from the Read to Me poems for their stage (Readers and up use stage 5's, until the later poems are chosen)
+  // this month's poem: from the Read to Me poems for stages 1-5, and from poems.json for stages 6-13
   function poemOf(st, d) {
+    if (st >= 6 && POEMS && POEMS.stages[st]) { const l = POEMS.stages[st], p = l[(d || new Date()).getMonth() % l.length]; return { id: 's' + st, title: p.title }; }
     if (!RTM) return null;
     const list = RTM.order[Math.min(5, st)].poem, id = list[(d || new Date()).getMonth() % list.length];
     return { id, title: RTM.pieces[id].title };

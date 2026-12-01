@@ -933,7 +933,7 @@ S7 = [
 
 S8 = [
     dict(title='Compare two characters', make='essay', need=['lined', 'pencil'],
-         hear='Read about Hector and Achilles in Church\'s The Iliad for Boys and Girls, or two characters from a book they are reading.',
+         hear='Read about Hector and Achilles in Church\'s The Story of the Iliad, or two characters from a book they are reading.',
          say='They list aloud how the two are alike and how they are different.',
          write='They write two paragraphs: one on how they are alike, one on how they differ.',
          check='Is every point about both characters, not just one?',
@@ -982,7 +982,7 @@ S8 = [
          keep='A character for November.',
          watch='Telling ("she was brave") is easy. Showing her do something brave is the lesson.'),
     dict(title='Retell an episode from Homer', make='story', need=['lined', 'pencil'],
-         hear='Read the Cyclops episode in Church\'s The Odyssey for Boys and Girls.',
+         hear='Read the Cyclops episode in Church\'s The Story of the Odyssey.',
          say='They retell it as Odysseus would tell it to the king who is listening.',
          write='They write the episode as Odysseus\'s own telling: two pages at most.',
          check='Does it sound like a man telling a story at a feast? Is it all there?',
@@ -1083,7 +1083,7 @@ S9 = [
          keep='Into the folder.',
          watch='Definitions are hard. A definition improved by a counterexample is the lesson working.'),
     dict(title='Define, then argue', make='essay', need=['lined', 'pencil'],
-         hear='Read about Achilles refusing to fight in Church\'s Iliad, or in the Iliad itself.',
+         hear='Read about Achilles refusing to fight in Church\'s The Story of the Iliad, or in the Iliad itself.',
          say='What is a hero, for the Greeks? Honour (what others give you) and glory (what is told of you after). Then: why does Achilles refuse?',
          write='They define honour and glory in their own words, then explain Achilles\' refusal with a passage.',
          check='Do they use their definitions in the explanation?',

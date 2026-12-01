@@ -40,7 +40,7 @@
     <nav aria-label="Main"><a href="/today/">Today</a><a href="/reading/read-to-me/">Read to Me</a><a href="/writing/everything/">Writing Folk</a></nav>
   </header>
   <main id="app"><p>Loading the poem…</p></main>
-  <footer>The poems are from Read to Me: Stevenson, Rossetti, Lear, Blake, Tennyson, de la Mare, the nursery rhymes and others, all out of copyright. What your child has learned by heart stays on this device.</footer>
+  <footer>For stages 1 to 5 the poems are from Read to Me; for stages 6 to 13, from Poems Every Child Should Know (1904) and The Oxford Book of English Verse (1900). All of them are out of copyright. What your child has learned by heart stays on this device.</footer>
 </div>
 <script src="/family/family.js"></script>
 <script>
@@ -74,8 +74,16 @@ const FORMS = {
   13: ['Collected poems', 'Choose the best poems of all the years, revise them, and make them into a book (see the Bindery).']
 };
 
-async function load() { try { D = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { D = null; } }
-function poemFor(st, m) { const list = D.order[Math.min(5, st)].poem; const id = list[m % list.length]; return Object.assign({ id }, D.pieces[id]); }
+// stages 1-5: the Read to Me poems; stages 6-13: twelve poems each, one a month (poems.json)
+let P = null;
+async function load() {
+  try { D = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { D = null; }
+  try { P = await (await fetch('/writing/poems/poems.json')).json(); } catch (e) { P = null; }
+}
+function poemFor(st, m) {
+  if (st >= 6 && P && P.stages[st]) { const p = P.stages[st][m % P.stages[st].length]; return Object.assign({ id: 's' + st + '-' + m }, p, { source: p.author + ', from ' + p.source }); }
+  const list = D.order[Math.min(5, st)].poem; const id = list[m % list.length]; return Object.assign({ id }, D.pieces[id]);
+}
 
 function render() {
   if (!D) { app.innerHTML = '<p>The poems could not be loaded. Open this page once while online, and it will work offline after that.</p>'; return; }
@@ -83,7 +91,7 @@ function render() {
   const F = FORMS[stage];
   app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Stage ${stage} · ${MONTHS[month]}</p><h1>${esc(p.title)}</h1></div>
       <div class="stagepick" role="group" aria-label="Stage">${Array.from({ length: 13 }, (_, i) => i + 1).map(n => `<button data-st="${n}" aria-pressed="${n === stage}">${n}</button>`).join('')}</div></div>
-    <div class="card"><div class="poem">${esc(p.lines.join('\n'))}</div><p class="src">${esc(p.source)}</p>
+    <div class="card"><div class="poem">${esc(p.lines.join('\n'))}</div><p class="src">${esc(p.source)}</p>${p.notes ? `<p class="src"><b>Words:</b> ${esc(p.notes)}</p>` : ''}
       <div class="acts"><button class="btn line learned" id="learned" aria-pressed="${!!learned}">${learned ? '✓ Learned by heart' : 'They can say it by heart'}</button><button class="btn line" id="print">Print a page to ${stage <= 2 ? 'draw' : 'copy it'} on</button></div></div>
     <div class="card"><h2>Learning it by heart</h2><ol class="steps">
       <li>Say it aloud together once a day for the month: at breakfast, in the car, at bedtime. Two minutes.</li>
@@ -92,7 +100,7 @@ function render() {
     <div class="card form"><span class="kind">This month's form</span><h3 style="margin-top:8px">${esc(F[0])}</h3><p style="margin:0">${esc(F[1])}</p>
       <details style="margin-top:10px"><summary>The whole ladder of forms</summary><ol class="ladder">${Object.entries(FORMS).map(([n, f]) => `<li class="${+n === stage ? 'now' : ''}">${n}. ${esc(f[0])}</li>`).join('')}</ol></details></div>
     <div class="card"><h2>Other months</h2><div class="months" role="group" aria-label="Month">${MONTHS.map((m, i) => `<button data-m="${i}" aria-pressed="${i === month}">${m.slice(0, 3)}</button>`).join('')}</div>
-      <p class="lead" style="margin:10px 0 0;font-size:15px">For stages 6 and up these are the Readers' poems for now; the later stages' poems are being chosen.</p></div>
+      <p class="lead" style="margin:10px 0 0;font-size:15px">${stage >= 6 ? 'Twelve poems for this stage, one a month, chosen to fit its form: stories in verse at 6, poems that describe at 7, ballads at 8, sonnets and blank verse at 9, and in high school, poems that go with the Great Books year.' : 'From Read to Me: the same poems your child hears read aloud.'}</p></div>
     <div class="printonly sheet"><h2>${esc(p.title)}</h2><p class="src">${esc(p.source)}${kid ? ' · copied by ' + esc(kid.name) : ''}</p>
       <div class="poem">${esc(p.lines.join('\n'))}</div>
       ${stage <= 2 ? '<div class="frame"></div>' : stage <= 5 ? Array.from({ length: Math.min(8, p.lines.length + 2) }, () => '<div class="wl"></div>').join('') : Array.from({ length: 16 }, () => '<div class="pl"></div>').join('')}</div>`;
