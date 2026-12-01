@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="/writing/wf.css">
 <style>
 /* VOICE: a teacher-parent's note at the bottom of a letter: plain and glad to hear from you.
-   IDEA: a letter, written in your own email, to a real person.
-   LAYOUT: who reads it; the form (name, what about, the message); what happens when you press the button; the address itself. */
+   IDEA: a letter to a real person; your own email if the form cannot send.
+   LAYOUT: who reads it; the form (what about, name, email for a reply, the message); where it goes; the address itself. */
 .brand b{color:var(--green)}
 form .field{max-width:640px}
 textarea{min-height:180px;resize:vertical}
@@ -31,7 +31,11 @@ textarea{min-height:180px;resize:vertical}
     <h1>Write to us</h1>
     <p class="lead">Learning Folk is made by Jon, a teacher and homeschooling father in Olympia, Washington. He reads every letter himself. Questions, something that is not working, an idea for a tool, or how it is going in your home: all are welcome.</p>
     <div class="card">
-      <form id="f">
+      <form id="f" action="https://formspree.io/f/mqadvwvo" method="POST">
+        <input type="hidden" name="_subject" id="subj" value="Learning Folk: a note">
+        <input type="hidden" name="site" value="learningfolk.com">
+        <input type="hidden" name="page" id="pg" value="">
+        <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
         <fieldset class="topics"><legend class="lead" style="margin:0 0 4px;font-size:15px">What is it about?</legend>
           <label><input type="radio" name="topic" value="A question" checked>A question</label>
           <label><input type="radio" name="topic" value="Something is not working">Something is not working</label>
@@ -39,11 +43,12 @@ textarea{min-height:180px;resize:vertical}
           <label><input type="radio" name="topic" value="How it is going">How it is going</label>
           <label><input type="radio" name="topic" value="Something else">Something else</label>
         </fieldset>
-        <div class="field"><label for="nm">Your name</label><input id="nm" autocomplete="name"></div>
-        <div class="field"><label for="msg">Your message</label><textarea id="msg" required></textarea></div>
-        <div class="acts"><button class="btn" type="submit">Write it as an email</button><span class="msg" id="out" aria-live="polite"></span></div>
+        <div class="field"><label for="nm">Your name</label><input id="nm" name="name" autocomplete="name"></div>
+        <div class="field"><label for="em">Your email, if you would like a reply</label><input id="em" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="msg">Your message</label><textarea id="msg" name="message" required></textarea></div>
+        <div class="acts"><button class="btn" type="submit" id="go">Send</button><span class="msg" id="out" aria-live="polite"></span></div>
       </form>
-      <p class="lead" style="font-size:15px;margin:12px 0 0">Pressing the button opens your own email with your message ready to send. Nothing is sent from this page, and nothing about your children is included: Learning Folk keeps no record of your family anywhere but your own device. If something is not working, it helps to say which page and which device.</p>
+      <p class="lead" style="font-size:15px;margin:12px 0 0">Your note goes to Jon's inbox through Formspree, a small form service; only what you type here is sent. Nothing about your children goes with it: Learning Folk keeps no record of your family anywhere but your own device. If something is not working, it helps to say which page and which device.</p>
     </div>
     <div class="card"><h2>Or write directly</h2><p class="addr"><a href="mailto:jon@learningfolk.com">jon@learningfolk.com</a></p><p style="margin:0">Replies come from Jon himself.</p></div>
   </main>
@@ -52,15 +57,31 @@ textarea{min-height:180px;resize:vertical}
 <script>
 'use strict';
 const TO = 'jon@learningfolk.com';
-document.getElementById('f').onsubmit = e => {
+const $ = id => document.getElementById(id);
+const f = $('f'), out = $('out'), go = $('go');
+if (document.referrer) { try { const r = new URL(document.referrer); if (r.origin === location.origin) $('pg').value = r.pathname; } catch (e) {} }
+function mailLink(topic) {
+  const body = $('msg').value.trim() + ($('nm').value.trim() ? '\n\n' + $('nm').value.trim() : '');
+  return 'mailto:' + TO + '?subject=' + encodeURIComponent('Learning Folk: ' + topic) + '&body=' + encodeURIComponent(body);
+}
+function fallback(topic, why) {
+  out.textContent = why + ' ';
+  const a = document.createElement('a'); a.href = mailLink(topic); a.textContent = 'Send it from your own email instead';
+  out.appendChild(a); out.appendChild(document.createTextNode('. Your words are still here.'));
+}
+f.onsubmit = async e => {
   e.preventDefault();
-  const msg = document.getElementById('msg').value.trim(), nm = document.getElementById('nm').value.trim();
-  if (!msg) { document.getElementById('msg').focus(); return; }
+  if (!$('msg').value.trim()) { $('msg').focus(); return; }
   const topic = (document.querySelector('input[name=topic]:checked') || {}).value || 'A note';
-  const page = document.referrer && new URL(document.referrer).origin === location.origin ? '\n\n(Written from ' + new URL(document.referrer).pathname + ')' : '';
-  const body = msg + (nm ? '\n\n' + nm : '') + page;
-  location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Learning Folk: ' + topic) + '&body=' + encodeURIComponent(body);
-  document.getElementById('out').textContent = 'Your email should open now. If it does not, write to ' + TO + '.';
+  $('subj').value = 'Learning Folk: ' + topic;
+  if (!navigator.onLine) { fallback(topic, 'You seem to be offline, so this cannot go yet.'); return; }
+  go.disabled = true; out.textContent = 'Sending...';
+  try {
+    const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+    if (r.ok) { f.reset(); out.textContent = 'Thank you. Your note is on its way to Jon.'; }
+    else fallback(topic, 'That did not go through.');
+  } catch (err) { fallback(topic, 'That did not go through.'); }
+  go.disabled = false;
 };
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
