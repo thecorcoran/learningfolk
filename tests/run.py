@@ -267,6 +267,9 @@ def browser_checks():
         pg.goto(B + '/today/'); pg.wait_for_timeout(600)
         nxt = [t.replace('\n', ' ') for t in pg.locator('.item .what b').all_inner_texts()]
         ok('Today follows Writing Table') if 'WRITINGWriting Table: Make it bigger' in nxt else fail(f'Today after Writing Table: {nxt}')
+        six = {'version': 3, 'children': [{'id': 'w4', 'name': 'Kit', 'stage': 6, 'color': '#9C3D2F'}], 'active': 'w4'}
+        mon6 = day_at('2026-10-12T09:00:00', six)
+        ok('a new Reader starts writing stage 6 with Writing Table') if 'WRITINGWriting Table: Retell a fable in a paragraph' in mon6 else fail(f'Monday, writing stage 6: {mon6}')
         reader = {'version': 3, 'children': [{'id': 'w2', 'name': 'Ann', 'stage': 6, 'wstage': 8, 'color': '#9C3D2F'}], 'active': 'w2'}
         thu = day_at('2026-10-15T09:00:00', reader)
         txt = pg.locator('#app').inner_text()

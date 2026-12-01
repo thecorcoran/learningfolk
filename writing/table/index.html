@@ -85,14 +85,14 @@ let L = null, view = null, msg = '';
 const BLANK = () => ({ stage: null, at: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, done: { 1: {}, 2: {}, 3: {}, 4: {}, 5: {} } });
 let S = (() => { try { const b = BLANK(), v = JSON.parse(LS.getItem(KEY) || '{}'); return Object.assign(b, v, { at: Object.assign(b.at, v.at), done: Object.assign(b.done, v.done) }); } catch (e) { return BLANK(); } })();
 const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const READY = [1, 2, 3, 4, 5]; // stages with lessons so far
+const READY = [1, 2, 3, 4, 5, 6]; // stages with lessons so far
 
 // the stage: the one chosen here, else the child's writing stage (the reading stage, until they are a Reader)
 const wstage = () => kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : null;
 function stage() {
   if (S.stage && READY.includes(S.stage)) return S.stage;
   const m = wstage();
-  return READY.includes(m) ? m : m > 5 ? 5 : 1;
+  return READY.includes(m) ? m : m > 6 ? 6 : 1;
 }
 
 function lessonHtml(st, l, current) {
@@ -119,12 +119,12 @@ function render() {
   const shown = view != null ? lessons[view] : lessons[at];
   const m = wstage();
   const stageNote = m && !READY.includes(m)
-    ? `<p class="note">${esc(kid.name)} is at writing stage ${m}. Writing Table has lessons for stages 1 to 5 so far; until the next stages are written, their day has a writing exercise twice a week on <a href="/today/">Today</a>. You can still look through these.</p>` : '';
+    ? `<p class="note">${esc(kid.name)} is at writing stage ${m}. Writing Table has lessons for stages 1 to 6 so far; until the next stages are written, their day has a writing exercise twice a week on <a href="/today/">Today</a>. You can still look through these.</p>` : '';
   app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Stage ${st} · ${esc(L.stages[st].name)}</p><h1>${finished && view == null ? 'Every lesson done' : view == null ? "Today's lesson" : 'Looking ahead'}</h1></div>
       <div class="stagepick" role="group" aria-label="Stage">${READY.map(n => `<button data-stage="${n}" aria-pressed="${n === st}">${n}</button>`).join('')}</div></div>
     ${stageNote}
     ${finished && view == null
-      ? `<div class="lesson"><h2>All ${lessons.length} lessons of stage ${st} are done.</h2><p>Go back over any that were hard, keep up the letters, poems and Story Desk, and when the reading Stage Check says ready, writing moves up with reading in <a href="/family/">Our family</a>.</p><div class="acts"><button class="btn line" id="restart">Start the stage again</button></div></div>`
+      ? `<div class="lesson"><h2>All ${lessons.length} lessons of stage ${st} are done.</h2><p>Go back over any that were hard, keep up the letters and poems, and ${st <= 5 ? 'when the reading Stage Check says ready, writing moves up with reading' : 'when they can do this stage\'s work without help, move their writing stage up'} in <a href="/family/">Our family</a>.</p><div class="acts"><button class="btn line" id="restart">Start the stage again</button></div></div>`
       : lessonHtml(st, shown, view == null)}
     <details><summary>The Writing Table basket</summary><p style="font-size:16px;margin:8px 0 0">Gather these once and keep them in one basket or box, with a folder for everything your child writes. Every lesson uses some of them.</p><ul>${L.basket.map(b => `<li>${esc(b.what)}</li>`).join('')}</ul></details>
     <details ${view != null ? 'open' : ''}><summary>Every lesson in stage ${st}</summary><ol class="all">${lessons.map((l, i) => `<li><button data-view="${i}" class="${S.done[st] && S.done[st][l.n] ? 'done' : ''} ${i === at && !finished ? 'now' : ''}">${l.n}. ${esc(l.title)}${S.done[st] && S.done[st][l.n] ? ' ✓' : ''}${i === at && !finished ? ' · today' : ''}</button></li>`).join('')}</ol></details>`;

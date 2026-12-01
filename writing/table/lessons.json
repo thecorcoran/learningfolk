@@ -1422,6 +1422,287 @@
      "n": 18
     }
    ]
+  },
+  "6": {
+   "name": "Retelling",
+   "lessons": [
+    {
+     "title": "Retell a fable in a paragraph",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Fox and the Crow\" aloud, once.",
+     "say": "They tell it back from memory, start to finish. Then they say, in one sentence, what the fox wanted and how he got it.",
+     "write": "They write the retelling as one paragraph, on their own: who, where, what happened, how it ended.",
+     "check": "They read it aloud and check it against the fable. Is anything important missing? Is anything added that was not there?",
+     "keep": "The first page of a retelling book: every fable they retell this stage goes in it.",
+     "watch": "Copying the fable's sentences from memory is not retelling. Ask them to tell it as if to a friend who has never heard it.",
+     "n": 1
+    },
+    {
+     "title": "Make it longer",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Fox and the Goat\". Notice that the fable tells us almost nothing the animals say.",
+     "say": "They act it out with you: what does the fox say to talk the goat into the well? What does the goat say at the bottom?",
+     "write": "They retell the fable again, longer, with the animals talking. Quotation marks around what each one says.",
+     "check": "Read the old fable and their long version side by side. What did they add? Does it still tell the same story?",
+     "keep": "Into the retelling book. The old schools called this \"expanding\" a fable.",
+     "watch": "A long version should be longer because of what is said and seen, not because of \"and then, and then\".",
+     "n": 2
+    },
+    {
+     "title": "Make it shorter",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Frog and the Ox\".",
+     "say": "They tell the whole fable in two sentences, out loud, until they are happy with them.",
+     "write": "They write the two sentences.",
+     "check": "Read them to someone who does not know the fable. Do they understand what happened?",
+     "keep": "Into the retelling book, beside the long one from last time.",
+     "watch": "Keeping only what matters is the whole skill. Praise what they chose to leave out.",
+     "n": 3
+    },
+    {
+     "title": "The moral first",
+     "make": "essay",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"The Bundle of Sticks\". Say the moral: \"In unity is strength.\"",
+     "say": "They tell the fable starting with the moral, then the story that shows it.",
+     "write": "They write it that way: the moral as the first sentence, then the story.",
+     "check": "Does every sentence of the story help show the moral?",
+     "keep": "Into the retelling book. An essay works the same way: what you think first, then what shows it.",
+     "watch": "Point out the link to essays lightly, once. They will meet it again.",
+     "n": 4
+    },
+    {
+     "title": "A fable of your own",
+     "make": "story",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Remember the fables they know: animals, one thing that goes wrong, a lesson at the end.",
+     "say": "They choose a lesson (\"Don't brag\", \"Slow and steady\") and two animals, and tell their fable aloud.",
+     "write": "They write their fable, with the moral at the end.",
+     "check": "Read it to the family. Can someone guess the moral before they read it out?",
+     "keep": "The first of their own fables, copied fair into the retelling book.",
+     "watch": "Let the animals act like themselves: a fox is clever, an ox is big. That is half the fun of a fable.",
+     "n": 5
+    },
+    {
+     "title": "The commonplace book",
+     "make": "hand",
+     "need": [
+      "pencil",
+      "paper"
+     ],
+     "hear": "Show them a notebook that will be theirs for years: a commonplace book, where readers copy what is worth keeping.",
+     "say": "They choose a sentence from a book they are reading that they like, and say why.",
+     "write": "On the first page they write their name and the date. Then they copy the sentence slowly, in their best writing, with the book's title and author under it.",
+     "check": "Compare it with the book, word for word, mark for mark.",
+     "keep": "A sentence a week goes in, every Tuesday. In high school it becomes their reading notebook.",
+     "watch": "Exact copying is the point: every capital, every comma. It trains the eye as much as the hand.",
+     "n": 6
+    },
+    {
+     "title": "Ask a grandparent",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Tell them a true story from your own childhood. A true story has who, what, when, where, how and why.",
+     "say": "They ask a grandparent, by phone or at the table, to tell a story from long ago. They ask the six questions.",
+     "write": "They write the story as one or two paragraphs, as they heard it.",
+     "check": "Read it to the grandparent. Did they get it right?",
+     "keep": "The first page of a family history book. Keep it with the stories.",
+     "watch": "They will want to write everything. Help them choose the part with the most happening.",
+     "n": 7
+    },
+    {
+     "title": "A correspondent",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Talk about one person who would enjoy getting a letter every month: a grandparent, a godparent, a cousin.",
+     "say": "They plan a first letter: news, something they are reading, and two questions about that person's life.",
+     "write": "They write it on letter paper from the Letter Box, address the envelope, and mail it.",
+     "check": "They read it aloud before it goes. Does every sentence end with its mark?",
+     "keep": "Logged in the Letter Box. One letter to this person every month, all year.",
+     "watch": "Keep the promise small and steady: one letter a month to one person beats many letters once.",
+     "n": 8
+    },
+    {
+     "title": "Same shape, new poem",
+     "make": "poem",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"Rain\" by Stevenson twice. Count its lines, and find the rhymes.",
+     "say": "They choose something else that is everywhere (snow, wind, sunlight) and say a poem about it in the same shape.",
+     "write": "They write it: four lines, the same rhymes in the same places.",
+     "check": "Read theirs beside Stevenson's. Does it sound the same shape?",
+     "keep": "Copied fair into their poem book.",
+     "watch": "Imitation is how poets have always learned. It is not copying: the words are theirs.",
+     "n": 9
+    },
+    {
+     "title": "Plan a picture book",
+     "make": "book",
+     "need": [
+      "rtm",
+      "paper"
+     ],
+     "hear": "Choose a fairy tale they love from Read to Me.",
+     "say": "They retell it in eight parts, one for each spread of a picture book.",
+     "write": "They fold paper into eight boxes and plan each spread: a quick sketch and a few words.",
+     "check": "They tell the whole tale from the plan. Is the middle as full as the beginning?",
+     "keep": "The plan for a hand-sewn book.",
+     "watch": "Eight parts is a lot. Let them move parts around until the story flows.",
+     "n": 10
+    },
+    {
+     "title": "Write the picture book",
+     "make": "book",
+     "need": [
+      "paper",
+      "pencil"
+     ],
+     "hear": "Read their plan back to them.",
+     "say": "They say the text for each spread before writing it.",
+     "write": "They write the text on the pages from the Bindery and draw the pictures, a few pages at a time.",
+     "check": "They read it all aloud and fix one sentence that could be clearer.",
+     "keep": "The pages, ready to sew.",
+     "watch": "This takes a week or more of short sittings. Stop each time while they still want more.",
+     "n": 11
+    },
+    {
+     "title": "Sew the book",
+     "make": "book",
+     "need": [
+      "stapler",
+      "paper"
+     ],
+     "hear": "Look at the Bindery's steps for the sewn pamphlet together.",
+     "say": "They say the steps back before starting: fold, nest, three holes, sew, tie.",
+     "write": "They write a title page, a dedication, and \"About the author\": two sentences about themselves.",
+     "check": "They sew it with your help, and read it from the finished book.",
+     "keep": "A hand-sewn book on the shelf, and a photo for the Paper Shelf.",
+     "watch": "Let them do the sewing, even if the stitches wander.",
+     "n": 12
+    },
+    {
+     "title": "Tell it from inside",
+     "make": "story",
+     "need": [
+      "rtm",
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read \"Androcles\".",
+     "say": "They retell it as the lion would tell it: \"I am a lion. One day a thorn…\"",
+     "write": "They write the lion's version as a paragraph or two.",
+     "check": "Is it all from the lion's eyes? Does the lion know things only Androcles could know?",
+     "keep": "Into the retelling book.",
+     "watch": "Watch for slips from \"I\" back to \"he\". Let them find it when they read aloud.",
+     "n": 13
+    },
+    {
+     "title": "Dictation of a passage",
+     "make": "hand",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Choose two or three sentences from a book they are reading, with a comma and something someone says.",
+     "say": "Read it once, all the way through. Then read it a phrase at a time; they say each phrase back.",
+     "write": "They write it, phrase by phrase, as you read.",
+     "check": "They check it against the book themselves, mark by mark, and fix it.",
+     "keep": "Into the folder. Do one each week for the rest of the stage.",
+     "watch": "Read at an ordinary speed. Holding a whole phrase in the head is what this builds.",
+     "n": 14
+    },
+    {
+     "title": "A paragraph with a first sentence",
+     "make": "essay",
+     "need": [
+      "lined",
+      "pencil"
+     ],
+     "hear": "Read a paragraph from a nonfiction book. Its first sentence tells what the paragraph is about.",
+     "say": "They choose a topic they know well (chickens, boats, baking bread) and say a first sentence that sums it up, then three more.",
+     "write": "They write the paragraph.",
+     "check": "Does every sentence belong with the first one?",
+     "keep": "Into the folder.",
+     "watch": "A first sentence that is too big (\"Animals are interesting\") is hard to fill. Help them narrow it.",
+     "n": 15
+    },
+    {
+     "title": "A thank-you with details",
+     "make": "letter",
+     "need": [
+      "mail",
+      "pencil"
+     ],
+     "hear": "Read a short thank-you letter aloud. Notice that the best ones say exactly what was good.",
+     "say": "They plan a thank-you for something real: what it was, what they did with it, why it mattered.",
+     "write": "They write it, three short paragraphs or one good one, and mail it.",
+     "check": "Could the person picture the gift being used?",
+     "keep": "Logged in the Letter Box.",
+     "watch": "\"Thank you for the book, I liked it\" is where they start. Ask \"Which part?\"",
+     "n": 16
+    },
+    {
+     "title": "A poem to keep",
+     "make": "poem",
+     "need": [
+      "rtm",
+      "pencil",
+      "paper"
+     ],
+     "hear": "Say this month's poem together until they know it by heart.",
+     "say": "They say it alone, standing, to the family.",
+     "write": "They copy it into their commonplace book in their best writing and draw a border or picture for it.",
+     "check": "Compare the copy with the book.",
+     "keep": "A poem kept in the hand and in the head.",
+     "watch": "Saying it by heart before copying it makes the copy careful.",
+     "n": 17
+    },
+    {
+     "title": "A reading evening",
+     "make": "book",
+     "need": [
+      "paper"
+     ],
+     "hear": "Invite the family, or a grandparent by phone.",
+     "say": "They read their sewn book, one fable of their own, and the grandparent's story they wrote down.",
+     "write": "They write the date and who came on the back of the sewn book.",
+     "check": "Look through the retelling book from the first fable to the last. What has changed?",
+     "keep": "When they retell a fable in a good paragraph without help, move them to writing stage 7 in Our family.",
+     "watch": "Stage 6 can take a year or more. There is no hurry.",
+     "n": 18
+    }
+   ]
   }
  }
 }

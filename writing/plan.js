@@ -97,7 +97,7 @@
   };
 
   let RTM = null, LESSONS = null;
-  const TABLE_STAGES = [1, 2, 3, 4, 5]; // stages with Writing Table lessons so far
+  const TABLE_STAGES = [1, 2, 3, 4, 5, 6]; // stages with Writing Table lessons so far
   async function load(kid) {
     if (!RTM) { try { RTM = await (await fetch('/reading/read-to-me/content.json')).json(); } catch (e) { RTM = null; } }
     const st = stageOf(kid), ctx = { stage: st };
@@ -150,7 +150,13 @@
         '/writing/story-desk/' + (toldTitle ? '?title=' + encodeURIComponent(toldTitle) : ''), 'Open');
     } else {
       const ex = EXERCISES[st][Math.floor(wk * 2 + (day === 4 ? 1 : 0)) % EXERCISES[st].length];
-      if (!nov && (day === 1 || day === 4)) add('afternoon', 'w-ex', 'alone', st <= 9 ? 15 : 30, 'Writing: ' + ex[0], ex[1], null, null);
+      // Writing Table where its lessons are written (stage 6 so far); an exercise for the stages still to come
+      const l = ctx && ctx.lesson;
+      if (!nov && (day === 1 || day === 4)) {
+        if (l || (ctx && ctx.finished)) add('afternoon', 'w-table', 'together', 15, ctx.finished ? 'Writing Table: go back over a favourite' : 'Writing Table: ' + l.title,
+          ctx.finished ? 'Every lesson in this stage is done. Choose one to do again.' : 'Lesson ' + l.n + '. You start it together; they write on their own.', '/writing/table/', 'Open');
+        else add('afternoon', 'w-ex', 'alone', st <= 9 ? 15 : 30, 'Writing: ' + ex[0], ex[1], null, null);
+      }
       if (nov && day >= 1 && day <= 5) add('afternoon', 'w-nov', 'alone', st <= 7 ? 15 : st <= 9 ? 25 : 40, 'November novel', `Toward ${N.goal.toLocaleString()} ${N.unit}: ${N.what}. Write first; count after.`, '/writing/november/', 'Open');
       if (day === 2) add('afternoon', 'w-copy', 'alone', 5, 'Commonplace book', 'Copy one sentence worth keeping from what they are reading, by hand, with where it came from.', null, null);
       if (day === 6) add('afternoon', 'desk', 'alone', 20, 'A story of their own', 'On paper, or in Story Desk. Finished pieces go on the shelf.', '/writing/story-desk/', 'Open');
@@ -164,19 +170,20 @@
     const n = esc(kid.name), st = stageOf(kid);
     if (new Date().getMonth() === 10) return `<b>Writing:</b> it is November, the month for a story or a novel. ${n}'s goal is ${NOVEMBER[st].goal.toLocaleString()} ${NOVEMBER[st].unit}: ${esc(NOVEMBER[st].what)}. <a href="/writing/november/">The November page</a> keeps the count.`;
     if (st <= 5) return `<b>Writing</b> follows the reading stage until ${n} is a Reader. A <a href="/writing/table/">Writing Table</a> lesson on Mondays and Thursdays, in order; a lesson can take two days. Every piece starts out loud: they say it, then write as much as their hand can.`;
+    if (TABLE_STAGES.includes(st)) return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> A <a href="/writing/table/">Writing Table</a> lesson on Mondays and Thursdays, in order. When they retell a fable in a good paragraph without help, move them to stage 7 in <a href="/family/">Our family</a>.`;
     return `<b>Writing: stage ${st}, ${esc(LFFamily.writingStageName(st))}.</b> Writing Table lessons for this stage are being made; until then, an exercise on Mondays and Thursdays. Change the writing stage in <a href="/family/">Our family</a>.`;
   }
 
   // the tools a family can leave out, or pick on their own; key = the plan item's key
   const TOOLS = [
-    { key: 'w-table', name: 'Writing Table', what: 'together, on paper, Mondays and Thursdays, stages 1–5' },
+    { key: 'w-table', name: 'Writing Table', what: 'together, on paper, Mondays and Thursdays, stages 1–6' },
     { key: 'hand', name: 'Handwriting Sheets', what: 'together, printed, Tuesdays (and some Fridays at stage 1), stages 1–2' },
     { key: 'w-dict', name: 'Dictation', what: 'together, on paper, Tuesdays and some Fridays, stages 2–5' },
     { key: 'desk', name: 'Story Desk', what: 'drawing and writing stories, a screen' },
     { key: 'w-poem', name: 'Poem of the month', what: 'together, said aloud, twice a week' },
     { key: 'w-letter', name: 'Letters', what: 'together, on paper and mailed, every other Friday' },
     { key: 'w-nov', name: 'November', what: 'a story or a novel each November' },
-    { key: 'w-ex', name: 'Writing exercises', what: 'on their own, on paper, stages 6–13' },
+    { key: 'w-ex', name: 'Writing exercises', what: 'on their own, on paper, stages 7–13 until their lessons are written' },
     { key: 'w-copy', name: 'Commonplace book', what: 'on paper, Tuesdays, stages 6–13' }
   ];
 

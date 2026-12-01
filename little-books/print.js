@@ -1,6 +1,7 @@
 // Makes a little book: one sheet of US Letter (landscape) that folds into eight pages.
 // Each story page has a frame for the child's own picture above large, phrase-broken text.
-// The front cover has "Read by" and "Pictures by"; the back cover is a note for the grown-up.
+// The front cover has "Read by" and "Pictures by"; the back cover is a note for the grown-up and, in reading books
+// from stage 2 on, "Now your page": wide lines where the child writes a sentence of their own (Writing Folk).
 // Needs vendor/pdf-lib.min.js and vendor/fontkit.umd.min.js; uses Andika (SIL, OFL) when it loads.
 // @ts-nocheck
 
@@ -149,17 +150,30 @@ async function downloadPDF(book, bookKey, bookType) {
       if (book.Focus) paras.push('This book practices: ' + book.Focus + '.');
       if (notes && notes.heart.length) paras.push('Heart words to look at together first: ' + notes.heart.map(w => w === 'i' ? 'I' : w).join(', ') + '.');
       paras.push('Your child reads each page while you sit beside them. If a word is tricky, point under it and say "Sound it out." Help with a heart word if they need it.');
-      paras.push('Then they draw a picture for each page. Read it again tomorrow: it gets easier.');
+      paras.push('Then they draw a picture for each page, and on the last day write a sentence of their own below, using words from the book.');
     }
+    // "Now your page": only in reading books (not letter books, and not books with their own back note, like Story Desk's)
+    const ownPage = !isLetters && !book.Back;
+    const NS = ownPage ? 7.5 : 8.5, NL = ownPage ? 10 : 11.5;
     const maxW = CW - 2 * M;
     for (const p of paras) {
       const ws = p.split(' '); let line = '';
       for (const w of ws) {
         const t = line ? line + ' ' + w : w;
-        if (reg.widthOfTextAtSize(t, 8.5) > maxW) { back.text(line, M, y, reg, 8.5); y -= 11.5; line = w; } else line = t;
+        if (reg.widthOfTextAtSize(t, NS) > maxW) { back.text(line, M, y, reg, NS, ownPage ? SOFT : INK); y -= NL; line = w; } else line = t;
       }
-      if (line) { back.text(line, M, y, reg, 8.5); y -= 11.5; }
-      y -= 5;
+      if (line) { back.text(line, M, y, reg, NS, ownPage ? SOFT : INK); y -= NL; }
+      y -= 4;
+    }
+    if (ownPage) {
+      const bottom = M + 14, top = y - 6;
+      // wide lines (about 1 cm apart) for a young child's writing; as many as fit, up to three
+      const LINE = 30, n = Math.min(3, Math.floor((top - 30 - bottom) / LINE) + 1);
+      if (n >= 2) {
+        back.text('Now your page', M, top - 11, bold, 11);
+        back.text('Your own sentence, with words from this book.', M, top - 23, reg, 7.5, SOFT);
+        for (let k = 0; k < n; k++) back.rule(M, bottom + k * LINE, CW - 2 * M);
+      }
     }
     back.text('Little Books · learningfolk.com', M, M, reg, 7.5, SOFT);
 
