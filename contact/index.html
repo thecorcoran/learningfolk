@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us · Learning Folk</title>
+<meta name="description" content="Write to Learning Folk: a question, something that is not working, an idea, or a story of how it is going in your home.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/writing/wf.css">
+<style>
+/* VOICE: a teacher-parent's note at the bottom of a letter: plain and glad to hear from you.
+   IDEA: a letter, written in your own email, to a real person.
+   LAYOUT: who reads it; the form (name, what about, the message); what happens when you press the button; the address itself. */
+.brand b{color:var(--green)}
+form .field{max-width:640px}
+textarea{min-height:180px;resize:vertical}
+.topics{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:4px 0 10px}
+.topics label{border:2px solid var(--border);border-radius:999px;padding:5px 14px;background:#fff;cursor:pointer;font-size:16px}
+.topics label:has(input:checked){border-color:var(--green);background:var(--green-soft)}
+.topics input{position:absolute;opacity:0;pointer-events:none}
+.addr{font:400 24px Georgia,serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><a class="home" href="/">Learning <b>Folk</b></a></div>
+    <nav aria-label="Main"><a href="/reading/">Reading Folk</a><a href="/writing/?about">Writing Folk</a><a href="/number/?about">Number Folk</a></nav>
+  </header>
+  <main>
+    <h1>Write to us</h1>
+    <p class="lead">Learning Folk is made by Jon, a teacher and homeschooling father in Olympia, Washington. He reads every letter himself. Questions, something that is not working, an idea for a tool, or how it is going in your home: all are welcome.</p>
+    <div class="card">
+      <form id="f">
+        <fieldset class="topics"><legend class="lead" style="margin:0 0 4px;font-size:15px">What is it about?</legend>
+          <label><input type="radio" name="topic" value="A question" checked>A question</label>
+          <label><input type="radio" name="topic" value="Something is not working">Something is not working</label>
+          <label><input type="radio" name="topic" value="An idea">An idea</label>
+          <label><input type="radio" name="topic" value="How it is going">How it is going</label>
+          <label><input type="radio" name="topic" value="Something else">Something else</label>
+        </fieldset>
+        <div class="field"><label for="nm">Your name</label><input id="nm" autocomplete="name"></div>
+        <div class="field"><label for="msg">Your message</label><textarea id="msg" required></textarea></div>
+        <div class="acts"><button class="btn" type="submit">Write it as an email</button><span class="msg" id="out" aria-live="polite"></span></div>
+      </form>
+      <p class="lead" style="font-size:15px;margin:12px 0 0">Pressing the button opens your own email with your message ready to send. Nothing is sent from this page, and nothing about your children is included: Learning Folk keeps no record of your family anywhere but your own device. If something is not working, it helps to say which page and which device.</p>
+    </div>
+    <div class="card"><h2>Or write directly</h2><p class="addr"><a href="mailto:jon@learningfolk.com">jon@learningfolk.com</a></p><p style="margin:0">Replies come from Jon himself.</p></div>
+  </main>
+  <footer>Learning Folk · Olympia, Washington · <a href="/">Home</a></footer>
+</div>
+<script>
+'use strict';
+const TO = 'jon@learningfolk.com';
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  const msg = document.getElementById('msg').value.trim(), nm = document.getElementById('nm').value.trim();
+  if (!msg) { document.getElementById('msg').focus(); return; }
+  const topic = (document.querySelector('input[name=topic]:checked') || {}).value || 'A note';
+  const page = document.referrer && new URL(document.referrer).origin === location.origin ? '\n\n(Written from ' + new URL(document.referrer).pathname + ')' : '';
+  const body = msg + (nm ? '\n\n' + nm : '') + page;
+  location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Learning Folk: ' + topic) + '&body=' + encodeURIComponent(body);
+  document.getElementById('out').textContent = 'Your email should open now. If it does not, write to ' + TO + '.';
+};
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

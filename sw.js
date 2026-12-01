@@ -2,9 +2,9 @@
 // without the internet. Tools with their own worker (Sound Studio, Word Castle, Story Desk, Read to Me,
 // Fact Garden, On The Frig) are looked after by theirs; a narrower scope always wins.
 // Network first, so updates arrive whenever you're online; the saved copy is used when you're not.
-const CACHE = 'lf-house-v10';
+const CACHE = 'lf-house-v11';
 const FILES = [
-  '/', '/today/', '/reading/plan.js', '/writing/plan.js', '/number/plan.js',
+  '/', '/today/', '/contact/', '/reading/plan.js', '/writing/plan.js', '/number/plan.js',
   '/writing/', '/writing/try/', '/writing/everything/', '/writing/wf.css', '/writing/handwriting/', '/writing/table/', '/writing/table/lessons.json', '/writing/copybook/', '/writing/great-books/', '/writing/books/', '/writing/great-books/weeks.json', '/writing/dictation/', '/writing/letters/',
   '/writing/poems/', '/writing/poems/poems.json', '/writing/november/', '/writing/bindery/', '/writing/paper-shelf/', '/reading/story-desk/', '/number/', '/number/try/', '/number/try/img/fact-garden.png', '/number/everything/', '/number/table/', '/number/table/lessons.json', '/number/games/', '/reading/', '/reading/start/', '/reading/today/', '/reading/everything/', '/reading/try/',
   '/reading/try/img/sound-studio.png', '/reading/try/img/little-book.png', '/reading/try/img/read-to-me.png', '/family/', '/family/shelf/', '/family/family.js', '/family/apps.js',
