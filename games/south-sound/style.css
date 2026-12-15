@@ -1,0 +1,150 @@
+/* Blank-screen monospaced terminal + thin earned instrument HUD */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #090a0a;
+  color: #d6d8d2;
+  font: 16px/1.55 "Courier New", Courier, ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.terminal {
+  height: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0.9rem 1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Earned instrument strip */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.4rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid #262926;
+  font-size: 13px;
+  color: #9aa59a;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.compass-svg {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+#output {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 1rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.line {
+  margin: 0 0 0.75rem;
+}
+
+.line.echo {
+  color: #7c827b;
+  margin-bottom: 0.35rem;
+}
+
+.line.title {
+  color: #f0f2eb;
+  font-weight: bold;
+  margin-bottom: 0.2rem;
+}
+
+.line.note {
+  color: #9aa59a;
+}
+
+.line.warn {
+  color: #d9a76a;
+}
+
+.prompt-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid #262926;
+  padding-top: 0.65rem;
+}
+
+.prompt-glyph {
+  color: #9aa59a;
+  user-select: none;
+}
+
+#command {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: #f0f2eb;
+  font: inherit;
+  outline: none;
+}
+
+#send-log-btn,
+.feedback-bar button {
+  background: transparent;
+  border: 1px solid #3a3f3a;
+  color: #9aa59a;
+  font: 13px/1.2 "Courier New", Courier, monospace;
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+}
+
+#send-log-btn:hover,
+.feedback-bar button:hover:not(:disabled) {
+  border-color: #9aa59a;
+  color: #f0f2eb;
+}
+
+#send-log-btn:disabled,
+.feedback-bar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.feedback-bar {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #262926;
+}
+
+.feedback-bar input {
+  flex: 1;
+  min-width: 0;
+  background: #121412;
+  border: 1px solid #3a3f3a;
+  color: #f0f2eb;
+  font: 14px/1.3 "Courier New", Courier, monospace;
+  padding: 0.3rem 0.5rem;
+  outline: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Learning Folk: tap buttons for common commands, so a young player or a phone can play without typing every word */
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 4px}
+.quick button{font:inherit;font-size:13px;background:transparent;color:inherit;border:1px solid currentColor;opacity:.75;border-radius:999px;padding:5px 12px;cursor:pointer}
+.quick button:hover,.quick button:focus-visible{opacity:1}

@@ -1,0 +1,4875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paul Bunyan: Olympic Timber — Sprite-Stacked 2.5D Forest Game</title>
+  <style>
+
+    :root {
+      --bg-deep: #0f1f18;
+      --panel-bg: rgba(14, 28, 22, 0.84);
+      --panel-border: rgba(132, 189, 147, 0.28);
+      --accent-gold: #f5b942;
+      --accent-amber: #e07a2f;
+      --accent-green: #58c97b;
+      --accent-blue: #4aa8e0;
+      --text-main: #eef5ef;
+      --text-muted: #9eb8a6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    #game-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* HUD Layer */
+    .hud-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      z-index: 10;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .panel {
+      pointer-events: auto;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Zone Progress Panel */
+    .zone-panel {
+      padding: 10px 14px;
+      min-width: 220px;
+      max-width: 270px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .timber-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(245, 185, 66, 0.16);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      color: #ffd77a;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .zone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .zone-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .zone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .zone-name {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-main);
+    }
+
+    .zone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .zone-count {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .zone-item.cleared .zone-count {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .golden-goal {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(245, 185, 66, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      gap: 6px;
+    }
+
+    .golden-goal .goal-label {
+      color: #ffe27a;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .golden-goal .goal-status {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .golden-goal.found .goal-status {
+      color: #ffd75e;
+    }
+
+    #comboBadge {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: linear-gradient(135deg, rgba(224, 122, 47, 0.94), rgba(186, 58, 30, 0.94));
+      border: 1px solid rgba(255, 224, 140, 0.7);
+      color: #fff8de;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 22;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    #comboBadge.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .bar-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Right HUD: Minimap + Quick Buttons */
+    .hud-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .minimap-wrap {
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #minimapCanvas {
+      width: 128px;
+      height: 128px;
+      border-radius: 9px;
+      background: #13281e;
+      display: block;
+    }
+
+    .cam-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-btn {
+      pointer-events: auto;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+      border-radius: 10px;
+      height: 34px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(34, 64, 49, 0.92);
+      border-color: rgba(154, 219, 170, 0.55);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.accent {
+      border-color: rgba(245, 185, 66, 0.5);
+      color: #ffd77a;
+    }
+
+    /* Bottom HUD */
+    .hud-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .action-dock {
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .action-btn:active {
+      transform: scale(0.95);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #d95d2b, #b53f1b);
+      border-color: rgba(255, 190, 140, 0.45);
+      color: #fff;
+    }
+
+    .action-btn.ready {
+      background: linear-gradient(135deg, #2d8fd6, #1d64a8);
+      border-color: rgba(140, 215, 255, 0.65);
+      box-shadow: 0 0 14px rgba(74, 168, 224, 0.45);
+    }
+
+    .action-btn.stampede-ready {
+      background: linear-gradient(135deg, #2670c9, #1b4b8f);
+      border-color: rgba(155, 218, 255, 0.7);
+      box-shadow: 0 0 14px rgba(74, 168, 224, 0.45);
+    }
+
+    .weather-pill {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+
+    .winter-bar {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #bfe9ff;
+      background: rgba(74, 168, 224, 0.14);
+      border: 1px solid rgba(136, 224, 255, 0.28);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .winter-bar.urgent {
+      color: #ffd0c2;
+      background: rgba(224, 82, 47, 0.22);
+      border-color: rgba(255, 130, 100, 0.55);
+    }
+
+    .hearts-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .coords-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+
+    .action-btn.riding {
+      background: linear-gradient(135deg, #2d8fd6, #1a5896);
+      border-color: rgba(165, 226, 255, 0.85);
+      box-shadow: 0 0 14px rgba(74, 168, 224, 0.5);
+    }
+
+    #contractCard {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      background: rgba(14, 30, 23, 0.9);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      border-radius: 12px;
+      padding: 7px 14px;
+      min-width: 240px;
+      max-width: 340px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 18;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+    }
+
+    #contractCard.active {
+      display: flex;
+    }
+
+    .contract-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffd77a;
+    }
+
+    .contract-desc {
+      font-size: 12px;
+      font-weight: 600;
+      color: #eef5ef;
+    }
+
+    .upgrade-list {
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .upgrade-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      margin: 6px 0 2px;
+    }
+
+    .key-cap {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.35);
+      color: #dbe9df;
+    }
+
+    .charge-bar {
+      width: 54px;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .charge-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4aa8e0, #88e0ff);
+      transition: width 0.12s linear;
+    }
+
+    /* Touch Joystick (visible on touch/small screens) */
+    .touch-pad {
+      display: none;
+      pointer-events: auto;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(14, 28, 22, 0.55);
+      border: 2px solid rgba(132, 189, 147, 0.35);
+      position: relative;
+      touch-action: none;
+    }
+
+    .touch-knob {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(245, 185, 66, 0.85);
+      border: 2px solid #fff3cf;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Toast Banner */
+    #toast {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(16, 36, 26, 0.94);
+      border: 1px solid rgba(245, 185, 66, 0.6);
+      color: #ffdf8c;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 25;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modals */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 17, 13, 0.64);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+
+    .overlay.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: rgba(16, 32, 24, 0.95);
+      border: 1px solid rgba(145, 207, 160, 0.35);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      background: rgba(88, 201, 123, 0.15);
+      border: 1px solid rgba(88, 201, 123, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .modal-card h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .ctrl-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .ctrl-box strong {
+      display: block;
+      color: var(--accent-gold);
+      margin-bottom: 2px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #161108;
+      background: linear-gradient(135deg, #f7c754, #e08d2d);
+      box-shadow: 0 8px 20px rgba(224, 141, 45, 0.35);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cta-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Upgrades Modal */
+    .upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .upgrade-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .upgrade-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .upgrade-info p {
+      font-size: 12px;
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .buy-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--accent-gold);
+      color: #1c1305;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .buy-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 760px) {
+      .zone-panel {
+        min-width: 175px;
+        padding: 8px 10px;
+      }
+      #minimapCanvas {
+        width: 92px;
+        height: 92px;
+      }
+      .touch-pad {
+        display: block;
+      }
+      .key-cap {
+        display: none;
+      }
+      .action-dock {
+        margin: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .hud-bottom {
+        align-items: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div class="hud-layer">
+      <div class="hud-top">
+        <div class="panel zone-panel">
+          <div class="brand-row">
+            <span class="brand-title">Olympic Clearing</span>
+            <span class="timber-badge" title="Collected Timber">🪵 <span id="timberCount">0</span></span>
+          </div>
+          <div class="hearts-row">
+            <span id="heartsDisplay" title="Paul's Health (Heal at Camp or with Flapjacks)">❤️❤️❤️❤️❤️</span>
+            <span id="rideBadge" style="font-size:10px;font-weight:800;color:#88e0ff;"></span>
+          </div>
+          <div class="zone-list" id="zoneList"></div>
+          <div class="golden-goal" id="goldenGoal">
+            <span class="goal-label">✨ Golden Spruce</span>
+            <span class="goal-status" id="goldenStatus">Search the wilds</span>
+          </div>
+          <div class="weather-pill" id="weatherPill">
+            <span id="weatherLabel">🌲 Misty Morning</span>
+            <span id="elkBuffLabel" style="color:#88e0ff;"></span>
+          </div>
+          <div class="winter-bar" id="winterBar">
+            <span>❄️ Winter In</span>
+            <span id="winterTimer">4:30</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="panel minimap-wrap">
+            <canvas id="minimapCanvas" width="128" height="128"></canvas>
+            <div class="coords-tag" id="coordsTag">X: 0  Y: 0</div>
+          </div>
+          <div class="cam-controls">
+            <button class="icon-btn" id="btnRotL" title="Rotate Camera Left (Q)">⟲ Q</button>
+            <button class="icon-btn" id="btnRotR" title="Rotate Camera Right (E)">E ⟳</button>
+            <button class="icon-btn" id="btnZoom" title="Toggle Zoom">🔍 1.0x</button>
+            <button class="icon-btn accent" id="btnUpgrades" title="Lumberjack Upgrades (U)">🪓 Upgrades</button>
+            <button class="icon-btn" id="btnMute" title="Toggle Audio">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="touch-pad" id="touchPad">
+          <div class="touch-knob" id="touchKnob"></div>
+        </div>
+
+        <div class="panel action-dock">
+          <button class="action-btn primary" id="btnChop">
+            🪓 Chop <span class="key-cap">SPACE</span>
+          </button>
+          <button class="action-btn" id="btnCleave">
+            🌀 Whirlwind
+            <div class="charge-bar"><div class="charge-fill" id="cleaveBar"></div></div>
+            <span class="key-cap">SHIFT</span>
+          </button>
+          <button class="action-btn stampede-ready" id="btnStampede">
+            🐂 Stampede
+            <div class="charge-bar"><div class="charge-fill" id="stampedeBar" style="width:100%;"></div></div>
+            <span class="key-cap">R</span>
+          </button>
+          <button class="action-btn" id="btnRide">
+            🐂 Ride Babe
+            <span class="key-cap">B</span>
+          </button>
+          <button class="action-btn" id="btnFlapjack" style="display:none;">
+            🥞 Flapjacks
+            <span class="key-cap">G</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="contractCard">
+      <div class="contract-top">
+        <span id="contractTitle">📜 TIMBER CONTRACT</span>
+        <span id="contractTime">45s</span>
+      </div>
+      <div class="contract-desc" id="contractDesc">Fell 6 trees</div>
+      <div class="bar-track"><div class="bar-fill" id="contractBar" style="width:0%;background:#f5b942;"></div></div>
+    </div>
+    <div id="comboBadge" style="top:78px;">🔥 2x Timber Streak!</div>
+    <div id="toast">Zone Cleared!</div>
+
+    <!-- Start Overlay -->
+    <div class="overlay" id="startOverlay">
+      <div class="modal-card">
+        <span class="modal-badge">Sprite-Stacked 2.5D Engine</span>
+        <h1>Paul Bunyan:<br />Olympic Timber</h1>
+        <p>
+          Explore a colossal <strong>40,000 × 40,000</strong> chunk-streamed Olympic Peninsula framed by
+          <strong>Mount Rainier</strong> and rumbling <strong>Mount St. Helens</strong>. Hop on
+          <strong>Babe the Blue Ox (B)</strong> to sprint across the wilds, protect your 5 lumberjack hearts
+          from bears &amp; embers, build camp upgrades, and discover the <strong style="color:#ffe27a;">Golden Spruce</strong>.
+        </p>
+        <div class="controls-grid">
+          <div class="ctrl-box"><strong>Move &amp; Chop</strong>WASD + Space / Click</div>
+          <div class="ctrl-box"><strong>Ride Babe (2.6x Spd)</strong>B key or Button</div>
+          <div class="ctrl-box"><strong>Cleave &amp; Stampede</strong>Shift / R keys</div>
+          <div class="ctrl-box"><strong>Rotate 3D Camera</strong>Q &amp; E or Right-Drag</div>
+        </div>
+        <p id="lfBest" style="margin:0 0 12px;font-size:14px;opacity:.85" hidden></p>
+        <button class="cta-btn" id="btnStart">Start Clearing the Forest</button>
+      </div>
+    </div>
+
+    <!-- Upgrades Modal -->
+    <div class="overlay hidden" id="upgradeOverlay">
+      <div class="modal-card">
+        <span class="modal-badge">Lumber Camp Workshop</span>
+        <h1>Camp Upgrades</h1>
+        <p>Spend hauled timber (🪵 <strong id="modalTimber" style="color:#ffd77a;">0</strong>) to sharpen Paul's gear and empower Babe.</p>
+        <div class="upgrade-list" id="upgradeList"></div>
+        <button class="cta-btn secondary" id="btnCloseUpgrades">Back to Forest (U / Esc)</button>
+      </div>
+    </div>
+
+    <!-- Game Over / Respawn Modal -->
+    <div class="overlay hidden" id="gameOverOverlay">
+      <div class="modal-card">
+        <span class="modal-badge" style="color:#ff8f73;border-color:rgba(255,143,115,0.45);background:rgba(255,87,51,0.15);">Lumberjack Down!</span>
+        <h1>Paul Took a Tumble</h1>
+        <p>The Olympic wilds got the best of Paul—head back to the cabin fire to recover, or start a fresh expedition.</p>
+        <div class="cta-row">
+          <button class="cta-btn" id="btnRespawn">Respawn at Camp</button>
+          <button class="cta-btn secondary" id="btnNewRun">New Run</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div class="overlay hidden" id="victoryOverlay">
+      <div class="modal-card">
+        <span class="modal-badge" id="victoryMedal">🥇 Gold Axe Medal!</span>
+        <h1>Timber Legend!</h1>
+        <p>Paul Bunyan and Babe the Blue Ox cleared every timber sector and discovered the legendary Golden Spruce!</p>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-val" id="statTime">0:00</div>
+            <div class="stat-lbl">Clear Time</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="statTrees">0</div>
+            <div class="stat-lbl">Trees Felled</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="statTimber">0</div>
+            <div class="stat-lbl">Timber Hauled</div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button class="cta-btn secondary" id="btnContinue">Keep Roaming</button>
+          <button class="cta-btn" id="btnRestart">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. WEB AUDIO SYNTHESIZER (No external audio files)
+      // ============================================================
+      const AudioFX = {
+        ctx: null,
+        muted: false,
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        toggleMute() {
+          this.muted = !this.muted;
+          return this.muted;
+        },
+        playChop(heavy) {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          // Woody thump
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(heavy ? 150 : 190, now);
+          osc.frequency.exponentialRampToValueAtTime(48, now + 0.09);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+
+          // Crisp bark crack (filtered noise)
+          const bufLen = Math.floor(this.ctx.sampleRate * 0.06);
+          const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buf;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = heavy ? 900 : 1350;
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.22, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          noise.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(this.ctx.destination);
+          noise.start(now);
+        },
+        playFall() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(95, now + 0.25);
+          osc.frequency.exponentialRampToValueAtTime(32, now + 0.55);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.32, now + 0.28);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.6);
+        },
+        playPickup() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        },
+        playCleave() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(90, now + 0.28);
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1400, now);
+          filter.frequency.exponentialRampToValueAtTime(280, now + 0.28);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        },
+        playGrowl() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(115, now);
+          osc.frequency.exponentialRampToValueAtTime(58, now + 0.28);
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 340;
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        },
+        playCaw() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(640, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.16);
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1100;
+          filter.Q.value = 3;
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        },
+        playSplash() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const bufLen = Math.floor(this.ctx.sampleRate * 0.12);
+          const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buf;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(950, now);
+          filter.frequency.exponentialRampToValueAtTime(380, now + 0.12);
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          noise.start(now);
+        },
+        playBellow() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.linearRampToValueAtTime(185, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(82, now + 0.45);
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 520;
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        },
+        playRumble() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const bufLen = Math.floor(this.ctx.sampleRate * 1.1);
+          const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buf;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(160, now);
+          filter.frequency.exponentialRampToValueAtTime(55, now + 1.05);
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          noise.start(now);
+        },
+        playFanfare() {
+          if (this.muted || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const notes = [392, 493.88, 587.33, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.09;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.18, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.34);
+          });
+        }
+      };
+
+      // ============================================================
+      // 2. SPRITE STACKING VOXEL-SLICE GENERATOR
+      // ============================================================
+      function makeCanvas(w, h) {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        return c;
+      }
+
+      function shadeHex(hex, factor) {
+        const num = parseInt(hex.slice(1), 16);
+        let r = Math.min(255, Math.max(0, Math.round(((num >> 16) & 255) * factor)));
+        let g = Math.min(255, Math.max(0, Math.round(((num >> 8) & 255) * factor)));
+        let b = Math.min(255, Math.max(0, Math.round((num & 255) * factor)));
+        return `rgb(${r},${g},${b})`;
+      }
+
+      // Build an array of 2D slice canvases from a procedural drawSlice(ctx, z, w, h, totalZ)
+      function buildSpriteStack(w, h, layers, drawSliceFn) {
+        const slices = [];
+        for (let z = 0; z < layers; z++) {
+          const c = makeCanvas(w, h);
+          const ctx = c.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          drawSliceFn(ctx, z, w, h, layers);
+          slices.push(c);
+        }
+        return { w, h, layers, slices };
+      }
+
+      function px(ctx, x, y, color, w = 1, h = 1) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+      }
+
+      function drawCirclePixels(ctx, cx, cy, r, color) {
+        ctx.fillStyle = color;
+        const r2 = r * r;
+        for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) {
+          for (let x = Math.floor(cx - r); x <= Math.ceil(cx + r); x++) {
+            const dx = x - cx;
+            const dy = y - cy;
+            if (dx * dx + dy * dy <= r2) {
+              ctx.fillRect(x, y, 1, 1);
+            }
+          }
+        }
+      }
+
+      const Stacks = {};
+
+      function initSpriteStacks() {
+        // --- PAUL BUNYAN (18 slices, 18x18) ---
+        Stacks.paul = buildSpriteStack(18, 18, 18, (ctx, z) => {
+          const cx = 9, cy = 9;
+          const light = 0.8 + (z / 18) * 0.35;
+          if (z <= 2) {
+            // Heavy brown leather boots
+            px(ctx, 5, 7, shadeHex('#4a2c18', light), 3, 4);
+            px(ctx, 10, 7, shadeHex('#4a2c18', light), 3, 4);
+            if (z === 0) {
+              px(ctx, 5, 10, '#2a180c', 3, 2);
+              px(ctx, 10, 10, '#2a180c', 3, 2);
+            }
+          } else if (z <= 6) {
+            // Blue denim jeans
+            px(ctx, 5, 7, shadeHex('#2c568a', light), 3, 4);
+            px(ctx, 10, 7, shadeHex('#2c568a', light), 3, 4);
+            if (z >= 5) px(ctx, 6, 7, shadeHex('#264b78', light), 6, 4);
+          } else if (z <= 11) {
+            // Red & black buffalo-plaid flannel torso
+            for (let y = 6; y <= 11; y++) {
+              for (let x = 4; x <= 13; x++) {
+                const isBlack = ((x + z) % 2 === 0 && (y + z) % 2 === 0);
+                px(ctx, x, y, shadeHex(isBlack ? '#231515' : '#c9322c', light));
+              }
+            }
+            // Leather belt at z=7
+            if (z === 7) {
+              px(ctx, 4, 6, '#3a2214', 10, 6);
+              px(ctx, 8, 11, '#f0c048', 2, 1);
+            }
+            // Broad shoulders & arms
+            if (z >= 9 && z <= 11) {
+              px(ctx, 2, 7, shadeHex('#b82823', light), 2, 4);
+              px(ctx, 14, 7, shadeHex('#b82823', light), 2, 4);
+            }
+          } else if (z <= 14) {
+            // Head + thick dark brown lumberjack beard
+            drawCirclePixels(ctx, cx, cy, 3.2, shadeHex('#f2be96', light));
+            // Beard on front (+y)
+            px(ctx, 6, 10, shadeHex('#3d2314', light), 6, 3);
+            if (z === 12) px(ctx, 7, 12, shadeHex('#2e190d', light), 4, 2);
+            // Eyes on z=14
+            if (z === 14) {
+              px(ctx, 7, 11, '#1b1410', 1, 1);
+              px(ctx, 10, 11, '#1b1410', 1, 1);
+            }
+          } else {
+            // Classic red knit beanie / toque
+            const r = z === 15 ? 3.6 : (z === 16 ? 3.0 : 2.0);
+            drawCirclePixels(ctx, cx, cy, r, shadeHex(z === 15 ? '#9e1c1c' : '#d6332c', light));
+            if (z === 17) px(ctx, 8, 8, '#f5e8d0', 2, 2); // pom-pom
+          }
+        });
+
+        // --- BABE THE BLUE OX (14 slices, 22x16) ---
+        Stacks.babe = buildSpriteStack(22, 16, 14, (ctx, z) => {
+          const light = 0.78 + (z / 14) * 0.36;
+          if (z <= 3) {
+            // 4 sturdy legs & hooves
+            const c = z === 0 ? '#1e2736' : shadeHex('#2e6fb8', light);
+            px(ctx, 4, 4, c, 3, 3);
+            px(ctx, 15, 4, c, 3, 3);
+            px(ctx, 4, 9, c, 3, 3);
+            px(ctx, 15, 9, c, 3, 3);
+          } else if (z <= 9) {
+            // Muscular blue ox body (facing +X)
+            px(ctx, 3, 4, shadeHex('#2e78cc', light), 14, 8);
+            px(ctx, 4, 3, shadeHex('#3b8be3', light), 12, 10);
+            // Tail at back (-X)
+            if (z >= 6 && z <= 8) px(ctx, 1, 7, '#1d4f8a', 2, 2);
+            // Head protruding (+X)
+            if (z >= 6) {
+              px(ctx, 16, 5, shadeHex('#3b8be3', light), 4, 6);
+              if (z === 7) px(ctx, 19, 6, '#8ac4ff', 2, 4); // snout
+            }
+          } else if (z <= 12) {
+            // Broad back ridge + head + curved ivory horns
+            if (z === 10) px(ctx, 5, 5, shadeHex('#4ea0f5', light), 10, 6);
+            px(ctx, 16, 5, shadeHex('#3b8be3', light), 4, 6);
+            if (z === 10) {
+              px(ctx, 19, 5, '#111', 1, 1);
+              px(ctx, 19, 10, '#111', 1, 1);
+            }
+            if (z >= 11) {
+              // Iconic wide curved ivory horns
+              px(ctx, 17, 2, '#f5eedc', 2, 3);
+              px(ctx, 17, 11, '#f5eedc', 2, 3);
+              if (z === 12) {
+                px(ctx, 18, 1, '#fffaf0', 2, 2);
+                px(ctx, 18, 13, '#fffaf0', 2, 2);
+              }
+            }
+          } else {
+            // Horn tips
+            px(ctx, 19, 1, '#fffdf5', 1, 1);
+            px(ctx, 19, 14, '#fffdf5', 1, 1);
+          }
+        });
+
+        // --- DOUGLAS FIR (22 slices, 20x20) ---
+        Stacks.fir = buildSpriteStack(20, 20, 22, (ctx, z) => {
+          const cx = 10, cy = 10;
+          const light = 0.72 + (z / 22) * 0.48;
+          if (z < 6) {
+            const tr = z === 0 ? 2.8 : 2.1;
+            drawCirclePixels(ctx, cx, cy, tr, shadeHex('#6b4226', light));
+          } else {
+            // Trunk core
+            drawCirclePixels(ctx, cx, cy, 1.4, '#54331d');
+            // Tiered boughs
+            const t = (z - 6) / 15;
+            const tierWave = ((z - 6) % 4 === 0) ? 1.2 : 0;
+            const radius = Math.max(1.2, (1 - t) * 7.5 + tierWave);
+            const baseCol = z % 3 === 0 ? '#2b6b3e' : '#1f5430';
+            drawCirclePixels(ctx, cx, cy, radius, shadeHex(baseCol, light));
+            // Mossy PNW branch tips
+            if (radius > 2.5) {
+              const tipCol = shadeHex('#4ca358', light);
+              const step = 6;
+              for (let i = 0; i < step; i++) {
+                const ang = (i / step) * Math.PI * 2 + z * 0.7;
+                px(ctx, cx + Math.cos(ang) * (radius - 0.6), cy + Math.sin(ang) * (radius - 0.6), tipCol, 2, 2);
+              }
+            }
+          }
+        });
+
+        // --- WESTERN RED CEDAR (26 slices, 22x22) ---
+        Stacks.cedar = buildSpriteStack(22, 22, 26, (ctx, z) => {
+          const cx = 11, cy = 11;
+          const light = 0.70 + (z / 26) * 0.5;
+          if (z < 7) {
+            const tr = z <= 1 ? 3.5 : 2.6;
+            drawCirclePixels(ctx, cx, cy, tr, shadeHex('#7d3e24', light));
+            if (z === 0) drawCirclePixels(ctx, cx, cy, 4.1, '#4c2617');
+          } else {
+            drawCirclePixels(ctx, cx, cy, 1.8, '#66311b');
+            const t = (z - 7) / 18;
+            const tier = ((z - 7) % 5 === 0) ? 1.5 : 0;
+            const radius = Math.max(1.3, (1 - t * 0.92) * 8.6 + tier);
+            const col = z % 2 === 0 ? '#1b5c42' : '#267350';
+            drawCirclePixels(ctx, cx, cy, radius, shadeHex(col, light));
+            if (radius > 3) {
+              const accent = shadeHex('#58b878', light);
+              for (let i = 0; i < 7; i++) {
+                const ang = (i / 7) * Math.PI * 2 + z * 0.5;
+                px(ctx, cx + Math.cos(ang) * (radius - 0.8), cy + Math.sin(ang) * (radius - 0.8), accent, 2, 2);
+              }
+            }
+          }
+        });
+
+        // --- GIANT SITKA SPRUCE (30 slices, 24x24) ---
+        Stacks.spruce = buildSpriteStack(24, 24, 30, (ctx, z) => {
+          const cx = 12, cy = 12;
+          const light = 0.68 + (z / 30) * 0.54;
+          if (z < 9) {
+            const tr = z <= 1 ? 4.3 : 3.2;
+            drawCirclePixels(ctx, cx, cy, tr, shadeHex('#5c3c2e', light));
+            // Moss patches on lower trunk
+            if (z <= 4) px(ctx, cx - 3, cy - 1, '#4f8c42', 2, 3);
+          } else {
+            drawCirclePixels(ctx, cx, cy, 2.0, '#4f3225');
+            const t = (z - 9) / 20;
+            const tier = ((z - 9) % 4 === 0) ? 1.6 : 0;
+            const radius = Math.max(1.4, (1 - t * 0.92) * 9.8 + tier);
+            const col = z % 3 === 0 ? '#2b6e5f' : '#1b4f45';
+            drawCirclePixels(ctx, cx, cy, radius, shadeHex(col, light));
+            if (radius > 3.2) {
+              const silverTip = shadeHex('#6ec4a8', light);
+              for (let i = 0; i < 8; i++) {
+                const ang = (i / 8) * Math.PI * 2 + z * 0.6;
+                px(ctx, cx + Math.cos(ang) * (radius - 0.7), cy + Math.sin(ang) * (radius - 0.7), silverTip, 2, 2);
+              }
+            }
+          }
+        });
+
+        // --- LEGENDARY GOLDEN SPRUCE (34 slices, 26x26) ---
+        Stacks.goldenSpruce = buildSpriteStack(26, 26, 34, (ctx, z) => {
+          const cx = 13, cy = 13;
+          const light = 0.78 + (z / 34) * 0.45;
+          if (z < 10) {
+            const tr = z <= 1 ? 4.6 : 3.4;
+            drawCirclePixels(ctx, cx, cy, tr, shadeHex('#8a5a2b', light));
+            if (z <= 3) drawCirclePixels(ctx, cx, cy, 4.9 - z * 0.4, '#6e461f');
+            if (z >= 4 && z <= 8) px(ctx, cx - 2, cy - 2, '#d9a441', 2, 2);
+          } else {
+            drawCirclePixels(ctx, cx, cy, 2.0, '#784c22');
+            const t = (z - 10) / 23;
+            const tier = ((z - 10) % 4 === 0) ? 1.8 : 0;
+            const radius = Math.max(1.5, (1 - t * 0.92) * 10.6 + tier);
+            const col = z % 3 === 0 ? '#f2bd2e' : (z % 2 === 0 ? '#d9981e' : '#e8ad25');
+            drawCirclePixels(ctx, cx, cy, radius, shadeHex(col, light));
+            if (radius > 3.0) {
+              const gleam = shadeHex('#fff29c', light);
+              for (let i = 0; i < 8; i++) {
+                const ang = (i / 8) * Math.PI * 2 + z * 0.65;
+                px(ctx, cx + Math.cos(ang) * (radius - 0.8), cy + Math.sin(ang) * (radius - 0.8), gleam, 2, 2);
+              }
+            }
+            if (z >= 32) {
+              drawCirclePixels(ctx, cx, cy, 1.8, '#fff7bd');
+            }
+          }
+        });
+
+        // --- TREE STUMP (5 slices, 14x14) ---
+        Stacks.stump = buildSpriteStack(14, 14, 5, (ctx, z) => {
+          const cx = 7, cy = 7;
+          const r = z === 0 ? 4.2 : 3.2;
+          drawCirclePixels(ctx, cx, cy, r, '#5c3820');
+          if (z === 4) {
+            drawCirclePixels(ctx, cx, cy, 2.4, '#e6bd7a');
+            drawCirclePixels(ctx, cx, cy, 1.1, '#c49352');
+          }
+        });
+
+        // --- STACKED TIMBER LOG (6 slices, 14x10) ---
+        Stacks.log = buildSpriteStack(14, 10, 6, (ctx, z) => {
+          const light = 0.82 + (z / 6) * 0.3;
+          if (z >= 1 && z <= 4) {
+            px(ctx, 2, 3, shadeHex('#784828', light), 10, 4);
+            px(ctx, 2, 3, '#e8c484', 1, 4);
+            px(ctx, 11, 3, '#e8c484', 1, 4);
+          } else {
+            px(ctx, 3, 4, shadeHex('#633a1f', light), 8, 2);
+          }
+        });
+
+        // --- MOSSY BOULDER (9 slices, 16x16) ---
+        Stacks.rock = buildSpriteStack(16, 16, 9, (ctx, z) => {
+          const cx = 8, cy = 8;
+          const r = Math.max(1.5, 5.5 - z * 0.45);
+          const col = z >= 6 ? '#4e9649' : shadeHex('#6c7573', 0.78 + z * 0.04);
+          drawCirclePixels(ctx, cx, cy, r, col);
+        });
+
+        // --- SWORD FERN (5 slices, 12x12) ---
+        Stacks.fern = buildSpriteStack(12, 12, 5, (ctx, z) => {
+          const cx = 6, cy = 6;
+          const col = shadeHex('#42a852', 0.8 + z * 0.08);
+          const len = 2 + z * 0.7;
+          for (let i = 0; i < 6; i++) {
+            const ang = (i / 6) * Math.PI * 2 + z * 0.25;
+            for (let d = 1; d <= len; d++) {
+              px(ctx, cx + Math.cos(ang) * d, cy + Math.sin(ang) * d, col, 1, 1);
+            }
+          }
+        });
+
+        // --- ZONE BOUNDARY STAKE (10 slices, 8x8) ---
+        Stacks.stake = buildSpriteStack(8, 8, 10, (ctx, z) => {
+          if (z < 7) {
+            px(ctx, 3, 3, '#7a4b2a', 2, 2);
+          } else {
+            px(ctx, 3, 3, '#f5a623', 4, 2);
+          }
+        });
+
+        // --- OLYMPIC BLACK BEAR (13 slices, 20x14) ---
+        Stacks.bear = buildSpriteStack(20, 14, 13, (ctx, z) => {
+          const light = 0.78 + (z / 13) * 0.36;
+          if (z <= 3) {
+            // Sturdy dark paws & legs
+            const c = z === 0 ? '#121010' : shadeHex('#26201e', light);
+            px(ctx, 3, 3, c, 3, 3);
+            px(ctx, 13, 3, c, 3, 3);
+            px(ctx, 3, 8, c, 3, 3);
+            px(ctx, 13, 8, c, 3, 3);
+          } else if (z <= 9) {
+            // Broad hunched bear torso (facing +X)
+            px(ctx, 2, 3, shadeHex('#241e1c', light), 13, 8);
+            px(ctx, 3, 2, shadeHex('#2f2724', light), 11, 10);
+            // Head + tan snout (+X)
+            if (z >= 5) {
+              px(ctx, 14, 4, shadeHex('#2a2320', light), 4, 6);
+              if (z >= 6 && z <= 8) px(ctx, 17, 5, shadeHex('#9e7452', light), 2, 4);
+              if (z === 7) px(ctx, 19, 6, '#141110', 1, 2); // nose
+            }
+          } else if (z <= 11) {
+            // Shoulder hump & head top
+            if (z === 10) px(ctx, 5, 4, shadeHex('#382e2b', light), 8, 6);
+            px(ctx, 14, 4, shadeHex('#2f2724', light), 3, 6);
+            if (z === 10) {
+              px(ctx, 17, 5, '#0c0a0a', 1, 1);
+              px(ctx, 17, 8, '#0c0a0a', 1, 1);
+            }
+            if (z === 11) {
+              // Rounded bear ears
+              px(ctx, 14, 3, '#1f1a18', 2, 2);
+              px(ctx, 14, 9, '#1f1a18', 2, 2);
+            }
+          } else {
+            px(ctx, 14, 3, '#332a27', 1, 1);
+            px(ctx, 14, 10, '#332a27', 1, 1);
+          }
+        });
+
+        // --- PACIFIC SALMON (7 slices, 14x8) ---
+        Stacks.salmon = buildSpriteStack(14, 8, 7, (ctx, z) => {
+          const light = 0.82 + (z / 7) * 0.35;
+          if (z >= 1 && z <= 5) {
+            // Crimson-silver sockeye salmon body (facing +X)
+            const bodyCol = z === 3 ? '#e84c3d' : (z === 2 || z === 4 ? '#d95b4a' : '#89a8b2');
+            px(ctx, 4, 2, shadeHex(bodyCol, light), 7, 4);
+            px(ctx, 11, 3, shadeHex('#4f7a65', light), 2, 2); // olive-green head
+            // Forked tail (-X)
+            px(ctx, 1, 2, '#627d87', 3, 1);
+            px(ctx, 2, 3, '#728f99', 2, 2);
+            px(ctx, 1, 5, '#627d87', 3, 1);
+          } else {
+            px(ctx, 5, 3, '#9ec2cc', 5, 2);
+          }
+        });
+
+        // --- OLYMPIC RAVEN (wing-up & wing-down, 6 slices, 14x14) ---
+        Stacks.ravenUp = buildSpriteStack(14, 14, 6, (ctx, z) => {
+          const light = 0.8 + (z / 6) * 0.4;
+          if (z === 2 || z === 3) {
+            px(ctx, 4, 6, shadeHex('#1c1e26', light), 7, 2); // body
+            px(ctx, 11, 6, '#383b45', 2, 2); // beak
+            px(ctx, 2, 5, '#14161c', 2, 4); // tail fan
+          }
+          if (z >= 3 && z <= 5) {
+            // Swept wings up
+            const span = z === 3 ? 3 : (z === 4 ? 5 : 6);
+            px(ctx, 6, 6 - span, shadeHex('#232736', light), 3, span);
+            px(ctx, 6, 8, shadeHex('#232736', light), 3, span);
+          }
+        });
+
+        Stacks.ravenDown = buildSpriteStack(14, 14, 6, (ctx, z) => {
+          const light = 0.8 + (z / 6) * 0.4;
+          if (z === 3 || z === 4) {
+            px(ctx, 4, 6, shadeHex('#1c1e26', light), 7, 2);
+            px(ctx, 11, 6, '#383b45', 2, 2);
+            px(ctx, 2, 5, '#14161c', 2, 4);
+          }
+          if (z >= 1 && z <= 3) {
+            // Swept wings down
+            const span = z === 3 ? 3 : (z === 2 ? 5 : 6);
+            px(ctx, 6, 6 - span, shadeHex('#181a24', light), 3, span);
+            px(ctx, 6, 8, shadeHex('#181a24', light), 3, span);
+          }
+        });
+
+        // --- ROOSEVELT ELK (14 slices, 20x14) ---
+        Stacks.elk = buildSpriteStack(20, 14, 14, (ctx, z) => {
+          const light = 0.8 + (z / 14) * 0.35;
+          if (z <= 4) {
+            // Slender legs
+            const c = z === 0 ? '#2b1e14' : shadeHex('#7a5334', light);
+            px(ctx, 4, 4, c, 2, 2);
+            px(ctx, 13, 4, c, 2, 2);
+            px(ctx, 4, 8, c, 2, 2);
+            px(ctx, 13, 8, c, 2, 2);
+          } else if (z <= 8) {
+            // Tan elk body & dark chestnut neck mane (+X)
+            px(ctx, 3, 4, shadeHex('#b88c5a', light), 11, 6);
+            px(ctx, 13, 5, shadeHex('#4f311c', light), 3, 4);
+            if (z === 6) px(ctx, 2, 5, '#e8dcc5', 1, 4); // pale rump patch
+          } else if (z <= 11) {
+            // Neck & head
+            px(ctx, 14, 5, shadeHex('#5c3921', light), 3, 4);
+            if (z >= 10) px(ctx, 16, 5, shadeHex('#9c7246', light), 3, 4);
+          } else {
+            // Wide branching antlers
+            px(ctx, 14, 2, '#e3d4b8', 2, 3);
+            px(ctx, 14, 9, '#e3d4b8', 2, 3);
+            if (z === 13) {
+              px(ctx, 12, 1, '#f0e4cc', 3, 2);
+              px(ctx, 12, 11, '#f0e4cc', 3, 2);
+            }
+          }
+        });
+
+        // --- MOUNT RAINIER (46 slices, 44x44 snow-capped glacier peak) ---
+        Stacks.rainier = buildSpriteStack(44, 44, 46, (ctx, z) => {
+          const cx = 22, cy = 22;
+          const t = z / 45;
+          const r = Math.max(2.2, (1 - t * 0.9) * 20.5);
+          const light = 0.72 + t * 0.42;
+          let col = '#4a5459';
+          if (z < 8) col = '#2a4d34'; // evergreen foothills
+          else if (z < 20) col = '#535e63'; // dark alpine rock
+          else if (z < 28) col = '#7a878f'; // upper crags
+          else col = '#eef6fa'; // permanent glacier snowcap
+          drawCirclePixels(ctx, cx, cy, r, shadeHex(col, light));
+          // Glacier tongues radiating down rock slopes
+          if (z >= 14 && z < 32) {
+            for (let i = 0; i < 6; i++) {
+              const ang = (i / 6) * Math.PI * 2 + 0.3;
+              const gx = cx + Math.cos(ang) * (r - 1.5);
+              const gy = cy + Math.sin(ang) * (r - 1.5);
+              drawCirclePixels(ctx, gx, gy, 2.2, '#dbeff7');
+            }
+          }
+          if (z >= 43) {
+            drawCirclePixels(ctx, cx, cy, 2.4, '#ffffff');
+          }
+        });
+
+        // --- MOUNT ST. HELENS (38 slices, 44x44 cratered volcano) ---
+        Stacks.stHelens = buildSpriteStack(44, 44, 38, (ctx, z) => {
+          const cx = 22, cy = 22;
+          const t = z / 37;
+          const r = Math.max(5.5, (1 - t * 0.74) * 20.5);
+          const light = 0.72 + t * 0.36;
+          let col = z < 8 ? '#3d453b' : (z < 25 ? '#594e4a' : '#786c67');
+          drawCirclePixels(ctx, cx, cy, r, shadeHex(col, light));
+          // Snow-dusted flanks
+          if (z >= 22 && z < 34) {
+            for (let i = 0; i < 5; i++) {
+              const ang = (i / 5) * Math.PI * 2 + 1.1;
+              px(ctx, cx + Math.cos(ang) * (r - 1.6), cy + Math.sin(ang) * (r - 1.6), '#d8e3e8', 3, 3);
+            }
+          }
+          // Iconic horseshoe blast crater & glowing magma vent at the top
+          if (z >= 28) {
+            const cr = Math.max(3.2, r * 0.52);
+            drawCirclePixels(ctx, cx, cy - 1, cr, z < 32 ? '#ff6a26' : '#2e2220');
+            if (z === 31 || z === 32) {
+              drawCirclePixels(ctx, cx, cy - 1, cr * 0.58, '#ffaa38');
+            }
+            // Open north breach of the horseshoe rim
+            ctx.clearRect(cx - 4, cy - Math.ceil(r) - 1, 8, Math.ceil(r * 0.85));
+          }
+        });
+
+        // --- OLD-GROWTH GRIZZLY MATRIARCH BOSS (17 slices, 24x18) ---
+        Stacks.grizzly = buildSpriteStack(24, 18, 17, (ctx, z) => {
+          const light = 0.76 + (z / 17) * 0.4;
+          if (z <= 4) {
+            const c = z === 0 ? '#1c120b' : shadeHex('#4f321e', light);
+            px(ctx, 4, 3, c, 4, 4);
+            px(ctx, 15, 3, c, 4, 4);
+            px(ctx, 4, 11, c, 4, 4);
+            px(ctx, 15, 11, c, 4, 4);
+          } else if (z <= 12) {
+            px(ctx, 2, 3, shadeHex('#5c3921', light), 16, 12);
+            px(ctx, 4, 2, shadeHex('#73492b', light), 13, 14);
+            if (z >= 10) px(ctx, 7, 4, shadeHex('#9e7b5c', light), 8, 10);
+            if (z >= 6) {
+              px(ctx, 17, 5, shadeHex('#5c3921', light), 5, 8);
+              if (z >= 7 && z <= 10) px(ctx, 21, 6, shadeHex('#bd946c', light), 2, 6);
+              if (z === 9) px(ctx, 23, 8, '#140e0a', 1, 2);
+            }
+          } else {
+            if (z <= 14) px(ctx, 17, 5, shadeHex('#6e4629', light), 4, 8);
+            if (z === 13) {
+              px(ctx, 21, 6, '#ff4526', 1, 1);
+              px(ctx, 21, 11, '#ff4526', 1, 1);
+            }
+            if (z >= 14) {
+              px(ctx, 17, 4, '#3d2515', 2, 2);
+              px(ctx, 17, 12, '#3d2515', 2, 2);
+            }
+          }
+        });
+
+        // --- SAWMILL & WATERWHEEL (16 slices, 24x20) ---
+        Stacks.sawmill = buildSpriteStack(24, 20, 16, (ctx, z) => {
+          const light = 0.8 + (z / 16) * 0.35;
+          if (z < 9) {
+            px(ctx, 4, 4, shadeHex('#85502c', light), 15, 12);
+            px(ctx, 6, 6, '#382010', 11, 8);
+            if (z >= 1 && z <= 7) {
+              px(ctx, 1, 6, shadeHex('#5e371d', light), 3, 8);
+              if (z % 2 === 0) px(ctx, 1, 5, '#9ce8ff', 2, 10);
+            }
+          } else {
+            const inset = Math.floor((z - 9) * 1.1);
+            const rh = Math.max(2, 14 - inset * 2);
+            px(ctx, 3, 3 + inset, shadeHex('#523525', light), 17, rh);
+          }
+        });
+
+        // --- FIRE LOOKOUT TOWER (28 slices, 18x18) ---
+        Stacks.lookout = buildSpriteStack(18, 18, 28, (ctx, z) => {
+          const light = 0.8 + (z / 28) * 0.35;
+          if (z < 18) {
+            const c = shadeHex('#784826', light);
+            px(ctx, 3, 3, c, 2, 2);
+            px(ctx, 13, 3, c, 2, 2);
+            px(ctx, 3, 13, c, 2, 2);
+            px(ctx, 13, 13, c, 2, 2);
+            if (z % 5 === 0) {
+              px(ctx, 3, 3, c, 12, 1);
+              px(ctx, 3, 14, c, 12, 1);
+              px(ctx, 3, 3, c, 1, 12);
+              px(ctx, 14, 3, c, 1, 12);
+            }
+          } else if (z < 24) {
+            px(ctx, 2, 2, shadeHex('#966036', light), 14, 14);
+            if (z >= 20 && z <= 22) {
+              px(ctx, 3, 3, '#ffe38a', 12, 12);
+              px(ctx, 5, 5, '#473020', 8, 8);
+            }
+          } else {
+            const inset = (z - 24) * 2;
+            const s = Math.max(2, 16 - inset * 2);
+            px(ctx, 1 + inset, 1 + inset, shadeHex('#425948', light), s, s);
+          }
+        });
+
+        // --- GIANT FLAPJACK GRIDDLE (10 slices, 18x18) ---
+        Stacks.griddle = buildSpriteStack(18, 18, 10, (ctx, z) => {
+          const cx = 9, cy = 9;
+          if (z < 4) {
+            drawCirclePixels(ctx, cx, cy, 6.5, '#68706e');
+            drawCirclePixels(ctx, cx, cy, 4.2, z % 2 === 0 ? '#ff6a1f' : '#ffaa2e');
+          } else if (z < 7) {
+            drawCirclePixels(ctx, cx, cy, 7.2, '#24272b');
+          } else {
+            const r = z === 9 ? 2.0 : 5.4;
+            drawCirclePixels(ctx, cx, cy, r, z === 9 ? '#fff28c' : '#e6a84c');
+          }
+        });
+
+        // --- LOG BRIDGE (5 slices, 28x14) ---
+        Stacks.bridge = buildSpriteStack(28, 14, 5, (ctx, z) => {
+          const light = 0.85 + z * 0.05;
+          if (z < 3) {
+            for (let x = 1; x < 27; x += 3) {
+              px(ctx, x, 2, shadeHex('#8c5630', light), 2, 10);
+            }
+          } else {
+            px(ctx, 1, 1, shadeHex('#693e20', light), 26, 2);
+            px(ctx, 1, 11, shadeHex('#693e20', light), 26, 2);
+          }
+        });
+
+        // --- STEAM DONKEY LOGGING CART (11 slices, 18x12) ---
+        Stacks.steamDonkey = buildSpriteStack(18, 12, 11, (ctx, z) => {
+          const light = 0.8 + (z / 11) * 0.35;
+          if (z < 3) {
+            px(ctx, 3, 2, '#2b2e33', 3, 2);
+            px(ctx, 12, 2, '#2b2e33', 3, 2);
+            px(ctx, 3, 8, '#2b2e33', 3, 2);
+            px(ctx, 12, 8, '#2b2e33', 3, 2);
+          } else if (z < 7) {
+            px(ctx, 2, 2, shadeHex('#8f3926', light), 14, 8);
+            px(ctx, 10, 3, '#d9a45b', 5, 6);
+          } else {
+            px(ctx, 4, 4, shadeHex('#363b42', light), 4, 4);
+            if (z >= 9) px(ctx, 5, 5, '#1d2024', 2, 2);
+          }
+        });
+
+        // --- RIVER BEAVER LOG JAM (8 slices, 22x14) ---
+        Stacks.logJam = buildSpriteStack(22, 14, 8, (ctx, z) => {
+          const light = 0.78 + (z / 8) * 0.35;
+          px(ctx, 2, 3, shadeHex('#6e4223', light), 18, 8);
+          px(ctx, 5, 1, shadeHex('#85522d', light), 12, 12);
+          if (z >= 5) px(ctx, 7, 4, '#c99b5d', 8, 5);
+        });
+
+        // --- LUMBER CAMP CABIN (18 slices, 26x22) ---
+        Stacks.cabin = buildSpriteStack(26, 22, 18, (ctx, z) => {
+          const light = 0.8 + (z / 18) * 0.3;
+          if (z < 10) {
+            // Log walls
+            px(ctx, 3, 4, shadeHex('#7d4927', light), 20, 14);
+            px(ctx, 5, 6, '#3b2110', 16, 10);
+            // Warm glowing cabin windows & door
+            if (z >= 3 && z <= 7) {
+              px(ctx, 11, 17, '#ffcf5c', 4, 1); // front window/door glow
+              px(ctx, 3, 9, '#ffcf5c', 1, 4);   // side window
+            }
+            // Stone chimney
+            px(ctx, 19, 2, shadeHex('#7d8582', light), 4, 4);
+          } else {
+            // Pitched cedar-shake roof
+            const inset = Math.floor((z - 10) * 1.1);
+            const roofH = Math.max(2, 16 - inset * 2);
+            if (roofH > 0) {
+              px(ctx, 2, 3 + inset, shadeHex('#4c3022', light), 22, roofH);
+            }
+            if (z < 16) {
+              px(ctx, 19, 2, shadeHex('#8f9996', light), 4, 4);
+            }
+          }
+        });
+      }
+
+      // ============================================================
+      // 3. GAME STATE & WORLD GENERATION
+      // ============================================================
+      const WORLD_SIZE = 40000;
+      const HALF_WORLD = WORLD_SIZE / 2;
+      const CHUNK_SIZE = 500;
+      const WINTER_TOTAL = 600;
+
+      const ZONES = [
+        {
+          id: 0,
+          name: 'Hoh River Glade',
+          color: '#58c97b',
+          x: -2200,
+          y: -1650,
+          radius: 340,
+          treeTypes: ['fir', 'fir', 'cedar'],
+          count: 34,
+          total: 34,
+          cleared: false
+        },
+        {
+          id: 1,
+          name: 'Quinault Cedar Hollow',
+          color: '#f5b942',
+          x: 2450,
+          y: -1450,
+          radius: 360,
+          treeTypes: ['cedar', 'cedar', 'fir', 'spruce'],
+          count: 38,
+          total: 38,
+          cleared: false
+        },
+        {
+          id: 2,
+          name: 'Sol Duc Old-Growth',
+          color: '#4aa8e0',
+          x: 380,
+          y: 2550,
+          radius: 375,
+          treeTypes: ['spruce', 'spruce', 'cedar'],
+          count: 38,
+          total: 38,
+          cleared: false
+        }
+      ];
+
+      const TREE_SPECS = {
+        fir:    { hp: 30,  logs: 2, scale: 2.35, sliceGap: 2.2, radius: 18, stack: 'fir' },
+        cedar:  { hp: 50,  logs: 3, scale: 2.55, sliceGap: 2.3, radius: 21, stack: 'cedar' },
+        spruce: { hp: 75,  logs: 5, scale: 2.75, sliceGap: 2.4, radius: 24, stack: 'spruce' }
+      };
+
+      const CAMP_BUILDS = [
+        {
+          id: 'bridge',
+          name: '🌉 River Log Bridge',
+          desc: 'Span the glacial river near camp (+35% sprint speed on bridge)',
+          cost: 18
+        },
+        {
+          id: 'griddle',
+          name: '🥞 Giant Flapjack Griddle',
+          desc: 'Unlocks Flapjack Frenzy (G): 2x chop speed & +30% speed for 20s',
+          cost: 20
+        },
+        {
+          id: 'lookout',
+          name: '🗼 Fire Lookout Tower',
+          desc: 'Reveals the Golden Spruce search region on the minimap',
+          cost: 25
+        },
+        {
+          id: 'rail',
+          name: '🚂 Steam Donkey Rail',
+          desc: 'Auto-hauls +2 Timber every 5 seconds while puffing steam',
+          cost: 35
+        }
+      ];
+
+      const UPGRADE_DEFS = [
+        {
+          id: 'axe',
+          name: 'Double-Bit Steel Axe',
+          desc: '+15 chop damage per swing',
+          baseCost: 12,
+          costStep: 14,
+          maxLevel: 4
+        },
+        {
+          id: 'boots',
+          name: 'Flannel Hustle',
+          desc: '+18% movement speed & faster swings',
+          baseCost: 10,
+          costStep: 12,
+          maxLevel: 4
+        },
+        {
+          id: 'babe',
+          name: "Babe's Mighty Cleave",
+          desc: 'Wider whirlwind radius & faster charge',
+          baseCost: 15,
+          costStep: 16,
+          maxLevel: 4
+        }
+      ];
+
+      // Learning Folk: remember a player's best round on this computer
+      const LF_BEST_KEY = 'learningfolk.paulbunyan.v1';
+      function lfBestRead() { try { return JSON.parse(localStorage.getItem('learningfolk.paulbunyan.v1') || '{}') || {}; } catch (e) { return {}; } }
+      function lfBestShow() {
+        const b = lfBestRead(), el = document.getElementById('lfBest');
+        if (!el || !b.timber) return;
+        el.hidden = false;
+        el.textContent = 'Your best so far: ' + b.timber + ' timber hauled, ' + (b.trees || 0) + ' trees felled' + (b.golden ? ', and you found the Golden Spruce.' : '.');
+      }
+      function lfBestSave(won) {
+        const b = lfBestRead();
+        const t = Math.round(state.totalTimberHauled || 0);
+        if (t > (b.timber || 0)) { b.timber = t; b.trees = state.treesFelled || 0; }
+        if (state.goldenSpruce && state.goldenSpruce.found) b.golden = true;
+        if (won) b.wins = (b.wins || 0) + 1;
+        try { localStorage.setItem('learningfolk.paulbunyan.v1', JSON.stringify(b)); } catch (e) {}
+        lfBestShow();
+      }
+      lfBestShow();
+      const state = {
+        mode: 'title', // title | playing | upgrades | victory
+        timeElapsed: 0,
+        timber: 0,
+        totalTimberHauled: 0,
+        treesFelled: 0,
+        cameraAngle: 0.55,
+        targetCameraAngle: 0.55,
+        zoom: 1.0,
+        camX: 0,
+        camY: 0,
+        shake: 0,
+        hitStop: 0,
+        endlessMode: false,
+        upgrades: { axe: 0, boots: 0, babe: 0 },
+        campBuilds: { bridge: false, griddle: false, lookout: false, rail: false },
+        winterRemaining: WINTER_TOTAL,
+        worldSeed: 1337,
+        chunks: new Map(),
+        hurtFlash: 0,
+        campHealTimer: 0,
+        flapjackTimer: 0,
+        flapjackCooldown: 0,
+        railPos: 0,
+        railDir: 1,
+        railIncomeTimer: 5,
+        contract: null,
+        contractCooldown: 16,
+        grizzly: null,
+        logJam: null,
+        logJamCooldown: 42,
+        snowPatches: [],
+        player: {
+          x: 0,
+          y: 45,
+          vx: 0,
+          vy: 0,
+          angle: 0,
+          walkPhase: 0,
+          swingTimer: 0,
+          swingDuration: 0.24,
+          swingCooldown: 0,
+          cleaveCharge: 50,
+          cleaveAnim: 0,
+          kbX: 0,
+          kbY: 0,
+          invuln: 0,
+          hp: 5,
+          maxHp: 5,
+          ridingBabe: false
+        },
+        babe: {
+          x: -48,
+          y: 52,
+          angle: 0,
+          walkPhase: 0,
+          targetLogId: null,
+          stampedeTimer: 0,
+          stampedeCooldown: 0,
+          stampedeAngle: 0
+        },
+        goldenSpruce: null,
+        combo: 0,
+        comboTimer: 0,
+        bears: [],
+        elk: [],
+        salmon: [],
+        ripples: [],
+        ravens: [],
+        landmarks: [],
+        embers: [],
+        weatherPhase: 0, // 0..1 continuous cycle
+        lightningFlash: 0,
+        lightningTimer: 12,
+        volcanoTimer: 32,
+        elkSpeedTimer: 0,
+        trees: [],
+        fallingTrees: [],
+        stumps: [],
+        logs: [],
+        props: [],
+        particles: [],
+        rain: [],
+        fog: [],
+        keys: {},
+        joyVec: { x: 0, y: 0 },
+        isRightDragging: false,
+        lastDragX: 0
+      };
+
+      let nextEntityId = 1;
+
+      function dist(ax, ay, bx, by) {
+        return Math.hypot(ax - bx, ay - by);
+      }
+
+      function riverCenterX(y) {
+        return Math.sin(y * 0.00055) * 620 - 140;
+      }
+
+      function chunkRand(cx, cy, salt) {
+        let h = (cx * 374761393 + cy * 668265263 + state.worldSeed * 1442695041 + salt * 2246822519) | 0;
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+      }
+
+      function getChunkKey(cx, cy) {
+        return `${cx},${cy}`;
+      }
+
+      function getOrGenerateChunk(cx, cy) {
+        const key = getChunkKey(cx, cy);
+        const existing = state.chunks.get(key);
+        if (existing) return existing;
+
+        const chunk = { cx, cy, trees: [], props: [] };
+        const baseX = cx * CHUNK_SIZE;
+        const baseY = cy * CHUNK_SIZE;
+
+        let salt = 1;
+        for (let i = 0; i < 24; i++) {
+          const tx = baseX + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
+          const ty = baseY + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
+          if (Math.abs(tx) > HALF_WORLD - 120 || Math.abs(ty) > HALF_WORLD - 120) continue;
+          if (isNearRiver(tx, ty, 62)) continue;
+          if (dist(tx, ty, 0, 0) < 175) continue;
+          if (state.goldenSpruce && dist(tx, ty, state.goldenSpruce.x, state.goldenSpruce.y) < 125) continue;
+          if (ZONES.some((z) => dist(tx, ty, z.x, z.y) < z.radius + 28)) continue;
+          if (state.landmarks.some((lm) => dist(tx, ty, lm.x, lm.y) < lm.radius + 95)) continue;
+          if (chunk.trees.some((t) => Math.hypot(t.x - tx, t.y - ty) < 46)) continue;
+
+          const rType = chunkRand(cx, cy, salt++);
+          const type = rType < 0.38 ? 'fir' : (rType < 0.72 ? 'cedar' : 'spruce');
+          const spec = TREE_SPECS[type];
+          chunk.trees.push({
+            id: nextEntityId++,
+            type,
+            zoneId: -1,
+            chunkKey: key,
+            x: tx,
+            y: ty,
+            angle: chunkRand(cx, cy, salt++) * Math.PI * 2,
+            hp: spec.hp,
+            maxHp: spec.hp,
+            hitFlash: 0,
+            wobble: 0,
+            wobbleDir: 0
+          });
+        }
+
+        for (let i = 0; i < 6; i++) {
+          const pxPos = baseX + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
+          const pyPos = baseY + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
+          if (Math.abs(pxPos) > HALF_WORLD - 120 || Math.abs(pyPos) > HALF_WORLD - 120) continue;
+          if (isNearRiver(pxPos, pyPos, 52)) continue;
+          if (dist(pxPos, pyPos, 0, 0) < 120) continue;
+          if (state.landmarks.some((lm) => dist(pxPos, pyPos, lm.x, lm.y) < lm.radius + 40)) continue;
+          const isRock = i < 2;
+          chunk.props.push({
+            id: nextEntityId++,
+            type: isRock ? 'rock' : 'fern',
+            x: pxPos,
+            y: pyPos,
+            angle: chunkRand(cx, cy, salt++) * Math.PI * 2,
+            scale: isRock ? 2.1 : 1.9,
+            sliceGap: isRock ? 1.8 : 1.4,
+            radius: isRock ? 16 : 0
+          });
+        }
+
+        state.chunks.set(key, chunk);
+        return chunk;
+      }
+
+      function getActiveChunks(centerX, centerY, radiusChunks = 2) {
+        const ccx = Math.floor(centerX / CHUNK_SIZE);
+        const ccy = Math.floor(centerY / CHUNK_SIZE);
+        const list = [];
+        for (let ox = -radiusChunks; ox <= radiusChunks; ox++) {
+          for (let oy = -radiusChunks; oy <= radiusChunks; oy++) {
+            list.push(getOrGenerateChunk(ccx + ox, ccy + oy));
+          }
+        }
+        return list;
+      }
+
+      function getNearbyTrees(x, y, radiusChunks = 1) {
+        const result = [];
+        for (const t of state.trees) {
+          if (Math.abs(t.x - x) < CHUNK_SIZE * (radiusChunks + 1) && Math.abs(t.y - y) < CHUNK_SIZE * (radiusChunks + 1)) {
+            result.push(t);
+          }
+        }
+        const chunks = getActiveChunks(x, y, radiusChunks);
+        for (const ch of chunks) {
+          for (const t of ch.trees) result.push(t);
+        }
+        return result;
+      }
+
+      function isNearRiver(x, y, pad = 55) {
+        return Math.abs(x - riverCenterX(y)) < pad;
+      }
+
+      function generateWorld() {
+        state.trees = [];
+        state.fallingTrees = [];
+        state.stumps = [];
+        state.logs = [];
+        state.props = [];
+        state.particles = [];
+        state.bears = [];
+        state.elk = [];
+        state.salmon = [];
+        state.ripples = [];
+        state.ravens = [];
+        state.landmarks = [];
+        state.embers = [];
+        state.combo = 0;
+        state.comboTimer = 0;
+        state.weatherPhase = 0;
+        state.lightningFlash = 0;
+        state.volcanoTimer = 32;
+        state.elkSpeedTimer = 0;
+        state.babe.stampedeTimer = 0;
+        state.babe.stampedeCooldown = 0;
+        state.timber = 0;
+        state.totalTimberHauled = 0;
+        state.treesFelled = 0;
+        state.timeElapsed = 0;
+        state.endlessMode = false;
+        state.upgrades = { axe: 0, boots: 0, babe: 0 };
+        state.campBuilds = { bridge: false, griddle: false, lookout: false, rail: false };
+        state.winterRemaining = WINTER_TOTAL;
+        state.worldSeed = Math.floor(Math.random() * 999999);
+        state.chunks = new Map();
+        state.hurtFlash = 0;
+        state.campHealTimer = 0;
+        state.player.hp = 5;
+        state.player.maxHp = 5;
+        state.player.ridingBabe = false;
+        state.flapjackTimer = 0;
+        state.flapjackCooldown = 0;
+        state.railPos = 0;
+        state.railIncomeTimer = 5;
+        state.contract = null;
+        state.contractCooldown = 14;
+        state.logJam = null;
+        state.logJamCooldown = 38;
+        document.getElementById('btnFlapjack').style.display = 'none';
+        document.getElementById('contractCard').classList.remove('active');
+
+        state.player.x = 0;
+        state.player.y = 45;
+        state.player.angle = Math.PI / 2;
+        state.player.swingTimer = 0;
+        state.player.swingCooldown = 0;
+        state.player.cleaveCharge = 50;
+        state.player.cleaveAnim = 0;
+
+        state.babe.x = -52;
+        state.babe.y = 58;
+        state.babe.angle = 0;
+        state.babe.targetLogId = null;
+
+        // Towering Pacific Northwest Volcano Landmarks across the vast peninsula
+        state.landmarks.push(
+          {
+            id: nextEntityId++,
+            type: 'rainier',
+            name: 'Mount Rainier',
+            x: 6800,
+            y: -6600,
+            angle: 0.2,
+            scale: 9.2,
+            sliceGap: 5.6,
+            radius: 185
+          },
+          {
+            id: nextEntityId++,
+            type: 'stHelens',
+            name: 'Mount St. Helens',
+            x: 6400,
+            y: 6500,
+            angle: 0.1,
+            scale: 8.6,
+            sliceGap: 5.2,
+            radius: 175
+          }
+        );
+
+        // Camp Cabin & Working Sawmill near center clearing
+        state.props.push(
+          {
+            id: nextEntityId++,
+            type: 'cabin',
+            x: 25,
+            y: -50,
+            angle: 0.15,
+            scale: 2.7,
+            sliceGap: 2.4,
+            radius: 38
+          },
+          {
+            id: nextEntityId++,
+            type: 'sawmill',
+            x: riverCenterX(-45) + 46,
+            y: -45,
+            angle: 0,
+            scale: 2.5,
+            sliceGap: 2.2,
+            radius: 32
+          }
+        );
+
+        // Pre-generate snow patches creeping down from Mount Rainier
+        state.snowPatches = Array.from({ length: 65 }, (_, idx) => {
+          const frac = idx / 65;
+          return {
+            x: 6800 - frac * 11500 + (Math.random() - 0.5) * 2800,
+            y: -6600 + frac * 11500 + (Math.random() - 0.5) * 2800,
+            r: 140 + Math.random() * 220,
+            threshold: 0.62 - frac * 0.58
+          };
+        });
+
+        // Fast spatial grid for dense forest placement
+        const cellSize = 60;
+        const treeGrid = new Map();
+        function canPlaceTree(tx, ty, minSpace) {
+          const cx = Math.floor(tx / cellSize);
+          const cy = Math.floor(ty / cellSize);
+          for (let ox = -1; ox <= 1; ox++) {
+            for (let oy = -1; oy <= 1; oy++) {
+              const bucket = treeGrid.get(`${cx + ox},${cy + oy}`);
+              if (!bucket) continue;
+              for (const t of bucket) {
+                if (Math.hypot(t.x - tx, t.y - ty) < minSpace) return false;
+              }
+            }
+          }
+          return true;
+        }
+        function addTreeToGrid(tree) {
+          const key = `${Math.floor(tree.x / cellSize)},${Math.floor(tree.y / cellSize)}`;
+          if (!treeGrid.has(key)) treeGrid.set(key, []);
+          treeGrid.get(key).push(tree);
+        }
+
+        // Reset & populate dense clearing zones
+        ZONES.forEach((zone) => {
+          zone.cleared = false;
+          let placed = 0;
+          let attempts = 0;
+          while (placed < zone.count && attempts < 900) {
+            attempts++;
+            const r = Math.sqrt(Math.random()) * (zone.radius - 22);
+            const ang = Math.random() * Math.PI * 2;
+            const tx = zone.x + Math.cos(ang) * r;
+            const ty = zone.y + Math.sin(ang) * r;
+            if (isNearRiver(tx, ty, 52)) continue;
+            if (dist(tx, ty, 20, -45) < 95) continue;
+            if (!canPlaceTree(tx, ty, 40)) continue;
+
+            const type = zone.treeTypes[Math.floor(Math.random() * zone.treeTypes.length)];
+            const spec = TREE_SPECS[type];
+            const tree = {
+              id: nextEntityId++,
+              type,
+              zoneId: zone.id,
+              x: tx,
+              y: ty,
+              angle: Math.random() * Math.PI * 2,
+              hp: spec.hp,
+              maxHp: spec.hp,
+              hitFlash: 0,
+              wobble: 0,
+              wobbleDir: 0
+            };
+            state.trees.push(tree);
+            addTreeToGrid(tree);
+            placed++;
+          }
+          zone.total = placed;
+
+          // Boundary survey stakes around each zone
+          const stakeCount = 10;
+          for (let i = 0; i < stakeCount; i++) {
+            const ang = (i / stakeCount) * Math.PI * 2;
+            const sx = zone.x + Math.cos(ang) * zone.radius;
+            const sy = zone.y + Math.sin(ang) * zone.radius;
+            if (!isNearRiver(sx, sy, 42)) {
+              state.props.push({
+                id: nextEntityId++,
+                type: 'stake',
+                x: sx,
+                y: sy,
+                angle: ang,
+                scale: 2.0,
+                sliceGap: 2.0,
+                radius: 0
+              });
+            }
+          }
+        });
+
+        // Place the legendary Golden Spruce deep in the vast outer Olympic Peninsula
+        state.goldenSpruce = null;
+        for (let attempt = 0; attempt < 400; attempt++) {
+          const ang = Math.random() * Math.PI * 2;
+          const r = 4600 + Math.random() * 2400;
+          const gx = Math.cos(ang) * r;
+          const gy = Math.sin(ang) * r;
+          if (isNearRiver(gx, gy, 140)) continue;
+          if (ZONES.some((z) => dist(gx, gy, z.x, z.y) < z.radius + 550)) continue;
+          if (state.landmarks.some((lm) => dist(gx, gy, lm.x, lm.y) < lm.radius + 550)) continue;
+          state.goldenSpruce = {
+            id: nextEntityId++,
+            x: gx,
+            y: gy,
+            angle: Math.random() * Math.PI * 2,
+            scale: 3.25,
+            sliceGap: 2.6,
+            radius: 28,
+            found: false,
+            pulse: 0
+          };
+          break;
+        }
+        if (!state.goldenSpruce) {
+          state.goldenSpruce = {
+            id: nextEntityId++,
+            x: -5400,
+            y: 4800,
+            angle: 0.4,
+            scale: 3.25,
+            sliceGap: 2.6,
+            radius: 28,
+            found: false,
+            pulse: 0
+          };
+        }
+
+        // Pre-warm chunks right around Camp for instant lush startup
+        getActiveChunks(0, 0, 2);
+
+        // Spawn 26 Olympic Black Bears patrolling across the vast peninsula
+        for (let i = 0; i < 26; i++) {
+          let bx = 0, by = 0;
+          for (let tries = 0; tries < 80; tries++) {
+            bx = (Math.random() - 0.5) * 14000;
+            by = (Math.random() - 0.5) * 14000;
+            if (dist(bx, by, 0, 0) < 420) continue;
+            if (isNearRiver(bx, by, 70)) continue;
+            break;
+          }
+          state.bears.push({
+            id: nextEntityId++,
+            x: bx,
+            y: by,
+            homeX: bx,
+            homeY: by,
+            angle: Math.random() * Math.PI * 2,
+            walkPhase: Math.random() * 10,
+            aiState: 'wander',
+            stateTimer: 1 + Math.random() * 3,
+            fleeAngle: 0,
+            growlCooldown: 0
+          });
+        }
+
+        // Spawn the Old-Growth Grizzly Matriarch Boss guarding the deep south-west wilds
+        state.grizzly = {
+          id: nextEntityId++,
+          x: -1750,
+          y: 2100,
+          homeX: -1750,
+          homeY: 2100,
+          angle: 0,
+          walkPhase: 0,
+          hp: 160,
+          maxHp: 160,
+          hitFlash: 0,
+          defeated: false,
+          growlCooldown: 0
+        };
+
+        // Spawn 2 herds of Roosevelt Elk (6 elk) roaming the Olympic glades
+        const elkAnchors = [
+          { x: -1200, y: 820 },
+          { x: 1450, y: 650 },
+          { x: -3400, y: -2600 },
+          { x: 3200, y: 2400 }
+        ];
+        elkAnchors.forEach((anc) => {
+          for (let k = 0; k < 3; k++) {
+            state.elk.push({
+              id: nextEntityId++,
+              x: anc.x + (Math.random() - 0.5) * 140,
+              y: anc.y + (Math.random() - 0.5) * 140,
+              homeX: anc.x,
+              homeY: anc.y,
+              angle: Math.random() * Math.PI * 2,
+              walkPhase: Math.random() * 10,
+              stateTimer: 1 + Math.random() * 3
+            });
+          }
+        });
+
+        // Spawn 12 soaring Olympic Ravens circling high over the canopy
+        for (let i = 0; i < 12; i++) {
+          const anchor = i < 2
+            ? { x: state.goldenSpruce.x, y: state.goldenSpruce.y }
+            : { x: (Math.random() - 0.5) * (WORLD_SIZE - 400), y: (Math.random() - 0.5) * (WORLD_SIZE - 400) };
+          state.ravens.push({
+            id: nextEntityId++,
+            centerX: anchor.x,
+            centerY: anchor.y,
+            orbitR: 120 + Math.random() * 210,
+            orbitAngle: Math.random() * Math.PI * 2,
+            orbitSpeed: (0.35 + Math.random() * 0.35) * (Math.random() < 0.5 ? 1 : -1),
+            z: 92 + Math.random() * 44,
+            flapPhase: Math.random() * Math.PI * 2,
+            cawTimer: 3 + Math.random() * 10,
+            x: anchor.x,
+            y: anchor.y,
+            angle: 0
+          });
+        }
+
+        // Rain & mist particles
+        state.rain = Array.from({ length: 70 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          len: 9 + Math.random() * 8,
+          speed: 380 + Math.random() * 180
+        }));
+
+        state.fog = Array.from({ length: 24 }, () => ({
+          x: (Math.random() - 0.5) * WORLD_SIZE,
+          y: (Math.random() - 0.5) * WORLD_SIZE,
+          r: 120 + Math.random() * 130,
+          vx: 10 + Math.random() * 12
+        }));
+
+        updateHUD();
+      }
+
+      // ============================================================
+      // 4. GAMEPLAY ACTIONS: CHOP, WHIRLWIND, UPGRADES
+      // ============================================================
+      function getChopDamage() {
+        return 18 + state.upgrades.axe * 15;
+      }
+
+      function getMoveSpeed() {
+        const elkBoost = state.elkSpeedTimer > 0 ? 1.25 : 1.0;
+        const flapBoost = state.flapjackTimer > 0 ? 1.30 : 1.0;
+        const rideBoost = state.player.ridingBabe ? 2.6 : 1.0;
+        const onBridge = state.campBuilds.bridge && Math.abs(state.player.y - 20) < 34 && Math.abs(state.player.x - riverCenterX(20)) < 68;
+        const bridgeBoost = onBridge ? 1.35 : 1.0;
+        return 215 * (1 + state.upgrades.boots * 0.18) * elkBoost * flapBoost * bridgeBoost * rideBoost;
+      }
+
+      function toggleRideBabe() {
+        if (state.mode !== 'playing') return;
+        AudioFX.init();
+        const p = state.player;
+        p.ridingBabe = !p.ridingBabe;
+        if (p.ridingBabe) {
+          state.babe.x = p.x;
+          state.babe.y = p.y;
+          AudioFX.playBellow();
+          spawnParticles(p.x, p.y, 12, '#88e0ff', 10, 90);
+          showToast('🐂 Riding Babe! 2.6x Peninsula Sprint Speed');
+        } else {
+          state.babe.x = p.x - Math.cos(p.angle) * 42;
+          state.babe.y = p.y - Math.sin(p.angle) * 42;
+          showToast('🪓 Dismounted Babe');
+        }
+        updateHUD();
+      }
+
+      function hurtPlayer(dmg, pushX, pushY, msg) {
+        const p = state.player;
+        if (p.invuln > 0 || state.mode !== 'playing') return;
+        p.hp = Math.max(0, p.hp - dmg);
+        p.invuln = 1.35;
+        p.kbX = pushX;
+        p.kbY = pushY;
+        state.hurtFlash = 0.45;
+        state.shake = Math.max(state.shake, 10);
+        AudioFX.playGrowl();
+        spawnParticles(p.x, p.y, 18, '#ff6b4a', 14, 130);
+        updateHUD();
+        if (p.hp <= 0) {
+          p.ridingBabe = false;
+          state.mode = 'gameover'; lfBestSave(false);
+          document.getElementById('gameOverOverlay').classList.remove('hidden');
+        } else if (msg) {
+          showToast(msg);
+        }
+      }
+
+      function performStampede() {
+        if (state.mode !== 'playing') return;
+        const b = state.babe;
+        if (b.stampedeCooldown > 0 || b.stampedeTimer > 0) return;
+
+        AudioFX.init();
+        AudioFX.playBellow();
+        b.x = state.player.x;
+        b.y = state.player.y;
+        b.stampedeAngle = state.player.angle;
+        b.angle = state.player.angle;
+        b.stampedeTimer = 1.05;
+        b.stampedeCooldown = Math.max(4.5, 8.0 - state.upgrades.babe * 0.8);
+        state.shake = Math.max(state.shake, 7);
+        spawnParticles(b.x, b.y, 14, '#88e0ff', 16, 150);
+        showToast('🐂 Babe Stampede!');
+        updateHUD();
+      }
+
+      function getSwingCooldown() {
+        const base = Math.max(0.14, 0.30 - state.upgrades.boots * 0.035);
+        return state.flapjackTimer > 0 ? base * 0.55 : base;
+      }
+
+      function triggerFlapjackFrenzy() {
+        if (state.mode !== 'playing' || !state.campBuilds.griddle) return;
+        if (state.flapjackCooldown > 0 || state.flapjackTimer > 0) return;
+        AudioFX.init();
+        AudioFX.playFanfare();
+        state.flapjackTimer = 20;
+        state.flapjackCooldown = 35;
+        spawnParticles(state.player.x, state.player.y, 24, '#ffe27a', 18, 120);
+        state.player.hp = Math.min(state.player.maxHp, state.player.hp + 2);
+        updateHUD();
+        showToast('🥞 Flapjack Frenzy! +2 ❤️, 2x Chop & +30% Speed!');
+      }
+
+      function advanceContract(kind, amount = 1) {
+        if (!state.contract || state.contract.kind !== kind) return;
+        state.contract.progress += amount;
+        if (state.contract.progress >= state.contract.target) {
+          const c = state.contract;
+          state.timber += c.reward;
+          state.totalTimberHauled += c.reward;
+          state.winterRemaining += c.timeBonus;
+          state.player.cleaveCharge = Math.min(100, state.player.cleaveCharge + 35);
+          AudioFX.playFanfare();
+          showToast(`📜 Contract Complete! +${c.reward} Timber & +${c.timeBonus}s`);
+          state.contract = null;
+          state.contractCooldown = 24;
+          document.getElementById('contractCard').classList.remove('active');
+          updateHUD();
+        }
+      }
+
+      function startRandomContract() {
+        const pool = [
+          { kind: 'fell', desc: 'Fell 6 trees quickly', target: 6, reward: 20, timeBonus: 15 },
+          { kind: 'river', desc: 'Float 2 logs down the river', target: 2, reward: 25, timeBonus: 15 },
+          { kind: 'bear', desc: 'Scare off 2 Black Bears', target: 2, reward: 25, timeBonus: 15 },
+          { kind: 'domino', desc: 'Trigger 2 Domino Tree Falls', target: 2, reward: 30, timeBonus: 20 }
+        ];
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        state.contract = { ...pick, progress: 0, timeLeft: 45, maxTime: 45 };
+        document.getElementById('contractCard').classList.add('active');
+        showToast(`📜 New Timber Contract: ${pick.desc}!`);
+      }
+
+      function getCleaveRadius() {
+        return 108 + state.upgrades.babe * 22;
+      }
+
+      function spawnParticles(x, y, z, color, count, speed) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = speed * (0.4 + Math.random() * 0.8);
+          state.particles.push({
+            x,
+            y,
+            z,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            vz: 45 + Math.random() * 85,
+            size: 2.5 + Math.random() * 3,
+            color,
+            life: 0.45 + Math.random() * 0.35,
+            maxLife: 0.8
+          });
+        }
+      }
+
+      function damageTree(tree, amount, hitAngle) {
+        tree.hp -= amount;
+        tree.hitFlash = 0.14;
+        tree.wobble = 0.22;
+        tree.wobbleDir = hitAngle;
+
+        spawnParticles(tree.x, tree.y, 16, '#e3b876', 7, 90);
+        spawnParticles(tree.x, tree.y, 38, '#3b8c4e', 5, 70);
+
+        if (tree.hp <= 0) {
+          fellTree(tree, hitAngle);
+        }
+      }
+
+      function fellTree(tree, fallAngle) {
+        if (tree.chunkKey) {
+          const ch = state.chunks.get(tree.chunkKey);
+          if (ch) {
+            const cIdx = ch.trees.indexOf(tree);
+            if (cIdx !== -1) ch.trees.splice(cIdx, 1);
+          }
+        } else {
+          const idx = state.trees.indexOf(tree);
+          if (idx !== -1) state.trees.splice(idx, 1);
+        }
+
+        const spec = TREE_SPECS[tree.type];
+        state.treesFelled++;
+        state.shake = Math.max(state.shake, 7);
+        AudioFX.playFall();
+
+        // Leave stump
+        state.stumps.push({
+          id: nextEntityId++,
+          x: tree.x,
+          y: tree.y,
+          angle: tree.angle,
+          scale: spec.scale * 0.85,
+          sliceGap: 1.8
+        });
+
+        // Falling stacked-tree animation
+        state.fallingTrees.push({
+          id: nextEntityId++,
+          type: tree.type,
+          x: tree.x,
+          y: tree.y,
+          angle: tree.angle,
+          fallDir: fallAngle,
+          progress: 0,
+          logsToSpawn: spec.logs
+        });
+
+        // Timber streak combo multiplier
+        state.combo++;
+        state.comboTimer = 4.2;
+        const comboEl = document.getElementById('comboBadge');
+        if (state.combo >= 2 && comboEl) {
+          comboEl.textContent = `🔥 ${state.combo}x Timber Streak!`;
+          comboEl.classList.add('show');
+        }
+        const comboBonus = Math.min(20, (state.combo - 1) * 4);
+
+        advanceContract('fell', 1);
+
+        // Charge whirlwind
+        const chargeGain = 14 + state.upgrades.babe * 5 + comboBonus;
+        state.player.cleaveCharge = Math.min(100, state.player.cleaveCharge + chargeGain);
+
+        // Check zone completion
+        if (tree.zoneId >= 0) {
+          const zone = ZONES[tree.zoneId];
+          const remaining = state.trees.filter((t) => t.zoneId === zone.id).length;
+          if (remaining === 0 && !zone.cleared) {
+            zone.cleared = true;
+            AudioFX.playFanfare();
+            showToast(`${zone.name} Cleared! +15 Bonus Timber`);
+            state.timber += 15;
+            state.totalTimberHauled += 15;
+            checkVictory();
+          }
+        }
+        updateHUD();
+      }
+
+      function performChop() {
+        if (state.mode !== 'playing') return;
+        const p = state.player;
+        if (p.swingCooldown > 0) return;
+
+        AudioFX.init();
+        p.swingTimer = p.swingDuration;
+        p.swingCooldown = getSwingCooldown();
+
+        const reach = 74;
+        const hitX = p.x + Math.cos(p.angle) * 38;
+        const hitY = p.y + Math.sin(p.angle) * 38;
+
+        let hitAny = false;
+        const dmg = getChopDamage();
+        // Query nearby zone + streamed chunk trees
+        const snapshot = getNearbyTrees(hitX, hitY, 1);
+        for (const tree of snapshot) {
+          const spec = TREE_SPECS[tree.type];
+          const d = dist(hitX, hitY, tree.x, tree.y);
+          if (d <= reach * 0.65 + spec.radius) {
+            damageTree(tree, dmg, p.angle);
+            hitAny = true;
+          }
+        }
+
+        // Scare off any charging bears in axe reach
+        for (const bear of state.bears) {
+          if (bear.aiState !== 'flee' && dist(hitX, hitY, bear.x, bear.y) < 76) {
+            bear.aiState = 'flee';
+            bear.stateTimer = 4.2;
+            bear.fleeAngle = Math.atan2(bear.y - p.y, bear.x - p.x);
+            AudioFX.playGrowl();
+            spawnParticles(bear.x, bear.y, 18, '#ffd77a', 12, 120);
+            state.timber += 5;
+            state.totalTimberHauled += 5;
+            p.cleaveCharge = Math.min(100, p.cleaveCharge + 20);
+            advanceContract('bear', 1);
+            showToast('🐻 Scared off a Black Bear! +5 Timber');
+            hitAny = true;
+          }
+        }
+
+        // Hit Old-Growth Grizzly Boss
+        if (state.grizzly && !state.grizzly.defeated && dist(hitX, hitY, state.grizzly.x, state.grizzly.y) < 82) {
+          const g = state.grizzly;
+          g.hp -= dmg;
+          g.hitFlash = 0.18;
+          AudioFX.playGrowl();
+          spawnParticles(g.x, g.y, 24, '#ffd77a', 14, 130);
+          hitAny = true;
+          if (g.hp <= 0) {
+            g.defeated = true;
+            state.timber += 35;
+            state.totalTimberHauled += 35;
+            state.winterRemaining += 20;
+            AudioFX.playFanfare();
+            showToast('🏆 Old-Growth Grizzly driven off! +35 Timber & +20s!');
+          }
+        }
+
+        // Smash River Log Jam
+        if (state.logJam && dist(hitX, hitY, state.logJam.x, state.logJam.y) < 86) {
+          state.logJam.hp -= dmg;
+          spawnParticles(state.logJam.x, state.logJam.y, 16, '#e3b876', 12, 110);
+          hitAny = true;
+          if (state.logJam.hp <= 0) {
+            state.logJam = null;
+            state.timber += 15;
+            state.totalTimberHauled += 15;
+            state.winterRemaining += 10;
+            AudioFX.playFanfare();
+            showToast('🪵 River Log Jam Cleared! +15 Timber & +10s');
+          }
+        }
+
+        if (hitAny) {
+          AudioFX.playChop(true);
+          state.shake = Math.max(state.shake, 4);
+          state.hitStop = 0.03;
+          p.cleaveCharge = Math.min(100, p.cleaveCharge + 7 + state.upgrades.babe * 2);
+          updateHUD();
+        } else {
+          AudioFX.playChop(false);
+        }
+      }
+
+      function performCleave() {
+        if (state.mode !== 'playing') return;
+        const p = state.player;
+        if (p.cleaveCharge < 100) return;
+
+        AudioFX.init();
+        AudioFX.playCleave();
+        p.cleaveCharge = 0;
+        p.cleaveAnim = 0.42;
+        state.shake = 10;
+
+        const rad = getCleaveRadius();
+        const dmg = getChopDamage() * 2.4;
+        const snapshot = getNearbyTrees(p.x, p.y, 1);
+        for (const tree of snapshot) {
+          const d = dist(p.x, p.y, tree.x, tree.y);
+          if (d <= rad + TREE_SPECS[tree.type].radius) {
+            const ang = Math.atan2(tree.y - p.y, tree.x - p.x);
+            damageTree(tree, dmg, ang);
+          }
+        }
+        // Whirlwind Cleave sends nearby bears running
+        for (const bear of state.bears) {
+          if (bear.aiState !== 'flee' && dist(p.x, p.y, bear.x, bear.y) <= rad + 35) {
+            bear.aiState = 'flee';
+            bear.stateTimer = 4.8;
+            bear.fleeAngle = Math.atan2(bear.y - p.y, bear.x - p.x);
+            AudioFX.playGrowl();
+            spawnParticles(bear.x, bear.y, 20, '#88e0ff', 12, 130);
+            state.timber += 5;
+            state.totalTimberHauled += 5;
+            showToast('🌀 Whirlwind spooked a Black Bear! +5 Timber');
+          }
+        }
+
+        spawnParticles(p.x, p.y, 18, '#88e0ff', 18, 160);
+        updateHUD();
+      }
+
+      function checkVictory() {
+        if (state.endlessMode) return;
+        const foundGolden = state.goldenSpruce && state.goldenSpruce.found;
+        if (ZONES.every((z) => z.cleared) && foundGolden) {
+          state.mode = 'victory'; lfBestSave(true);
+          const mins = Math.floor(state.timeElapsed / 60);
+          const secs = Math.floor(state.timeElapsed % 60).toString().padStart(2, '0');
+          const medalEl = document.getElementById('victoryMedal');
+          if (medalEl) {
+            if (state.winterRemaining >= 90) medalEl.textContent = '🥇 Gold Axe — Beat Winter!';
+            else if (state.winterRemaining >= 30) medalEl.textContent = '🥈 Silver Axe — Beat Winter!';
+            else if (state.winterRemaining > 0) medalEl.textContent = '🥉 Bronze Axe — Beat Winter!';
+            else medalEl.textContent = '❄️ Winter Timber Survivor!';
+          }
+          document.getElementById('statTime').textContent = `${mins}:${secs}`;
+          document.getElementById('statTrees').textContent = state.treesFelled;
+          document.getElementById('statTimber').textContent = state.totalTimberHauled;
+          document.getElementById('victoryOverlay').classList.remove('hidden');
+        }
+      }
+
+      // ============================================================
+      // 5. HUD & MODALS
+      // ============================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function updateHUD() {
+        document.getElementById('timberCount').textContent = state.timber;
+        document.getElementById('modalTimber').textContent = state.timber;
+
+        const list = document.getElementById('zoneList');
+        list.innerHTML = ZONES.map((z) => {
+          const rem = state.trees.filter((t) => t.zoneId === z.id).length;
+          const done = Math.max(0, z.total - rem);
+          const pct = z.total > 0 ? Math.round((done / z.total) * 100) : 100;
+          return `
+            <div class="zone-item ${z.cleared ? 'cleared' : ''}">
+              <div class="zone-header">
+                <span class="zone-name">
+                  <span class="zone-dot" style="background:${z.color}"></span>
+                  ${z.name}
+                </span>
+                <span class="zone-count">${z.cleared ? 'CLEARED ✓' : `${done}/${z.total}`}</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%; background:${z.color}"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const hEl = document.getElementById('heartsDisplay');
+        if (hEl) {
+          hEl.textContent = '❤️'.repeat(state.player.hp) + '🖤'.repeat(Math.max(0, state.player.maxHp - state.player.hp));
+        }
+        const rBadge = document.getElementById('rideBadge');
+        const rBtn = document.getElementById('btnRide');
+        if (rBadge && rBtn) {
+          rBadge.textContent = state.player.ridingBabe ? '🐂 RIDING' : '';
+          if (state.player.ridingBabe) rBtn.classList.add('riding');
+          else rBtn.classList.remove('riding');
+        }
+
+        const gs = state.goldenSpruce;
+        const gGoal = document.getElementById('goldenGoal');
+        const gStatus = document.getElementById('goldenStatus');
+        if (gs && gGoal && gStatus) {
+          if (gs.found) {
+            gGoal.classList.add('found');
+            gStatus.textContent = 'FOUND ✓';
+          } else {
+            gGoal.classList.remove('found');
+            const d = Math.round(dist(state.player.x, state.player.y, gs.x, gs.y));
+            if (d < 700) gStatus.textContent = 'Shimmering nearby!';
+            else if (d < 2200) gStatus.textContent = 'Golden glint ahead';
+            else gStatus.textContent = `${Math.round(d / 100) * 100}m away`;
+          }
+        }
+
+        const cleaveFill = document.getElementById('cleaveBar');
+        cleaveFill.style.width = `${Math.round(state.player.cleaveCharge)}%`;
+        const cleaveBtn = document.getElementById('btnCleave');
+        if (state.player.cleaveCharge >= 100) {
+          cleaveBtn.classList.add('ready');
+        } else {
+          cleaveBtn.classList.remove('ready');
+        }
+      }
+
+      function renderUpgradesModal() {
+        document.getElementById('modalTimber').textContent = state.timber;
+        const container = document.getElementById('upgradeList');
+
+        const gearHtml = '<div class="upgrade-section-title">Lumberjack Gear</div>' + UPGRADE_DEFS.map((u) => {
+          const lvl = state.upgrades[u.id];
+          const maxed = lvl >= u.maxLevel;
+          const cost = u.baseCost + lvl * u.costStep;
+          const canAfford = !maxed && state.timber >= cost;
+          return `
+            <div class="upgrade-card">
+              <div class="upgrade-info">
+                <h3>${u.name} <span style="color:#58c97b;font-size:12px;">Lv.${lvl}/${u.maxLevel}</span></h3>
+                <p>${u.desc}</p>
+              </div>
+              <button class="buy-btn" data-upgrade="${u.id}" ${canAfford ? '' : 'disabled'}>
+                ${maxed ? 'MAXED' : `🪵 ${cost}`}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        const campHtml = '<div class="upgrade-section-title">Camp Structures</div>' + CAMP_BUILDS.map((b) => {
+          const built = state.campBuilds[b.id];
+          const canAfford = !built && state.timber >= b.cost;
+          return `
+            <div class="upgrade-card">
+              <div class="upgrade-info">
+                <h3>${b.name} ${built ? '<span style="color:#58c97b;font-size:12px;">BUILT ✓</span>' : ''}</h3>
+                <p>${b.desc}</p>
+              </div>
+              <button class="buy-btn" data-build="${b.id}" ${canAfford ? '' : 'disabled'}>
+                ${built ? 'BUILT' : `🪵 ${b.cost}`}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = gearHtml + campHtml;
+
+        container.querySelectorAll('[data-upgrade]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-upgrade');
+            const def = UPGRADE_DEFS.find((d) => d.id === id);
+            const lvl = state.upgrades[id];
+            const cost = def.baseCost + lvl * def.costStep;
+            if (lvl < def.maxLevel && state.timber >= cost) {
+              state.timber -= cost;
+              state.upgrades[id]++;
+              AudioFX.playFanfare();
+              showToast(`Upgraded ${def.name}!`);
+              updateHUD();
+              renderUpgradesModal();
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-build]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-build');
+            const def = CAMP_BUILDS.find((d) => d.id === id);
+            if (!state.campBuilds[id] && state.timber >= def.cost) {
+              state.timber -= def.cost;
+              state.campBuilds[id] = true;
+              AudioFX.playFanfare();
+              if (id === 'lookout') {
+                state.props.push({ id: nextEntityId++, type: 'lookout', x: 108, y: -108, angle: 0, scale: 2.5, sliceGap: 2.2, radius: 22 });
+              } else if (id === 'griddle') {
+                state.props.push({ id: nextEntityId++, type: 'griddle', x: -12, y: 88, angle: 0, scale: 2.3, sliceGap: 1.8, radius: 18 });
+                document.getElementById('btnFlapjack').style.display = 'inline-flex';
+              } else if (id === 'bridge') {
+                state.props.push({ id: nextEntityId++, type: 'bridge', x: riverCenterX(20), y: 20, angle: 0, scale: 2.6, sliceGap: 1.5, radius: 0 });
+              }
+              showToast(`Built ${def.name}!`);
+              updateHUD();
+              renderUpgradesModal();
+            }
+          });
+        });
+      }
+
+      function toggleUpgrades(open) {
+        const overlay = document.getElementById('upgradeOverlay');
+        if (open) {
+          if (state.mode !== 'playing') return;
+          state.mode = 'upgrades';
+          renderUpgradesModal();
+          overlay.classList.remove('hidden');
+        } else {
+          overlay.classList.add('hidden');
+          if (state.mode === 'upgrades') state.mode = 'playing';
+        }
+      }
+
+      // ============================================================
+      // 6. UPDATE LOOP
+      // ============================================================
+      function update(dt) {
+        // Gentle idle camera orbit on title screen
+        if (state.mode === 'title') {
+          state.targetCameraAngle += dt * 0.22;
+        }
+
+        // Smooth camera angle interpolation
+        const angleDiff = state.targetCameraAngle - state.cameraAngle;
+        state.cameraAngle += angleDiff * Math.min(1, dt * 8);
+
+        // Rotate camera via Q / E
+        if (state.mode === 'playing') {
+          if (state.keys['KeyQ']) state.targetCameraAngle -= dt * 1.9;
+          if (state.keys['KeyE']) state.targetCameraAngle += dt * 1.9;
+        }
+
+        if (state.hitStop > 0) {
+          state.hitStop -= dt;
+          return;
+        }
+
+        // Shake decay
+        if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 28);
+
+        // Rain & fog
+        for (const r of state.rain) {
+          r.x -= dt * 55;
+          r.y += dt * r.speed;
+          if (r.y > window.innerHeight + 20) {
+            r.y = -20;
+            r.x = Math.random() * (window.innerWidth + 100);
+          }
+        }
+        for (const f of state.fog) {
+          f.x += f.vx * dt;
+          if (f.x > HALF_WORLD + 200) f.x = -HALF_WORLD - 200;
+        }
+
+        if (state.mode !== 'playing') {
+          state.camX += (state.player.x - state.camX) * Math.min(1, dt * 4);
+          state.camY += (state.player.y - state.camY) * Math.min(1, dt * 4);
+          return;
+        }
+
+        state.timeElapsed += dt;
+
+        // Player Movement (camera-relative)
+        const p = state.player;
+        let ix = state.joyVec.x;
+        let iy = state.joyVec.y;
+        if (state.keys['KeyW'] || state.keys['ArrowUp']) iy -= 1;
+        if (state.keys['KeyS'] || state.keys['ArrowDown']) iy += 1;
+        if (state.keys['KeyA'] || state.keys['ArrowLeft']) ix -= 1;
+        if (state.keys['KeyD'] || state.keys['ArrowRight']) ix += 1;
+
+        const len = Math.hypot(ix, iy);
+        if (len > 0.05) {
+          ix /= Math.max(1, len);
+          iy /= Math.max(1, len);
+          // Transform screen-space input into world-space using cameraAngle
+          const cosA = Math.cos(-state.cameraAngle);
+          const sinA = Math.sin(-state.cameraAngle);
+          const wx = ix * cosA - iy * sinA;
+          const wy = ix * sinA + iy * cosA;
+
+          const spd = getMoveSpeed();
+          p.vx = wx * spd;
+          p.vy = wy * spd;
+          p.angle = Math.atan2(wy, wx);
+          p.walkPhase += dt * 11;
+        } else {
+          p.vx *= 0.72;
+          p.vy *= 0.72;
+        }
+
+        // Apply & decay bear knockback
+        if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
+        let nx = p.x + (p.vx + p.kbX) * dt;
+        let ny = p.y + (p.vy + p.kbY) * dt;
+        p.kbX *= Math.pow(0.04, dt);
+        p.kbY *= Math.pow(0.04, dt);
+
+        // Combo decay
+        if (state.comboTimer > 0) {
+          state.comboTimer -= dt;
+          if (state.comboTimer <= 0) {
+            state.combo = 0;
+            const comboEl = document.getElementById('comboBadge');
+            if (comboEl) comboEl.classList.remove('show');
+          }
+        }
+
+        // Keep inside world bounds
+        nx = Math.max(-HALF_WORLD + 45, Math.min(HALF_WORLD - 45, nx));
+        ny = Math.max(-HALF_WORLD + 45, Math.min(HALF_WORLD - 45, ny));
+
+        // Soft collision with nearby chunk-streamed trees & props
+        const pRad = 15;
+        const nearTrees = getNearbyTrees(nx, ny, 1);
+        for (const tree of nearTrees) {
+          const minD = pRad + TREE_SPECS[tree.type].radius * 0.75;
+          const dx = nx - tree.x;
+          const dy = ny - tree.y;
+          const d = Math.hypot(dx, dy);
+          if (d < minD && d > 0.01) {
+            nx = tree.x + (dx / d) * minD;
+            ny = tree.y + (dy / d) * minD;
+          }
+          if (tree.hitFlash > 0) tree.hitFlash = Math.max(0, tree.hitFlash - dt);
+          if (tree.wobble > 0) tree.wobble = Math.max(0, tree.wobble - dt * 1.4);
+        }
+        const nearChunks = getActiveChunks(nx, ny, 1);
+        for (const prop of state.props) {
+          if (prop.radius <= 0) continue;
+          const minD = pRad + prop.radius;
+          const dx = nx - prop.x;
+          const dy = ny - prop.y;
+          const d = Math.hypot(dx, dy);
+          if (d < minD && d > 0.01) {
+            nx = prop.x + (dx / d) * minD;
+            ny = prop.y + (dy / d) * minD;
+          }
+        }
+        for (const ch of nearChunks) {
+          for (const prop of ch.props) {
+            if (prop.radius <= 0) continue;
+            const minD = pRad + prop.radius;
+            const dx = nx - prop.x;
+            const dy = ny - prop.y;
+            const d = Math.hypot(dx, dy);
+            if (d < minD && d > 0.01) {
+              nx = prop.x + (dx / d) * minD;
+              ny = prop.y + (dy / d) * minD;
+            }
+          }
+        }
+
+        // Solid trunk collision with the Golden Spruce
+        if (state.goldenSpruce) {
+          const gs = state.goldenSpruce;
+          const minD = pRad + gs.radius;
+          const dx = nx - gs.x;
+          const dy = ny - gs.y;
+          const d = Math.hypot(dx, dy);
+          if (d < minD && d > 0.01) {
+            nx = gs.x + (dx / d) * minD;
+            ny = gs.y + (dy / d) * minD;
+          }
+        }
+
+        p.x = nx;
+        p.y = ny;
+
+        // Golden Spruce discovery & shimmering sparkles
+        if (state.goldenSpruce) {
+          const gs = state.goldenSpruce;
+          gs.pulse += dt * 3.2;
+          const dGold = dist(p.x, p.y, gs.x, gs.y);
+          if (Math.random() < dt * 7 && dGold < 900) {
+            spawnParticles(
+              gs.x + (Math.random() - 0.5) * 44,
+              gs.y + (Math.random() - 0.5) * 44,
+              20 + Math.random() * 48,
+              '#ffe875',
+              1,
+              24
+            );
+          }
+          if (!gs.found && dGold < 135) {
+            gs.found = true;
+            state.timber += 30;
+            state.totalTimberHauled += 30;
+            AudioFX.playFanfare();
+            spawnParticles(gs.x, gs.y, 40, '#ffe875', 28, 150);
+            showToast('✨ You found the Golden Spruce! +30 Bonus Timber');
+            updateHUD();
+            checkVictory();
+          } else if (!gs.found && Math.floor(state.timeElapsed * 2) !== Math.floor((state.timeElapsed - dt) * 2)) {
+            updateHUD();
+          }
+        }
+
+        if (p.swingTimer > 0) p.swingTimer = Math.max(0, p.swingTimer - dt);
+        if (p.swingCooldown > 0) p.swingCooldown = Math.max(0, p.swingCooldown - dt);
+        if (p.cleaveAnim > 0) p.cleaveAnim = Math.max(0, p.cleaveAnim - dt);
+
+        // Continuous chop if holding Space
+        if (state.keys['Space']) performChop();
+
+        // Camera smooth follow
+        state.camX += (p.x - state.camX) * Math.min(1, dt * 6.5);
+        state.camY += (p.y - state.camY) * Math.min(1, dt * 6.5);
+
+        if (state.hurtFlash > 0) state.hurtFlash = Math.max(0, state.hurtFlash - dt);
+        if (p.hp < p.maxHp && dist(p.x, p.y, 25, -50) < 150) {
+          state.campHealTimer += dt;
+          if (state.campHealTimer >= 2.8) {
+            state.campHealTimer = 0;
+            p.hp = Math.min(p.maxHp, p.hp + 1);
+            spawnParticles(p.x, p.y, 20, '#58c97b', 8, 70);
+            updateHUD();
+          }
+        } else {
+          state.campHealTimer = 0;
+        }
+        const cTag = document.getElementById('coordsTag');
+        if (cTag) cTag.textContent = `X: ${Math.round(p.x)}  Y: ${Math.round(p.y)}`;
+
+        // Falling trees animation -> spawn stacked logs + DOMINO FELLING!
+        for (let i = state.fallingTrees.length - 1; i >= 0; i--) {
+          const ft = state.fallingTrees[i];
+          ft.progress += dt * 1.55;
+          if (ft.progress >= 1) {
+            const spec = TREE_SPECS[ft.type];
+            const crashX = ft.x + Math.cos(ft.fallDir) * 56;
+            const crashY = ft.y + Math.sin(ft.fallDir) * 56;
+            spawnParticles(crashX, crashY, 12, '#3d9950', 16, 115);
+            spawnParticles(crashX, crashY, 8, '#d9b071', 10, 95);
+
+            // Domino felling: giant spruces & cedars knock down smaller trees in their landing path
+            if (ft.type === 'spruce' || ft.type === 'cedar') {
+              let dominoHits = 0;
+              const snap = getNearbyTrees(crashX, crashY, 1);
+              for (const other of snap) {
+                const canKnock = (ft.type === 'spruce' && other.type !== 'spruce') ||
+                                 (ft.type === 'cedar' && other.type === 'fir');
+                if (canKnock && dist(crashX, crashY, other.x, other.y) < 68) {
+                  fellTree(other, ft.fallDir + (Math.random() - 0.5) * 0.35);
+                  dominoHits++;
+                }
+              }
+              if (dominoHits > 0) {
+                state.winterRemaining += dominoHits * 5;
+                advanceContract('domino', dominoHits);
+                showToast(`🌲 Domino Timber! +${dominoHits} Chain Fall (+${dominoHits * 5}s)`);
+              }
+            }
+
+            for (let k = 0; k < ft.logsToSpawn; k++) {
+              const offset = 22 + k * 22;
+              const jitter = (Math.random() - 0.5) * 18;
+              state.logs.push({
+                id: nextEntityId++,
+                x: ft.x + Math.cos(ft.fallDir) * offset - Math.sin(ft.fallDir) * jitter,
+                y: ft.y + Math.sin(ft.fallDir) * offset + Math.cos(ft.fallDir) * jitter,
+                angle: ft.fallDir + (Math.random() - 0.5) * 0.5,
+                bob: Math.random() * Math.PI * 2
+              });
+            }
+            state.fallingTrees.splice(i, 1);
+          }
+        }
+
+        // Babe the Blue Ox AI: Stampede charge OR fetch logs & trot beside Paul
+        const babe = state.babe;
+        if (babe.stampedeCooldown > 0) babe.stampedeCooldown = Math.max(0, babe.stampedeCooldown - dt);
+
+        if (p.ridingBabe && babe.stampedeTimer <= 0) {
+          babe.x = p.x;
+          babe.y = p.y;
+          babe.angle = p.angle;
+          babe.walkPhase = p.walkPhase;
+          if (Math.hypot(p.vx, p.vy) > 40 && Math.random() < dt * 14) {
+            spawnParticles(babe.x, babe.y, 4, '#88e0ff', 1, 50);
+          }
+        } else if (babe.stampedeTimer > 0) {
+          babe.stampedeTimer = Math.max(0, babe.stampedeTimer - dt);
+          babe.angle = babe.stampedeAngle;
+          babe.x += Math.cos(babe.angle) * 480 * dt;
+          babe.y += Math.sin(babe.angle) * 480 * dt;
+          babe.x = Math.max(-HALF_WORLD + 60, Math.min(HALF_WORLD - 60, babe.x));
+          babe.y = Math.max(-HALF_WORLD + 60, Math.min(HALF_WORLD - 60, babe.y));
+          babe.walkPhase += dt * 18;
+
+          if (Math.random() < dt * 28) {
+            spawnParticles(babe.x, babe.y, 6, '#88e0ff', 1, 70);
+          }
+
+          // Smash River Log Jam & Grizzly Boss in Babe's stampede path
+          if (state.logJam && dist(babe.x, babe.y, state.logJam.x, state.logJam.y) < 75) {
+            state.logJam = null;
+            state.timber += 15;
+            state.totalTimberHauled += 15;
+            state.winterRemaining += 10;
+            AudioFX.playFanfare();
+            showToast('🐂 Babe smashed the River Log Jam! +15 Timber');
+            updateHUD();
+          }
+          if (state.grizzly && !state.grizzly.defeated && dist(babe.x, babe.y, state.grizzly.x, state.grizzly.y) < 70) {
+            state.grizzly.hp -= getChopDamage() * 2.5;
+            state.grizzly.hitFlash = 0.2;
+            if (state.grizzly.hp <= 0) {
+              state.grizzly.defeated = true;
+              state.timber += 35;
+              state.totalTimberHauled += 35;
+              state.winterRemaining += 20;
+              AudioFX.playFanfare();
+              showToast('🏆 Babe & Paul drove off the Grizzly! +35 Timber');
+              updateHUD();
+            }
+          }
+
+          // Smash trees & spook bears in Babe's stampede path
+          const snapTrees = getNearbyTrees(babe.x, babe.y, 1);
+          for (const tree of snapTrees) {
+            if (dist(babe.x, babe.y, tree.x, tree.y) < 52) {
+              damageTree(tree, getChopDamage() * 2.2, babe.angle);
+            }
+          }
+          for (const bear of state.bears) {
+            if (bear.aiState !== 'flee' && dist(babe.x, babe.y, bear.x, bear.y) < 75) {
+              bear.aiState = 'flee';
+              bear.stateTimer = 4.5;
+              bear.fleeAngle = babe.angle;
+              state.timber += 5;
+              state.totalTimberHauled += 5;
+              showToast('🐂 Babe bowled over a Black Bear! +5 Timber');
+              updateHUD();
+            }
+          }
+        } else {
+          let targetX = p.x - Math.cos(p.angle) * 58 - Math.sin(p.angle) * 24;
+          let targetY = p.y - Math.sin(p.angle) * 58 + Math.cos(p.angle) * 24;
+
+          let nearestLog = null;
+          let nearestDist = 280;
+          for (const lg of state.logs) {
+            const d = dist(babe.x, babe.y, lg.x, lg.y);
+            if (d < nearestDist) {
+              nearestDist = d;
+              nearestLog = lg;
+            }
+          }
+          if (nearestLog) {
+            targetX = nearestLog.x;
+            targetY = nearestLog.y;
+          }
+
+          const bdx = targetX - babe.x;
+          const bdy = targetY - babe.y;
+          const bd = Math.hypot(bdx, bdy);
+          if (bd > 14) {
+            const bSpeed = nearestLog ? 210 : 170;
+            babe.x += (bdx / bd) * Math.min(bd, bSpeed * dt);
+            babe.y += (bdy / bd) * Math.min(bd, bSpeed * dt);
+            babe.angle = Math.atan2(bdy, bdx);
+            babe.walkPhase += dt * 9;
+          }
+        }
+
+        // Log collection (by Paul, Babe, OR River Log Flume for 2x Timber!)
+        const babePickupRad = babe.stampedeTimer > 0 ? 95 : 44;
+        for (let i = state.logs.length - 1; i >= 0; i--) {
+          const lg = state.logs[i];
+          lg.bob += dt * 4.5;
+
+          // River log run: logs in the turquoise river float toward camp for 2x payout!
+          if (isNearRiver(lg.x, lg.y, 34)) {
+            const dirY = lg.y > 0 ? -1 : 1;
+            lg.y += dirY * 115 * dt;
+            const targetRX = riverCenterX(lg.y);
+            lg.x += (targetRX - lg.x) * Math.min(1, dt * 4);
+            if (Math.random() < dt * 4) {
+              state.ripples.push({ x: lg.x, y: lg.y, r: 3, maxR: 18, life: 0.45, maxLife: 0.45 });
+            }
+            if (!state.logJam && Math.abs(lg.y) < 120) {
+              state.timber += 2;
+              state.totalTimberHauled += 2;
+              state.winterRemaining += 3;
+              advanceContract('river', 1);
+              AudioFX.playPickup();
+              spawnParticles(lg.x, lg.y, 12, '#88f0ff', 8, 80);
+              state.logs.splice(i, 1);
+              showToast('🌊 River Log Run! +2x Timber & +3s');
+              updateHUD();
+              continue;
+            }
+          }
+
+          const dPaul = dist(p.x, p.y, lg.x, lg.y);
+          const dBabe = dist(babe.x, babe.y, lg.x, lg.y);
+          if (dPaul < 38 || dBabe < babePickupRad) {
+            state.timber += 1;
+            state.totalTimberHauled += 1;
+            AudioFX.playPickup();
+            spawnParticles(lg.x, lg.y, 10, '#ffd77a', 6, 65);
+            state.logs.splice(i, 1);
+            updateHUD();
+          }
+        }
+
+        // --- OLYMPIC BLACK BEARS AI ---
+        for (const bear of state.bears) {
+          if (bear.growlCooldown > 0) bear.growlCooldown -= dt;
+          const dPaul = dist(bear.x, bear.y, p.x, p.y);
+          const dBabe = dist(bear.x, bear.y, babe.x, babe.y);
+
+          if (bear.aiState === 'flee') {
+            bear.stateTimer -= dt;
+            bear.angle = bear.fleeAngle;
+            bear.x += Math.cos(bear.angle) * 210 * dt;
+            bear.y += Math.sin(bear.angle) * 210 * dt;
+            bear.walkPhase += dt * 13;
+            if (bear.stateTimer <= 0) {
+              bear.aiState = 'wander';
+              bear.homeX = bear.x;
+              bear.homeY = bear.y;
+              bear.stateTimer = 2.0;
+            }
+          } else if (dPaul < 225) {
+            if (bear.aiState !== 'charge' && bear.growlCooldown <= 0) {
+              AudioFX.playGrowl();
+              bear.growlCooldown = 3.5;
+            }
+            bear.aiState = 'charge';
+            bear.angle = Math.atan2(p.y - bear.y, p.x - bear.x);
+            bear.x += Math.cos(bear.angle) * 142 * dt;
+            bear.y += Math.sin(bear.angle) * 142 * dt;
+            bear.walkPhase += dt * 11;
+
+            // Babe protects Paul if she intercepts the charging bear!
+            if (dBabe < 44) {
+              bear.aiState = 'flee';
+              bear.stateTimer = 3.8;
+              bear.fleeAngle = Math.atan2(bear.y - babe.y, bear.x - babe.x);
+              spawnParticles(bear.x, bear.y, 16, '#88e0ff', 10, 110);
+              showToast('🐂 Babe chased off a Black Bear!');
+            } else if (dPaul < 30 && p.invuln <= 0) {
+              const pushAng = Math.atan2(p.y - bear.y, p.x - bear.x);
+              hurtPlayer(1, Math.cos(pushAng) * 420, Math.sin(pushAng) * 420, '🐻 Bear swipe! -1 ❤️ (Swing axe to scare!)');
+              bear.aiState = 'flee';
+              bear.stateTimer = 2.6;
+              bear.fleeAngle = pushAng + Math.PI;
+            }
+          } else {
+            bear.aiState = 'wander';
+            bear.stateTimer -= dt;
+            if (bear.stateTimer <= 0) {
+              const toHome = dist(bear.x, bear.y, bear.homeX, bear.homeY);
+              bear.angle = toHome > 240
+                ? Math.atan2(bear.homeY - bear.y, bear.homeX - bear.x)
+                : Math.random() * Math.PI * 2;
+              bear.stateTimer = 1.8 + Math.random() * 2.5;
+            }
+            bear.x += Math.cos(bear.angle) * 48 * dt;
+            bear.y += Math.sin(bear.angle) * 48 * dt;
+            bear.walkPhase += dt * 5.5;
+          }
+          bear.x = Math.max(-HALF_WORLD + 80, Math.min(HALF_WORLD - 80, bear.x));
+          bear.y = Math.max(-HALF_WORLD + 80, Math.min(HALF_WORLD - 80, bear.y));
+        }
+
+        // --- JUMPING PACIFIC SALMON IN THE RIVER ---
+        if (state.salmon.length < 7 && Math.random() < dt * 2.2) {
+          // Spawn near player's Y band along the river so player sees them leap!
+          const sy = Math.max(-HALF_WORLD + 120, Math.min(HALF_WORLD - 120, state.camY + (Math.random() - 0.5) * 900));
+          const sx = riverCenterX(sy) + (Math.random() - 0.5) * 28;
+          const jumpAng = (Math.random() - 0.5) * Math.PI * 2;
+          state.salmon.push({
+            id: nextEntityId++,
+            startX: sx,
+            startY: sy,
+            x: sx,
+            y: sy,
+            z: 0,
+            dx: Math.cos(jumpAng) * 52,
+            dy: Math.sin(jumpAng) * 52,
+            angle: jumpAng,
+            t: 0,
+            duration: 0.95 + Math.random() * 0.35,
+            peakZ: 34 + Math.random() * 20
+          });
+          state.ripples.push({ x: sx, y: sy, r: 4, maxR: 30, life: 0.75, maxLife: 0.75 });
+          if (dist(sx, sy, p.x, p.y) < 420) AudioFX.playSplash();
+        }
+        for (let i = state.salmon.length - 1; i >= 0; i--) {
+          const s = state.salmon[i];
+          s.t += dt / s.duration;
+          if (s.t >= 1) {
+            state.ripples.push({ x: s.x, y: s.y, r: 4, maxR: 34, life: 0.85, maxLife: 0.85 });
+            spawnParticles(s.x, s.y, 4, '#c7f4ff', 6, 55);
+            if (dist(s.x, s.y, p.x, p.y) < 420) AudioFX.playSplash();
+            state.salmon.splice(i, 1);
+            continue;
+          }
+          s.x = s.startX + s.dx * s.t;
+          s.y = s.startY + s.dy * s.t;
+          s.z = 4 * s.peakZ * s.t * (1 - s.t);
+        }
+
+        // River water ripples
+        for (let i = state.ripples.length - 1; i >= 0; i--) {
+          const rp = state.ripples[i];
+          rp.life -= dt;
+          rp.r = rp.maxR * (1 - rp.life / rp.maxLife);
+          if (rp.life <= 0) state.ripples.splice(i, 1);
+        }
+
+        // --- SOARING OLYMPIC RAVENS ---
+        for (const rv of state.ravens) {
+          rv.orbitAngle += rv.orbitSpeed * dt;
+          const prevX = rv.x;
+          const prevY = rv.y;
+          rv.x = rv.centerX + Math.cos(rv.orbitAngle) * rv.orbitR;
+          rv.y = rv.centerY + Math.sin(rv.orbitAngle) * rv.orbitR;
+          rv.angle = Math.atan2(rv.y - prevY, rv.x - prevX);
+          rv.flapPhase += dt * 7.5;
+          rv.cawTimer -= dt;
+          if (rv.cawTimer <= 0) {
+            rv.cawTimer = 7 + Math.random() * 12;
+            if (dist(rv.x, rv.y, p.x, p.y) < 520) AudioFX.playCaw();
+          }
+        }
+
+        // --- RACE AGAINST WINTER TIMER ---
+        state.winterRemaining = Math.max(0, state.winterRemaining - dt);
+        const wTimerEl = document.getElementById('winterTimer');
+        const wBarEl = document.getElementById('winterBar');
+        if (wTimerEl && wBarEl) {
+          const wm = Math.floor(state.winterRemaining / 60);
+          const ws = Math.floor(state.winterRemaining % 60).toString().padStart(2, '0');
+          wTimerEl.textContent = state.winterRemaining > 0 ? `${wm}:${ws}` : 'BLIZZARD!';
+          if (state.winterRemaining < 60) wBarEl.classList.add('urgent');
+          else wBarEl.classList.remove('urgent');
+        }
+
+        // --- FLAPJACK FRENZY TIMER ---
+        if (state.flapjackTimer > 0) state.flapjackTimer = Math.max(0, state.flapjackTimer - dt);
+        if (state.flapjackCooldown > 0) state.flapjackCooldown = Math.max(0, state.flapjackCooldown - dt);
+        const fBtn = document.getElementById('btnFlapjack');
+        if (fBtn && state.campBuilds.griddle) {
+          if (state.flapjackTimer > 0) {
+            fBtn.textContent = `🥞 Frenzy ${Math.ceil(state.flapjackTimer)}s`;
+            fBtn.classList.add('ready');
+          } else if (state.flapjackCooldown > 0) {
+            fBtn.textContent = `🥞 ${Math.ceil(state.flapjackCooldown)}s`;
+            fBtn.classList.remove('ready');
+          } else {
+            fBtn.innerHTML = '🥞 Flapjacks <span class="key-cap">G</span>';
+            fBtn.classList.add('ready');
+          }
+        }
+
+        // --- STEAM DONKEY LOGGING RAIL ---
+        if (state.campBuilds.rail) {
+          state.railPos += state.railDir * dt * 0.28;
+          if (state.railPos > 1) { state.railPos = 1; state.railDir = -1; }
+          if (state.railPos < 0) { state.railPos = 0; state.railDir = 1; }
+          state.railIncomeTimer -= dt;
+          if (state.railIncomeTimer <= 0) {
+            state.railIncomeTimer = 5.0;
+            state.timber += 2;
+            state.totalTimberHauled += 2;
+            updateHUD();
+          }
+        }
+
+        // --- TIMED TIMBER CONTRACTS ---
+        if (state.contract) {
+          state.contract.timeLeft -= dt;
+          const cTime = document.getElementById('contractTime');
+          const cDesc = document.getElementById('contractDesc');
+          const cBar = document.getElementById('contractBar');
+          if (cTime && cDesc && cBar) {
+            cTime.textContent = `${Math.ceil(state.contract.timeLeft)}s`;
+            cDesc.textContent = `${state.contract.desc} (${state.contract.progress}/${state.contract.target})`;
+            cBar.style.width = `${Math.min(100, Math.round((state.contract.progress / state.contract.target) * 100))}%`;
+          }
+          if (state.contract.timeLeft <= 0) {
+            state.contract = null;
+            state.contractCooldown = 22;
+            document.getElementById('contractCard').classList.remove('active');
+            showToast('📜 Timber Contract expired');
+          }
+        } else {
+          state.contractCooldown -= dt;
+          if (state.contractCooldown <= 0) startRandomContract();
+        }
+
+        // --- RIVER LOG JAM CRISIS ---
+        if (!state.logJam) {
+          state.logJamCooldown -= dt;
+          if (state.logJamCooldown <= 0) {
+            state.logJamCooldown = 55;
+            state.logJam = { x: riverCenterX(-115), y: -115, hp: 55, maxHp: 55 };
+            showToast('🦫 River Log Jam near camp! Smash it to restore 2x Log Runs!');
+          }
+        }
+
+        // --- OLD-GROWTH GRIZZLY BOSS AI ---
+        if (state.grizzly && !state.grizzly.defeated) {
+          const g = state.grizzly;
+          if (g.hitFlash > 0) g.hitFlash = Math.max(0, g.hitFlash - dt);
+          if (g.growlCooldown > 0) g.growlCooldown -= dt;
+          const dPaul = dist(g.x, g.y, p.x, p.y);
+          if (dPaul < 290) {
+            if (g.growlCooldown <= 0) {
+              AudioFX.playGrowl();
+              g.growlCooldown = 3.0;
+            }
+            g.angle = Math.atan2(p.y - g.y, p.x - g.x);
+            g.x += Math.cos(g.angle) * 125 * dt;
+            g.y += Math.sin(g.angle) * 125 * dt;
+            g.walkPhase += dt * 9;
+            if (dPaul < 38 && p.invuln <= 0) {
+              const pushAng = Math.atan2(p.y - g.y, p.x - g.x);
+              hurtPlayer(2, Math.cos(pushAng) * 480, Math.sin(pushAng) * 480, '🐻 Grizzly slam! -2 ❤️');
+            }
+          } else if (dist(g.x, g.y, g.homeX, g.homeY) > 30) {
+            g.angle = Math.atan2(g.homeY - g.y, g.homeX - g.x);
+            g.x += Math.cos(g.angle) * 55 * dt;
+            g.y += Math.sin(g.angle) * 55 * dt;
+            g.walkPhase += dt * 5;
+          }
+        }
+
+        // --- DYNAMIC PNW WEATHER & DAY-TO-DUSK CYCLE ---
+        state.weatherPhase = (state.weatherPhase + dt / 95) % 1;
+        const isStorm = state.weatherPhase >= 0.34 && state.weatherPhase < 0.66;
+        if (state.lightningFlash > 0) state.lightningFlash = Math.max(0, state.lightningFlash - dt * 2.8);
+        if (isStorm) {
+          state.lightningTimer -= dt;
+          if (state.lightningTimer <= 0) {
+            state.lightningTimer = 7 + Math.random() * 9;
+            state.lightningFlash = 0.72;
+            AudioFX.playRumble();
+          }
+        }
+
+        // --- MOUNT ST. HELENS STEAM PLUMES & VOLCANIC RUMBLE EVENTS ---
+        const stH = state.landmarks.find((l) => l.type === 'stHelens');
+        if (stH && Math.random() < dt * 9) {
+          spawnParticles(
+            stH.x + (Math.random() - 0.5) * 40,
+            stH.y + (Math.random() - 0.5) * 40,
+            165,
+            Math.random() < 0.25 ? '#ff9944' : 'rgba(210,215,220,0.8)',
+            1,
+            35
+          );
+        }
+        state.volcanoTimer -= dt;
+        if (state.volcanoTimer <= 0) {
+          state.volcanoTimer = 38 + Math.random() * 18;
+          state.shake = Math.max(state.shake, 11);
+          AudioFX.playRumble();
+          showToast('🌋 Mount St. Helens rumbles! Dodge falling embers!');
+          for (let k = 0; k < 6; k++) {
+            const ang = Math.random() * Math.PI * 2;
+            const d = 90 + Math.random() * 240;
+            state.embers.push({
+              x: p.x + Math.cos(ang) * d,
+              y: p.y + Math.sin(ang) * d,
+              z: 240 + Math.random() * 140,
+              vz: 145 + Math.random() * 45
+            });
+          }
+        }
+        for (let i = state.embers.length - 1; i >= 0; i--) {
+          const em = state.embers[i];
+          em.z -= em.vz * dt;
+          if (em.z <= 0) {
+            spawnParticles(em.x, em.y, 8, '#ff7326', 12, 110);
+            if (dist(em.x, em.y, p.x, p.y) < 38 && p.invuln <= 0) {
+              const pushAng = Math.atan2(p.y - em.y, p.x - em.x);
+              hurtPlayer(1, Math.cos(pushAng) * 320, Math.sin(pushAng) * 320, '🌋 Volcanic ember hit! -1 ❤️');
+            }
+            state.embers.splice(i, 1);
+          }
+        }
+
+        // --- ROOSEVELT ELK HERDS & ELK STRIDE SPEED BOOST ---
+        if (state.elkSpeedTimer > 0) state.elkSpeedTimer = Math.max(0, state.elkSpeedTimer - dt);
+        for (const elk of state.elk) {
+          const dPaul = dist(elk.x, elk.y, p.x, p.y);
+          if (dPaul < 135) {
+            if (state.elkSpeedTimer < 1.2) {
+              showToast('🦌 Elk Stride! +25% Speed Boost');
+            }
+            state.elkSpeedTimer = 3.2;
+            elk.angle = Math.atan2(elk.y - p.y, elk.x - p.x);
+            elk.x += Math.cos(elk.angle) * 145 * dt;
+            elk.y += Math.sin(elk.angle) * 145 * dt;
+            elk.walkPhase += dt * 11;
+          } else {
+            elk.stateTimer -= dt;
+            if (elk.stateTimer <= 0) {
+              const toHome = dist(elk.x, elk.y, elk.homeX, elk.homeY);
+              elk.angle = toHome > 260
+                ? Math.atan2(elk.homeY - elk.y, elk.homeX - elk.x)
+                : Math.random() * Math.PI * 2;
+              elk.stateTimer = 2 + Math.random() * 3;
+            }
+            elk.x += Math.cos(elk.angle) * 36 * dt;
+            elk.y += Math.sin(elk.angle) * 36 * dt;
+            elk.walkPhase += dt * 4.5;
+          }
+          elk.x = Math.max(-HALF_WORLD + 90, Math.min(HALF_WORLD - 90, elk.x));
+          elk.y = Math.max(-HALF_WORLD + 90, Math.min(HALF_WORLD - 90, elk.y));
+        }
+
+        // Solid collision with towering volcanoes
+        for (const lm of state.landmarks) {
+          const minD = pRad + lm.radius;
+          const dx = p.x - lm.x;
+          const dy = p.y - lm.y;
+          const d = Math.hypot(dx, dy);
+          if (d < minD && d > 0.01) {
+            p.x = lm.x + (dx / d) * minD;
+            p.y = lm.y + (dy / d) * minD;
+          }
+        }
+
+        // Update Stampede cooldown bar & Weather label smoothly
+        const sBar = document.getElementById('stampedeBar');
+        const sBtn = document.getElementById('btnStampede');
+        if (sBar && sBtn) {
+          const maxCd = Math.max(4.5, 8.0 - state.upgrades.babe * 0.8);
+          const pct = babe.stampedeTimer > 0 ? 100 : Math.round((1 - babe.stampedeCooldown / maxCd) * 100);
+          sBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+          if (babe.stampedeCooldown <= 0 && babe.stampedeTimer <= 0) sBtn.classList.add('stampede-ready');
+          else sBtn.classList.remove('stampede-ready');
+        }
+        const wLbl = document.getElementById('weatherLabel');
+        if (wLbl) {
+          wLbl.textContent = state.weatherPhase < 0.34
+            ? '🌲 Misty Morning'
+            : (state.weatherPhase < 0.66 ? '⛈️ Olympic Storm' : '🌅 Golden Hour');
+        }
+        const eLbl = document.getElementById('elkBuffLabel');
+        if (eLbl) {
+          eLbl.textContent = state.elkSpeedTimer > 0 ? '🦌 +25% Spd' : '';
+        }
+
+        // Particles
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const pt = state.particles[i];
+          pt.life -= dt;
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.z += pt.vz * dt;
+          pt.vz -= 240 * dt;
+          if (pt.z < 0) {
+            pt.z = 0;
+            pt.vz *= -0.35;
+            pt.vx *= 0.6;
+            pt.vy *= 0.6;
+          }
+          if (pt.life <= 0) state.particles.splice(i, 1);
+        }
+      }
+
+      // ============================================================
+      // 7. SPRITE-STACKED 2.5D RENDERER
+      // ============================================================
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const miniCanvas = document.getElementById('minimapCanvas');
+      const mctx = miniCanvas.getContext('2d');
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // Project world (wx, wy) to screen (sx, sy) with camera rotation & zoom
+      function worldToScreen(wx, wy, cx, cy, cosA, sinA, zoom) {
+        const dx = wx - state.camX;
+        const dy = wy - state.camY;
+        const rx = dx * cosA - dy * sinA;
+        const ry = dx * sinA + dy * cosA;
+        // Squash Y slightly (0.76) for crisp isometric/2.5D top-down depth
+        return {
+          sx: cx + rx * zoom,
+          sy: cy + ry * 0.76 * zoom,
+          depth: ry
+        };
+      }
+
+      function drawStackObject(stack, sx, sy, rotAngle, scale, sliceGap, zoom, opts = {}) {
+        const drawW = stack.w * scale * zoom;
+        const drawH = stack.h * scale * zoom;
+        const halfW = drawW / 2;
+        const halfH = drawH / 2;
+        const gap = sliceGap * zoom;
+
+        // Ground shadow
+        if (!opts.noShadow) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(6, 14, 10, 0.32)';
+          ctx.beginPath();
+          ctx.ellipse(sx, sy + 2 * zoom, halfW * 0.78, halfH * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const wobble = opts.wobble || 0;
+        const wobbleX = opts.wobbleX || 0;
+        const wobbleY = opts.wobbleY || 0;
+        const zOffset = (opts.zOffset || 0) * zoom;
+
+        ctx.imageSmoothingEnabled = false;
+        for (let z = 0; z < stack.layers; z++) {
+          const layerFrac = z / stack.layers;
+          const ox = sx + wobbleX * wobble * layerFrac * 18 * zoom;
+          const oy = sy - zOffset - z * gap + wobbleY * wobble * layerFrac * 8 * zoom;
+
+          ctx.save();
+          ctx.translate(ox, oy);
+          ctx.rotate(rotAngle);
+          ctx.drawImage(stack.slices[z], -halfW, -halfH, drawW, drawH);
+          ctx.restore();
+        }
+
+        // Hit flash overlay
+        if (opts.hitFlash && opts.hitFlash > 0) {
+          ctx.save();
+          ctx.fillStyle = `rgba(255, 245, 210, ${Math.min(0.65, opts.hitFlash * 4)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy - stack.layers * gap * 0.5, halfW * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawFallingTree(ft, sx, sy, cosA, sinA, zoom) {
+        const spec = TREE_SPECS[ft.type];
+        const stack = Stacks[spec.stack];
+        const drawW = stack.w * spec.scale * zoom;
+        const drawH = stack.h * spec.scale * zoom;
+        const halfW = drawW / 2;
+        const halfH = drawH / 2;
+        const gap = spec.sliceGap * zoom;
+
+        // Ease-in gravity fall
+        const tilt = Math.min(1, ft.progress * ft.progress) * (Math.PI / 2);
+        const dirScreenX = Math.cos(ft.fallDir) * cosA - Math.sin(ft.fallDir) * sinA;
+        const dirScreenY = (Math.cos(ft.fallDir) * sinA + Math.sin(ft.fallDir) * cosA) * 0.76;
+
+        const rotAngle = ft.angle + state.cameraAngle;
+        ctx.imageSmoothingEnabled = false;
+
+        for (let z = 0; z < stack.layers; z++) {
+          const distAlong = z * gap;
+          const horiz = Math.sin(tilt) * distAlong * 1.45;
+          const vert = Math.cos(tilt) * distAlong;
+          const ox = sx + dirScreenX * horiz;
+          const oy = sy + dirScreenY * horiz - vert;
+
+          ctx.save();
+          ctx.translate(ox, oy);
+          ctx.rotate(rotAngle);
+          ctx.drawImage(stack.slices[z], -halfW, -halfH, drawW, drawH);
+          ctx.restore();
+        }
+      }
+
+      function render() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const shakeX = state.shake > 0 ? (Math.random() - 0.5) * state.shake : 0;
+        const shakeY = state.shake > 0 ? (Math.random() - 0.5) * state.shake : 0;
+        const cx = w / 2 + shakeX;
+        const cy = h / 2 + shakeY;
+        const zoom = state.zoom;
+        const cosA = Math.cos(state.cameraAngle);
+        const sinA = Math.sin(state.cameraAngle);
+
+        // Deep Olympic moss ground
+        ctx.fillStyle = '#1b3826';
+        ctx.fillRect(0, 0, w, h);
+
+        // Ground world-space transformed layer (moss patches, river, clearing zones)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(zoom, zoom * 0.76);
+        ctx.rotate(state.cameraAngle);
+        ctx.translate(-state.camX, -state.camY);
+
+        // Forest floor border
+        ctx.fillStyle = '#22452f';
+        ctx.fillRect(-HALF_WORLD, -HALF_WORLD, WORLD_SIZE, WORLD_SIZE);
+
+        // Viewport-bounded moss grid tiles (keeps 40,000x40,000 at locked 60 FPS!)
+        const viewSpan = Math.ceil(Math.max(w, h) / Math.max(0.5, zoom)) + 360;
+        const gMinX = Math.max(-HALF_WORLD, Math.floor((state.camX - viewSpan) / 120) * 120);
+        const gMaxX = Math.min(HALF_WORLD, Math.ceil((state.camX + viewSpan) / 120) * 120);
+        const gMinY = Math.max(-HALF_WORLD, Math.floor((state.camY - viewSpan) / 120) * 120);
+        const gMaxY = Math.min(HALF_WORLD, Math.ceil((state.camY + viewSpan) / 120) * 120);
+        ctx.fillStyle = '#274d35';
+        for (let gx = gMinX; gx < gMaxX; gx += 120) {
+          for (let gy = gMinY; gy < gMaxY; gy += 120) {
+            if (Math.abs((gx + gy) / 120) % 2 === 0) {
+              ctx.fillRect(gx, gy, 120, 120);
+            }
+          }
+        }
+
+        // Viewport-bounded Glacial turquoise river
+        const rMinY = Math.max(-HALF_WORLD, Math.floor((state.camY - viewSpan) / 60) * 60);
+        const rMaxY = Math.min(HALF_WORLD, Math.ceil((state.camY + viewSpan) / 60) * 60);
+        ctx.beginPath();
+        for (let ry = rMinY; ry <= rMaxY; ry += 60) {
+          const rx = riverCenterX(ry);
+          if (ry === rMinY) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        }
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 76;
+        ctx.strokeStyle = '#3c5443'; // river bank pebbles
+        ctx.stroke();
+        ctx.lineWidth = 54;
+        ctx.strokeStyle = '#2b7a85'; // glacial turquoise water
+        ctx.stroke();
+        ctx.lineWidth = 18;
+        ctx.strokeStyle = 'rgba(138, 224, 232, 0.35)'; // current highlight
+        ctx.stroke();
+
+        // Falling volcanic ember landing rings
+        for (const em of state.embers) {
+          ctx.beginPath();
+          ctx.arc(em.x, em.y, 26, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 100, 30, 0.22)';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = 'rgba(255, 165, 60, 0.8)';
+          ctx.stroke();
+        }
+
+        // Salmon splash ripples on the river
+        for (const rp of state.ripples) {
+          const alpha = Math.max(0, rp.life / rp.maxLife) * 0.75;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = `rgba(218, 248, 255, ${alpha})`;
+          ctx.stroke();
+        }
+
+        // Creeping Winter Snow patches from Mount Rainier
+        const winterFrac = state.winterRemaining / WINTER_TOTAL;
+        for (const sp of state.snowPatches) {
+          if (winterFrac < sp.threshold) {
+            const alpha = Math.min(0.42, (sp.threshold - winterFrac) * 1.4);
+            ctx.fillStyle = `rgba(225, 244, 255, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Steam Donkey Logging Rail Track (when built)
+        if (state.campBuilds.rail) {
+          ctx.save();
+          ctx.strokeStyle = '#5c4028';
+          ctx.lineWidth = 10;
+          ctx.setLineDash([6, 8]);
+          ctx.beginPath();
+          ctx.moveTo(45, -20);
+          ctx.lineTo(2400, -1420);
+          ctx.stroke();
+          ctx.strokeStyle = '#a3b0b8';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Directional "Timber!" Felling Wedge for large trees 1 chop from falling
+        if (state.mode === 'playing') {
+          const p = state.player;
+          const dmg = getChopDamage();
+          for (const t of state.trees) {
+            if ((t.type === 'spruce' || t.type === 'cedar') && t.hp <= dmg && dist(p.x, p.y, t.x, t.y) < 120) {
+              const fallAng = p.angle;
+              ctx.save();
+              ctx.translate(t.x, t.y);
+              ctx.rotate(fallAng);
+              ctx.fillStyle = 'rgba(245, 185, 66, 0.22)';
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.arc(0, 0, 82, -0.32, 0.32);
+              ctx.closePath();
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(255, 226, 122, 0.78)';
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+              ctx.restore();
+              break;
+            }
+          }
+        }
+
+        // Camp dirt clearing
+        ctx.fillStyle = 'rgba(115, 86, 54, 0.52)';
+        ctx.beginPath();
+        ctx.arc(0, 15, 115, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Golden Spruce sunlit sanctuary glade
+        if (state.goldenSpruce) {
+          const gs = state.goldenSpruce;
+          const glowR = 105 + Math.sin(gs.pulse) * 10;
+          const gGrad = ctx.createRadialGradient(gs.x, gs.y, 12, gs.x, gs.y, glowR);
+          gGrad.addColorStop(0, 'rgba(255, 224, 102, 0.42)');
+          gGrad.addColorStop(0.6, 'rgba(245, 185, 66, 0.16)');
+          gGrad.addColorStop(1, 'rgba(245, 185, 66, 0)');
+          ctx.fillStyle = gGrad;
+          ctx.beginPath();
+          ctx.arc(gs.x, gs.y, glowR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Clearing Zones ground rings
+        for (const z of ZONES) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(z.x, z.y, z.radius, 0, Math.PI * 2);
+          ctx.fillStyle = z.cleared ? 'rgba(88, 201, 123, 0.14)' : 'rgba(245, 185, 66, 0.08)';
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.setLineDash([16, 12]);
+          ctx.strokeStyle = z.cleared ? '#58c97b' : z.color;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Paul's Whirlwind Cleave ground ring
+        if (state.player.cleaveAnim > 0) {
+          const frac = 1 - state.player.cleaveAnim / 0.42;
+          const rad = getCleaveRadius() * (0.4 + frac * 0.7);
+          ctx.beginPath();
+          ctx.arc(state.player.x, state.player.y, rad, 0, Math.PI * 2);
+          ctx.lineWidth = 8 * (1 - frac);
+          ctx.strokeStyle = `rgba(136, 224, 255, ${1 - frac})`;
+          ctx.stroke();
+        }
+
+        ctx.restore();
+
+        // Collect all renderable sprite-stacked objects for back-to-front depth sorting
+        const renderList = [];
+        const pad = 160;
+
+        // Standing zone trees + streamed chunk trees around camera
+        for (const tree of state.trees) {
+          const p = worldToScreen(tree.x, tree.y, cx, cy, cosA, sinA, zoom);
+          if (p.sx < -pad || p.sx > w + pad || p.sy < -pad || p.sy > h + pad) continue;
+          renderList.push({ kind: 'tree', data: tree, ...p });
+        }
+        const visibleChunks = getActiveChunks(state.camX, state.camY, 2);
+        for (const ch of visibleChunks) {
+          for (const tree of ch.trees) {
+            const p = worldToScreen(tree.x, tree.y, cx, cy, cosA, sinA, zoom);
+            if (p.sx < -pad || p.sx > w + pad || p.sy < -pad || p.sy > h + pad) continue;
+            renderList.push({ kind: 'tree', data: tree, ...p });
+          }
+          for (const pr of ch.props) {
+            const p = worldToScreen(pr.x, pr.y, cx, cy, cosA, sinA, zoom);
+            if (p.sx < -pad || p.sx > w + pad || p.sy < -pad || p.sy > h + pad) continue;
+            renderList.push({ kind: 'prop', data: pr, ...p });
+          }
+        }
+
+        // Falling trees
+        for (const ft of state.fallingTrees) {
+          const p = worldToScreen(ft.x, ft.y, cx, cy, cosA, sinA, zoom);
+          renderList.push({ kind: 'falling', data: ft, ...p });
+        }
+
+        // Stumps
+        for (const st of state.stumps) {
+          const p = worldToScreen(st.x, st.y, cx, cy, cosA, sinA, zoom);
+          if (p.sx < -pad || p.sx > w + pad || p.sy < -pad || p.sy > h + pad) continue;
+          renderList.push({ kind: 'stump', data: st, ...p });
+        }
+
+        // Collectable logs
+        for (const lg of state.logs) {
+          const p = worldToScreen(lg.x, lg.y, cx, cy, cosA, sinA, zoom);
+          if (p.sx < -pad || p.sx > w + pad || p.sy < -pad || p.sy > h + pad) continue;
+          renderList.push({ kind: 'log', data: lg, ...p });
+        }
+
+        // Props (cabin, boulders, ferns, stakes)
+        for (const pr of state.props) {
+          const p = worldToScreen(pr.x, pr.y, cx, cy, cosA, sinA, zoom);
+          if (p.sx < -pad || p.sx > w + pad || p.sy < -pad || p.sy > h + pad) continue;
+          renderList.push({ kind: 'prop', data: pr, ...p });
+        }
+
+        // Legendary Golden Spruce
+        if (state.goldenSpruce) {
+          const gp = worldToScreen(state.goldenSpruce.x, state.goldenSpruce.y, cx, cy, cosA, sinA, zoom);
+          if (gp.sx >= -pad && gp.sx <= w + pad && gp.sy >= -pad && gp.sy <= h + pad) {
+            renderList.push({ kind: 'goldenSpruce', data: state.goldenSpruce, ...gp });
+          }
+        }
+
+        // Paul Bunyan
+        const paulPos = worldToScreen(state.player.x, state.player.y, cx, cy, cosA, sinA, zoom);
+        renderList.push({ kind: 'paul', data: state.player, ...paulPos });
+
+        // Babe the Blue Ox
+        const babePos = worldToScreen(state.babe.x, state.babe.y, cx, cy, cosA, sinA, zoom);
+        renderList.push({ kind: 'babe', data: state.babe, ...babePos });
+
+        // Mount Rainier & Mount St. Helens Landmarks
+        for (const lm of state.landmarks) {
+          const lp = worldToScreen(lm.x, lm.y, cx, cy, cosA, sinA, zoom);
+          if (lp.sx < -420 || lp.sx > w + 420 || lp.sy < -420 || lp.sy > h + 420) continue;
+          renderList.push({ kind: 'landmark', data: lm, ...lp });
+        }
+
+        // Roosevelt Elk Herds
+        for (const elk of state.elk) {
+          const ep = worldToScreen(elk.x, elk.y, cx, cy, cosA, sinA, zoom);
+          if (ep.sx < -pad || ep.sx > w + pad || ep.sy < -pad || ep.sy > h + pad) continue;
+          renderList.push({ kind: 'elk', data: elk, ...ep });
+        }
+
+        // Old-Growth Grizzly Boss
+        if (state.grizzly && !state.grizzly.defeated) {
+          const gp = worldToScreen(state.grizzly.x, state.grizzly.y, cx, cy, cosA, sinA, zoom);
+          if (gp.sx >= -pad && gp.sx <= w + pad && gp.sy >= -pad && gp.sy <= h + pad) {
+            renderList.push({ kind: 'grizzly', data: state.grizzly, ...gp });
+          }
+        }
+
+        // River Log Jam
+        if (state.logJam) {
+          const jp = worldToScreen(state.logJam.x, state.logJam.y, cx, cy, cosA, sinA, zoom);
+          if (jp.sx >= -pad && jp.sx <= w + pad && jp.sy >= -pad && jp.sy <= h + pad) {
+            renderList.push({ kind: 'logJam', data: state.logJam, ...jp });
+          }
+        }
+
+        // Steam Donkey Cart on the rail
+        if (state.campBuilds.rail) {
+          const rx = 45 + (2400 - 45) * state.railPos;
+          const ry = -20 + (-1420 - (-20)) * state.railPos;
+          const rp = worldToScreen(rx, ry, cx, cy, cosA, sinA, zoom);
+          if (rp.sx >= -pad && rp.sx <= w + pad && rp.sy >= -pad && rp.sy <= h + pad) {
+            renderList.push({ kind: 'steamDonkey', data: { x: rx, y: ry, angle: Math.atan2(-1400, 2355) + (state.railDir < 0 ? Math.PI : 0) }, ...rp });
+          }
+        }
+
+        // Olympic Black Bears
+        for (const bear of state.bears) {
+          const bp = worldToScreen(bear.x, bear.y, cx, cy, cosA, sinA, zoom);
+          if (bp.sx < -pad || bp.sx > w + pad || bp.sy < -pad || bp.sy > h + pad) continue;
+          renderList.push({ kind: 'bear', data: bear, ...bp });
+        }
+
+        // Jumping Pacific Salmon
+        for (const sal of state.salmon) {
+          const sp = worldToScreen(sal.x, sal.y, cx, cy, cosA, sinA, zoom);
+          if (sp.sx < -pad || sp.sx > w + pad || sp.sy < -pad || sp.sy > h + pad) continue;
+          renderList.push({ kind: 'salmon', data: sal, ...sp });
+        }
+
+        // Sort back-to-front by rotated depth (ry)
+        renderList.sort((a, b) => a.depth - b.depth);
+
+        for (const item of renderList) {
+          if (item.kind === 'tree') {
+            const t = item.data;
+            const spec = TREE_SPECS[t.type];
+            const wScreenX = Math.cos(t.wobbleDir) * cosA - Math.sin(t.wobbleDir) * sinA;
+            const wScreenY = Math.cos(t.wobbleDir) * sinA + Math.sin(t.wobbleDir) * cosA;
+            drawStackObject(
+              Stacks[spec.stack],
+              item.sx,
+              item.sy,
+              t.angle + state.cameraAngle,
+              spec.scale,
+              spec.sliceGap,
+              zoom,
+              { wobble: t.wobble, wobbleX: wScreenX, wobbleY: wScreenY, hitFlash: t.hitFlash }
+            );
+            // Tree HP bar when damaged
+            if (t.hp < t.maxHp) {
+              const bw = 34 * zoom;
+              const bh = 5 * zoom;
+              const bx = item.sx - bw / 2;
+              const by = item.sy - Stacks[spec.stack].layers * spec.sliceGap * zoom - 12 * zoom;
+              ctx.fillStyle = 'rgba(0,0,0,0.65)';
+              ctx.fillRect(bx, by, bw, bh);
+              ctx.fillStyle = '#f5b942';
+              ctx.fillRect(bx + 1, by + 1, (bw - 2) * Math.max(0, t.hp / t.maxHp), bh - 2);
+            }
+          } else if (item.kind === 'falling') {
+            drawFallingTree(item.data, item.sx, item.sy, cosA, sinA, zoom);
+          } else if (item.kind === 'stump') {
+            drawStackObject(
+              Stacks.stump,
+              item.sx,
+              item.sy,
+              item.data.angle + state.cameraAngle,
+              item.data.scale,
+              item.data.sliceGap,
+              zoom
+            );
+          } else if (item.kind === 'log') {
+            const bobZ = 2 + Math.sin(item.data.bob) * 2.5;
+            drawStackObject(
+              Stacks.log,
+              item.sx,
+              item.sy,
+              item.data.angle + state.cameraAngle,
+              2.0,
+              1.6,
+              zoom,
+              { zOffset: bobZ }
+            );
+          } else if (item.kind === 'prop') {
+            const pr = item.data;
+            drawStackObject(
+              Stacks[pr.type],
+              item.sx,
+              item.sy,
+              pr.angle + state.cameraAngle,
+              pr.scale,
+              pr.sliceGap,
+              zoom
+            );
+          } else if (item.kind === 'goldenSpruce') {
+            const gs = item.data;
+            drawStackObject(
+              Stacks.goldenSpruce,
+              item.sx,
+              item.sy,
+              gs.angle + state.cameraAngle,
+              gs.scale,
+              gs.sliceGap,
+              zoom
+            );
+            // Floating golden label when nearby or discovered
+            const dGold = dist(state.player.x, state.player.y, gs.x, gs.y);
+            if (dGold < 360 || gs.found) {
+              ctx.save();
+              ctx.font = `700 ${Math.max(11, Math.round(12 * zoom))}px Inter, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#fff1a6';
+              ctx.shadowColor = 'rgba(0,0,0,0.8)';
+              ctx.shadowBlur = 6;
+              ctx.fillText(
+                gs.found ? '✨ Golden Spruce' : '✨ The Golden Spruce',
+                item.sx,
+                item.sy - Stacks.goldenSpruce.layers * gs.sliceGap * zoom - 12 * zoom
+              );
+              ctx.restore();
+            }
+          } else if (item.kind === 'landmark') {
+            const lm = item.data;
+            drawStackObject(
+              Stacks[lm.type],
+              item.sx,
+              item.sy,
+              lm.angle + state.cameraAngle,
+              lm.scale,
+              lm.sliceGap,
+              zoom
+            );
+            ctx.save();
+            ctx.font = `800 ${Math.max(12, Math.round(14 * zoom))}px Inter, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.fillStyle = lm.type === 'rainier' ? '#e8f7ff' : '#ffd0a6';
+            ctx.shadowColor = 'rgba(0,0,0,0.85)';
+            ctx.shadowBlur = 8;
+            ctx.fillText(
+              lm.name,
+              item.sx,
+              item.sy - Stacks[lm.type].layers * lm.sliceGap * zoom - 10 * zoom
+            );
+            ctx.restore();
+          } else if (item.kind === 'elk') {
+            const ek = item.data;
+            const hop = Math.abs(Math.sin(ek.walkPhase)) * 2.0;
+            drawStackObject(
+              Stacks.elk,
+              item.sx,
+              item.sy,
+              ek.angle + state.cameraAngle,
+              2.2,
+              1.8,
+              zoom,
+              { zOffset: hop }
+            );
+          } else if (item.kind === 'grizzly') {
+            const g = item.data;
+            const hop = Math.abs(Math.sin(g.walkPhase)) * 2.5;
+            drawStackObject(
+              Stacks.grizzly,
+              item.sx,
+              item.sy,
+              g.angle + state.cameraAngle,
+              2.65,
+              2.1,
+              zoom,
+              { zOffset: hop, hitFlash: g.hitFlash }
+            );
+            const bw = 52 * zoom;
+            const bx = item.sx - bw / 2;
+            const by = item.sy - 46 * zoom;
+            ctx.fillStyle = 'rgba(0,0,0,0.72)';
+            ctx.fillRect(bx, by, bw, 6 * zoom);
+            ctx.fillStyle = '#ff5733';
+            ctx.fillRect(bx + 1, by + 1, (bw - 2) * Math.max(0, g.hp / g.maxHp), 4 * zoom);
+          } else if (item.kind === 'logJam') {
+            drawStackObject(
+              Stacks.logJam,
+              item.sx,
+              item.sy,
+              state.cameraAngle,
+              2.6,
+              1.8,
+              zoom
+            );
+          } else if (item.kind === 'steamDonkey') {
+            drawStackObject(
+              Stacks.steamDonkey,
+              item.sx,
+              item.sy,
+              item.data.angle + state.cameraAngle,
+              2.2,
+              1.8,
+              zoom
+            );
+          } else if (item.kind === 'bear') {
+            const br = item.data;
+            const hop = Math.abs(Math.sin(br.walkPhase)) * 2.2;
+            drawStackObject(
+              Stacks.bear,
+              item.sx,
+              item.sy,
+              br.angle + state.cameraAngle,
+              2.35,
+              1.9,
+              zoom,
+              { zOffset: hop }
+            );
+            if (br.aiState === 'charge') {
+              ctx.save();
+              ctx.font = `800 ${Math.round(15 * zoom)}px Inter, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#ff6b4a';
+              ctx.fillText('!', item.sx, item.sy - 34 * zoom);
+              ctx.restore();
+            }
+          } else if (item.kind === 'salmon') {
+            const sal = item.data;
+            drawStackObject(
+              Stacks.salmon,
+              item.sx,
+              item.sy,
+              sal.angle + state.cameraAngle,
+              1.9,
+              1.4,
+              zoom,
+              { zOffset: sal.z, noShadow: true }
+            );
+          } else if (item.kind === 'babe') {
+            const b = item.data;
+            const hop = Math.abs(Math.sin(b.walkPhase)) * 2.2;
+            drawStackObject(
+              Stacks.babe,
+              item.sx,
+              item.sy,
+              b.angle + state.cameraAngle,
+              2.4,
+              2.0,
+              zoom,
+              { zOffset: hop }
+            );
+          } else if (item.kind === 'paul') {
+            const p = item.data;
+            const hop = (p.ridingBabe ? 22 : 0) + Math.abs(Math.sin(p.walkPhase)) * 2.5;
+            const spinBonus = p.cleaveAnim > 0 ? (1 - p.cleaveAnim / 0.42) * Math.PI * 4 : 0;
+            // Facing +Y in sprite coordinates -> subtract PI/2
+            const paulRot = p.angle - Math.PI / 2 + state.cameraAngle + spinBonus;
+            drawStackObject(
+              Stacks.paul,
+              item.sx,
+              item.sy,
+              paulRot,
+              2.5,
+              2.0,
+              zoom,
+              { zOffset: hop }
+            );
+
+            // Giant Double-Bit Axe Swing Arc
+            if (p.swingTimer > 0) {
+              const prog = 1 - p.swingTimer / p.swingDuration;
+              const swingBase = p.angle + state.cameraAngle;
+              const arcStart = swingBase - 1.15;
+              const arcEnd = swingBase - 1.15 + prog * 2.3;
+              ctx.save();
+              ctx.translate(item.sx, item.sy - 18 * zoom);
+              ctx.scale(1, 0.76);
+              ctx.beginPath();
+              ctx.arc(0, 0, 52 * zoom, arcStart, arcEnd);
+              ctx.lineWidth = 10 * zoom * (1 - prog * 0.5);
+              ctx.strokeStyle = `rgba(255, 240, 195, ${0.85 * (1 - prog * 0.5)})`;
+              ctx.stroke();
+
+              // Axe head at leading edge
+              const ax = Math.cos(arcEnd) * 48 * zoom;
+              const ay = Math.sin(arcEnd) * 48 * zoom;
+              ctx.fillStyle = '#d7e2e8';
+              ctx.beginPath();
+              ctx.arc(ax, ay, 7 * zoom, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          }
+        }
+
+        // 3D Wood Chips & Leaf Particles
+        for (const pt of state.particles) {
+          const p = worldToScreen(pt.x, pt.y, cx, cy, cosA, sinA, zoom);
+          ctx.fillStyle = pt.color;
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillRect(p.sx, p.sy - pt.z * zoom, pt.size * zoom, pt.size * zoom);
+        }
+        ctx.globalAlpha = 1;
+
+        // Compass arrow pointing toward nearest uncleared zone tree
+        if (state.mode === 'playing') {
+          let nearestZoneTree = null;
+          let minD = Infinity;
+          for (const t of state.trees) {
+            if (t.zoneId < 0) continue;
+            const d = dist(state.player.x, state.player.y, t.x, t.y);
+            if (d < minD) {
+              minD = d;
+              nearestZoneTree = t;
+            }
+          }
+          let guideTarget = null;
+          let guideColor = '#f5b942';
+          if (nearestZoneTree && minD > 160) {
+            guideTarget = nearestZoneTree;
+            guideColor = ZONES[nearestZoneTree.zoneId].color;
+          } else if (!nearestZoneTree && state.goldenSpruce && !state.goldenSpruce.found) {
+            guideTarget = state.goldenSpruce;
+            guideColor = '#ffe27a';
+          }
+          if (guideTarget) {
+            const angWorld = Math.atan2(guideTarget.y - state.player.y, guideTarget.x - state.player.x);
+            const angScreen = angWorld + state.cameraAngle;
+            const arrowDist = 72 * zoom;
+            const ax = paulPos.sx + Math.cos(angScreen) * arrowDist;
+            const ay = paulPos.sy + Math.sin(angScreen) * arrowDist * 0.76 - 10 * zoom;
+            ctx.save();
+            ctx.translate(ax, ay);
+            ctx.rotate(angScreen);
+            ctx.fillStyle = guideColor;
+            ctx.beginPath();
+            ctx.moveTo(10, 0);
+            ctx.lineTo(-6, -6);
+            ctx.lineTo(-3, 0);
+            ctx.lineTo(-6, 6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Soaring Olympic Ravens overhead (above trees, casting ground shadows)
+        for (const rv of state.ravens) {
+          const rp = worldToScreen(rv.x, rv.y, cx, cy, cosA, sinA, zoom);
+          if (rp.sx < -pad || rp.sx > w + pad || rp.sy < -pad || rp.sy > h + pad) continue;
+          // Ground shadow below raven
+          ctx.save();
+          ctx.fillStyle = 'rgba(5, 12, 9, 0.24)';
+          ctx.beginPath();
+          ctx.ellipse(rp.sx, rp.sy, 11 * zoom, 6 * zoom, rv.angle + state.cameraAngle, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          const wingUp = Math.sin(rv.flapPhase) >= 0;
+          drawStackObject(
+            wingUp ? Stacks.ravenUp : Stacks.ravenDown,
+            rp.sx,
+            rp.sy,
+            rv.angle + state.cameraAngle,
+            2.1,
+            1.5,
+            zoom,
+            { zOffset: rv.z, noShadow: true }
+          );
+        }
+
+        // Drifting Olympic Mist Wisps
+        for (const f of state.fog) {
+          const fp = worldToScreen(f.x, f.y, cx, cy, cosA, sinA, zoom);
+          if (fp.sx < -250 || fp.sx > w + 250 || fp.sy < -250 || fp.sy > h + 250) continue;
+          const grad = ctx.createRadialGradient(fp.sx, fp.sy, 10, fp.sx, fp.sy, f.r * zoom);
+          grad.addColorStop(0, 'rgba(200, 232, 220, 0.09)');
+          grad.addColorStop(1, 'rgba(200, 232, 220, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(fp.sx, fp.sy, f.r * zoom, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Falling glowing volcanic embers
+        for (const em of state.embers) {
+          const ep = worldToScreen(em.x, em.y, cx, cy, cosA, sinA, zoom);
+          ctx.save();
+          ctx.fillStyle = '#ff9838';
+          ctx.beginPath();
+          ctx.arc(ep.sx, ep.sy - em.z * zoom, 6 * zoom, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff0a8';
+          ctx.beginPath();
+          ctx.arc(ep.sx, ep.sy - em.z * zoom, 3 * zoom, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Dynamic PNW Rain (heavier during Olympic Storm)
+        const inStorm = state.weatherPhase >= 0.34 && state.weatherPhase < 0.66;
+        ctx.strokeStyle = inStorm ? 'rgba(185, 228, 245, 0.34)' : 'rgba(190, 230, 240, 0.14)';
+        ctx.lineWidth = inStorm ? 1.5 : 1;
+        ctx.beginPath();
+        for (const r of state.rain) {
+          ctx.moveTo(r.x, r.y);
+          ctx.lineTo(r.x - (inStorm ? 5 : 2), r.y + r.len * (inStorm ? 1.5 : 1));
+        }
+        ctx.stroke();
+
+        // Atmospheric Weather Tint (Storm dusk / Golden Hour sunset / Lightning flash)
+        if (inStorm) {
+          ctx.fillStyle = 'rgba(12, 24, 36, 0.16)';
+          ctx.fillRect(0, 0, w, h);
+        } else if (state.weatherPhase >= 0.66) {
+          ctx.fillStyle = 'rgba(255, 148, 52, 0.11)';
+          ctx.fillRect(0, 0, w, h);
+        }
+        if (state.lightningFlash > 0) {
+          ctx.fillStyle = `rgba(220, 242, 255, ${state.lightningFlash * 0.45})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+        if (state.hurtFlash > 0) {
+          ctx.fillStyle = `rgba(255, 60, 40, ${state.hurtFlash * 0.45})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        renderMinimap();
+      }
+
+      function renderMinimap() {
+        const mw = miniCanvas.width;
+        const mh = miniCanvas.height;
+        mctx.clearRect(0, 0, mw, mh);
+        mctx.fillStyle = '#14291e';
+        mctx.fillRect(0, 0, mw, mh);
+
+        const MINI_SPAN = 16000;
+        const HALF_MINI = MINI_SPAN / 2;
+        const toMini = (wx, wy) => ({
+          x: Math.max(3, Math.min(mw - 3, ((wx + HALF_MINI) / MINI_SPAN) * mw)),
+          y: Math.max(3, Math.min(mh - 3, ((wy + HALF_MINI) / MINI_SPAN) * mh))
+        });
+
+        // River on minimap
+        mctx.beginPath();
+        for (let ry = -HALF_MINI; ry <= HALF_MINI; ry += 320) {
+          const pt = toMini(riverCenterX(ry), ry);
+          if (ry === -HALF_MINI) mctx.moveTo(pt.x, pt.y);
+          else mctx.lineTo(pt.x, pt.y);
+        }
+        mctx.strokeStyle = '#2b7a85';
+        mctx.lineWidth = 3;
+        mctx.stroke();
+
+        // Zones
+        for (const z of ZONES) {
+          const c = toMini(z.x, z.y);
+          const r = Math.max(5, (z.radius / MINI_SPAN) * mw);
+          mctx.beginPath();
+          mctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+          mctx.fillStyle = z.cleared ? 'rgba(88,201,123,0.22)' : 'rgba(245,185,66,0.12)';
+          mctx.fill();
+          mctx.strokeStyle = z.cleared ? '#58c97b' : z.color;
+          mctx.lineWidth = 1.5;
+          mctx.stroke();
+        }
+
+        // Trees
+        for (const t of state.trees) {
+          const pt = toMini(t.x, t.y);
+          mctx.fillStyle = t.zoneId >= 0 ? ZONES[t.zoneId].color : '#386e4b';
+          mctx.fillRect(pt.x - 1, pt.y - 1, 2.2, 2.2);
+        }
+
+        // Golden Spruce on minimap (Lookout Tower reveals search region!)
+        if (state.goldenSpruce) {
+          const gs = state.goldenSpruce;
+          const dGold = dist(state.player.x, state.player.y, gs.x, gs.y);
+          if (state.campBuilds.lookout && !gs.found) {
+            const gp = toMini(gs.x, gs.y);
+            mctx.strokeStyle = 'rgba(255, 226, 122, 0.75)';
+            mctx.lineWidth = 1.5;
+            mctx.beginPath();
+            mctx.arc(gp.x, gp.y, 12, 0, Math.PI * 2);
+            mctx.stroke();
+          }
+          if (gs.found || dGold < 620) {
+            const gp = toMini(gs.x, gs.y);
+            mctx.fillStyle = '#ffe875';
+            mctx.beginPath();
+            mctx.arc(gp.x, gp.y, gs.found ? 4.2 : 3.2, 0, Math.PI * 2);
+            mctx.fill();
+            mctx.strokeStyle = '#b57b10';
+            mctx.lineWidth = 1;
+            mctx.stroke();
+          }
+        }
+
+        // Mount Rainier & Mount St. Helens on minimap
+        for (const lm of state.landmarks) {
+          const lp = toMini(lm.x, lm.y);
+          mctx.fillStyle = lm.type === 'rainier' ? '#e8f6ff' : '#d97848';
+          mctx.beginPath();
+          mctx.moveTo(lp.x, lp.y - 6);
+          mctx.lineTo(lp.x + 6, lp.y + 5);
+          mctx.lineTo(lp.x - 6, lp.y + 5);
+          mctx.closePath();
+          mctx.fill();
+        }
+
+        // Bears on minimap
+        for (const br of state.bears) {
+          const mp = toMini(br.x, br.y);
+          mctx.fillStyle = br.aiState === 'charge' ? '#ff5c38' : '#b87a52';
+          mctx.fillRect(mp.x - 1.5, mp.y - 1.5, 3, 3);
+        }
+
+        // Babe
+        const bp = toMini(state.babe.x, state.babe.y);
+        mctx.fillStyle = '#4aa8e0';
+        mctx.beginPath();
+        mctx.arc(bp.x, bp.y, 3, 0, Math.PI * 2);
+        mctx.fill();
+
+        // Paul
+        const pp = toMini(state.player.x, state.player.y);
+        mctx.fillStyle = '#ff5247';
+        mctx.beginPath();
+        mctx.arc(pp.x, pp.y, 3.6, 0, Math.PI * 2);
+        mctx.fill();
+        mctx.strokeStyle = '#fff';
+        mctx.lineWidth = 1;
+        mctx.stroke();
+      }
+
+      // ============================================================
+      // 8. INPUT & EVENT WIRING
+      // ============================================================
+      function bindEvents() {
+        window.addEventListener('resize', resizeCanvas);
+
+        window.addEventListener('keydown', (e) => {
+          state.keys[e.code] = true;
+          if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+            e.preventDefault();
+          }
+          if (e.code === 'Space') performChop();
+          if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyF') performCleave();
+          if (e.code === 'KeyR') performStampede();
+          if (e.code === 'KeyG') triggerFlapjackFrenzy();
+          if (e.code === 'KeyB') toggleRideBabe();
+          if (e.code === 'KeyU') {
+            if (state.mode === 'playing') toggleUpgrades(true);
+            else if (state.mode === 'upgrades') toggleUpgrades(false);
+          }
+          if (e.code === 'Escape' && state.mode === 'upgrades') toggleUpgrades(false);
+        });
+
+        window.addEventListener('keyup', (e) => {
+          state.keys[e.code] = false;
+        });
+
+        // Mouse click to chop, right-drag to rotate 3D camera
+        canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+        canvas.addEventListener('mousedown', (e) => {
+          AudioFX.init();
+          if (e.button === 2) {
+            state.isRightDragging = true;
+            state.lastDragX = e.clientX;
+          } else if (e.button === 0 && state.mode === 'playing') {
+            performChop();
+          }
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (state.isRightDragging) {
+            const dx = e.clientX - state.lastDragX;
+            state.lastDragX = e.clientX;
+            state.targetCameraAngle += dx * 0.009;
+          }
+        });
+        window.addEventListener('mouseup', () => {
+          state.isRightDragging = false;
+        });
+
+        // HUD buttons
+        document.getElementById('btnStart').addEventListener('click', () => {
+          AudioFX.init();
+          document.getElementById('startOverlay').classList.add('hidden');
+          state.mode = 'playing';
+          showToast('Clear all 3 zones & find the Golden Spruce!');
+        });
+
+        document.getElementById('btnChop').addEventListener('click', () => performChop());
+        document.getElementById('btnCleave').addEventListener('click', () => performCleave());
+        document.getElementById('btnStampede').addEventListener('click', () => performStampede());
+        document.getElementById('btnFlapjack').addEventListener('click', () => triggerFlapjackFrenzy());
+        document.getElementById('btnRide').addEventListener('click', () => toggleRideBabe());
+
+        document.getElementById('btnRespawn').addEventListener('click', () => {
+          state.player.hp = state.player.maxHp;
+          state.player.x = 0;
+          state.player.y = 45;
+          state.player.kbX = 0;
+          state.player.kbY = 0;
+          state.player.invuln = 2.0;
+          state.babe.x = -52;
+          state.babe.y = 58;
+          document.getElementById('gameOverOverlay').classList.add('hidden');
+          state.mode = 'playing';
+          updateHUD();
+          showToast('🔥 Recovered at the Camp Cabin!');
+        });
+
+        document.getElementById('btnNewRun').addEventListener('click', () => {
+          document.getElementById('gameOverOverlay').classList.add('hidden');
+          generateWorld();
+          state.mode = 'playing';
+          showToast('Fresh expedition started!');
+        });
+
+        document.getElementById('btnRotL').addEventListener('click', () => {
+          state.targetCameraAngle -= Math.PI / 4;
+        });
+        document.getElementById('btnRotR').addEventListener('click', () => {
+          state.targetCameraAngle += Math.PI / 4;
+        });
+
+        const zoomLevels = [0.85, 1.0, 1.25];
+        let zoomIdx = 1;
+        document.getElementById('btnZoom').addEventListener('click', () => {
+          zoomIdx = (zoomIdx + 1) % zoomLevels.length;
+          state.zoom = zoomLevels[zoomIdx];
+          document.getElementById('btnZoom').textContent = `🔍 ${state.zoom.toFixed(2).replace(/\.00$/, '.0')}x`;
+        });
+
+        document.getElementById('btnUpgrades').addEventListener('click', () => {
+          toggleUpgrades(state.mode !== 'upgrades');
+        });
+        document.getElementById('btnCloseUpgrades').addEventListener('click', () => toggleUpgrades(false));
+
+        document.getElementById('btnMute').addEventListener('click', () => {
+          AudioFX.init();
+          const muted = AudioFX.toggleMute();
+          document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊';
+        });
+
+        document.getElementById('btnContinue').addEventListener('click', () => {
+          state.endlessMode = true;
+          document.getElementById('victoryOverlay').classList.add('hidden');
+          state.mode = 'playing';
+          showToast('Roaming Olympic National Forest');
+        });
+
+        document.getElementById('btnRestart').addEventListener('click', () => {
+          document.getElementById('victoryOverlay').classList.add('hidden');
+          generateWorld();
+          state.mode = 'playing';
+          showToast('Fresh timber stands ready!');
+        });
+
+        // Virtual Touch Joystick
+        const pad = document.getElementById('touchPad');
+        const knob = document.getElementById('touchKnob');
+        let activeTouchId = null;
+
+        function handleStick(clientX, clientY) {
+          const rect = pad.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const maxR = rect.width * 0.36;
+          let dx = clientX - cx;
+          let dy = clientY - cy;
+          const d = Math.hypot(dx, dy);
+          if (d > maxR) {
+            dx = (dx / d) * maxR;
+            dy = (dy / d) * maxR;
+          }
+          knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+          state.joyVec.x = dx / maxR;
+          state.joyVec.y = dy / maxR;
+        }
+
+        pad.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          AudioFX.init();
+          const t = e.changedTouches[0];
+          activeTouchId = t.identifier;
+          handleStick(t.clientX, t.clientY);
+        }, { passive: false });
+
+        pad.addEventListener('touchmove', (e) => {
+          e.preventDefault();
+          for (const t of e.changedTouches) {
+            if (t.identifier === activeTouchId) {
+              handleStick(t.clientX, t.clientY);
+            }
+          }
+        }, { passive: false });
+
+        function endStick() {
+          activeTouchId = null;
+          knob.style.transform = 'translate(-50%, -50%)';
+          state.joyVec.x = 0;
+          state.joyVec.y = 0;
+        }
+        pad.addEventListener('touchend', endStick);
+        pad.addEventListener('touchcancel', endStick);
+      }
+
+      // ============================================================
+      // 9. BOOTSTRAP
+      // ============================================================
+      let rafId = null;
+      let lastTime = 0;
+
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTime) / 1000 || 0.016);
+        lastTime = ts;
+        update(dt);
+        render();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      window.onload = function () {
+        initSpriteStacks();
+        resizeCanvas();
+        generateWorld();
+        bindEvents();
+        if (rafId) cancelAnimationFrame(rafId);
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>

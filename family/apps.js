@@ -37,6 +37,10 @@
     { id: 'numbertable', name: 'Number Table', path: '/number/table/', program: 'number', worker: false, ls: ['learningfolk.numbertable.'], idb: [] },
     { id: 'numbergames', name: 'Number Games', path: '/number/games/', program: 'number', worker: false, ls: ['learningfolk.numbergames.'], idb: [] },
     { id: 'factgarden', name: 'Fact Garden', path: '/number/fact-garden/', program: 'number', worker: true, ls: ['factGarden_'], idb: [] },
+    // Games (moved here from thecorcoran.github.io in Dec 2026; the original repos stay on GitHub)
+    { id: 'paulbunyan', name: 'Paul Bunyan: Olympic Timber', path: '/games/paul-bunyan/', program: null, worker: false, ls: ['learningfolk.paulbunyan.'], idb: [] },
+    { id: 'fortross', name: 'Fort Ross: 1812', path: '/games/fort-ross/', program: null, worker: false, ls: [], idb: [] },
+    { id: 'southsound', name: 'South Sound 1850', path: '/games/south-sound/', program: null, worker: false, ls: ['south_sound_1850_'], idb: [] },
     // On The Frig
     { id: 'onthefrig', name: 'On The Frig', path: '/week/', program: null, worker: true, ls: ['onthefrig_'], idb: [] }
   ];

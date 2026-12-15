@@ -2,9 +2,9 @@
 // without the internet. Tools with their own worker (Sound Studio, Word Castle, Story Desk, Read to Me,
 // Fact Garden, On The Frig) are looked after by theirs; a narrower scope always wins.
 // Network first, so updates arrive whenever you're online; the saved copy is used when you're not.
-const CACHE = 'lf-house-v12';
+const CACHE = 'lf-house-v13';
 const FILES = [
-  '/', '/img/logo-240.png', '/img/logo-720.png', '/principles/', '/kids/', '/parents/', '/home/', '/tools/', '/today/', '/contact/', '/reading/plan.js', '/writing/plan.js', '/number/plan.js',
+  '/', '/games/', '/games/paul-bunyan/', '/games/fort-ross/', '/games/south-sound/', '/games/img/story-cave.jpg', '/games/img/south-sound.jpg', '/games/img/paul-bunyan.jpg', '/games/img/fort-ross.jpg', '/games/south-sound/game.js', '/games/south-sound/hazards.js', '/games/south-sound/items.js', '/games/south-sound/parser.js', '/games/south-sound/style.css', '/games/south-sound/world_alaska.js', '/games/south-sound/world_canada.js', '/games/south-sound/world_central.js', '/games/south-sound/world_hood.js', '/games/south-sound/world_north.js', '/games/south-sound/world_south.js', '/games/south-sound/world_strait.js', '/img/logo-240.png', '/img/logo-720.png', '/principles/', '/kids/', '/parents/', '/home/', '/tools/', '/today/', '/contact/', '/reading/plan.js', '/writing/plan.js', '/number/plan.js',
   '/writing/', '/writing/try/', '/writing/everything/', '/writing/wf.css', '/writing/handwriting/', '/writing/table/', '/writing/table/lessons.json', '/writing/copybook/', '/writing/great-books/', '/writing/books/', '/writing/great-books/weeks.json', '/writing/dictation/', '/writing/letters/',
   '/writing/poems/', '/writing/poems/poems.json', '/writing/november/', '/writing/bindery/', '/writing/paper-shelf/', '/reading/story-desk/', '/number/', '/number/try/', '/number/try/img/fact-garden.png', '/number/everything/', '/number/table/', '/number/table/lessons.json', '/number/games/', '/reading/', '/reading/start/', '/reading/today/', '/reading/everything/', '/reading/try/',
   '/reading/try/img/sound-studio.png', '/reading/try/img/little-book.png', '/reading/try/img/read-to-me.png', '/family/', '/family/shelf/', '/family/family.js', '/family/apps.js',
