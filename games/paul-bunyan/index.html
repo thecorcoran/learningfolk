@@ -850,7 +850,7 @@
           Paul Bunyan and <strong>Babe the Blue Ox (B)</strong> have four timber claims to clear before winter:
           <strong>North Creek</strong>, <strong>Little Stump Valley</strong>, <strong>Windy Ridge</strong> and <strong>Pete's Ditch</strong>.
           Mind the bears, mind <strong>Mt. Francis</strong> when it spits fire, and keep off the river when <strong>Mt. Clare</strong> sends mud down it.
-          Somewhere far out in the woods stands <strong style="color:#9cc3e6;">Blue's Spruce</strong>. Find it.
+          Ride a log down the river from the <strong>Upper Check</strong> to the <strong>Lower Check</strong>. Somewhere far out in the woods stands <strong style="color:#9cc3e6;">Blue's Spruce</strong>. Find it.
         </p>
         <div class="controls-grid">
           <div class="ctrl-box"><strong>Move &amp; Chop</strong>WASD + Space / Click</div>
@@ -1891,9 +1891,15 @@
       function lfBestRead() { try { return JSON.parse(localStorage.getItem('learningfolk.paulbunyan.v1') || '{}') || {}; } catch (e) { return {}; } }
       function lfBestShow() {
         const b = lfBestRead(), el = document.getElementById('lfBest');
-        if (!el || !b.timber) return;
+        if (!el || !(b.timber || b.ride)) return;
         el.hidden = false;
-        el.textContent = 'Your best so far: ' + b.timber + ' timber hauled, ' + (b.trees || 0) + ' trees felled' + (b.golden ? ', and you found Blue\'s Spruce.' : '.');
+        el.textContent = 'Your best so far: ' + b.timber + ' timber hauled, ' + (b.trees || 0) + ' trees felled' + (b.golden ? ', and you found Blue\'s Spruce.' : '.') + (b.ride ? ' Best log ride: ' + b.ride + ' s.' : '');
+      }
+      function lfBestRide(secs) {
+        const b = lfBestRead();
+        if (!b.ride || secs < b.ride) b.ride = secs;
+        try { localStorage.setItem('learningfolk.paulbunyan.v1', JSON.stringify(b)); } catch (e) {}
+        lfBestShow();
       }
       function lfBestSave(won) {
         const b = lfBestRead();
@@ -1982,6 +1988,9 @@
         volcanoTimer: 32,
         mudTimer: 50,
         mud: null,
+        ride: null,
+        rideHint: 0,
+        snags: [],
         elkSpeedTimer: 0,
         trees: [],
         fallingTrees: [],
@@ -2005,6 +2014,18 @@
 
       function riverCenterX(y) {
         return Math.sin(y * 0.00055) * 620 - 140;
+      }
+      function riverSlope(y) { return Math.cos(y * 0.00055) * 620 * 0.00055; }
+
+      // Log ride: from the Upper Check down the river to the Lower Check
+      const UPPER_CHECK = -1500, LOWER_CHECK = 1700, LOG_HALF_WIDTH = 21;
+      function makeSnags() {
+        const out = [];
+        for (let y = UPPER_CHECK + 360; y < LOWER_CHECK - 160; y += 210 + Math.random() * 90) {
+          if (Math.abs(y - 20) < 60) continue; // leave room under the bridge
+          out.push({ y, off: (Math.random() * 2 - 1) * 14, r: 8 + Math.random() * 3 });
+        }
+        return out;
       }
 
       function chunkRand(cx, cy, salt) {
@@ -2132,6 +2153,8 @@
         state.volcanoTimer = 32;
         state.mudTimer = 50;
         state.mud = null;
+        state.ride = null;
+        state.snags = makeSnags();
         state.elkSpeedTimer = 0;
         state.babe.stampedeTimer = 0;
         state.babe.stampedeCooldown = 0;
@@ -2682,6 +2705,15 @@
       function performChop() {
         if (state.mode !== 'playing') return;
         const p = state.player;
+        if (state.ride) return;
+        if (dist(p.x, p.y, riverCenterX(UPPER_CHECK), UPPER_CHECK) < 95 && !p.ridingBabe) {
+          AudioFX.init();
+          state.ride = { t: 0, off: 0, speed: 230 };
+          p.x = riverCenterX(UPPER_CHECK); p.y = UPPER_CHECK;
+          AudioFX.playSplash();
+          showToast('🪵 On the log! Steer left and right around the snags. Ride to the Lower Check.');
+          return;
+        }
         if (p.swingCooldown > 0) return;
 
         AudioFX.init();
@@ -3150,6 +3182,47 @@
 
         p.x = nx;
         p.y = ny;
+
+        // --- LOG RIDE: the current carries Paul; he only steers across the river ---
+        if (state.ride) {
+          const r = state.ride;
+          r.t += dt;
+          r.speed = Math.min(370, 230 + r.t * 10);
+          const sl = riverSlope(p.y);
+          const nlen = Math.hypot(1, sl);
+          const lat = len > 0.05 ? (p.vx * (1 / nlen) + p.vy * (-sl / nlen)) / getMoveSpeed() : 0;
+          r.off = Math.max(-LOG_HALF_WIDTH, Math.min(LOG_HALF_WIDTH, r.off + lat * 95 * dt));
+          p.y += r.speed * dt;
+          p.x = riverCenterX(p.y) + r.off;
+          p.vx = 0; p.vy = 0; p.kbX = 0; p.kbY = 0;
+          p.angle = Math.atan2(1, sl);
+          state.mudTimer = Math.max(state.mudTimer, 6);
+          const hit = state.snags.find((sn) => Math.abs(sn.y - p.y) < 14 && Math.abs(sn.off - r.off) < sn.r + 4);
+          if (hit) {
+            state.ride = null;
+            const side = r.off >= 0 ? 1 : -1;
+            p.x = riverCenterX(p.y) + side * 72;
+            state.shake = Math.max(state.shake, 7);
+            AudioFX.playSplash();
+            spawnParticles(p.x - side * 60, p.y, 18, 'rgba(160,220,235,0.9)', 14, 120);
+            showToast('💦 Splash! Paul hit a snag. Walk back up to the Upper Check and try again.');
+          } else if (p.y >= LOWER_CHECK) {
+            state.ride = null;
+            const secs = Math.round(r.t * 10) / 10;
+            p.y = LOWER_CHECK + 8; p.x = riverCenterX(p.y) + 70;
+            state.timber += 40;
+            state.totalTimberHauled += 40;
+            AudioFX.playFanfare();
+            spawnParticles(p.x, p.y, 30, '#c8a46a', 24, 140);
+            const prev = lfBestRead().ride;
+            showToast(`🪵 Lower Check in ${secs} s! +40 Bonus Timber` + (prev && secs < prev ? ' (your best ride!)' : ''));
+            lfBestRide(secs);
+            updateHUD();
+          }
+        } else if (state.mode === 'playing' && dist(p.x, p.y, riverCenterX(UPPER_CHECK), UPPER_CHECK) < 95 && state.timeElapsed > state.rideHint) {
+          state.rideHint = state.timeElapsed + 12;
+          showToast('🪵 Upper Check: press Space or Chop to ride a log down the river');
+        }
 
         // Golden Spruce discovery & shimmering sparkles
         if (state.goldenSpruce) {
@@ -3941,6 +4014,42 @@
         ctx.strokeStyle = 'rgba(138, 224, 232, 0.35)'; // current highlight
         ctx.stroke();
 
+        // Log ride: Upper and Lower Check, snags, and the log
+        {
+          const drawLog = (x, y, ang) => {
+            ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+            ctx.fillStyle = '#7a5230'; ctx.strokeStyle = '#4a2f18'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(-40, -9, 80, 18, 9); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#c99a62'; ctx.beginPath(); ctx.ellipse(40, 0, 4, 8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(74,47,24,0.6)'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(-30, -3); ctx.lineTo(28, -3); ctx.moveTo(-26, 4); ctx.lineTo(24, 4); ctx.stroke();
+            ctx.restore();
+          };
+          for (const [cy, label] of [[UPPER_CHECK, 'Upper Check'], [LOWER_CHECK, 'Lower Check']]) {
+            if (cy < rMinY - 120 || cy > rMaxY + 120) continue;
+            const cx = riverCenterX(cy), sl = riverSlope(cy);
+            // a boom of chained logs across the river
+            ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.atan2(-sl, 1) * 0 + Math.atan2(1, sl) - Math.PI / 2);
+            ctx.fillStyle = '#6b4526';
+            for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.roundRect(k * 17 - 8, -5, 15, 10, 5); ctx.fill(); }
+            ctx.restore();
+            ctx.save(); ctx.font = '700 22px Inter, system-ui, sans-serif'; ctx.fillStyle = '#f3e6c8'; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineWidth = 4;
+            ctx.strokeText(label, cx + 52, cy + 7); ctx.fillText(label, cx + 52, cy + 7); ctx.restore();
+          }
+          for (const sn of state.snags) {
+            if (sn.y < rMinY - 40 || sn.y > rMaxY + 40) continue;
+            const sx = riverCenterX(sn.y) + sn.off;
+            ctx.beginPath(); ctx.arc(sx, sn.y, sn.r, 0, Math.PI * 2); ctx.fillStyle = '#3b3a35'; ctx.fill();
+            ctx.beginPath(); ctx.arc(sx - 2, sn.y - 2, sn.r * 0.5, 0, Math.PI * 2); ctx.fillStyle = '#6a685f'; ctx.fill();
+            ctx.strokeStyle = 'rgba(200,240,245,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sn.y - 3, sn.r + 4, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+          }
+          if (state.ride) {
+            drawLog(state.player.x, state.player.y + 4, Math.atan2(1, riverSlope(state.player.y)));
+          } else if (UPPER_CHECK > rMinY - 80 && UPPER_CHECK < rMaxY + 80) {
+            drawLog(riverCenterX(UPPER_CHECK), UPPER_CHECK + 20, Math.atan2(1, riverSlope(UPPER_CHECK)));
+          }
+        }
+
         // Mt. Clare mud sliding down the river
         if (state.mud) {
           const mTail = Math.max(state.mud.start, state.mud.front - 750, rMinY);
@@ -4622,6 +4731,13 @@
         mctx.strokeStyle = '#2b7a85';
         mctx.lineWidth = 3;
         mctx.stroke();
+
+        // Upper and Lower Check on the river
+        for (const cy of [UPPER_CHECK, LOWER_CHECK]) {
+          const q = toMini(riverCenterX(cy), cy);
+          mctx.fillStyle = '#c8955a'; mctx.fillRect(q.x - 3, q.y - 3, 6, 6);
+          mctx.strokeStyle = '#2a1a0c'; mctx.lineWidth = 1; mctx.strokeRect(q.x - 3, q.y - 3, 6, 6);
+        }
 
         // Zones
         for (const z of ZONES) {
