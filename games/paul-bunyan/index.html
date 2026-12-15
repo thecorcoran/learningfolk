@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Paul Bunyan: Olympic Timber — Sprite-Stacked 2.5D Forest Game</title>
+  <title>Paul Bunyan: Timber Country — Sprite-Stacked Forest Game</title>
   <style>
 
     :root {
@@ -762,7 +762,7 @@
       <div class="hud-top">
         <div class="panel zone-panel">
           <div class="brand-row">
-            <span class="brand-title">Olympic Clearing</span>
+            <span class="brand-title">Timber Claims</span>
             <span class="timber-badge" title="Collected Timber">🪵 <span id="timberCount">0</span></span>
           </div>
           <div class="hearts-row">
@@ -771,7 +771,7 @@
           </div>
           <div class="zone-list" id="zoneList"></div>
           <div class="golden-goal" id="goldenGoal">
-            <span class="goal-label">✨ Golden Spruce</span>
+            <span class="goal-label">✨ Blue's Spruce</span>
             <span class="goal-status" id="goldenStatus">Search the wilds</span>
           </div>
           <div class="weather-pill" id="weatherPill">
@@ -845,12 +845,12 @@
     <div class="overlay" id="startOverlay">
       <div class="modal-card">
         <span class="modal-badge">Sprite-Stacked 2.5D Engine</span>
-        <h1>Paul Bunyan:<br />Olympic Timber</h1>
+        <h1>Paul Bunyan:<br />Timber Country</h1>
         <p>
-          Explore a colossal <strong>40,000 × 40,000</strong> chunk-streamed Olympic Peninsula framed by
-          <strong>Mount Rainier</strong> and rumbling <strong>Mount St. Helens</strong>. Hop on
-          <strong>Babe the Blue Ox (B)</strong> to sprint across the wilds, protect your 5 lumberjack hearts
-          from bears &amp; embers, build camp upgrades, and discover the <strong style="color:#ffe27a;">Golden Spruce</strong>.
+          Paul Bunyan and <strong>Babe the Blue Ox (B)</strong> have four timber claims to clear before winter:
+          <strong>North Creek</strong>, <strong>Little Stump Valley</strong>, <strong>Windy Ridge</strong> and <strong>Pete's Ditch</strong>.
+          Mind the bears, mind <strong>Mt. Francis</strong> when it spits fire, and keep off the river when <strong>Mt. Clare</strong> sends mud down it.
+          Somewhere far out in the woods stands <strong style="color:#9cc3e6;">Blue's Spruce</strong>. Find it.
         </p>
         <div class="controls-grid">
           <div class="ctrl-box"><strong>Move &amp; Chop</strong>WASD + Space / Click</div>
@@ -879,7 +879,7 @@
       <div class="modal-card">
         <span class="modal-badge" style="color:#ff8f73;border-color:rgba(255,143,115,0.45);background:rgba(255,87,51,0.15);">Lumberjack Down!</span>
         <h1>Paul Took a Tumble</h1>
-        <p>The Olympic wilds got the best of Paul—head back to the cabin fire to recover, or start a fresh expedition.</p>
+        <p>The woods got the best of Paul—head back to the cabin fire to recover, or start a fresh expedition.</p>
         <div class="cta-row">
           <button class="cta-btn" id="btnRespawn">Respawn at Camp</button>
           <button class="cta-btn secondary" id="btnNewRun">New Run</button>
@@ -892,7 +892,7 @@
       <div class="modal-card">
         <span class="modal-badge" id="victoryMedal">🥇 Gold Axe Medal!</span>
         <h1>Timber Legend!</h1>
-        <p>Paul Bunyan and Babe the Blue Ox cleared every timber sector and discovered the legendary Golden Spruce!</p>
+        <p>Paul Bunyan and Babe the Blue Ox cleared all four claims and found Blue's Spruce!</p>
         <div class="stats-grid">
           <div class="stat-tile">
             <div class="stat-val" id="statTime">0:00</div>
@@ -1383,23 +1383,23 @@
             const tr = z <= 1 ? 4.6 : 3.4;
             drawCirclePixels(ctx, cx, cy, tr, shadeHex('#8a5a2b', light));
             if (z <= 3) drawCirclePixels(ctx, cx, cy, 4.9 - z * 0.4, '#6e461f');
-            if (z >= 4 && z <= 8) px(ctx, cx - 2, cy - 2, '#d9a441', 2, 2);
+            if (z >= 4 && z <= 8) px(ctx, cx - 2, cy - 2, '#a8c8e6', 2, 2);
           } else {
             drawCirclePixels(ctx, cx, cy, 2.0, '#784c22');
             const t = (z - 10) / 23;
             const tier = ((z - 10) % 4 === 0) ? 1.8 : 0;
             const radius = Math.max(1.5, (1 - t * 0.92) * 10.6 + tier);
-            const col = z % 3 === 0 ? '#f2bd2e' : (z % 2 === 0 ? '#d9981e' : '#e8ad25');
+            const col = z % 3 === 0 ? '#9cc3e6' : (z % 2 === 0 ? '#6f97bd' : '#84aed3');
             drawCirclePixels(ctx, cx, cy, radius, shadeHex(col, light));
             if (radius > 3.0) {
-              const gleam = shadeHex('#fff29c', light);
+              const gleam = shadeHex('#e8f4ff', light);
               for (let i = 0; i < 8; i++) {
                 const ang = (i / 8) * Math.PI * 2 + z * 0.65;
                 px(ctx, cx + Math.cos(ang) * (radius - 0.8), cy + Math.sin(ang) * (radius - 0.8), gleam, 2, 2);
               }
             }
             if (z >= 32) {
-              drawCirclePixels(ctx, cx, cy, 1.8, '#fff7bd');
+              drawCirclePixels(ctx, cx, cy, 1.8, '#f2f8ff');
             }
           }
         });
@@ -1791,44 +1791,40 @@
       const CHUNK_SIZE = 500;
       const WINTER_TOTAL = 600;
 
+      // Four timber claims. Each is a cut unit with straight survey lines (offsets from its centre), not a circle.
       const ZONES = [
-        {
-          id: 0,
-          name: 'Hoh River Glade',
-          color: '#58c97b',
-          x: -2200,
-          y: -1650,
-          radius: 340,
-          treeTypes: ['fir', 'fir', 'cedar'],
-          count: 34,
-          total: 34,
-          cleared: false
-        },
-        {
-          id: 1,
-          name: 'Quinault Cedar Hollow',
-          color: '#f5b942',
-          x: 2450,
-          y: -1450,
-          radius: 360,
-          treeTypes: ['cedar', 'cedar', 'fir', 'spruce'],
-          count: 38,
-          total: 38,
-          cleared: false
-        },
-        {
-          id: 2,
-          name: 'Sol Duc Old-Growth',
-          color: '#4aa8e0',
-          x: 380,
-          y: 2550,
-          radius: 375,
-          treeTypes: ['spruce', 'spruce', 'cedar'],
-          count: 38,
-          total: 38,
-          cleared: false
-        }
+        { id: 0, name: 'North Creek', color: '#58c97b', x: -2200, y: -1650,
+          poly: [[-340, -250], [300, -300], [330, -40], [140, -20], [160, 300], [-250, 320], [-360, 40]],
+          treeTypes: ['fir', 'fir', 'cedar'], count: 34, total: 34, cleared: false },
+        { id: 1, name: 'Windy Ridge', color: '#f5b942', x: 2450, y: -1450,
+          poly: [[-280, -340], [120, -360], [380, -120], [360, 260], [-60, 330], [-380, 200], [-320, -60]],
+          treeTypes: ['cedar', 'cedar', 'fir', 'spruce'], count: 38, total: 38, cleared: false },
+        { id: 2, name: 'Little Stump Valley', color: '#4aa8e0', x: 380, y: 2550,
+          poly: [[-380, -200], [-100, -320], [260, -330], [390, 0], [240, 200], [260, 340], [-200, 320], [-300, 120]],
+          treeTypes: ['spruce', 'spruce', 'cedar'], count: 38, total: 38, cleared: false },
+        { id: 3, name: "Pete's Ditch", color: '#c98ad8', x: -2350, y: 1750,
+          poly: [[-300, -300], [300, -260], [260, 60], [360, 280], [-80, 300], [-340, 180]],
+          treeTypes: ['fir', 'cedar', 'cedar'], count: 34, total: 34, cleared: false }
       ];
+      ZONES.forEach((z) => { z.radius = Math.max(...z.poly.map(([dx, dy]) => Math.hypot(dx, dy))); });
+      function inZone(z, x, y) {
+        // point-in-polygon on the claim's survey lines
+        let inside = false;
+        const px0 = x - z.x, py0 = y - z.y, P = z.poly;
+        for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+          const [xi, yi] = P[i], [xj, yj] = P[j];
+          if (((yi > py0) !== (yj > py0)) && (px0 < (xj - xi) * (py0 - yi) / (yj - yi) + xi)) inside = !inside;
+        }
+        return inside;
+      }
+      function tracePoly(c, z, sx, sy, k) {
+        // draw a claim's outline; sx/sy/k map world to the target canvas
+        z.poly.forEach(([dx, dy], i) => {
+          const X = sx(z.x + dx), Y = sy(z.y + dy);
+          if (i === 0) c.moveTo(X, Y); else c.lineTo(X, Y);
+        });
+        c.closePath();
+      }
 
       const TREE_SPECS = {
         fir:    { hp: 30,  logs: 2, scale: 2.35, sliceGap: 2.2, radius: 18, stack: 'fir' },
@@ -1852,7 +1848,7 @@
         {
           id: 'lookout',
           name: '🗼 Fire Lookout Tower',
-          desc: 'Reveals the Golden Spruce search region on the minimap',
+          desc: 'Shows where to look for Blue\'s Spruce on the minimap',
           cost: 25
         },
         {
@@ -1897,7 +1893,7 @@
         const b = lfBestRead(), el = document.getElementById('lfBest');
         if (!el || !b.timber) return;
         el.hidden = false;
-        el.textContent = 'Your best so far: ' + b.timber + ' timber hauled, ' + (b.trees || 0) + ' trees felled' + (b.golden ? ', and you found the Golden Spruce.' : '.');
+        el.textContent = 'Your best so far: ' + b.timber + ' timber hauled, ' + (b.trees || 0) + ' trees felled' + (b.golden ? ', and you found Blue\'s Spruce.' : '.');
       }
       function lfBestSave(won) {
         const b = lfBestRead();
@@ -1984,6 +1980,8 @@
         lightningFlash: 0,
         lightningTimer: 12,
         volcanoTimer: 32,
+        mudTimer: 50,
+        mud: null,
         elkSpeedTimer: 0,
         trees: [],
         fallingTrees: [],
@@ -2036,7 +2034,7 @@
           if (isNearRiver(tx, ty, 62)) continue;
           if (dist(tx, ty, 0, 0) < 175) continue;
           if (state.goldenSpruce && dist(tx, ty, state.goldenSpruce.x, state.goldenSpruce.y) < 125) continue;
-          if (ZONES.some((z) => dist(tx, ty, z.x, z.y) < z.radius + 28)) continue;
+          if (ZONES.some((z) => dist(tx, ty, z.x, z.y) < z.radius + 28 && (inZone(z, tx, ty) || inZone(z, tx + 28, ty) || inZone(z, tx - 28, ty) || inZone(z, tx, ty + 28) || inZone(z, tx, ty - 28)))) continue;
           if (state.landmarks.some((lm) => dist(tx, ty, lm.x, lm.y) < lm.radius + 95)) continue;
           if (chunk.trees.some((t) => Math.hypot(t.x - tx, t.y - ty) < 46)) continue;
 
@@ -2132,6 +2130,8 @@
         state.weatherPhase = 0;
         state.lightningFlash = 0;
         state.volcanoTimer = 32;
+        state.mudTimer = 50;
+        state.mud = null;
         state.elkSpeedTimer = 0;
         state.babe.stampedeTimer = 0;
         state.babe.stampedeCooldown = 0;
@@ -2179,9 +2179,9 @@
           {
             id: nextEntityId++,
             type: 'rainier',
-            name: 'Mount Rainier',
-            x: 6800,
-            y: -6600,
+            name: 'Mt. Clare',
+            x: riverCenterX(-7000),
+            y: -7000,
             angle: 0.2,
             scale: 9.2,
             sliceGap: 5.6,
@@ -2190,7 +2190,7 @@
           {
             id: nextEntityId++,
             type: 'stHelens',
-            name: 'Mount St. Helens',
+            name: 'Mt. Francis',
             x: 6400,
             y: 6500,
             angle: 0.1,
@@ -2228,8 +2228,8 @@
         state.snowPatches = Array.from({ length: 65 }, (_, idx) => {
           const frac = idx / 65;
           return {
-            x: 6800 - frac * 11500 + (Math.random() - 0.5) * 2800,
-            y: -6600 + frac * 11500 + (Math.random() - 0.5) * 2800,
+            x: riverCenterX(-7000) + (Math.random() - 0.5) * 3200,
+            y: -7000 + frac * 11500 + (Math.random() - 0.5) * 2800,
             r: 140 + Math.random() * 220,
             threshold: 0.62 - frac * 0.58
           };
@@ -2263,12 +2263,11 @@
           zone.cleared = false;
           let placed = 0;
           let attempts = 0;
-          while (placed < zone.count && attempts < 900) {
+          while (placed < zone.count && attempts < 3000) {
             attempts++;
-            const r = Math.sqrt(Math.random()) * (zone.radius - 22);
-            const ang = Math.random() * Math.PI * 2;
-            const tx = zone.x + Math.cos(ang) * r;
-            const ty = zone.y + Math.sin(ang) * r;
+            const tx = zone.x + (Math.random() * 2 - 1) * zone.radius;
+            const ty = zone.y + (Math.random() * 2 - 1) * zone.radius;
+            if (!inZone(zone, tx, ty)) continue;
             if (isNearRiver(tx, ty, 52)) continue;
             if (dist(tx, ty, 20, -45) < 95) continue;
             if (!canPlaceTree(tx, ty, 40)) continue;
@@ -2294,25 +2293,16 @@
           }
           zone.total = placed;
 
-          // Boundary survey stakes around each zone
-          const stakeCount = 10;
-          for (let i = 0; i < stakeCount; i++) {
-            const ang = (i / stakeCount) * Math.PI * 2;
-            const sx = zone.x + Math.cos(ang) * zone.radius;
-            const sy = zone.y + Math.sin(ang) * zone.radius;
-            if (!isNearRiver(sx, sy, 42)) {
-              state.props.push({
-                id: nextEntityId++,
-                type: 'stake',
-                x: sx,
-                y: sy,
-                angle: ang,
-                scale: 2.0,
-                sliceGap: 2.0,
-                radius: 0
-              });
+          // Survey stakes along each claim line
+          zone.poly.forEach(([ax, ay], i) => {
+            const [bx, by] = zone.poly[(i + 1) % zone.poly.length];
+            const len = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.round(len / 110));
+            for (let k = 0; k < n; k++) {
+              const sx = zone.x + ax + (bx - ax) * (k / n), sy = zone.y + ay + (by - ay) * (k / n);
+              if (isNearRiver(sx, sy, 42)) continue;
+              state.props.push({ id: nextEntityId++, type: 'stake', x: sx, y: sy, angle: Math.atan2(by - ay, bx - ax), scale: 2.0, sliceGap: 2.0, radius: 0 });
             }
-          }
+          });
         });
 
         // Place the legendary Golden Spruce deep in the vast outer Olympic Peninsula
@@ -2483,7 +2473,7 @@
           state.babe.y = p.y;
           AudioFX.playBellow();
           spawnParticles(p.x, p.y, 12, '#88e0ff', 10, 90);
-          showToast('🐂 Riding Babe! 2.6x Peninsula Sprint Speed');
+          showToast('🐂 Riding Babe! 2.6x Sprint Speed');
         } else {
           state.babe.x = p.x - Math.cos(p.angle) * 42;
           state.babe.y = p.y - Math.sin(p.angle) * 42;
@@ -2896,7 +2886,7 @@
             gGoal.classList.remove('found');
             const d = Math.round(dist(state.player.x, state.player.y, gs.x, gs.y));
             if (d < 700) gStatus.textContent = 'Shimmering nearby!';
-            else if (d < 2200) gStatus.textContent = 'Golden glint ahead';
+            else if (d < 2200) gStatus.textContent = 'A blue glint ahead';
             else gStatus.textContent = `${Math.round(d / 100) * 100}m away`;
           }
         }
@@ -3182,7 +3172,7 @@
             state.totalTimberHauled += 30;
             AudioFX.playFanfare();
             spawnParticles(gs.x, gs.y, 40, '#ffe875', 28, 150);
-            showToast('✨ You found the Golden Spruce! +30 Bonus Timber');
+            showToast('✨ You found Blue\'s Spruce! +30 Bonus Timber');
             updateHUD();
             checkVictory();
           } else if (!gs.found && Math.floor(state.timeElapsed * 2) !== Math.floor((state.timeElapsed - dt) * 2)) {
@@ -3654,7 +3644,7 @@
           state.volcanoTimer = 38 + Math.random() * 18;
           state.shake = Math.max(state.shake, 11);
           AudioFX.playRumble();
-          showToast('🌋 Mount St. Helens rumbles! Dodge falling embers!');
+          showToast('🌋 Mt. Francis spits fire! Dodge the falling embers!');
           for (let k = 0; k < 6; k++) {
             const ang = Math.random() * Math.PI * 2;
             const d = 90 + Math.random() * 240;
@@ -3677,6 +3667,27 @@
             }
             state.embers.splice(i, 1);
           }
+        }
+
+        // --- MT. CLARE MUDSLIDE: a wall of mud runs down the river from the mountain ---
+        state.mudTimer -= dt;
+        if (!state.mud && state.mudTimer <= 0) {
+          state.mudTimer = 55 + Math.random() * 30;
+          const start = Math.max(-6800, p.y - 1500);
+          state.mud = { front: start, start };
+          state.shake = Math.max(state.shake, 8);
+          AudioFX.playRumble();
+          showToast('🌊 Mt. Clare lets go! Mud is coming down the river. Get away from the water!');
+        }
+        if (state.mud) {
+          const m = state.mud;
+          m.front += 330 * dt;
+          const tail = Math.max(m.start, m.front - 750);
+          if (p.invuln <= 0 && p.y < m.front && p.y > tail && isNearRiver(p.x, p.y, 78)) {
+            const side = Math.sign(p.x - riverCenterX(p.y)) || 1;
+            hurtPlayer(1, side * 430, 120, '🌊 Caught in the mud! -1 ❤️');
+          }
+          if (tail > p.y + 1800) state.mud = null;
         }
 
         // --- ROOSEVELT ELK HERDS & ELK STRIDE SPEED BOOST ---
@@ -3735,7 +3746,7 @@
         if (wLbl) {
           wLbl.textContent = state.weatherPhase < 0.34
             ? '🌲 Misty Morning'
-            : (state.weatherPhase < 0.66 ? '⛈️ Olympic Storm' : '🌅 Golden Hour');
+            : (state.weatherPhase < 0.66 ? '⛈️ Storm' : '🌅 Golden Hour');
         }
         const eLbl = document.getElementById('elkBuffLabel');
         if (eLbl) {
@@ -3930,6 +3941,26 @@
         ctx.strokeStyle = 'rgba(138, 224, 232, 0.35)'; // current highlight
         ctx.stroke();
 
+        // Mt. Clare mud sliding down the river
+        if (state.mud) {
+          const mTail = Math.max(state.mud.start, state.mud.front - 750, rMinY);
+          const mFront = Math.min(state.mud.front, rMaxY);
+          if (mFront > mTail) {
+            ctx.beginPath();
+            for (let ry = mTail; ry <= mFront; ry += 30) {
+              const rx = riverCenterX(ry);
+              if (ry === mTail) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+            }
+            ctx.lineCap = 'round';
+            ctx.lineWidth = 84;
+            ctx.strokeStyle = 'rgba(92, 64, 38, 0.92)';
+            ctx.stroke();
+            ctx.lineWidth = 30;
+            ctx.strokeStyle = 'rgba(140, 104, 66, 0.8)';
+            ctx.stroke();
+          }
+        }
+
         // Falling volcanic ember landing rings
         for (const em of state.embers) {
           ctx.beginPath();
@@ -4016,9 +4047,9 @@
           const gs = state.goldenSpruce;
           const glowR = 105 + Math.sin(gs.pulse) * 10;
           const gGrad = ctx.createRadialGradient(gs.x, gs.y, 12, gs.x, gs.y, glowR);
-          gGrad.addColorStop(0, 'rgba(255, 224, 102, 0.42)');
-          gGrad.addColorStop(0.6, 'rgba(245, 185, 66, 0.16)');
-          gGrad.addColorStop(1, 'rgba(245, 185, 66, 0)');
+          gGrad.addColorStop(0, 'rgba(170, 210, 245, 0.42)');
+          gGrad.addColorStop(0.6, 'rgba(120, 170, 220, 0.16)');
+          gGrad.addColorStop(1, 'rgba(120, 170, 220, 0)');
           ctx.fillStyle = gGrad;
           ctx.beginPath();
           ctx.arc(gs.x, gs.y, glowR, 0, Math.PI * 2);
@@ -4029,7 +4060,8 @@
         for (const z of ZONES) {
           ctx.save();
           ctx.beginPath();
-          ctx.arc(z.x, z.y, z.radius, 0, Math.PI * 2);
+          tracePoly(ctx, z, (v) => v, (v) => v);
+          ctx.lineJoin = 'miter';
           ctx.fillStyle = z.cleared ? 'rgba(88, 201, 123, 0.14)' : 'rgba(245, 185, 66, 0.08)';
           ctx.fill();
           ctx.lineWidth = 4;
@@ -4259,7 +4291,7 @@
               ctx.shadowColor = 'rgba(0,0,0,0.8)';
               ctx.shadowBlur = 6;
               ctx.fillText(
-                gs.found ? '✨ Golden Spruce' : '✨ The Golden Spruce',
+                gs.found ? '✨ Blue\'s Spruce' : '✨ Blue\'s Spruce',
                 item.sx,
                 item.sy - Stacks.goldenSpruce.layers * gs.sliceGap * zoom - 12 * zoom
               );
@@ -4593,10 +4625,9 @@
 
         // Zones
         for (const z of ZONES) {
-          const c = toMini(z.x, z.y);
-          const r = Math.max(5, (z.radius / MINI_SPAN) * mw);
           mctx.beginPath();
-          mctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+          z.poly.forEach(([dx, dy], i) => { const q = toMini(z.x + dx * 1.8, z.y + dy * 1.8); if (i === 0) mctx.moveTo(q.x, q.y); else mctx.lineTo(q.x, q.y); });
+          mctx.closePath();
           mctx.fillStyle = z.cleared ? 'rgba(88,201,123,0.22)' : 'rgba(245,185,66,0.12)';
           mctx.fill();
           mctx.strokeStyle = z.cleared ? '#58c97b' : z.color;
@@ -4726,7 +4757,7 @@
           AudioFX.init();
           document.getElementById('startOverlay').classList.add('hidden');
           state.mode = 'playing';
-          showToast('Clear all 3 zones & find the Golden Spruce!');
+          showToast('Clear all 4 claims & find Blue\'s Spruce!');
         });
 
         document.getElementById('btnChop').addEventListener('click', () => performChop());
@@ -4787,7 +4818,7 @@
           state.endlessMode = true;
           document.getElementById('victoryOverlay').classList.add('hidden');
           state.mode = 'playing';
-          showToast('Roaming Olympic National Forest');
+          showToast('Roaming the big woods');
         });
 
         document.getElementById('btnRestart').addEventListener('click', () => {

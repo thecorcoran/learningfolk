@@ -305,6 +305,73 @@ nav a.today:hover{background:var(--ink2);color:var(--bg)}
 .masthead img{width:min(420px,80vw);height:auto;margin:0 auto}
 .masthead h1{font-size:clamp(40px,6vw,64px);margin:10px 0 4px}
 .masthead p{color:var(--muted);font-size:18px;margin:0}
+
+.band{font-style:normal;display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:1px 9px;font-size:13px;margin:0 6px 4px 0;white-space:nowrap}
+.doors3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}
+.doorwrap{display:flex;flex-direction:column}
+.doorwrap .door{flex:1}
+.door.home{background:#EAD9CF}
+.door.home .go{background:var(--brick)}
+.member{font-size:15px;margin:10px 0 0 6px}
+.star-row{display:flex;gap:2px;padding:0 18px 14px}
+.star-row button{font:inherit;font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--border);padding:2px}
+.star-row button.on{color:var(--gold)}
+.gcard{background:var(--surface);border:3px solid var(--border);border-radius:24px;display:flex;flex-direction:column}
+.gcard:hover{border-color:var(--green)}
+.gcard .game{border:0;background:none;flex:1}
+.prog{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:24px 26px}
+.prog h3{font-size:30px;margin:0 0 10px}
+.prog .item{border-top:1px solid var(--border);padding:12px 0}
+.prog .item b{font-family:Georgia,serif;font-weight:400;font-size:20px;display:block;margin-bottom:6px}
+.prog .item p{margin:4px 0 8px;font-size:16px}
+.prog .acts a{margin-right:16px;font-weight:700;font-size:15px}
+.soon{border-style:dashed;background:transparent}
+.rows{display:grid;gap:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:20px;align-items:center;background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:20px 24px}
+.row h3{font-size:24px;margin:0}
+.row p{margin:0;font-size:16px}
+.row .tag{font-size:14px;color:var(--muted)}
+.row > :last-child{justify-self:end}
+.prog .item:first-of-type{border-top:0;padding-top:0}
+.prog h3 + .item{border-top:1px solid var(--border);padding-top:12px}
+@media(max-width:860px){.doors3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+
+/* Ink on paper: the style of the ink painting in the logo */
+:root{--ink2:light-dark(#1F2420,#E9E4D8);--line:light-dark(rgba(31,36,32,.55),rgba(233,228,216,.5))}
+.logo{display:block}
+@media (prefers-color-scheme: dark){.logo{filter:invert(.92)}}
+.brand img{width:72px;height:auto}
+.brand b{color:var(--ink2)}
+nav a.today{background:transparent;color:var(--ink2);border:1.5px solid var(--ink2)}
+nav a.today:hover{background:var(--ink2);color:var(--bg)}
+.btn{background:var(--ink2);color:var(--bg);border-radius:999px}
+.btn.ghost{background:transparent;color:var(--ink2);border:1.5px solid var(--ink2)}
+.band{border-color:var(--line);color:var(--ink2)}
+.door,.door.kid,.door.adult,.door.home{background:transparent;border:2px solid var(--ink2);border-radius:50% 50% 12px 12px / 130px 130px 12px 12px;padding:64px 30px 30px;text-align:center}
+.door:hover{background:light-dark(rgba(31,36,32,.04),rgba(233,228,216,.06));border-color:var(--ink2)}
+.door p{margin-left:auto;margin-right:auto}
+.door .go,.door.adult .go,.door.home .go{background:transparent;color:var(--ink2);border:1.5px solid var(--ink2)}
+.member{text-align:center;margin-left:0}
+.gcard,.prog,.row,.game{border:1.5px solid var(--line)}
+.gcard:hover{border-color:var(--ink2)}
+.game b,.prog h3,.row h3{color:var(--ink2)}
+.game .ic{filter:grayscale(1) contrast(1.15);opacity:.8}
+.game .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.gpage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px 0;border-top:1.5px solid var(--line)}
+.gpage img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.gpage h3{font-size:30px;margin:0 0 8px}
+.gpage p{font-size:17px;margin:0 0 12px}
+.gpage .how{font-size:15px;color:var(--muted)}
+@media(max-width:860px){.gpage{grid-template-columns:minmax(0,1fr)}}
+.game em{color:var(--muted)}
+.star-row button.on{color:var(--ink2)}
+.ages-pick button{border:1.5px solid var(--line)}
+.ages-pick button[aria-pressed="true"]{background:var(--ink2);border-color:var(--ink2);color:var(--bg)}
+.soon{border:1.5px dashed var(--line)}
+.masthead{text-align:center;padding:30px 0 4px}
+.masthead img{width:min(420px,80vw);height:auto;margin:0 auto}
+.masthead h1{font-size:clamp(40px,6vw,64px);margin:10px 0 4px}
+.masthead p{color:var(--muted);font-size:18px;margin:0}
 </style>
 </head>
 <body>
@@ -319,35 +386,35 @@ nav a.today:hover{background:var(--ink2);color:var(--bg)}
     <p class="sub">No accounts and nothing to set up. <i style="font-style:normal;border:1px solid var(--brick);color:var(--brick);border-radius:999px;padding:1px 8px;font-size:14px">Paper</i> means you print it and it lives on the table.</p>
     <h3 class="kindh">Read</h3>
     <div class="tools">
-      <a class="tool" href="/little-books/"><b>Little Books</b><span>Eight pages on one sheet. Print, fold, read.</span><small><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i></small></a>
-      <a class="tool" href="/reading/read-to-me/"><b>Read to Me</b><span>Fables, fairy tales and a poem a month, read aloud.</span><small><i class="">Screen</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
-      <a class="tool" href="/reading/sound-games/"><b>Sound Games</b><span>Two minutes a day of listening games: rhymes, first sounds, blending.</span><small><i class="">Screen</i><i class="band">4–5</i><i class="band">4–5</i><i class="band">4–5</i></small></a>
-      <a class="tool" href="/reading/read-it-again/"><b>Read It Again</b><span>Read the same little book again, record it, hear the difference.</span><small><i class="">Screen</i><i class="band">6–7</i><i class="band">6–7</i><i class="band">6–7</i></small></a>
-      <a class="tool" href="https://thecorcoran.github.io/adventurebooks/"><b>Adventure Books</b><span>Sea, ice and mountain stories, with audio.</span><small><i class="">Screen</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
-      <a class="tool" href="/writing/great-books/"><b>Great Books</b><span>A reading each week, talked over at dinner.</span><small><i class="">Screen</i><i class="paper">Paper</i><i class="band">11 and up</i><i class="band">11 and up</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/little-books/"><b>Little Books</b><span>Eight pages on one sheet. Print, fold, read.</span><small><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i></small></a>
+      <a class="tool" href="/reading/read-to-me/"><b>Read to Me</b><span>Fables, fairy tales and a poem a month, read aloud.</span><small><i class="">Screen</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/reading/sound-games/"><b>Sound Games</b><span>Two minutes a day of listening games: rhymes, first sounds, blending.</span><small><i class="">Screen</i><i class="band">4–5</i><i class="band">4–5</i><i class="band">4–5</i><i class="band">4–5</i></small></a>
+      <a class="tool" href="/reading/read-it-again/"><b>Read It Again</b><span>Read the same little book again, record it, hear the difference.</span><small><i class="">Screen</i><i class="band">6–7</i><i class="band">6–7</i><i class="band">6–7</i><i class="band">6–7</i></small></a>
+      <a class="tool" href="https://thecorcoran.github.io/adventurebooks/"><b>Adventure Books</b><span>Sea, ice and mountain stories, with audio.</span><small><i class="">Screen</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/writing/great-books/"><b>Great Books</b><span>A reading each week, talked over at dinner.</span><small><i class="">Screen</i><i class="paper">Paper</i><i class="band">11 and up</i><i class="band">11 and up</i><i class="band">11 and up</i><i class="band">11 and up</i></small></a>
     </div>
     <h3 class="kindh">Write</h3>
     <div class="tools">
-      <a class="tool" href="/writing/story-desk/"><b>Story Desk</b><span>Draw and tell a story, then print it as a book.</span><small><i class="">Screen</i><i class="paper">Paper</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i></small></a>
-      <a class="tool" href="/writing/handwriting/"><b>Handwriting Sheets</b><span>Letter sheets: say the sound while you write the letter.</span><small><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i></small></a>
-      <a class="tool" href="/writing/copybook/"><b>Copybook</b><span>Handwriting pages made from your child's own reading.</span><small><i class="paper">Paper</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
-      <a class="tool" href="/writing/letters/"><b>Letter Box</b><span>Real letters to real people.</span><small><i class="paper">Paper</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
-      <a class="tool" href="/writing/poems/"><b>Poem of the Month</b><span>One poem to learn by heart, copy and illustrate.</span><small><i class="">Screen</i><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
-      <a class="tool" href="/writing/bindery/"><b>Bindery</b><span>From a one-sheet booklet to sewn sections in a hard cover.</span><small><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/writing/story-desk/"><b>Story Desk</b><span>Draw and tell a story, then print it as a book.</span><small><i class="">Screen</i><i class="paper">Paper</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i></small></a>
+      <a class="tool" href="/writing/handwriting/"><b>Handwriting Sheets</b><span>Letter sheets: say the sound while you write the letter.</span><small><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">4–5</i><i class="band">6–7</i></small></a>
+      <a class="tool" href="/writing/copybook/"><b>Copybook</b><span>Handwriting pages made from your child's own reading.</span><small><i class="paper">Paper</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/writing/letters/"><b>Letter Box</b><span>Real letters to real people.</span><small><i class="paper">Paper</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/writing/poems/"><b>Poem of the Month</b><span>One poem to learn by heart, copy and illustrate.</span><small><i class="">Screen</i><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/writing/bindery/"><b>Bindery</b><span>From a one-sheet booklet to sewn sections in a hard cover.</span><small><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
     </div>
     <h3 class="kindh">Count</h3>
     <div class="tools">
-      <a class="tool" href="/number/fact-garden/"><b>Fact Garden</b><span>A calm multiplication facts game.</span><small><i class="">Screen</i><i class="band">8–10</i><i class="band">8–10</i><i class="band">8–10</i></small></a>
-      <a class="tool" href="/number/games/"><b>Number Games</b><span>Card, dice and bean games for the table or the car.</span><small><i class="">Screen</i><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i></small></a>
-      <a class="tool" href="https://thecorcoran.github.io/MS-Math/"><b>Curriculum of the River</b><span>Plates of classical math, grades 6–10.</span><small><i class="paper">Paper</i><i class="band">11 and up</i><i class="band">11 and up</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/number/fact-garden/"><b>Fact Garden</b><span>A calm multiplication facts game.</span><small><i class="">Screen</i><i class="band">8–10</i><i class="band">8–10</i><i class="band">8–10</i><i class="band">8–10</i></small></a>
+      <a class="tool" href="/number/games/"><b>Number Games</b><span>Card, dice and bean games for the table or the car.</span><small><i class="">Screen</i><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i></small></a>
+      <a class="tool" href="https://thecorcoran.github.io/MS-Math/"><b>Curriculum of the River</b><span>Plates of classical math, grades 6–10.</span><small><i class="paper">Paper</i><i class="band">11 and up</i><i class="band">11 and up</i><i class="band">11 and up</i><i class="band">11 and up</i></small></a>
     </div>
     <h3 class="kindh">Make and play</h3>
     <div class="tools">
-      <a class="tool" href="https://thecorcoran.github.io/SeedPacket/"><b>Seed Envelopes</b><span>Print, fold and fill from the garden.</span><small><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
-      <a class="tool" href="/reading/story-cave/"><b>Story Cave</b><span>A text adventure a child can also write.</span><small><i class="">Screen</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i></small></a>
-      <a class="tool" href="https://thecorcoran.github.io/mindgarden/"><b>MindGarden</b><span>Seventy puzzles.</span><small><i class="">Screen</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
-      <a class="tool" href="/games/paul-bunyan/"><b>Paul Bunyan: Olympic Timber</b><span>Logging on the Olympic Peninsula.</span><small><i class="">Screen</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
-      <a class="tool" href="/games/fort-ross/"><b>Fort Ross: 1812</b><span>Life on the California coast.</span><small><i class="">Screen</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="https://thecorcoran.github.io/SeedPacket/"><b>Seed Envelopes</b><span>Print, fold and fill from the garden.</span><small><i class="paper">Paper</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/reading/story-cave/"><b>Story Cave</b><span>A text adventure a child can also write.</span><small><i class="">Screen</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">6–7</i><i class="band">8–10</i></small></a>
+      <a class="tool" href="https://thecorcoran.github.io/mindgarden/"><b>MindGarden</b><span>Seventy puzzles.</span><small><i class="">Screen</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/games/paul-bunyan/"><b>Paul Bunyan: Timber Country</b><span>Four timber claims to clear before winter.</span><small><i class="">Screen</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i></small></a>
+      <a class="tool" href="/games/fort-ross/"><b>Fort Ross: 1812</b><span>Life on the California coast.</span><small><i class="">Screen</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">8–10</i><i class="band">11 and up</i><i class="band">11 and up</i><i class="band">11 and up</i></small></a>
     </div>
     <p class="grown"><b>For the grown-ups:</b> the <a href="https://thecorcoran.github.io/GreatBooks/">Great Books audio directory</a>, the <a href="https://thecorcoran.github.io/Chesterton-Reader/">Chesterton</a> and <a href="https://thecorcoran.github.io/Marcel-Reader/">Marcel</a> reading rooms, and <a href="https://learningfolk.substack.com">the Learning Folk notebook</a>.</p>
   </section>
