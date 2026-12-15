@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Life as Curriculum · Learning Folk</title>
+<meta name="description" content="Home as curriculum: several children, the day and the week, high school transcripts and preparation for life.">
+<link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
+<!-- Age bands used across Learning Folk: 4-5 (not reading yet), 6-7 (learning to read), 8-10 (reads alone), 11 and up (reads to learn). -->
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#5E5E5E,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--soft:light-dark(#EDE6D6,#33363A)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,18px)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:24px;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--green);font-weight:400}
+nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-size:16px}
+nav a:hover{color:var(--green)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+.hero{padding:44px 0 52px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,60px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--green)}
+.lede{font-size:20px;color:var(--muted);margin:18px 0 26px;max-width:36em}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 24px}
+.btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green);margin-left:10px}
+.hearth{width:100%;height:auto}
+section{padding:46px 0}
+h2.sec{font-size:clamp(30px,4vw,40px);margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:42em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.half{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:24px 26px}
+.half h3{font-size:24px;margin-bottom:10px}
+.half ul{margin:0;padding-left:20px}
+.half li{margin:6px 0}
+.half .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.meet{margin:24px 0 0;font-family:Georgia,serif;font-size:22px;line-height:1.45;max-width:38em}
+.programs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prog{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.prog.open{border-color:var(--green);border-width:3px}
+.prog h3{font-size:28px}
+.prog h3 b{font-weight:400;color:var(--green)}
+.prog .what{color:var(--muted);margin:0}
+.prog ul{margin:0;padding-left:20px;font-size:16px}
+.prog .foot{margin-top:auto;padding-top:8px}
+.prog.later{background:transparent;border-style:dashed}
+.prog.later h3 b{color:var(--muted)}
+.pill{align-self:flex-start;display:inline-block;font-size:13px;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--muted)}
+.pill.on{background:var(--green-soft);color:var(--green)}
+.promises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.promises div{border-top:4px solid var(--green);padding-top:10px}
+.promises h3{font-family:inherit;font-weight:700;font-size:17px;margin:0 0 4px}
+.promises p{margin:0;font-size:16px;color:var(--muted)}
+.why-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.why-home h3{font-size:22px;margin:0 0 6px}
+.why-home p{margin:0;color:var(--muted);font-size:16px}
+.ask{background:var(--soft);border-radius:18px;padding:18px 22px;margin-top:22px;max-width:52em}
+.ask h3{font-size:22px;margin:0 0 6px}
+.ask p{margin:0 0 10px;font-size:16px}
+@media(max-width:860px){.why-home{grid-template-columns:minmax(0,1fr)}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px;align-items:start}
+.about p{margin:0 0 12px}
+footer{border-top:1px solid var(--border);padding:24px 0 44px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:860px){.hero,.two,.about{grid-template-columns:minmax(0,1fr)}.programs{grid-template-columns:minmax(0,1fr)}.promises{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){nav a{margin:0 14px 0 0}.btn.ghost{margin:10px 0 0}.promises{grid-template-columns:minmax(0,1fr)}}
+nav a{display:inline-block;white-space:nowrap}
+
+nav a.today{background:var(--green);color:#fff;border-radius:999px;padding:4px 14px}
+nav a.today:hover{color:#fff;opacity:.9}
+.road{display:grid;grid-template-columns:230px repeat(15,minmax(0,1fr));row-gap:14px;column-gap:0;align-items:center;margin-top:8px}
+.road .ages{display:contents}
+.road .ages span{grid-row:1;font-size:13px;color:var(--muted);text-align:left;border-left:1px solid var(--border);padding-left:4px}
+.road .name{font-family:Georgia,serif;font-size:19px;line-height:1.2;padding-right:14px}
+.road .name small{display:block;font-family:"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;font-size:14px;color:var(--muted);margin-top:3px}
+.road .name a{color:var(--ink);text-decoration:none}.road .name a:hover{color:var(--green)}
+.bar{height:34px;border-radius:10px;background:var(--green);color:#fff;font-size:14px;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;text-decoration:none}
+.bar.build{background:var(--green-soft);color:var(--green)}
+.bar.later{background:transparent;border:2px dashed var(--border);color:var(--muted)}
+.bar.print{background:var(--brick)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:16px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kind{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px 24px}
+.kind h3{font-size:28px;margin-bottom:4px}.kind h3 b{font-weight:400;color:var(--green)}
+.kind p.what{color:var(--muted);margin:0 0 10px;font-size:16px}
+.kind ul{list-style:none;margin:0;padding:0}
+.kind li{padding:8px 0;border-top:1px solid var(--border);font-size:16px}
+.kind li a{font-weight:700}
+.kind li span{color:var(--muted)}
+.grown{margin-top:22px;font-size:16px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.strip div{border-top:4px solid var(--green);padding-top:10px}
+.strip b{display:block}
+.strip span{font-size:16px;color:var(--muted)}
+@media(max-width:860px){
+ .road{grid-template-columns:minmax(0,1fr)}
+ .road .ages{display:none}
+ .road .name{margin-top:10px}
+ .road .name{grid-row:auto !important}
+ .road .bar{grid-column:1 !important;grid-row:auto !important;height:auto;padding:6px 12px;white-space:normal}
+ .kinds,.strip{grid-template-columns:minmax(0,1fr)}}
+
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.tool{display:block;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.tool:hover{border-color:var(--green)}
+.tool b{font-family:Georgia,serif;font-weight:400;font-size:22px;display:block;color:var(--green)}
+.tool span{display:block;font-size:16px;margin:4px 0 8px;color:var(--ink)}
+.tool small{font-size:13px;color:var(--muted)}
+.tool small i{font-style:normal;border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin-right:6px}
+.tool small i.paper{border-color:var(--brick);color:var(--brick)}
+.kindh{font-family:Georgia,serif;font-size:26px;margin:30px 0 10px}
+.behind{background:var(--green-soft);border-radius:22px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.behind h2{font-size:30px;margin:0 0 6px}
+.behind p{margin:0;font-size:17px}
+@media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}.behind{grid-template-columns:minmax(0,1fr)}}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.door{display:block;border-radius:28px;padding:34px 34px 30px;text-decoration:none;color:var(--ink);border:3px solid transparent;min-height:270px;position:relative}
+.door:hover{border-color:var(--ink)}
+.door.kid{background:#F3D98A}
+.door.adult{background:var(--green-soft)}
+.door small{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.door h2{font-size:44px;margin:6px 0 10px;line-height:1.05}
+.door p{font-size:18px;margin:0 0 20px;max-width:30ch}
+.door .go{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700}
+.door.adult .go{background:var(--green)}
+.ages-pick{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+.ages-pick button{font:inherit;font-family:Georgia,serif;font-size:34px;width:84px;height:84px;border-radius:22px;border:3px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer}
+.ages-pick button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.ages-pick button.wide{width:auto;padding:0 22px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.game{display:block;background:var(--surface);border:3px solid var(--border);border-radius:24px;padding:22px;text-decoration:none;color:var(--ink)}
+.game:hover{border-color:var(--green)}
+.game .ic{font-size:44px;line-height:1}
+.game b{display:block;font-family:Georgia,serif;font-weight:400;font-size:28px;margin:10px 0 4px;color:var(--green)}
+.game span{font-size:18px}
+.game em{display:block;font-style:normal;font-size:14px;color:var(--brick);margin-top:8px}
+.folks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.folk{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column}
+.folk h3{font-size:26px;margin:0 0 2px}.folk h3 b{font-weight:400;color:var(--green)}
+.folk .age{font-size:14px;color:var(--muted);margin:0 0 10px}
+.folk p{font-size:16px;margin:0 0 16px}.folk .btn{margin:auto 0 0;text-align:center}
+.setup{background:var(--green-soft);border-radius:22px;padding:28px 30px}
+.setup ol{margin:10px 0 18px;padding-left:22px;font-size:17px}
+.setup li{margin:6px 0}
+@media(max-width:860px){.doors,.games,.folks{grid-template-columns:minmax(0,1fr)}.door{min-height:0}.door h2{font-size:36px}.ages-pick button{width:68px;height:68px;font-size:28px}}
+
+.band{font-style:normal;display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:1px 9px;font-size:13px;margin:0 6px 4px 0;white-space:nowrap}
+.doors3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}
+.doorwrap{display:flex;flex-direction:column}
+.doorwrap .door{flex:1}
+.door.home{background:#EAD9CF}
+.door.home .go{background:var(--brick)}
+.member{font-size:15px;margin:10px 0 0 6px}
+.star-row{display:flex;gap:2px;padding:0 18px 14px}
+.star-row button{font:inherit;font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--border);padding:2px}
+.star-row button.on{color:var(--gold)}
+.gcard{background:var(--surface);border:3px solid var(--border);border-radius:24px;display:flex;flex-direction:column}
+.gcard:hover{border-color:var(--green)}
+.gcard .game{border:0;background:none;flex:1}
+.prog{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:24px 26px}
+.prog h3{font-size:30px;margin:0 0 10px}
+.prog .item{border-top:1px solid var(--border);padding:12px 0}
+.prog .item b{font-family:Georgia,serif;font-weight:400;font-size:20px;display:block;margin-bottom:6px}
+.prog .item p{margin:4px 0 8px;font-size:16px}
+.prog .acts a{margin-right:16px;font-weight:700;font-size:15px}
+.soon{border-style:dashed;background:transparent}
+.rows{display:grid;gap:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:20px;align-items:center;background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:20px 24px}
+.row h3{font-size:24px;margin:0}
+.row p{margin:0;font-size:16px}
+.row .tag{font-size:14px;color:var(--muted)}
+.row > :last-child{justify-self:end}
+.prog .item:first-of-type{border-top:0;padding-top:0}
+.prog h3 + .item{border-top:1px solid var(--border);padding-top:12px}
+@media(max-width:860px){.doors3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
+    <nav aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/">Family life</a><a class="today" href="/today/">Today</a></nav>
+  </header>
+
+  <section aria-labelledby="h1" style="padding-bottom:0">
+    <h1 id="h1" style="font-size:clamp(36px,5.4vw,56px)">Home as curriculum</h1>
+    <p class="lede">Learning is not simply something that happens at school. It is sprouted at home, and the home becomes the curriculum.</p>
+  </section>
+  <section aria-label="Family life" style="padding-top:18px">
+    <div class="rows">
+      <div class="row"><h3>Several children</h3><p>Add each child once, with the stage they are at in reading, writing and math. Everything else follows from that.</p><a class="btn" href="/family/">Our family</a></div>
+      <div class="row"><h3>The day and the week</h3><p>Today holds each child's work for the day. On The Frig prints the week for the refrigerator door.</p><span style="display:flex;gap:10px;flex-wrap:nowrap"><a class="btn" href="/today/">Today</a><a class="btn ghost" style="margin:0" href="/week/">On The Frig</a></span></div>
+      <div class="row"><h3>High school transcripts</h3><p>A record you can hand to a college, built from the work your child actually did.</p><span class="tag">Coming soon</span></div>
+      <div class="row"><h3>Preparation for life</h3><p>What is school for? Can I trust this course to prepare my child? A short account, written for parents.</p><span class="tag">Coming soon</span></div>
+    </div>
+    <p class="sub" style="margin-top:20px">There are no accounts. Your family lives on the computer in your home and is never sent to us. <a href="/principles/#home">Why</a></p>
+  </section>
+  <footer>
+    <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact us</a></span>
+    <span><a href="/principles/">How we work</a> · <a href="/tools/">All the tools</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
+  </footer>
+</div>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

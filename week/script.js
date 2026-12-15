@@ -357,7 +357,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const TTH = ['Tuesday', 'Thursday'];
     const BEDTIME = { name: 'Bedtime read-aloud (Read to Me)', icon: '📖', days: DAYS, time: 'Nighttime', url: LF_APPS.readToMe, screen: false };
     const LF_PLANS = [
-        { stage: 1, label: 'Stage 1 · Letters and sounds', who: 'Learning letter sounds (often ages 4–6)', tasks: [
+        { stage: 1, label: 'Stage 1 · Letters and sounds', who: 'Learning letter sounds (often ages 4–7)', tasks: [
             { name: 'Sound Studio (5 minutes)', icon: '🔤', days: WEEKDAYS, time: 'Morning', url: LF_APPS.sound, screen: true },
             { name: 'Read a little book together', icon: '📚', days: TTH, time: 'Afternoon', url: LF_APPS.books + '?stage=1', screen: false },
             { name: 'Draw and tell a story in Story Desk', icon: '🎨', days: ['Wednesday'], time: 'Afternoon', url: LF_APPS.desk, screen: true },

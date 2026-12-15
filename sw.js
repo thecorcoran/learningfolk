@@ -4,7 +4,7 @@
 // Network first, so updates arrive whenever you're online; the saved copy is used when you're not.
 const CACHE = 'lf-house-v12';
 const FILES = [
-  '/', '/principles/', '/kids/', '/parents/', '/tools/', '/today/', '/contact/', '/reading/plan.js', '/writing/plan.js', '/number/plan.js',
+  '/', '/principles/', '/kids/', '/parents/', '/home/', '/tools/', '/today/', '/contact/', '/reading/plan.js', '/writing/plan.js', '/number/plan.js',
   '/writing/', '/writing/try/', '/writing/everything/', '/writing/wf.css', '/writing/handwriting/', '/writing/table/', '/writing/table/lessons.json', '/writing/copybook/', '/writing/great-books/', '/writing/books/', '/writing/great-books/weeks.json', '/writing/dictation/', '/writing/letters/',
   '/writing/poems/', '/writing/poems/poems.json', '/writing/november/', '/writing/bindery/', '/writing/paper-shelf/', '/reading/story-desk/', '/number/', '/number/try/', '/number/try/img/fact-garden.png', '/number/everything/', '/number/table/', '/number/table/lessons.json', '/number/games/', '/reading/', '/reading/start/', '/reading/today/', '/reading/everything/', '/reading/try/',
   '/reading/try/img/sound-studio.png', '/reading/try/img/little-book.png', '/reading/try/img/read-to-me.png', '/family/', '/family/shelf/', '/family/family.js', '/family/apps.js',

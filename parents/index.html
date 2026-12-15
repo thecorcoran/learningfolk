@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>For parents · Learning Folk</title>
-<meta name="description" content="For families who teach at home: Reading, Writing and Number Folk, the Curriculum of the River and Great Books, from four to eighteen. See an example of each, then set up your family.">
+<title>Parents · Learning Folk</title>
+<meta name="description" content="Tools and programs for home: Reading, Writing and Math from Learning Folk, by age band, each with an overview and a sample to try.">
 <link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
+<!-- Age bands used across Learning Folk: 4-5 (not reading yet), 6-7 (learning to read), 8-10 (reads alone), 11 and up (reads to learn). -->
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
@@ -148,69 +149,79 @@ nav a.today:hover{color:#fff;opacity:.9}
 .setup ol{margin:10px 0 18px;padding-left:22px;font-size:17px}
 .setup li{margin:6px 0}
 @media(max-width:860px){.doors,.games,.folks{grid-template-columns:minmax(0,1fr)}.door{min-height:0}.door h2{font-size:36px}.ages-pick button{width:68px;height:68px;font-size:28px}}
+
+.band{font-style:normal;display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:1px 9px;font-size:13px;margin:0 6px 4px 0;white-space:nowrap}
+.doors3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}
+.doorwrap{display:flex;flex-direction:column}
+.doorwrap .door{flex:1}
+.door.home{background:#EAD9CF}
+.door.home .go{background:var(--brick)}
+.member{font-size:15px;margin:10px 0 0 6px}
+.star-row{display:flex;gap:2px;padding:0 18px 14px}
+.star-row button{font:inherit;font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--border);padding:2px}
+.star-row button.on{color:var(--gold)}
+.gcard{background:var(--surface);border:3px solid var(--border);border-radius:24px;display:flex;flex-direction:column}
+.gcard:hover{border-color:var(--green)}
+.gcard .game{border:0;background:none;flex:1}
+.prog{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:24px 26px}
+.prog h3{font-size:30px;margin:0 0 10px}
+.prog .item{border-top:1px solid var(--border);padding:12px 0}
+.prog .item b{font-family:Georgia,serif;font-weight:400;font-size:20px;display:block;margin-bottom:6px}
+.prog .item p{margin:4px 0 8px;font-size:16px}
+.prog .acts a{margin-right:16px;font-weight:700;font-size:15px}
+.soon{border-style:dashed;background:transparent}
+.rows{display:grid;gap:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:20px;align-items:center;background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:20px 24px}
+.row h3{font-size:24px;margin:0}
+.row p{margin:0;font-size:16px}
+.row .tag{font-size:14px;color:var(--muted)}
+.row > :last-child{justify-self:end}
+.prog .item:first-of-type{border-top:0;padding-top:0}
+.prog h3 + .item{border-top:1px solid var(--border);padding-top:12px}
+@media(max-width:860px){.doors3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
-    <nav aria-label="Main"><a href="/kids/">For kids</a><a href="/parents/">For parents</a><a href="/tools/">All the tools</a><a class="today" href="/today/">Today</a></nav>
+    <nav aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/">Family life</a><a class="today" href="/today/">Today</a></nav>
   </header>
 
   <section aria-labelledby="h1" style="padding-bottom:0">
-    <h1 id="h1" style="font-size:clamp(36px,5.4vw,58px);max-width:20ch">You are your child's first teacher. <em>We make the tools.</em></h1>
-    <p class="lede">Reading, writing and math for families who teach at home, from four to eighteen. Use one piece or all of it. Each Folk stands on its own, and Today puts them together for each child.</p>
+    <h1 id="h1" style="font-size:clamp(36px,5.4vw,56px);max-width:20ch">Tools and programs <em>for home</em></h1>
+    <p class="lede">Reading, writing and math for families who teach at home, from four to eighteen. Use one piece or all of it. Each opens to an overview and a sample you can try with your child today.</p>
+    <p class="sub" style="margin-top:10px">Ages come in four bands: <i class="band">4–5</i> not reading yet, <i class="band">6–7</i> learning to read, <i class="band">8–10</i> reads alone, <i class="band">11 and up</i> reads to learn.</p>
   </section>
 
-  <section id="path" aria-labelledby="path-h">
-    <h2 class="sec" id="path-h">One path, four to eighteen</h2>
-    <p class="sub">Find your child's age and see which Folks are there to meet them.</p>
-      <div class="road" role="list">
-      <div class="ages" aria-hidden="true"><span style="border:0"></span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div>
-      <div class="name" role="listitem" style="grid-row:2;grid-column:1"><a href="/reading/">Reading <b style="font-weight:400;color:var(--green)">Folk</b></a><small>Learning to read, to first real books</small></div>
-      <a class="bar " style="grid-row:2;grid-column:2/7" href="/reading/">ages 4–8</a>
-      <div class="name" role="listitem" style="grid-row:3;grid-column:1"><a href="/number/?about">Number <b style="font-weight:400;color:var(--green)">Folk</b></a><small>Counting to fractions; stages 1–2 ready</small></div>
-      <a class="bar build" style="grid-row:3;grid-column:2/10" href="/number/?about">ages 4–11 · being built</a>
-      <div class="name" role="listitem" style="grid-row:4;grid-column:1"><a href="/writing/?about">Writing <b style="font-weight:400;color:var(--green)">Folk</b></a><small>First marks to the senior thesis</small></div>
-      <a class="bar " style="grid-row:4;grid-column:2/17" href="/writing/?about">ages 4–18 · books, letters, poems, essays</a>
-      <div class="name" role="listitem" style="grid-row:5;grid-column:1"><a href="https://thecorcoran.github.io/MS-Math/">Curriculum of the River</a><small>Classical math, grades 6 to 12</small></div>
-      <a class="bar print" style="grid-row:5;grid-column:9/14" href="https://thecorcoran.github.io/MS-Math/">grades 6–10</a>
-      <a class="bar later" style="grid-row:5;grid-column:14/17" href="https://thecorcoran.github.io/MS-Math/">11–12 to come</a>
-      <div class="name" role="listitem" style="grid-row:6;grid-column:1"><a href="/writing/great-books/">Great Books</a><small>A reading a week, talked over at dinner</small></div>
-      <a class="bar " style="grid-row:6;grid-column:12/17" href="/writing/great-books/">ages 14–18</a>
-      </div>
-    <div class="legend"><span><i style="background:var(--green)"></i>Open now, on this site</span><span><i style="background:var(--green-soft)"></i>Being built</span><span><i style="background:var(--brick)"></i>Plates to print</span><span><i style="border:2px dashed var(--border)"></i>To come</span></div>
-  </section>
-
-  <section id="examples" aria-labelledby="ex-h">
-    <h2 class="sec" id="ex-h">See an example from each Folk</h2>
-    <p class="sub">Open a sample of each one now. Nothing to sign up for.</p>
+  <section aria-label="Programs">
     <div class="folks">
-      <article class="folk"><h3>Reading <b>Folk</b></h3><p class="age">ages 4–8</p><p>Sounds in your own voice, short listening games, and little books to print and fold. About fifteen minutes a day.</p><a class="btn ghost" href="/reading/try/">Try a day</a></article>
-      <article class="folk"><h3>Writing <b>Folk</b></h3><p class="age">ages 4–18</p><p>From letter shapes and copywork to letters, poems and the high-school essay, all on paper.</p><a class="btn ghost" href="/writing/try/">Try a day</a></article>
-      <article class="folk"><h3>Number <b>Folk</b></h3><p class="age">ages 4–11 · being built</p><p>Counting, card and dice games, and the facts, at the table before the screen.</p><a class="btn ghost" href="/number/try/">Try a day</a></article>
-      <article class="folk"><h3>Curriculum of the River</h3><p class="age">grades 6–10 · 11–12 to come</p><p>Math the way Euclid and Ptolemy taught it: plates to print and work by hand, with answer keys and teacher's notes.</p><a class="btn ghost" href="https://thecorcoran.github.io/MS-Math/">See the plates</a></article>
-      <article class="folk"><h3>Great Books</h3><p class="age">ages 14–18</p><p>One reading a week from the great books, with questions to talk over at dinner and writing on Thursday.</p><a class="btn ghost" href="/writing/great-books/">See a week</a></article>
-      <article class="folk"><h3>Everything else</h3><p class="age">any age</p><p>Little Books, Story Desk, Letter Box, games and puzzles. Every tool on its own.</p><a class="btn ghost" href="/tools/">All the tools</a></article>
+      <article class="prog"><h3>Reading</h3>
+        <div class="item"><b>Reading <span style="color:var(--green)">Folk</span></b><div><i class="band">4–5</i><i class="band">6–7</i></div><p>Sounds in your own voice, short listening games, and little books to print and fold. About fifteen minutes a day, until your child reads on their own.</p><div class="acts"><a href="/reading/?about">Overview</a><a href="/reading/try/">Try a day</a></div></div>
+      </article>
+      <article class="prog"><h3>Writing</h3>
+        <div class="item"><b>Writing <span style="color:var(--green)">Folk</span></b><div><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i><i class="band">11 and up</i></div><p>From letter shapes and copywork to letters, poems and the high-school essay, all on paper.</p><div class="acts"><a href="/writing/?about">Overview</a><a href="/writing/try/">Try a day</a></div></div>
+        <div class="item"><b>Great Books</b><div><i class="band">11 and up</i></div><p>For high school: one reading a week, talked over at dinner, with writing on Thursday.</p><div class="acts"><a href="/writing/great-books/">See a week</a></div></div>
+      </article>
+      <article class="prog"><h3>Math</h3>
+        <div class="item"><b>Number <span style="color:var(--green)">Folk</span></b><div><i class="band">4–5</i><i class="band">6–7</i><i class="band">8–10</i></div><p>Counting, card and dice games, and the facts, at the table before the screen. Stages 1 and 2 are ready.</p><div class="acts"><a href="/number/?about">Overview</a><a href="/number/try/">Try a day</a></div></div>
+        <div class="item"><b>Curriculum of the River</b><div><i class="band">11 and up</i></div><p>Grades 6 to 10. Math the way Euclid and Ptolemy taught it: plates to print and work by hand, with answer keys and teacher’s notes.</p><div class="acts"><a href="https://thecorcoran.github.io/MS-Math/">See the plates</a></div></div>
+      </article>
     </div>
   </section>
 
-  <section id="setup" aria-labelledby="setup-h">
-    <div class="setup">
-      <h2 id="setup-h" style="font-size:32px;margin:0">Set up your family</h2>
-      <p style="margin:6px 0 0;font-size:17px">There are no accounts. Your family lives on the device in your home, never sent to us.</p>
-      <ol>
-        <li>Add each child, with a name and a colour.</li>
-        <li>Choose the Folks you want for each one, and where they start.</li>
-        <li>Open Today each morning. It holds each child's work for the day.</li>
-      </ol>
-      <a class="btn" href="/family/">Set up your family</a><a class="btn ghost" href="/today/">Already set up? Open Today</a>
-      <p style="margin:14px 0 0;font-size:15px;color:var(--muted)"><a href="/principles/#home">Why we keep your child's work at home</a></p>
+  <section aria-labelledby="soon-h" style="padding-top:0">
+    <h2 class="sec" id="soon-h" style="font-size:28px">Coming soon</h2>
+    <div class="folks">
+      <article class="prog soon"><div class="item"><b>Number Folk, stages 3 to 6</b><div><i class="band">6–7</i><i class="band">8–10</i></div><p>Place value, carrying and borrowing, the times tables, fractions.</p><div class="acts"></div></div></article>
+      <article class="prog soon"><div class="item"><b>Curriculum of the River, grades 11 and 12</b><div><i class="band">11 and up</i></div><p>The last two years of the River.</p><div class="acts"></div></div></article>
+      <article class="prog soon"><div class="item"><b>Spelling</b><div><i class="band">6–7</i><i class="band">8–10</i></div><p>From spoken sight words upward.</p><div class="acts"></div></div></article>
     </div>
+    <p class="sub" style="margin-top:22px">Already a member? <a href="/home/">Go to your family</a>. Every tool, one by one: <a href="/tools/">all the tools</a>.</p>
   </section>
   <footer>
     <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact us</a></span>
-    <span><a href="/principles/">How we work</a> · <a href="/today/">Today</a> · <a href="/family/">Our family</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
+    <span><a href="/principles/">How we work</a> · <a href="/tools/">All the tools</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
   </footer>
 </div>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>

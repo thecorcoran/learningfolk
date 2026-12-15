@@ -14,7 +14,7 @@
   'use strict';
   const APPS = [
     // the house
-    { id: 'family', name: 'Our family and Today', path: '/family/', program: null, worker: false, ls: ['lf-family', 'lf-adopted:', 'lf-backup-saved', 'lf-today-done'], idb: [] },
+    { id: 'family', name: 'Our family and Today', path: '/family/', program: null, worker: false, ls: ['lf-family', 'lf-adopted:', 'lf-backup-saved', 'lf-today-done', 'learningfolk.stars.v1'], idb: [] },
     // Reading Folk
     { id: 'soundstudio', name: 'Sound Studio', path: '/reading/sound-studio/', program: 'reading', worker: true, ls: ['learningfolk.soundstudio.'], idb: ['learningfolk-soundstudio'] },
     { id: 'wordcastle', name: 'Word Castle', path: '/reading/word-castle/', program: 'reading', worker: true, ls: ['word-castle:'], idb: ['word-castle-audio'] },
