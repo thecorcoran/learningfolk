@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching at home · Learning Folk</title>
+<meta name="description" content="For families who teach at home: Reading, Writing and Number Folk, the Curriculum of the River and Great Books, from age four to eighteen, put together each day in Today.">
+<link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#5E5E5E,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --green-soft:light-dark(#DCEBDF,#2F4A3B);--brick:light-dark(#9C3D2F,#E08A7A);--gold:#D9A21B;--soft:light-dark(#EDE6D6,#33363A)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,18px)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:24px;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--green);font-weight:400}
+nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-size:16px}
+nav a:hover{color:var(--green)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
+.hero{padding:44px 0 52px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,60px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--green)}
+.lede{font-size:20px;color:var(--muted);margin:18px 0 26px;max-width:36em}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 24px}
+.btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green);margin-left:10px}
+.hearth{width:100%;height:auto}
+section{padding:46px 0}
+h2.sec{font-size:clamp(30px,4vw,40px);margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:42em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.half{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:24px 26px}
+.half h3{font-size:24px;margin-bottom:10px}
+.half ul{margin:0;padding-left:20px}
+.half li{margin:6px 0}
+.half .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.meet{margin:24px 0 0;font-family:Georgia,serif;font-size:22px;line-height:1.45;max-width:38em}
+.programs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prog{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.prog.open{border-color:var(--green);border-width:3px}
+.prog h3{font-size:28px}
+.prog h3 b{font-weight:400;color:var(--green)}
+.prog .what{color:var(--muted);margin:0}
+.prog ul{margin:0;padding-left:20px;font-size:16px}
+.prog .foot{margin-top:auto;padding-top:8px}
+.prog.later{background:transparent;border-style:dashed}
+.prog.later h3 b{color:var(--muted)}
+.pill{align-self:flex-start;display:inline-block;font-size:13px;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--muted)}
+.pill.on{background:var(--green-soft);color:var(--green)}
+.promises{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.promises div{border-top:4px solid var(--green);padding-top:10px}
+.promises h3{font-family:inherit;font-weight:700;font-size:17px;margin:0 0 4px}
+.promises p{margin:0;font-size:16px;color:var(--muted)}
+.why-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.why-home h3{font-size:22px;margin:0 0 6px}
+.why-home p{margin:0;color:var(--muted);font-size:16px}
+.ask{background:var(--soft);border-radius:18px;padding:18px 22px;margin-top:22px;max-width:52em}
+.ask h3{font-size:22px;margin:0 0 6px}
+.ask p{margin:0 0 10px;font-size:16px}
+@media(max-width:860px){.why-home{grid-template-columns:minmax(0,1fr)}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px;align-items:start}
+.about p{margin:0 0 12px}
+footer{border-top:1px solid var(--border);padding:24px 0 44px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:860px){.hero,.two,.about{grid-template-columns:minmax(0,1fr)}.programs{grid-template-columns:minmax(0,1fr)}.promises{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){nav a{margin:0 14px 0 0}.btn.ghost{margin:10px 0 0}.promises{grid-template-columns:minmax(0,1fr)}}
+nav a{display:inline-block;white-space:nowrap}
+
+nav a.today{background:var(--green);color:#fff;border-radius:999px;padding:4px 14px}
+nav a.today:hover{color:#fff;opacity:.9}
+.road{display:grid;grid-template-columns:230px repeat(15,minmax(0,1fr));row-gap:14px;column-gap:0;align-items:center;margin-top:8px}
+.road .ages{display:contents}
+.road .ages span{grid-row:1;font-size:13px;color:var(--muted);text-align:left;border-left:1px solid var(--border);padding-left:4px}
+.road .name{font-family:Georgia,serif;font-size:19px;line-height:1.2;padding-right:14px}
+.road .name small{display:block;font-family:"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;font-size:14px;color:var(--muted);margin-top:3px}
+.road .name a{color:var(--ink);text-decoration:none}.road .name a:hover{color:var(--green)}
+.bar{height:34px;border-radius:10px;background:var(--green);color:#fff;font-size:14px;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;text-decoration:none}
+.bar.build{background:var(--green-soft);color:var(--green)}
+.bar.later{background:transparent;border:2px dashed var(--border);color:var(--muted)}
+.bar.print{background:var(--brick)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:16px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kind{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px 24px}
+.kind h3{font-size:28px;margin-bottom:4px}.kind h3 b{font-weight:400;color:var(--green)}
+.kind p.what{color:var(--muted);margin:0 0 10px;font-size:16px}
+.kind ul{list-style:none;margin:0;padding:0}
+.kind li{padding:8px 0;border-top:1px solid var(--border);font-size:16px}
+.kind li a{font-weight:700}
+.kind li span{color:var(--muted)}
+.grown{margin-top:22px;font-size:16px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.strip div{border-top:4px solid var(--green);padding-top:10px}
+.strip b{display:block}
+.strip span{font-size:16px;color:var(--muted)}
+@media(max-width:860px){
+ .road{grid-template-columns:minmax(0,1fr)}
+ .road .ages{display:none}
+ .road .name{margin-top:10px}
+ .road .name{grid-row:auto !important}
+ .road .bar{grid-column:1 !important;grid-row:auto !important;height:auto;padding:6px 12px;white-space:normal}
+ .kinds,.strip{grid-template-columns:minmax(0,1fr)}}
+
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.tool{display:block;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.tool:hover{border-color:var(--green)}
+.tool b{font-family:Georgia,serif;font-weight:400;font-size:22px;display:block;color:var(--green)}
+.tool span{display:block;font-size:16px;margin:4px 0 8px;color:var(--ink)}
+.tool small{font-size:13px;color:var(--muted)}
+.tool small i{font-style:normal;border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin-right:6px}
+.tool small i.paper{border-color:var(--brick);color:var(--brick)}
+.kindh{font-family:Georgia,serif;font-size:26px;margin:30px 0 10px}
+.behind{background:var(--green-soft);border-radius:22px;padding:26px 30px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.behind h2{font-size:30px;margin:0 0 6px}
+.behind p{margin:0;font-size:17px}
+@media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}.behind{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
+    <nav aria-label="Main"><a href="/#tools">The tools</a><a href="/path/">Teaching at home</a><a href="/principles/">How we work</a><a class="today" href="/today/">Today</a></nav>
+  </header>
+  <section id="path" aria-labelledby="path-h" style="padding-top:20px">
+    <h1 id="path-h" style="font-size:clamp(34px,5vw,52px)">One path, four to eighteen</h1>
+    <p class="sub">For families who teach at home. Find your child's age; each program picks up where the last leaves off, and Today puts them in one plan for each child's day.</p>
+      <div class="road" role="list">
+      <div class="ages" aria-hidden="true"><span style="border:0"></span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div>
+      <div class="name" role="listitem" style="grid-row:2;grid-column:1"><a href="/reading/">Reading <b style="font-weight:400;color:var(--green)">Folk</b></a><small>Learning to read, to first real books</small></div>
+      <a class="bar " style="grid-row:2;grid-column:2/7" href="/reading/">ages 4–8</a>
+      <div class="name" role="listitem" style="grid-row:3;grid-column:1"><a href="/number/?about">Number <b style="font-weight:400;color:var(--green)">Folk</b></a><small>Counting to fractions; stages 1–2 ready</small></div>
+      <a class="bar build" style="grid-row:3;grid-column:2/10" href="/number/?about">ages 4–11 · being built</a>
+      <div class="name" role="listitem" style="grid-row:4;grid-column:1"><a href="/writing/?about">Writing <b style="font-weight:400;color:var(--green)">Folk</b></a><small>First marks to the senior thesis</small></div>
+      <a class="bar " style="grid-row:4;grid-column:2/17" href="/writing/?about">ages 4–18 · books, letters, poems, essays</a>
+      <div class="name" role="listitem" style="grid-row:5;grid-column:1"><a href="https://thecorcoran.github.io/MS-Math/">Curriculum of the River</a><small>Classical math, grades 6 to 12</small></div>
+      <a class="bar print" style="grid-row:5;grid-column:9/14" href="https://thecorcoran.github.io/MS-Math/">grades 6–10</a>
+      <a class="bar later" style="grid-row:5;grid-column:14/17" href="https://thecorcoran.github.io/MS-Math/">grades 11–12 to come</a>
+      <div class="name" role="listitem" style="grid-row:6;grid-column:1"><a href="/writing/great-books/">Great Books</a><small>A reading a week, talked over at dinner</small></div>
+      <a class="bar " style="grid-row:6;grid-column:12/17" href="/writing/great-books/">ages 14–18</a>
+      </div>
+    <div class="legend"><span><i style="background:var(--green)"></i>Open now, on this site</span><span><i style="background:var(--green-soft)"></i>Being built</span><span><i style="background:var(--brick)"></i>Plates to print</span><span><i style="border:2px dashed var(--border)"></i>To come</span></div>
+    <p class="sub" style="margin-top:22px">New here? <a href="/reading/">Start with Reading Folk</a> and add the others as your child grows. Already using Learning Folk? <a href="/today/">Today</a> · <a href="/family/shelf/">Bookshelf</a> · <a href="/family/">Our family</a></p>
+  </section>
+  <footer>
+    <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact us</a></span>
+    <span><a href="/">Home</a> · <a href="/today/">Today</a> · <a href="/family/">Our family</a></span>
+  </footer>
+</div>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>
