@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learning Folk · Tools for families who teach at home</title>
-<meta name="description" content="Learning Folk makes calm, careful learning tools for families: built on what research shows about how children learn, and made for parents to teach with, in their own voice. Start with Reading Folk.">
+<title>Learning Folk · Learning at home, from four to eighteen</title>
+<meta name="description" content="Reading, writing and math for families who teach at home, from age four to eighteen, and real things to read, make and play for any family. Made by a homeschooling family in Olympia, Washington.">
 <link rel="icon" href="reading/read-to-me/icon.svg" type="image/svg+xml">
 <!--
-  The Learning Folk house page. Its programs (Reading Folk, Number Folk and Writing Folk) live under it.
-  Same family look as the programs: cream paper, deep green, brick, gold; Georgia titles, Atkinson-style sans body.
+  The Learning Folk house page: two doors. The path (homeschool programs by age) and Things to do (for any family).
+  The longer account of how we work lives at /principles/.
   One self-contained page: no trackers, no external scripts or fonts.
 -->
 <style>
@@ -73,20 +73,55 @@ footer{border-top:1px solid var(--border);padding:24px 0 44px;color:var(--muted)
 @media(max-width:860px){.hero,.two,.about{grid-template-columns:minmax(0,1fr)}.programs{grid-template-columns:minmax(0,1fr)}.promises{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){nav a{margin:0 14px 0 0}.btn.ghost{margin:10px 0 0}.promises{grid-template-columns:minmax(0,1fr)}}
 nav a{display:inline-block;white-space:nowrap}
+
+nav a.today{background:var(--green);color:#fff;border-radius:999px;padding:4px 14px}
+nav a.today:hover{color:#fff;opacity:.9}
+.road{display:grid;grid-template-columns:230px repeat(15,minmax(0,1fr));row-gap:14px;column-gap:0;align-items:center;margin-top:8px}
+.road .ages{display:contents}
+.road .ages span{grid-row:1;font-size:13px;color:var(--muted);text-align:left;border-left:1px solid var(--border);padding-left:4px}
+.road .name{font-family:Georgia,serif;font-size:19px;line-height:1.2;padding-right:14px}
+.road .name small{display:block;font-family:"Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;font-size:14px;color:var(--muted);margin-top:3px}
+.road .name a{color:var(--ink);text-decoration:none}.road .name a:hover{color:var(--green)}
+.bar{height:34px;border-radius:10px;background:var(--green);color:#fff;font-size:14px;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;text-decoration:none}
+.bar.build{background:var(--green-soft);color:var(--green)}
+.bar.later{background:transparent;border:2px dashed var(--border);color:var(--muted)}
+.bar.print{background:var(--brick)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:16px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kind{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px 24px}
+.kind h3{font-size:28px;margin-bottom:4px}.kind h3 b{font-weight:400;color:var(--green)}
+.kind p.what{color:var(--muted);margin:0 0 10px;font-size:16px}
+.kind ul{list-style:none;margin:0;padding:0}
+.kind li{padding:8px 0;border-top:1px solid var(--border);font-size:16px}
+.kind li a{font-weight:700}
+.kind li span{color:var(--muted)}
+.grown{margin-top:22px;font-size:16px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.strip div{border-top:4px solid var(--green);padding-top:10px}
+.strip b{display:block}
+.strip span{font-size:16px;color:var(--muted)}
+@media(max-width:860px){
+ .road{grid-template-columns:minmax(0,1fr)}
+ .road .ages{display:none}
+ .road .name{margin-top:10px}
+ .road .name{grid-row:auto !important}
+ .road .bar{grid-column:1 !important;grid-row:auto !important;height:auto;padding:6px 12px;white-space:normal}
+ .kinds,.strip{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
-    <nav aria-label="Main"><a href="/today/">Today</a><a href="/reading/everything/" data-prog="reading">Reading Folk</a><a href="/writing/everything/" data-prog="writing">Writing Folk</a><a href="/number/everything/" data-prog="number">Number Folk</a><a href="/family/shelf/">Bookshelf</a><a href="/family/">Our family</a></nav>
+    <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
+    <nav aria-label="Main"><a href="/#path">Where to start</a><a href="/#things">Things to do</a><a href="/principles/">How we work</a><a class="today" href="/today/">Today</a></nav>
   </header>
 
   <section class="hero" aria-labelledby="h1">
     <div>
       <h1 id="h1">You are your child's first teacher. <em>We make the tools.</em></h1>
-      <p class="lede">Learning Folk makes calm, careful learning tools for families: built on what research shows about how children learn, and made for parents to teach with, at the kitchen table and in their own voice.</p>
-      <a class="btn" href="reading/">Start with Reading Folk</a><a class="btn ghost" href="#approach">Our approach</a>
+      <p class="lede">Reading, writing and math for families who teach at home, from age four to eighteen. And real things to read, make and play, for any family.</p>
+      <a class="btn" href="#path">Find where to start</a><a class="btn ghost" href="#things">Things to do today</a>
     </div>
     <svg class="hearth" viewBox="0 0 420 320" role="img" aria-label="A grown-up and a child reading a book together by a lamp">
       <rect x="10" y="250" width="400" height="10" rx="5" fill="var(--border)"/>
@@ -102,106 +137,86 @@ nav a{display:inline-block;white-space:nowrap}
     </svg>
   </section>
 
-  <section id="approach" aria-labelledby="approach-h">
-    <h2 class="sec" id="approach-h">Where two things meet</h2>
-    <p class="sub">Programs often lean one way or the other. We think a child needs both.</p>
-    <div class="two">
-      <div class="half">
-        <p class="kicker">What the research shows</p>
-        <h3>Teach it clearly, in order</h3>
-        <ul>
-          <li>Children learn to read by learning the sounds and the letters that spell them, step by step, not by guessing from pictures.</li>
-          <li>Early on, books that use only the letters and sounds a child has been taught let them practice sounding words out instead of guessing.</li>
-          <li>Hearing the sounds inside spoken words, rhymes and first sounds, prepares the ear for print.</li>
-          <li>Being read to builds the words and knowledge that understanding depends on.</li>
-          <li>A little practice, often, and reviewed over time, beats long sessions.</li>
-        </ul>
+  <section id="path" aria-labelledby="path-h">
+    <h2 class="sec" id="path-h">One path, four to eighteen</h2>
+    <p class="sub">For families who teach at home. Find your child's age; each program picks up where the last leaves off, and Today puts them in one plan for each child's day.</p>
+      <div class="road" role="list">
+      <div class="ages" aria-hidden="true"><span style="border:0"></span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div>
+      <div class="name" role="listitem" style="grid-row:2;grid-column:1"><a href="/reading/">Reading <b style="font-weight:400;color:var(--green)">Folk</b></a><small>Learning to read, to first real books</small></div>
+      <a class="bar " style="grid-row:2;grid-column:2/7" href="/reading/">ages 4–8</a>
+      <div class="name" role="listitem" style="grid-row:3;grid-column:1"><a href="/number/?about">Number <b style="font-weight:400;color:var(--green)">Folk</b></a><small>Counting to fractions; stages 1–2 ready</small></div>
+      <a class="bar build" style="grid-row:3;grid-column:2/10" href="/number/?about">ages 4–11 · being built</a>
+      <div class="name" role="listitem" style="grid-row:4;grid-column:1"><a href="/writing/?about">Writing <b style="font-weight:400;color:var(--green)">Folk</b></a><small>First marks to the senior thesis</small></div>
+      <a class="bar " style="grid-row:4;grid-column:2/17" href="/writing/?about">ages 4–18 · books, letters, poems, essays</a>
+      <div class="name" role="listitem" style="grid-row:5;grid-column:1"><a href="https://thecorcoran.github.io/MS-Math/">Curriculum of the River</a><small>Classical math, grades 6 to 12</small></div>
+      <a class="bar print" style="grid-row:5;grid-column:9/14" href="https://thecorcoran.github.io/MS-Math/">grades 6–10</a>
+      <a class="bar later" style="grid-row:5;grid-column:14/17" href="https://thecorcoran.github.io/MS-Math/">grades 11–12 to come</a>
+      <div class="name" role="listitem" style="grid-row:6;grid-column:1"><a href="/writing/great-books/">Great Books</a><small>A reading a week, talked over at dinner</small></div>
+      <a class="bar " style="grid-row:6;grid-column:12/17" href="/writing/great-books/">ages 14–18</a>
       </div>
-      <div class="half">
-        <p class="kicker">What families have always known</p>
-        <h3>The family is the first school</h3>
+    <div class="legend"><span><i style="background:var(--green)"></i>Open now, on this site</span><span><i style="background:var(--green-soft)"></i>Being built</span><span><i style="background:var(--brick)"></i>Plates to print</span><span><i style="border:2px dashed var(--border)"></i>To come</span></div>
+    <p class="sub" style="margin-top:22px">New here? <a href="/reading/">Start with Reading Folk</a>. Already using Learning Folk? <a href="/today/">Today</a> · <a href="/family/shelf/">Bookshelf</a> · <a href="/family/">Our family</a></p>
+  </section>
+
+  <section id="things" aria-labelledby="things-h">
+    <h2 class="sec" id="things-h">Things to do</h2>
+    <p class="sub">For any family, homeschooling or not. Real things to read, make and play, a few at a time.</p>
+    <div class="kinds">
+      <article class="kind">
+        <h3><b>Read</b></h3>
+        <p class="what">Books a child can truly read, and stories to hear.</p>
         <ul>
-          <li>Parents are a child's first and most important teachers. A program should equip them, not replace them.</li>
-          <li>A child learns best beside someone who loves them, in a voice they know.</li>
-          <li>Stories, rhymes and poems handed down are a child's first inheritance.</li>
-          <li>Screens should be brief and then put away. Most of learning happens off them.</li>
-          <li>What a child makes and says belongs to the family, not to a company.</li>
+          <li><a href="/little-books/">Little Books</a> <span>· eight pages on one sheet, to print and fold</span></li>
+          <li><a href="/reading/read-to-me/">Read to Me</a> <span>· fables, fairy tales and a poem a month</span></li>
+          <li><a href="https://thecorcoran.github.io/adventurebooks/">Adventure Books</a> <span>· sea, ice and mountain stories, with audio</span></li>
         </ul>
-      </div>
-    </div>
-    <p class="meet">So every Learning Folk program follows the research on <i>what</i> to teach and in what order, and leaves the <i>teaching</i> to you: short pieces for young children (longer readings for high schoolers), scripts when you want them, and the judgement always yours.</p>
-  </section>
-
-  <section aria-labelledby="programs-h">
-    <h2 class="sec" id="programs-h">The programs</h2>
-    <p class="sub">One house, one way of working. A family that knows one will know the next.</p>
-    <div class="programs">
-      <article class="prog open">
-        <span class="pill on">Open now</span>
-        <h3>Reading <b>Folk</b></h3>
-        <p class="what">Learning to read, from first sounds to first real books.</p>
+      </article>
+      <article class="kind">
+        <h3><b>Make</b></h3>
+        <p class="what">Things that end up on the fridge or in the garden.</p>
         <ul>
-          <li>Five stages, from letter sounds to two-syllable words</li>
-          <li><a href="little-books/">Little books</a> your child can truly read, to print and fold</li>
-          <li>Fables, fairy tales and a poem a month to read aloud</li>
-          <li>Sound games for the car and gentle stage checks</li>
+          <li><a href="/writing/story-desk/">Story Desk</a> <span>· draw and tell a story, print it as a book</span></li>
+          <li><a href="/little-books/editor.html">Make your own little book</a></li>
+          <li><a href="/writing/letters/">Letter Box</a> <span>· real letters to real people</span></li>
+          <li><a href="https://thecorcoran.github.io/SeedPacket/">Seed envelopes</a> <span>· print, fold, fill from the garden</span></li>
         </ul>
-        <div class="foot"><a class="btn" href="reading/">Open Reading Folk</a></div>
       </article>
-      <article class="prog">
-        <span class="pill">Being built</span>
-        <h3>Number <b>Folk</b></h3>
-        <p class="what">Math from counting real things to fractions, taught the same way: things first, in order, in small steps, together. It ends where middle-school math begins.</p>
-        <p class="what" style="font-size:16px">Ready now: <a href="/number/table/">Number Table</a> lessons and <a href="/number/games/">Number Games</a> for stages 1 and 2, and <a href="/number/fact-garden/">Fact Garden</a> for the times tables. Stages 3 to 6 have a short weekday number talk while their lessons are written.</p>
-        <div class="foot"><a class="btn" href="number/?about">Open Number Folk</a></div>
-      </article>
-      <article class="prog open">
-        <span class="pill on">Open now</span>
-        <h3>Writing <b>Folk</b></h3>
-        <p class="what">Writing from a four-year-old's first marks to a high schooler's essays and novel. Every stage ends in real things a child makes: books, letters, poems, a story every November, and essays.</p>
-        <p class="what" style="font-size:16px">Ready at every stage: <a href="/writing/table/">Writing Table</a> lessons from first marks to the senior thesis, the <a href="/writing/great-books/">Great Books track</a> for high school, <a href="/writing/story-desk/">Story Desk</a>, dictation, letters, a poem a month and the November story.</p>
-        <div class="foot"><a class="btn" href="writing/?about">Open Writing Folk</a></div>
+      <article class="kind">
+        <h3><b>Play</b></h3>
+        <p class="what">Games with a story in them, many set here in the Northwest.</p>
+        <ul>
+          <li><a href="/reading/story-cave/">Story Cave</a> <span>· a text adventure a child can also write</span></li>
+          <li><a href="https://thecorcoran.github.io/mindgarden/">MindGarden</a> <span>· seventy puzzles, ages 6 to 14</span></li>
+          <li><a href="https://thecorcoran.github.io/LoggingGame/">Paul Bunyan: Olympic Timber</a> <span>· logging on the Peninsula</span></li>
+          <li><a href="https://thecorcoran.github.io/FortRossGame/">Fort Ross: 1812</a> <span>· the California coast</span></li>
+        </ul>
       </article>
     </div>
-    <p class="sub" style="margin-top:18px"><b>On its own:</b> <a href="little-books/">Little Books</a>, eight-page reading books on one sheet of paper, in five stages. For anyone teaching a child to read, with or without Reading Folk.</p>
+    <p class="grown"><b>For the grown-ups:</b> the <a href="https://thecorcoran.github.io/GreatBooks/">Great Books audio directory</a>, the <a href="https://thecorcoran.github.io/Chesterton-Reader/">Chesterton</a> and <a href="https://thecorcoran.github.io/Marcel-Reader/">Marcel</a> reading rooms, and <a href="https://learningfolk.substack.com">the Learning Folk notebook</a>.</p>
   </section>
 
-  <section aria-labelledby="promises-h">
-    <h2 class="sec" id="promises-h">Our promises</h2>
-    <div class="promises" style="margin-top:18px">
-      <div><h3>No ads, no streaks</h3><p>Nothing is built to keep your child on a screen: no ads, no streaks, no rewards to chase. The practice tools stop on their own after a few minutes.</p></div>
-      <div><h3>Kept at home</h3><p>Progress, stories and recordings stay on the device in your home. No accounts, no tracking, nothing sent to us. <a href="#home">Why</a></p></div>
-      <div><h3>Works offline</h3><p>Once a tool has been opened on a device, it keeps working there without the internet, in the car or at the cabin. Little books, once printed, need nothing at all. Only the outside books and recordings we point to, such as Project Gutenberg texts, need a connection.</p></div>
-      <div><h3>Yours to keep</h3><p>Free to use while we build. When it's finished, you'll buy it once, not rent it.</p></div>
+  <section aria-labelledby="work-h">
+    <h2 class="sec" id="work-h">How we work</h2>
+    <div class="strip" style="margin-top:18px">
+      <div><b>No ads, no streaks</b><span>Nothing built to keep a child on a screen.</span></div>
+      <div><b>Kept at home</b><span>Your child's work stays on your device, never sent to us.</span></div>
+      <div><b>Works offline</b><span>Once opened, the tools work without the internet.</span></div>
+      <div><b>Yours to keep</b><span>Free while we build. Then buy it once, not rent it.</span></div>
     </div>
-  </section>
-
-  <section id="home" aria-labelledby="home-h">
-    <h2 class="sec" id="home-h">Why your child's work stays at home</h2>
-    <p class="sub">Everything a child does in Learning Folk, the sounds they have learned, the stories they have drawn, the recordings of your voice and theirs, is kept on the device in your home. None of it is sent to us or to anyone else.</p>
-    <div class="why-home">
-      <div><h3>It belongs to your family</h3><p>A child's first stories and the sound of them reading aloud belong in the house, like a drawing on the fridge, not in a company's database. We hold no accounts and keep no copies, so there is nothing of your children's for us to lose, sell or hand over.</p></div>
-      <div><h3>One child, one place</h3><p>Learning Folk is meant to be a small, settled part of the day. A young child who learns at one table, on one device, at one time, keeps the screen in its place. Learning that follows a child from tablet to laptop to phone is the opposite of what we want for them.</p></div>
-      <div><h3>It stays yours</h3><p>With nothing on our servers, there is nothing of yours for us to switch off or lose. Your children's work stays with you whatever happens to us, and the family file in Our family lets you keep your own copy.</p></div>
-    </div>
-    <div class="ask">
-      <h3>What this asks of you</h3>
-      <p>Because a child's work stays on the device where it was done, it does not follow them from one device to another. That is a real inconvenience, and we have chosen it on purpose. Give each child one home for their learning: one device, one place, one short time of day. Let the rest of the day be books, paper and people.</p>
-      <p>When you replace a device, or a child truly needs to move, <a href="family/">Our family</a> saves everything to one file that you carry to the new device yourself. It never passes through us.</p>
-    </div>
+    <p class="sub" style="margin-top:18px"><a href="/principles/">Our approach, and why your child's work stays at home</a></p>
   </section>
 
   <section id="about" aria-labelledby="about-h" class="about">
     <h2 class="sec" id="about-h">About Learning Folk</h2>
     <div>
-      <p>Learning Folk is made by a homeschooling family in Olympia, Washington, and a teacher of twenty years who wanted, for his own children, programs for reading, writing and math that were both rigorous and gentle, and that left the teaching to the family.</p>
-      <p>Everything is built slowly and tested at our own kitchen table first. If something is unclear, or you'd like to tell us how it went with your child, we'd be glad to hear it.</p>
+      <p>Learning Folk began as a place for our children to find the games and tools their father was making. It is made by a homeschooling family in Olympia, Washington, and a teacher of twenty years.</p>
+      <p>We build in the open, a piece at a time, and test everything at our own kitchen table first. Some rooms are open; some are still being built. <a href="/contact/">Tell us</a> how it goes.</p>
     </div>
   </section>
 
   <footer>
     <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact us</a></span>
-    <span><a href="reading/">Reading Folk</a> · <a href="writing/?about">Writing Folk</a> · <a href="number/?about">Number Folk</a></span>
+    <span><a href="/today/">Today</a> · <a href="/family/shelf/">Bookshelf</a> · <a href="/family/">Our family</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
   </footer>
 </div>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
