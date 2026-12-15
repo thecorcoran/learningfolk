@@ -4,13 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learning Folk · Tools for families, on paper and screen</title>
-<meta name="description" content="Reading, writing and math for families who teach at home, from age four to eighteen, and real things to read, make and play for any family. Made by a homeschooling family in Olympia, Washington.">
-<link rel="icon" href="reading/read-to-me/icon.svg" type="image/svg+xml">
-<!--
-  The Learning Folk house page: two doors. The path (homeschool programs by age) and Things to do (for any family).
-  The longer account of how we work lives at /principles/.
-  One self-contained page: no trackers, no external scripts or fonts.
--->
+<meta name="description" content="Paper and screen tools for families: games, stories and puzzles for kids, and reading, writing and math from four to eighteen for families who teach at home.">
+<link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
@@ -122,83 +117,67 @@ nav a.today:hover{color:#fff;opacity:.9}
 .behind h2{font-size:30px;margin:0 0 6px}
 .behind p{margin:0;font-size:17px}
 @media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}.behind{grid-template-columns:minmax(0,1fr)}}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.door{display:block;border-radius:28px;padding:34px 34px 30px;text-decoration:none;color:var(--ink);border:3px solid transparent;min-height:270px;position:relative}
+.door:hover{border-color:var(--ink)}
+.door.kid{background:#F3D98A}
+.door.adult{background:var(--green-soft)}
+.door small{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.door h2{font-size:44px;margin:6px 0 10px;line-height:1.05}
+.door p{font-size:18px;margin:0 0 20px;max-width:30ch}
+.door .go{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700}
+.door.adult .go{background:var(--green)}
+.ages-pick{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+.ages-pick button{font:inherit;font-family:Georgia,serif;font-size:34px;width:84px;height:84px;border-radius:22px;border:3px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer}
+.ages-pick button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.ages-pick button.wide{width:auto;padding:0 22px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.game{display:block;background:var(--surface);border:3px solid var(--border);border-radius:24px;padding:22px;text-decoration:none;color:var(--ink)}
+.game:hover{border-color:var(--green)}
+.game .ic{font-size:44px;line-height:1}
+.game b{display:block;font-family:Georgia,serif;font-weight:400;font-size:28px;margin:10px 0 4px;color:var(--green)}
+.game span{font-size:18px}
+.game em{display:block;font-style:normal;font-size:14px;color:var(--brick);margin-top:8px}
+.folks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.folk{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column}
+.folk h3{font-size:26px;margin:0 0 2px}.folk h3 b{font-weight:400;color:var(--green)}
+.folk .age{font-size:14px;color:var(--muted);margin:0 0 10px}
+.folk p{font-size:16px;margin:0 0 16px}.folk .btn{margin:auto 0 0;text-align:center}
+.setup{background:var(--green-soft);border-radius:22px;padding:28px 30px}
+.setup ol{margin:10px 0 18px;padding-left:22px;font-size:17px}
+.setup li{margin:6px 0}
+@media(max-width:860px){.doors,.games,.folks{grid-template-columns:minmax(0,1fr)}.door{min-height:0}.door h2{font-size:36px}.ages-pick button{width:68px;height:68px;font-size:28px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <body>
-<div class="wrap">
   <header class="top">
     <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
-    <nav aria-label="Main"><a href="/#tools">The tools</a><a href="/path/">Teaching at home</a><a href="/principles/">How we work</a><a class="today" href="/today/">Today</a></nav>
+    <nav aria-label="Main"><a href="/kids/">For kids</a><a href="/parents/">For parents</a><a href="/tools/">All the tools</a><a class="today" href="/today/">Today</a></nav>
   </header>
 
-  <section class="hero" aria-labelledby="h1">
-    <div>
-      <h1 id="h1">You are your child's first teacher. <em>We make the tools.</em></h1>
-      <p class="lede">Paper and screen tools for families: books to print and fold, games for the table, stories, puzzles and plates of math. Each one works on its own. Open it and begin.</p>
-      <a class="btn" href="#tools">See the tools</a><a class="btn ghost" href="/path/">Teaching at home?</a>
-    </div>
-    <svg class="hearth" viewBox="0 0 420 320" role="img" aria-label="A grown-up and a child reading a book together by a lamp">
-      <rect x="10" y="250" width="400" height="10" rx="5" fill="var(--border)"/>
-      <path d="M70 250 v-70 a20 20 0 0 1 20-20 h150 a20 20 0 0 1 20 20 v70" fill="var(--soft)" stroke="var(--border)" stroke-width="3"/>
-      <circle cx="140" cy="118" r="24" fill="#E9C9A8"/><path d="M116 112c2-18 14-26 26-26s24 8 25 24c-10-6-22-10-30-8-8 2-14 6-21 10z" fill="#5B4636"/>
-      <path d="M104 250 v-60 a36 36 0 0 1 72 0 v60" fill="var(--green)"/>
-      <circle cx="214" cy="146" r="18" fill="#F2D2B6"/><path d="M196 142c2-14 10-20 18-20s17 6 18 18c-6-4-14-6-20-5-6 1-11 4-16 7z" fill="#C8642E"/>
-      <path d="M190 250 v-44 a24 24 0 0 1 48 0 v44" fill="var(--brick)"/>
-      <path d="M150 206 l34 -10 l34 10 v28 l-34 -10 l-34 10z" fill="#fff" stroke="var(--ink)" stroke-width="2"/><line x1="184" y1="196" x2="184" y2="224" stroke="var(--ink)" stroke-width="2"/>
-      <line x1="320" y1="250" x2="320" y2="120" stroke="var(--ink)" stroke-width="4"/><path d="M290 120 h60 l-12 -34 h-36z" fill="var(--gold)"/>
-      <circle cx="320" cy="138" r="40" fill="var(--gold)" opacity=".18"/>
-      <path d="M300 250 h40" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
-    </svg>
+  <section aria-labelledby="h1" style="padding-bottom:10px">
+    <h1 id="h1" style="font-size:clamp(36px,5.4vw,60px);max-width:18ch">Tools for families, <em>on paper and screen.</em></h1>
+    <p class="lede">Made at our kitchen table in Olympia, Washington. Who's here?</p>
   </section>
 
-  <section id="tools" aria-labelledby="tools-h">
-    <h2 class="sec" id="tools-h">The tools</h2>
-    <p class="sub">No accounts and nothing to set up. <i style="font-style:normal;border:1px solid var(--brick);color:var(--brick);border-radius:999px;padding:1px 8px;font-size:14px">Paper</i> means you print it and it lives on the table.</p>
-    <h3 class="kindh">Read</h3>
-    <div class="tools">
-      <a class="tool" href="/little-books/"><b>Little Books</b><span>Eight pages on one sheet. Print, fold, read.</span><small><i class="paper">Paper</i>ages 4–8</small></a>
-      <a class="tool" href="/reading/read-to-me/"><b>Read to Me</b><span>Fables, fairy tales and a poem a month, read aloud.</span><small><i class="">Screen</i>any age</small></a>
-      <a class="tool" href="/reading/sound-games/"><b>Sound Games</b><span>Two minutes a day of listening games: rhymes, first sounds, blending.</span><small><i class="">Screen</i>ages 4–6</small></a>
-      <a class="tool" href="/reading/read-it-again/"><b>Read It Again</b><span>Read the same little book again, record it, hear the difference.</span><small><i class="">Screen</i>ages 5–8</small></a>
-      <a class="tool" href="https://thecorcoran.github.io/adventurebooks/"><b>Adventure Books</b><span>Sea, ice and mountain stories, with audio.</span><small><i class="">Screen</i>ages 8 and up</small></a>
-      <a class="tool" href="/writing/great-books/"><b>Great Books</b><span>A reading each week, talked over at dinner.</span><small><i class="">Screen</i><i class="paper">Paper</i>ages 14–18</small></a>
+  <section aria-label="Choose a door" style="padding-top:10px">
+    <div class="doors">
+      <a class="door kid" href="/kids/">
+        <small>For kids</small>
+        <h2>I'm a kid</h2>
+        <p>Pick your age and find games, stories and puzzles.</p>
+        <span class="go">Let's play</span>
+      </a>
+      <a class="door adult" href="/parents/">
+        <small>For parents and teachers</small>
+        <h2>I'm a grown-up</h2>
+        <p>See what each Folk offers from four to eighteen, then set up your family.</p>
+        <span class="go">Have a look</span>
+      </a>
     </div>
-    <h3 class="kindh">Write</h3>
-    <div class="tools">
-      <a class="tool" href="/writing/story-desk/"><b>Story Desk</b><span>Draw and tell a story, then print it as a book.</span><small><i class="">Screen</i><i class="paper">Paper</i>ages 5–10</small></a>
-      <a class="tool" href="/writing/handwriting/"><b>Handwriting Sheets</b><span>Letter sheets: say the sound while you write the letter.</span><small><i class="paper">Paper</i>ages 4–8</small></a>
-      <a class="tool" href="/writing/copybook/"><b>Copybook</b><span>Handwriting pages made from your child's own reading.</span><small><i class="paper">Paper</i>ages 7 and up</small></a>
-      <a class="tool" href="/writing/letters/"><b>Letter Box</b><span>Real letters to real people.</span><small><i class="paper">Paper</i>ages 6 and up</small></a>
-      <a class="tool" href="/writing/poems/"><b>Poem of the Month</b><span>One poem to learn by heart, copy and illustrate.</span><small><i class="">Screen</i><i class="paper">Paper</i>any age</small></a>
-      <a class="tool" href="/writing/bindery/"><b>Bindery</b><span>From a one-sheet booklet to sewn sections in a hard cover.</span><small><i class="paper">Paper</i>any age</small></a>
-    </div>
-    <h3 class="kindh">Count</h3>
-    <div class="tools">
-      <a class="tool" href="/number/fact-garden/"><b>Fact Garden</b><span>A calm multiplication facts game.</span><small><i class="">Screen</i>ages 6–10</small></a>
-      <a class="tool" href="/number/games/"><b>Number Games</b><span>Card, dice and bean games for the table or the car.</span><small><i class="">Screen</i><i class="paper">Paper</i>ages 4–10</small></a>
-      <a class="tool" href="https://thecorcoran.github.io/MS-Math/"><b>Curriculum of the River</b><span>Plates of classical math, grades 6–10.</span><small><i class="paper">Paper</i>ages 11–16</small></a>
-    </div>
-    <h3 class="kindh">Make and play</h3>
-    <div class="tools">
-      <a class="tool" href="https://thecorcoran.github.io/SeedPacket/"><b>Seed Envelopes</b><span>Print, fold and fill from the garden.</span><small><i class="paper">Paper</i>any age</small></a>
-      <a class="tool" href="/reading/story-cave/"><b>Story Cave</b><span>A text adventure a child can also write.</span><small><i class="">Screen</i>ages 6–12</small></a>
-      <a class="tool" href="https://thecorcoran.github.io/mindgarden/"><b>MindGarden</b><span>Seventy puzzles.</span><small><i class="">Screen</i>ages 6–14</small></a>
-      <a class="tool" href="https://thecorcoran.github.io/LoggingGame/"><b>Paul Bunyan: Olympic Timber</b><span>Logging on the Olympic Peninsula.</span><small><i class="">Screen</i>ages 8 and up</small></a>
-      <a class="tool" href="https://thecorcoran.github.io/FortRossGame/"><b>Fort Ross: 1812</b><span>Life on the California coast.</span><small><i class="">Screen</i>ages 8 and up</small></a>
-    </div>
-    <p class="grown"><b>For the grown-ups:</b> the <a href="https://thecorcoran.github.io/GreatBooks/">Great Books audio directory</a>, the <a href="https://thecorcoran.github.io/Chesterton-Reader/">Chesterton</a> and <a href="https://thecorcoran.github.io/Marcel-Reader/">Marcel</a> reading rooms, and <a href="https://learningfolk.substack.com">the Learning Folk notebook</a>.</p>
-  </section>
-
-  <section aria-labelledby="behind-h">
-    <div class="behind">
-      <div>
-        <h2 id="behind-h">One plan behind them</h2>
-        <p>The tools are made to fit together. If you teach at home, Reading, Writing and Number Folk follow your child from four to eighteen, and Today puts each child's day in one place.</p>
-      </div>
-      <div><a class="btn" href="/path/">See the path</a> <a class="btn ghost" href="/today/">Open Today</a></div>
-    </div>
+    <p class="sub" style="margin-top:18px">Already set up? <a href="/today/">Open Today</a>. Just browsing? <a href="/tools/">See all the tools</a>.</p>
   </section>
 
   <section aria-labelledby="work-h">
@@ -211,7 +190,6 @@ nav a.today:hover{color:#fff;opacity:.9}
     </div>
     <p class="sub" style="margin-top:18px"><a href="/principles/">Our approach, and why your child's work stays at home</a></p>
   </section>
-
   <section id="about" aria-labelledby="about-h" class="about">
     <h2 class="sec" id="about-h">About Learning Folk</h2>
     <div>
@@ -219,10 +197,9 @@ nav a.today:hover{color:#fff;opacity:.9}
       <p>We build in the open, a piece at a time, and test everything at our own kitchen table first. Some rooms are open; some are still being built. <a href="/contact/">Tell us</a> how it goes.</p>
     </div>
   </section>
-
   <footer>
     <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact us</a></span>
-    <span><a href="/today/">Today</a> · <a href="/family/shelf/">Bookshelf</a> · <a href="/family/">Our family</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
+    <span><a href="/principles/">How we work</a> · <a href="/today/">Today</a> · <a href="/family/">Our family</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
   </footer>
 </div>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teaching at home · Learning Folk</title>
-<meta name="description" content="For families who teach at home: Reading, Writing and Number Folk, the Curriculum of the River and Great Books, from age four to eighteen, put together each day in Today.">
+<title>For kids · Learning Folk</title>
+<meta name="description" content="Pick your age and find games, stories and puzzles from Learning Folk.">
 <link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:light dark;
@@ -117,39 +117,82 @@ nav a.today:hover{color:#fff;opacity:.9}
 .behind h2{font-size:30px;margin:0 0 6px}
 .behind p{margin:0;font-size:17px}
 @media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}.behind{grid-template-columns:minmax(0,1fr)}}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.door{display:block;border-radius:28px;padding:34px 34px 30px;text-decoration:none;color:var(--ink);border:3px solid transparent;min-height:270px;position:relative}
+.door:hover{border-color:var(--ink)}
+.door.kid{background:#F3D98A}
+.door.adult{background:var(--green-soft)}
+.door small{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.door h2{font-size:44px;margin:6px 0 10px;line-height:1.05}
+.door p{font-size:18px;margin:0 0 20px;max-width:30ch}
+.door .go{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700}
+.door.adult .go{background:var(--green)}
+.ages-pick{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+.ages-pick button{font:inherit;font-family:Georgia,serif;font-size:34px;width:84px;height:84px;border-radius:22px;border:3px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer}
+.ages-pick button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.ages-pick button.wide{width:auto;padding:0 22px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.game{display:block;background:var(--surface);border:3px solid var(--border);border-radius:24px;padding:22px;text-decoration:none;color:var(--ink)}
+.game:hover{border-color:var(--green)}
+.game .ic{font-size:44px;line-height:1}
+.game b{display:block;font-family:Georgia,serif;font-weight:400;font-size:28px;margin:10px 0 4px;color:var(--green)}
+.game span{font-size:18px}
+.game em{display:block;font-style:normal;font-size:14px;color:var(--brick);margin-top:8px}
+.folks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.folk{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column}
+.folk h3{font-size:26px;margin:0 0 2px}.folk h3 b{font-weight:400;color:var(--green)}
+.folk .age{font-size:14px;color:var(--muted);margin:0 0 10px}
+.folk p{font-size:16px;margin:0 0 16px}.folk .btn{margin:auto 0 0;text-align:center}
+.setup{background:var(--green-soft);border-radius:22px;padding:28px 30px}
+.setup ol{margin:10px 0 18px;padding-left:22px;font-size:17px}
+.setup li{margin:6px 0}
+@media(max-width:860px){.doors,.games,.folks{grid-template-columns:minmax(0,1fr)}.door{min-height:0}.door h2{font-size:36px}.ages-pick button{width:68px;height:68px;font-size:28px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
-    <nav aria-label="Main"><a href="/#tools">The tools</a><a href="/path/">Teaching at home</a><a href="/principles/">How we work</a><a class="today" href="/today/">Today</a></nav>
+    <nav aria-label="Main"><a href="/kids/">For kids</a><a href="/parents/">For parents</a><a href="/tools/">All the tools</a><a class="today" href="/today/">Today</a></nav>
   </header>
-  <section id="path" aria-labelledby="path-h" style="padding-top:20px">
-    <h1 id="path-h" style="font-size:clamp(34px,5vw,52px)">One path, four to eighteen</h1>
-    <p class="sub">For families who teach at home. Find your child's age; each program picks up where the last leaves off, and Today puts them in one plan for each child's day.</p>
-      <div class="road" role="list">
-      <div class="ages" aria-hidden="true"><span style="border:0"></span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span></div>
-      <div class="name" role="listitem" style="grid-row:2;grid-column:1"><a href="/reading/">Reading <b style="font-weight:400;color:var(--green)">Folk</b></a><small>Learning to read, to first real books</small></div>
-      <a class="bar " style="grid-row:2;grid-column:2/7" href="/reading/">ages 4–8</a>
-      <div class="name" role="listitem" style="grid-row:3;grid-column:1"><a href="/number/?about">Number <b style="font-weight:400;color:var(--green)">Folk</b></a><small>Counting to fractions; stages 1–2 ready</small></div>
-      <a class="bar build" style="grid-row:3;grid-column:2/10" href="/number/?about">ages 4–11 · being built</a>
-      <div class="name" role="listitem" style="grid-row:4;grid-column:1"><a href="/writing/?about">Writing <b style="font-weight:400;color:var(--green)">Folk</b></a><small>First marks to the senior thesis</small></div>
-      <a class="bar " style="grid-row:4;grid-column:2/17" href="/writing/?about">ages 4–18 · books, letters, poems, essays</a>
-      <div class="name" role="listitem" style="grid-row:5;grid-column:1"><a href="https://thecorcoran.github.io/MS-Math/">Curriculum of the River</a><small>Classical math, grades 6 to 12</small></div>
-      <a class="bar print" style="grid-row:5;grid-column:9/14" href="https://thecorcoran.github.io/MS-Math/">grades 6–10</a>
-      <a class="bar later" style="grid-row:5;grid-column:14/17" href="https://thecorcoran.github.io/MS-Math/">grades 11–12 to come</a>
-      <div class="name" role="listitem" style="grid-row:6;grid-column:1"><a href="/writing/great-books/">Great Books</a><small>A reading a week, talked over at dinner</small></div>
-      <a class="bar " style="grid-row:6;grid-column:12/17" href="/writing/great-books/">ages 14–18</a>
-      </div>
-    <div class="legend"><span><i style="background:var(--green)"></i>Open now, on this site</span><span><i style="background:var(--green-soft)"></i>Being built</span><span><i style="background:var(--brick)"></i>Plates to print</span><span><i style="border:2px dashed var(--border)"></i>To come</span></div>
-    <p class="sub" style="margin-top:22px">New here? <a href="/reading/">Start with Reading Folk</a> and add the others as your child grows. Already using Learning Folk? <a href="/today/">Today</a> · <a href="/family/shelf/">Bookshelf</a> · <a href="/family/">Our family</a></p>
+
+  <section aria-labelledby="h1" style="padding-bottom:0">
+    <h1 id="h1" style="font-size:clamp(40px,6vw,64px)">How old are you?</h1>
+    <div class="ages-pick" role="group" aria-label="Your age"><button type="button" data-age="4">4</button><button type="button" data-age="5">5</button><button type="button" data-age="6">6</button><button type="button" data-age="7">7</button><button type="button" data-age="8">8</button><button type="button" data-age="9">9</button><button type="button" data-age="10">10</button><button type="button" data-age="11">11</button><button type="button" data-age="12">12</button><button type="button" class="wide" data-age="13">13+</button></div>
+  </section>
+  <section aria-live="polite" style="padding-top:10px">
+    <h2 class="sec" id="games-h" hidden></h2>
+    <div class="games" id="games"></div>
   </section>
   <footer>
     <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact us</a></span>
-    <span><a href="/">Home</a> · <a href="/today/">Today</a> · <a href="/family/">Our family</a></span>
+    <span><a href="/principles/">How we work</a> · <a href="/today/">Today</a> · <a href="/family/">Our family</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
   </footer>
 </div>
+<script>
+(function () {
+  'use strict';
+  var GAMES = [{"i": "👂", "n": "Sound Games", "l": "Listen and play with the sounds in words.", "h": "/reading/sound-games/", "lo": 4, "hi": 6, "x": ""}, {"i": "📖", "n": "Read to Me", "l": "Fables, fairy tales and poems, read to you.", "h": "/reading/read-to-me/", "lo": 4, "hi": 9, "x": ""}, {"i": "🏰", "n": "Word Castle", "l": "Hear a word, spell it, build the castle.", "h": "/reading/word-castle/", "lo": 5, "hi": 9, "x": ""}, {"i": "🔁", "n": "Read It Again", "l": "Read a little book and hear yourself get better.", "h": "/reading/read-it-again/", "lo": 5, "hi": 8, "x": ""}, {"i": "✏️", "n": "Story Desk", "l": "Draw a story and tell it. Make it a book.", "h": "/writing/story-desk/", "lo": 5, "hi": 10, "x": ""}, {"i": "📚", "n": "Little Books", "l": "Books to print, fold and read.", "h": "/little-books/", "lo": 4, "hi": 8, "x": "Ask a grown-up to print"}, {"i": "🎲", "n": "Number Games", "l": "Card and dice games to play together.", "h": "/number/games/", "lo": 4, "hi": 10, "x": "Play with a grown-up"}, {"i": "🌱", "n": "Fact Garden", "l": "Grow a garden with the times tables.", "h": "/number/fact-garden/", "lo": 7, "hi": 11, "x": ""}, {"i": "🕯️", "n": "Story Cave", "l": "Explore a cave in words. Then write your own.", "h": "/reading/story-cave/", "lo": 6, "hi": 13, "x": ""}, {"i": "🧩", "n": "MindGarden", "l": "Seventy puzzles to think through.", "h": "https://thecorcoran.github.io/mindgarden/", "lo": 6, "hi": 14, "x": ""}, {"i": "⛵", "n": "Adventure Books", "l": "Stories of sea, ice and mountains.", "h": "https://thecorcoran.github.io/adventurebooks/", "lo": 8, "hi": 18, "x": ""}, {"i": "🌲", "n": "Paul Bunyan: Olympic Timber", "l": "Run a logging camp on the Peninsula.", "h": "https://thecorcoran.github.io/LoggingGame/", "lo": 8, "hi": 18, "x": ""}, {"i": "🏰", "n": "Fort Ross: 1812", "l": "Live through a year on the California coast.", "h": "https://thecorcoran.github.io/FortRossGame/", "lo": 8, "hi": 18, "x": ""}, {"i": "📜", "n": "Poem of the Month", "l": "Learn a poem by heart and draw it.", "h": "/writing/poems/", "lo": 8, "hi": 18, "x": ""}, {"i": "🏛️", "n": "Great Books", "l": "A great book each week, to talk about at dinner.", "h": "/writing/great-books/", "lo": 14, "hi": 18, "x": "With your family"}];
+  var pick = document.querySelector('.ages-pick'), out = document.getElementById('games'), h = document.getElementById('games-h');
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function show(age) {
+    pick.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.age === age)); });
+    var list = GAMES.filter(function (g) { return age >= g.lo && age <= g.hi; });
+    h.hidden = false;
+    h.textContent = age >= 13 ? 'For 13 and up' : 'For ' + age + '-year-olds';
+    out.innerHTML = list.map(function (g) {
+      return '<a class="game" href="' + esc(g.h) + '"><span class="ic" aria-hidden="true">' + g.i + '</span><b>' + esc(g.n) + '</b><span>' + esc(g.l) + '</span>' + (g.x ? '<em>' + esc(g.x) + '</em>' : '') + '</a>';
+    }).join('');
+  }
+  pick.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var age = +b.dataset.age; history.replaceState(null, '', '#age=' + age); show(age);
+    h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var m = /age=(\d+)/.exec(location.hash); if (m) show(Math.min(13, Math.max(4, +m[1])));
+})();
+</script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
 </html>
