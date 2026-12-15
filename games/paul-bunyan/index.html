@@ -2017,6 +2017,43 @@
       }
       function riverSlope(y) { return Math.cos(y * 0.00055) * 620 * 0.00055; }
 
+      // A lake east of the river, and creeks that run into the river (one of them out of the lake)
+      const LAKE = { x: 1750, y: 850, rx: 430, ry: 270 };
+      function lakeShape(a) { return 1 + 0.12 * Math.sin(3 * a + 0.7) + 0.07 * Math.cos(5 * a + 1.3); }
+      function inLake(x, y, pad = 0) {
+        const dx = (x - LAKE.x) / LAKE.rx, dy = (y - LAKE.y) / LAKE.ry;
+        return Math.hypot(dx, dy) < lakeShape(Math.atan2(dy, dx)) + pad / Math.min(LAKE.rx, LAKE.ry);
+      }
+      function makeCreek(ax, ay, bx, by, wiggle, phase) {
+        const pts = [], n = 26, len = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / len, ny = (bx - ax) / len;
+        for (let i = 0; i <= n; i++) {
+          const t = i / n, w = Math.sin(t * Math.PI * 3 + phase) * wiggle * Math.sin(t * Math.PI);
+          pts.push([ax + (bx - ax) * t + nx * w, ay + (by - ay) * t + ny * w]);
+        }
+        return pts;
+      }
+      const CREEKS = [
+        makeCreek(LAKE.x - LAKE.rx * 0.97, LAKE.y - 20, riverCenterX(760), 760, 70, 0.4),   // out of the lake into the river
+        makeCreek(2950, 260, LAKE.x + LAKE.rx * 0.9, LAKE.y - 60, 80, 1.7),                  // into the lake from the east
+        makeCreek(-2950, -930, riverCenterX(-1100), -1100, 110, 2.2),                         // past North Creek
+        makeCreek(-3050, 1370, riverCenterX(1250), 1250, 45, 0.9)                             // along Pete's Ditch
+      ];
+      CREEKS.forEach((c) => {
+        c.minX = Math.min(...c.map((q) => q[0])) - 80; c.maxX = Math.max(...c.map((q) => q[0])) + 80;
+        c.minY = Math.min(...c.map((q) => q[1])) - 80; c.maxY = Math.max(...c.map((q) => q[1])) + 80;
+      });
+      function nearCreek(x, y, pad = 0) {
+        for (const c of CREEKS) {
+          if (x < c.minX || x > c.maxX || y < c.minY || y > c.maxY) continue;
+          for (let i = 0; i < c.length - 1; i++) {
+            const [ax, ay] = c[i], [bx, by] = c[i + 1];
+            const vx = bx - ax, vy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / (vx * vx + vy * vy)));
+            if (Math.hypot(x - (ax + vx * t), y - (ay + vy * t)) < 16 + pad) return true;
+          }
+        }
+        return false;
+      }
+
       // Log ride: from the Upper Check down the river to the Lower Check
       const UPPER_CHECK = -1500, LOWER_CHECK = 1700, LOG_HALF_WIDTH = 21;
       function makeSnags() {
@@ -2052,7 +2089,7 @@
           const tx = baseX + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
           const ty = baseY + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
           if (Math.abs(tx) > HALF_WORLD - 120 || Math.abs(ty) > HALF_WORLD - 120) continue;
-          if (isNearRiver(tx, ty, 62)) continue;
+          if (isWater(tx, ty, 62)) continue;
           if (dist(tx, ty, 0, 0) < 175) continue;
           if (state.goldenSpruce && dist(tx, ty, state.goldenSpruce.x, state.goldenSpruce.y) < 125) continue;
           if (ZONES.some((z) => dist(tx, ty, z.x, z.y) < z.radius + 28 && (inZone(z, tx, ty) || inZone(z, tx + 28, ty) || inZone(z, tx - 28, ty) || inZone(z, tx, ty + 28) || inZone(z, tx, ty - 28)))) continue;
@@ -2082,7 +2119,7 @@
           const pxPos = baseX + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
           const pyPos = baseY + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
           if (Math.abs(pxPos) > HALF_WORLD - 120 || Math.abs(pyPos) > HALF_WORLD - 120) continue;
-          if (isNearRiver(pxPos, pyPos, 52)) continue;
+          if (isWater(pxPos, pyPos, 52)) continue;
           if (dist(pxPos, pyPos, 0, 0) < 120) continue;
           if (state.landmarks.some((lm) => dist(pxPos, pyPos, lm.x, lm.y) < lm.radius + 40)) continue;
           const isRock = i < 2;
@@ -2130,6 +2167,10 @@
 
       function isNearRiver(x, y, pad = 55) {
         return Math.abs(x - riverCenterX(y)) < pad;
+      }
+      // any water: the river, the creeks, or the lake (keeps trees, rocks, stakes and bears out of it)
+      function isWater(x, y, pad = 55) {
+        return isNearRiver(x, y, pad) || nearCreek(x, y, pad * 0.6) || inLake(x, y, pad * 0.6);
       }
 
       function generateWorld() {
@@ -2291,7 +2332,7 @@
             const tx = zone.x + (Math.random() * 2 - 1) * zone.radius;
             const ty = zone.y + (Math.random() * 2 - 1) * zone.radius;
             if (!inZone(zone, tx, ty)) continue;
-            if (isNearRiver(tx, ty, 52)) continue;
+            if (isWater(tx, ty, 52)) continue;
             if (dist(tx, ty, 20, -45) < 95) continue;
             if (!canPlaceTree(tx, ty, 40)) continue;
 
@@ -2322,7 +2363,7 @@
             const len = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.round(len / 110));
             for (let k = 0; k < n; k++) {
               const sx = zone.x + ax + (bx - ax) * (k / n), sy = zone.y + ay + (by - ay) * (k / n);
-              if (isNearRiver(sx, sy, 42)) continue;
+              if (isWater(sx, sy, 42)) continue;
               state.props.push({ id: nextEntityId++, type: 'stake', x: sx, y: sy, angle: Math.atan2(by - ay, bx - ax), scale: 2.0, sliceGap: 2.0, radius: 0 });
             }
           });
@@ -2335,7 +2376,7 @@
           const r = 4600 + Math.random() * 2400;
           const gx = Math.cos(ang) * r;
           const gy = Math.sin(ang) * r;
-          if (isNearRiver(gx, gy, 140)) continue;
+          if (isWater(gx, gy, 140)) continue;
           if (ZONES.some((z) => dist(gx, gy, z.x, z.y) < z.radius + 550)) continue;
           if (state.landmarks.some((lm) => dist(gx, gy, lm.x, lm.y) < lm.radius + 550)) continue;
           state.goldenSpruce = {
@@ -2375,7 +2416,7 @@
             bx = (Math.random() - 0.5) * 14000;
             by = (Math.random() - 0.5) * 14000;
             if (dist(bx, by, 0, 0) < 420) continue;
-            if (isNearRiver(bx, by, 70)) continue;
+            if (isWater(bx, by, 70)) continue;
             break;
           }
           state.bears.push({
@@ -3994,6 +4035,30 @@
           }
         }
 
+        // The lake and the creeks (drawn first, so the river lies over the joins)
+        {
+          ctx.save();
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          for (let i = 0; i <= 64; i++) {
+            const a = (i / 64) * Math.PI * 2, k = lakeShape(a);
+            const lx = LAKE.x + Math.cos(a) * LAKE.rx * k, ly = LAKE.y + Math.sin(a) * LAKE.ry * k;
+            if (i === 0) ctx.moveTo(lx, ly); else ctx.lineTo(lx, ly);
+          }
+          ctx.closePath();
+          ctx.lineWidth = 26; ctx.strokeStyle = '#3c5443'; ctx.stroke();
+          ctx.fillStyle = '#2b7a85'; ctx.fill();
+          ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(138, 224, 232, 0.25)'; ctx.stroke();
+          for (const c of CREEKS) {
+            ctx.beginPath();
+            c.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+            ctx.lineWidth = 42; ctx.strokeStyle = '#3c5443'; ctx.stroke();
+            ctx.lineWidth = 28; ctx.strokeStyle = '#2b7a85'; ctx.stroke();
+            ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(138, 224, 232, 0.3)'; ctx.stroke();
+          }
+          ctx.restore();
+        }
+
         // Viewport-bounded Glacial turquoise river
         const rMinY = Math.max(-HALF_WORLD, Math.floor((state.camY - viewSpan) / 60) * 60);
         const rMaxY = Math.min(HALF_WORLD, Math.ceil((state.camY + viewSpan) / 60) * 60);
@@ -4731,6 +4796,16 @@
         mctx.strokeStyle = '#2b7a85';
         mctx.lineWidth = 3;
         mctx.stroke();
+        for (const c of CREEKS) {
+          mctx.beginPath();
+          c.forEach(([x, y], i) => { const q = toMini(x, y); if (i === 0) mctx.moveTo(q.x, q.y); else mctx.lineTo(q.x, q.y); });
+          mctx.lineWidth = 1.5; mctx.stroke();
+        }
+        {
+          const q = toMini(LAKE.x, LAKE.y), e = toMini(LAKE.x + LAKE.rx, LAKE.y + LAKE.ry);
+          mctx.beginPath(); mctx.ellipse(q.x, q.y, Math.max(2, Math.abs(e.x - q.x)), Math.max(2, Math.abs(e.y - q.y)), 0, 0, Math.PI * 2);
+          mctx.fillStyle = '#2b7a85'; mctx.fill();
+        }
 
         // Upper and Lower Check on the river
         for (const cy of [UPPER_CHECK, LOWER_CHECK]) {
