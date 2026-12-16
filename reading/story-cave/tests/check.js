@@ -13,6 +13,7 @@ const dir = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 global.window = {};
 require(path.join(dir, 'stories.js'));
+require(path.join(dir, 'reader2.js'));
 const block = html.slice(html.indexOf('const DRAGON={'), html.indexOf('\nconst $=s=>'));
 const { BUILT, SHELF } = new Function('window', block + ';return {BUILT,SHELF}')(global.window);
 const level = Object.fromEntries(SHELF.map((s) => [s.id, s.lv]));
@@ -23,7 +24,8 @@ const LEVELS = {
   1: { name: 'Stage 4', words: [250, 900], wps: [3.5, 7] },
   2: { name: 'Stage 5', words: [400, 1300], wps: [4, 7.5] },
   3: { name: 'Stage 5', words: [400, 1400], wps: [4, 7.5] },
-  4: { name: 'Reader 1', words: [1200, 3000], wps: [7, 11] }
+  4: { name: 'Reader 1', words: [1200, 3000], wps: [7, 11] },
+  5: { name: 'Reader 2', words: [2400, 4500], wps: [8.5, 12] }
 };
 
 let problems = 0;
@@ -75,7 +77,7 @@ function names(st) {
 function solve(st) {
   const T = st.things, room = (id) => st.rooms.find((r) => r.id === id);
   const clocks = st.clocks || {};
-  const start = { room: st.start, pocket: [...(st.pocket || [])], rt: {}, found: {}, got: {}, done: {}, parts: [], clock: null, moves: 0 };
+  const start = { flags: [], chosen: {}, room: st.start, pocket: [...(st.pocket || [])], rt: {}, found: {}, got: {}, done: {}, parts: [], clock: null, moves: 0 };
   st.rooms.forEach((r) => { start.rt[r.id] = [...(r.things || [])]; });
   const enter = (S) => {
     const p = room(S.room).part;
@@ -85,7 +87,7 @@ function solve(st) {
     return true;
   };
   enter(start);
-  const key = (S) => JSON.stringify([S.room, [...S.pocket].sort(), Object.fromEntries(Object.entries(S.rt).map(([k, v]) => [k, [...v].sort()])), Object.keys(S.found).sort(), S.got, Object.keys(S.done).sort(), S.clock]);
+  const key = (S) => JSON.stringify([[...S.flags].sort(), S.chosen, S.room, [...S.pocket].sort(), Object.fromEntries(Object.entries(S.rt).map(([k, v]) => [k, [...v].sort()])), Object.keys(S.found).sort(), S.got, Object.keys(S.done).sort(), S.clock]);
   const copy = (S) => JSON.parse(JSON.stringify(S));
   const here = (S) => S.rt[S.room].filter((id) => T[id]);
   const has = (S, id) => S.pocket.includes(id) || here(S).includes(id);
@@ -102,8 +104,10 @@ function solve(st) {
     for (const S of frontier) {
       const out = [];
       // walking
+      const fl = (f) => S.flags.includes(f), setF = (n, f) => { if (f && !n.flags.includes(f)) n.flags.push(f); };
       (room(S.room).exits || []).forEach((x) => {
         if (!room(x.to)) return;
+        if ((x.ifFlag && !fl(x.ifFlag)) || (x.unlessFlag && fl(x.unlessFlag)) || (x.needsFlag && !fl(x.needsFlag))) return;
         if (x.needs && T[x.needs] && !has(S, x.needs)) return;
         if (x.danger && !(x.danger.unless && has(S, x.danger.unless))) return;
         const n = copy(S); n.room = x.to; n.moves++;
@@ -115,7 +119,14 @@ function solve(st) {
         const t = T[id];
         if (t.find && t.find.length && !S.found[id]) { const n = copy(S); n.found[id] = 1; placeAll(n, t.find); out.push(n); }
         if (t.take && t.kind !== 'friend') { const n = copy(S); n.rt[n.room] = n.rt[n.room].filter((x) => x !== id); n.pocket.push(id); out.push(n); }
-        if (t.kind === 'friend') (t.ask || []).forEach((q) => { if ((q.gives || []).some((g) => !S.pocket.includes(g))) { const n = copy(S); q.gives.forEach((g) => { if (!n.pocket.includes(g)) n.pocket.push(g); }); out.push(n); } });
+        if (t.lookSets && !fl(t.lookSets)) { const n = copy(S); setF(n, t.lookSets); out.push(n); }
+        if (t.kind === 'friend') (t.ask || []).forEach((q, k) => {
+          if (q.ifFlag && !fl(q.ifFlag)) return;
+          if (q.group && S.chosen[id + ':' + q.group] != null) return;
+          const gives = (q.gives || []).filter((g) => !S.pocket.includes(g));
+          if (!gives.length && !(q.sets && !fl(q.sets)) && !q.group) return;
+          const n = copy(S); gives.forEach((g) => n.pocket.push(g)); setF(n, q.sets); if (q.group) n.chosen[id + ':' + q.group] = k; out.push(n);
+        });
       });
       [...here(S), ...S.pocket].forEach((id) => {
         const t = T[id];
@@ -125,13 +136,14 @@ function solve(st) {
         const t = T[id];
         Object.entries(t.useOn || {}).forEach(([tid, u]) => {
           if (tid === id || !has(S, tid)) return;
-          if (!u.becomes && !u.self && !(u.find || []).length && !u.clock && !u.stopClock) return;
+          if (!u.becomes && !u.self && !(u.find || []).length && !u.clock && !u.stopClock && !(u.sets && !fl(u.sets))) return;
           const n = copy(S);
           if (u.becomes) swap(n, tid, u.becomes);
           if (u.self === 'gone') n.pocket = n.pocket.filter((x) => x !== id); else if (u.self) n.pocket = n.pocket.map((x) => (x === id ? u.self : x));
           placeAll(n, u.find || []);
           if (u.clock && n.clock) n.clock.left += u.clock;
           if (u.stopClock) n.clock = null;
+          setF(n, u.sets);
           out.push(n);
         });
         here(S).filter((f) => T[f].kind === 'friend').forEach((fid) => {
@@ -139,7 +151,7 @@ function solve(st) {
           if (S.done[fid] || !wants.includes(id) || got.includes(id)) return;
           const n = copy(S); n.pocket = n.pocket.filter((x) => x !== id); n.got[fid] = [...got, id];
           if (wants.every((w) => n.got[fid].includes(w))) {
-            n.done[fid] = 1;
+            n.done[fid] = 1; setF(n, f.sets);
             (f.gives || []).filter((g) => T[g] && !n.pocket.includes(g)).forEach((g) => { for (const k in n.rt) n.rt[k] = n.rt[k].filter((y) => y !== g); n.pocket.push(g); });
             if (f.win) n.won = true;
           }
