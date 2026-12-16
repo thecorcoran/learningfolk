@@ -130,6 +130,8 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 .shelf-h{margin:28px 0 4px;text-align:center}
 #shelf{max-width:1000px}
 .shelf-h p{margin:4px 0 0;font-size:19px}
+.go button.locked{opacity:.55;border-style:dashed}
+.go button small{font-weight:400}
 .lvl{text-align:center;margin:26px 0 12px;font-size:18px;color:var(--soft);font-weight:700}
 .books{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .books .book{width:170px;flex:none}
@@ -276,6 +278,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 </main>
 
 <script src="/family/family.js"></script>
+<script src="chapters.js"></script>
 <script>
 {
 const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',scene:'cave',
@@ -631,7 +634,7 @@ const here=()=>(S.rt[S.room]||[]).filter(id=>T(id));
 const theName=t=>/^[A-Z]/.test(t.name)?t.name:'the '+t.name;
 const names=ids=>ids.filter(T).map(i=>T(i).emoji+' '+T(i).name).join(', ');
 function newState(){const rt={};story.rooms.forEach(r=>rt[r.id]=[...(r.things||[])]);return{room:story.start,pocket:[],rt,found:{},got:{},done:{},won:false,winText:'',log:story.intro?[{t:story.intro,k:'big'}]:[],sel:null}}
-function startStory(st,fresh){story=st;const saved=fresh?null:store.get('sd.game.'+st.id);S=(saved&&room(saved.room)&&saved.rt)?saved:newState();renderPlay()}
+function startStory(st,fresh){if(st.nodes){story=st;const sv=fresh?null:store.get('sd.game.'+st.id);S=(sv&&sv.node&&st.nodes[sv.node])?sv:{node:st.start,items:[...(st.items||[])],flags:[...(st.flags||[])],back:[],msg:''};renderPlay();return}story=st;const saved=fresh?null:store.get('sd.game.'+st.id);S=(saved&&room(saved.room)&&saved.rt)?saved:newState();renderPlay()}
 const save=()=>store.set('sd.game.'+story.id,S);
 function log(t,k=''){S.log.push({t,k});if(S.log.length>12)S.log.shift()}
 function place(id){if(S.pocket.includes(id)||Object.values(S.rt).some(a=>a.includes(id)))return;S.rt[S.room].push(id)}
@@ -690,7 +693,7 @@ function panel(id){const t=T(id);if(!t)return'';const inP=S.pocket.includes(id),
  if(canSpeak)b.push('<button data-a="hear">Hear it</button>');
  const m=t.magicWord?`<form class="magic"><label for="mw">Say a magic word:</label><div class="row"><input id="mw" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Say it</button></div></form>`:'';
  return`<div class="act"><div class="acthead">${esc(t.emoji||'')} ${esc(t.name)}</div><div class="row">${b.join('')}</div>${m}</div>`}
-function renderPlay(){const sc=$('#scene');sc.dataset.sc=['cave','farm','book','sea','snow'].includes(story.scene)?story.scene:'book';sc.classList.toggle('asleep',!!S.won);sc.classList.toggle('nodragon',!Object.values(story.things).some(t=>t.emoji==='🐉'));
+function renderPlay(){if(story.nodes)return renderChapter();$('#typeTg').hidden=false;const sc=$('#scene');sc.dataset.sc=['cave','farm','book','sea','snow'].includes(story.scene)?story.scene:'book';sc.classList.toggle('asleep',!!S.won);sc.classList.toggle('nodragon',!Object.values(story.things).some(t=>t.emoji==='🐉'));
  $('#stTitle').textContent=story.title||'My Story';document.title=story.title||'Story Cave';
  const pg=$('#pg');
  if(S.won){pg.innerHTML=`<div class="win"><h2>You did it!</h2><p class="say">${words(S.winText)}</p>${spk(S.winText)}<div class="row"><button class="btn primary" data-a="restart">Play again</button><button class="btn" data-a="shelf">Pick another story</button><button class="btn" data-a="tomake">Make your own story</button></div></div>`;save();return}
@@ -705,7 +708,7 @@ function renderPlay(){const sc=$('#scene');sc.dataset.sc=['cave','farm','book','
  ${typing?`<form class="typing" id="typeForm"><label for="cmd">Type what to do (like: take lamp)</label><div class="row"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">Do it</button></div></form>`:''}
  <div class="tools"><button class="btn" data-a="hint"><svg width="28" height="28" aria-hidden="true" style="vertical-align:middle"><use href="#i-pip"/></svg> Ask Pip</button></div>`;
  save();if(typing&&fromTyping)$('#cmd')?.focus();const mw=$('#mw');if(mw&&!fromTyping)mw.focus({preventScroll:true});fromTyping=false}
-function act(a,el){const id=S.sel;
+function act(a,el){if(story.nodes&&chapterAct(a,el))return;const id=S.sel;
  if(a==='look'&&id)look(id);else if(a==='read'&&id)read(id);else if(a==='take'&&id)take(id);else if(a==='talk'&&id)talk(id);
  else if(a==='give'&&id)give(id,el.dataset.to);else if(a==='hear'&&id){speak(T(id).name);return}
  else if(a==='go'){go((room(S.room).exits||[]).filter(x=>room(x.to))[+el.dataset.i])}
@@ -722,13 +725,41 @@ $('#restart').addEventListener('click',()=>startStory(story,true));
 // Shelf headings, with the Learning Folk reading stage each level suits (checked word by word).
 const LVL_NAMES={0:'Stages 2–3 · first adventures',1:'Stage 4 · read, explore and solve',2:'Stage 5 · longer adventures',3:'Stage 5 · the longest adventures'};
 const LVL_STAGE={0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
-function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
+function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv==='ch'?'Chapter book':o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
  $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
+ <div class="lvl">Stage 5 and up · chapter adventures</div><div class="books">${CH.map(o=>card({t:o.title,em:o.em,c:o.c,lv:'ch'},o.id)).join('')}</div>
  <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
-$('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||CH.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
 function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;$('#backBtn').hidden=false;window.scrollTo(0,0)}
 $('#toShelf').addEventListener('click',()=>show('play'));
 $('#backBtn').addEventListener('click',()=>show('play'));
+
+
+/* ---------- chapter adventures: choose your path, fill your backpack ---------- */
+const CH=window.SC_CHAPTERS||[];
+const paras=t=>String(t||'').split(/\n\n+/).map(p=>`<p class="say">${words(p)}</p>`).join('');
+function renderChapter(){$('#typeTg').hidden=true;const sc=$('#scene');sc.dataset.sc=['cave','farm','book','sea','snow'].includes(story.scene)?story.scene:'book';sc.classList.remove('asleep');sc.classList.add('nodragon');
+ $('#stTitle').textContent=story.title;document.title=story.title;
+ const n=story.nodes[S.node],pg=$('#pg');
+ if(n.end==='win'){fin[story.id]=1;store.set('sd.finished',fin);
+  pg.innerHTML=`<div class="win"><h2>${esc(n.title)}</h2>${paras(n.text)}<p class="say">${words(story.win)}</p>${spk(n.text+' '+story.win)}<div class="row"><button class="btn primary" data-a="restart">Read it again</button><button class="btn" data-a="shelf">Pick another story</button></div></div>`;save();return}
+ const msg=S.msg?`<div class="log"><div class="msg new ${S.msgPip?'pip':'big'}">${S.msgPip?'<svg class="pip" aria-label="Pip says"><use href="#i-pip"/></svg>':''}<span>${words(S.msg)}</span>${spk(S.msg)}</div></div>`:'';
+ let h=`<div class="rhead"><h2>${esc(n.title)}</h2>${spk(n.title+'. '+n.text)}</div>${paras(n.text)}${msg}`;
+ if(n.end)h+=`<h3>That way did not work</h3><div class="go"><button data-a="chback">Go back and try another way</button></div>`;
+ else h+=`<h3>What will you do?</h3><div class="go">${(n.choices||[]).map((c,i)=>{const lk=(c.needs&&!S.items.includes(c.needs))||(c.needsFlag&&!S.flags.includes(c.needsFlag));return`<button data-a="chgo" data-i="${i}"${lk?' class="locked"':''}>${esc(c.label)}${lk&&c.needs?` <small>(you need the ${esc(c.needs)})</small>`:''}</button>`}).join('')}</div>`;
+ h+=`<h3>In your backpack</h3>${S.items.length?`<p class="say">${S.items.map(esc).join(' · ')}</p>`:'<p class="none">Nothing yet.</p>'}
+ <div class="tools"><button class="btn" data-a="hint"><svg width="28" height="28" aria-hidden="true" style="vertical-align:middle"><use href="#i-pip"/></svg> Ask Pip</button></div>`;
+ pg.innerHTML=h;save()}
+function chapterAct(a,el){
+ if(a==='chgo'){const n=story.nodes[S.node],c=(n.choices||[])[+el.dataset.i];if(!c)return true;
+  if((c.needs&&!S.items.includes(c.needs))||(c.needsFlag&&!S.flags.includes(c.needsFlag))){S.msg=c.locked||(c.needs?`You need the ${c.needs} first.`:'Not yet. Something else has to happen first.');S.msgPip=1;renderPlay();return true}
+  S.back.push(S.node);S.node=c.to;S.msg='';S.msgPip=0;
+  if(c.gives&&!S.items.includes(c.gives)){S.items.push(c.gives);S.msg=`You put the ${c.gives} in your backpack.`}
+  if(c.sets&&!S.flags.includes(c.sets))S.flags.push(c.sets);
+  renderPlay();window.scrollTo({top:$('#stTitle').offsetTop-10,behavior:'smooth'});return true}
+ if(a==='chback'){S.node=S.back.pop()||story.start;S.msg='';renderPlay();return true}
+ if(a==='hint'){S.msg=story.hint;S.msgPip=1;renderPlay();return true}
+ return false}
 
 /* ---------- story maker ---------- */
 let E=null;const openSet=new Set();

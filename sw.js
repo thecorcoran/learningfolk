@@ -2,7 +2,7 @@
 // without the internet. Tools with their own worker (Sound Studio, Word Castle, Story Desk, Read to Me,
 // Fact Garden, On The Frig) are looked after by theirs; a narrower scope always wins.
 // Network first, so updates arrive whenever you're online; the saved copy is used when you're not.
-const CACHE = 'lf-house-v15';
+const CACHE = 'lf-house-v16';
 const FILES = [
   '/', '/games/', '/games/mindgarden/', '/games/mindgarden/mg.css', '/games/mindgarden/mg.js', '/games/mindgarden/balance/', '/games/mindgarden/balance/balance.js', '/games/mindgarden/lanterns/', '/games/mindgarden/lanterns/lanterns.js', '/games/mindgarden/machines/', '/games/mindgarden/machines/machines.js', '/games/mindgarden/waterworks/', '/games/mindgarden/waterworks/waterworks.js', '/games/mindgarden/seedcount/', '/games/mindgarden/seedcount/seedcount.js', '/games/mindgarden/desk/', '/games/mindgarden/desk/desk.js', '/games/mindgarden/lookout/', '/games/mindgarden/lookout/lookout.js', '/games/mindgarden/homestead/', '/games/mindgarden/homestead/homestead.js', '/games/paul-bunyan/', '/games/fort-ross/', '/games/south-sound/', '/games/img/story-cave.jpg', '/games/img/south-sound.jpg', '/games/img/paul-bunyan.jpg', '/games/img/fort-ross.jpg', '/games/south-sound/game.js', '/games/south-sound/hazards.js', '/games/south-sound/items.js', '/games/south-sound/parser.js', '/games/south-sound/style.css', '/games/south-sound/world_alaska.js', '/games/south-sound/world_canada.js', '/games/south-sound/world_central.js', '/games/south-sound/world_hood.js', '/games/south-sound/world_north.js', '/games/south-sound/world_south.js', '/games/south-sound/world_strait.js', '/img/logo-240.png', '/img/logo-720.png', '/principles/', '/kids/', '/parents/', '/home/', '/tools/', '/today/', '/contact/', '/reading/plan.js', '/writing/plan.js', '/number/plan.js',
   '/writing/', '/writing/try/', '/writing/everything/', '/writing/wf.css', '/writing/handwriting/', '/writing/table/', '/writing/table/lessons.json', '/writing/copybook/', '/writing/great-books/', '/writing/books/', '/writing/great-books/weeks.json', '/writing/dictation/', '/writing/letters/',
@@ -13,7 +13,7 @@ const FILES = [
   '/little-books/script.js', '/little-books/tracker.html',
   '/little-books/vendor/pdf-lib.min.js', '/little-books/vendor/fontkit.umd.min.js',
   '/little-books/vendor/Andika-Regular.ttf', '/little-books/vendor/Andika-Bold.ttf',
-  '/reading/story-cave/', '/reading/read-it-again/', '/reading/read-it-again/books.json',
+  '/reading/story-cave/', '/reading/story-cave/chapters.js', '/reading/read-it-again/', '/reading/read-it-again/books.json',
   '/reading/sound-games/', '/reading/sound-games/games.json', '/reading/check/', '/reading/check/checks.json',
   '/reading/real-books/', '/reading/read-to-me/content.json', '/reading/read-to-me/icon.svg'
 ];
