@@ -689,7 +689,7 @@ function startStory(st,fresh){if(st.nodes){story=st;const sv=fresh?null:store.ge
 const save=()=>store.set('sd.game.'+story.id,S);
 function log(t,k=''){S.log.push({t,k});if(S.log.length>12)S.log.shift()}
 function place(id){if(S.pocket.includes(id)||Object.values(S.rt).some(a=>a.includes(id)))return;S.rt[S.room].push(id)}
-const flag=f=>S.flags.includes(f);const roomText=r=>{const a=(r.alt||[]).find(([f])=>flag(f));return a?a[1]:r.text};function setFlag(f){[].concat(f||[]).forEach(x=>{if(!flag(x))S.flags.push(x)})}
+const flag=f=>[].concat(f).every(x=>S.flags.includes(x));const roomText=r=>{const a=(r.alt||[]).find(([f])=>flag(f));return a?a[1]:r.text};function setFlag(f){[].concat(f||[]).forEach(x=>{if(!flag(x))S.flags.push(x)})}
 const exitsHere=()=>(room(S.room).exits||[]).filter(x=>room(x.to)&&(!x.ifFlag||flag(x.ifFlag))&&(!x.unlessFlag||!flag(x.unlessFlag)));
 function note(t){if(t&&!S.notes.includes(t)){S.notes.push(t);log('You write it in your notebook.','note')}}
 function enterPart(){const p=room(S.room)?.part;if(!p||S.parts.includes(p))return false;S.parts.push(p);log(p,'part');const c=(story.clocks||{})[p];S.clock=c?{part:p,left:c.n,label:c.label}:null;S.lost=null;S.snap=null;S.snap=JSON.stringify(S);return true}

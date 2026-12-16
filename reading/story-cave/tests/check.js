@@ -104,7 +104,7 @@ function solve(st) {
     for (const S of frontier) {
       const out = [];
       // walking
-      const fl = (f) => S.flags.includes(f), setF = (n, f) => [].concat(f || []).forEach((x) => { if (!n.flags.includes(x)) n.flags.push(x); });
+      const fl = (f) => [].concat(f).every((x) => S.flags.includes(x)), setF = (n, f) => [].concat(f || []).forEach((x) => { if (!n.flags.includes(x)) n.flags.push(x); });
       (room(S.room).exits || []).forEach((x) => {
         if (!room(x.to)) return;
         if ((x.ifFlag && !fl(x.ifFlag)) || (x.unlessFlag && fl(x.unlessFlag)) || (x.needsFlag && !fl(x.needsFlag))) return;
