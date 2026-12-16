@@ -362,6 +362,11 @@ def browser_checks():
     httpd.shutdown()
 
 def unit_tests():
+    node = shutil.which('node')
+    if node:
+        r = subprocess.run([node, 'tests/check.js'], cwd=os.path.join(ROOT, 'reading', 'story-cave'), capture_output=True, text=True)
+        print(r.stdout.rstrip())
+        if r.returncode != 0: fail('Story Cave stories: ' + (r.stderr.strip()[-800:] or 'see above'))
     print('Fact Garden unit tests')
     node = shutil.which('node')
     if not node: fail('node is not installed (needed for Fact Garden tests)'); return
