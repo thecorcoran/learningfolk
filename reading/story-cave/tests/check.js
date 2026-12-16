@@ -104,7 +104,7 @@ function solve(st) {
     for (const S of frontier) {
       const out = [];
       // walking
-      const fl = (f) => S.flags.includes(f), setF = (n, f) => { if (f && !n.flags.includes(f)) n.flags.push(f); };
+      const fl = (f) => S.flags.includes(f), setF = (n, f) => [].concat(f || []).forEach((x) => { if (!n.flags.includes(x)) n.flags.push(x); });
       (room(S.room).exits || []).forEach((x) => {
         if (!room(x.to)) return;
         if ((x.ifFlag && !fl(x.ifFlag)) || (x.unlessFlag && fl(x.unlessFlag)) || (x.needsFlag && !fl(x.needsFlag))) return;
@@ -124,7 +124,7 @@ function solve(st) {
           if (q.ifFlag && !fl(q.ifFlag)) return;
           if (q.group && S.chosen[id + ':' + q.group] != null) return;
           const gives = (q.gives || []).filter((g) => !S.pocket.includes(g));
-          if (!gives.length && !(q.sets && !fl(q.sets)) && !q.group) return;
+          if (!gives.length && ![].concat(q.sets || []).some((x) => !fl(x)) && !q.group) return;
           const n = copy(S); gives.forEach((g) => n.pocket.push(g)); setF(n, q.sets); if (q.group) n.chosen[id + ':' + q.group] = k; out.push(n);
         });
       });
