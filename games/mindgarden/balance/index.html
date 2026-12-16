@@ -641,6 +641,73 @@ nav a.today:hover{background:var(--ink2);color:var(--bg)}
 .masthead img{width:min(420px,80vw);height:auto;margin:0 auto}
 .masthead h1{font-size:clamp(40px,6vw,64px);margin:10px 0 4px}
 .masthead p{color:var(--muted);font-size:18px;margin:0}
+
+.band{font-style:normal;display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:1px 9px;font-size:13px;margin:0 6px 4px 0;white-space:nowrap}
+.doors3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:10px}
+.doorwrap{display:flex;flex-direction:column}
+.doorwrap .door{flex:1}
+.door.home{background:#EAD9CF}
+.door.home .go{background:var(--brick)}
+.member{font-size:15px;margin:10px 0 0 6px}
+.star-row{display:flex;gap:2px;padding:0 18px 14px}
+.star-row button{font:inherit;font-size:26px;line-height:1;background:none;border:0;cursor:pointer;color:var(--border);padding:2px}
+.star-row button.on{color:var(--gold)}
+.gcard{background:var(--surface);border:3px solid var(--border);border-radius:24px;display:flex;flex-direction:column}
+.gcard:hover{border-color:var(--green)}
+.gcard .game{border:0;background:none;flex:1}
+.prog{background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:24px 26px}
+.prog h3{font-size:30px;margin:0 0 10px}
+.prog .item{border-top:1px solid var(--border);padding:12px 0}
+.prog .item b{font-family:Georgia,serif;font-weight:400;font-size:20px;display:block;margin-bottom:6px}
+.prog .item p{margin:4px 0 8px;font-size:16px}
+.prog .acts a{margin-right:16px;font-weight:700;font-size:15px}
+.soon{border-style:dashed;background:transparent}
+.rows{display:grid;gap:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:20px;align-items:center;background:var(--surface);border:2px solid var(--border);border-radius:20px;padding:20px 24px}
+.row h3{font-size:24px;margin:0}
+.row p{margin:0;font-size:16px}
+.row .tag{font-size:14px;color:var(--muted)}
+.row > :last-child{justify-self:end}
+.prog .item:first-of-type{border-top:0;padding-top:0}
+.prog h3 + .item{border-top:1px solid var(--border);padding-top:12px}
+@media(max-width:860px){.doors3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+
+/* Ink on paper: the style of the ink painting in the logo */
+:root{--ink2:light-dark(#1F2420,#E9E4D8);--line:light-dark(rgba(31,36,32,.55),rgba(233,228,216,.5))}
+.logo{display:block}
+@media (prefers-color-scheme: dark){.logo{filter:invert(.92)}}
+.brand img{width:72px;height:auto}
+.brand b{color:var(--ink2)}
+nav a.today{background:transparent;color:var(--ink2);border:1.5px solid var(--ink2)}
+nav a.today:hover{background:var(--ink2);color:var(--bg)}
+.btn{background:var(--ink2);color:var(--bg);border-radius:999px}
+.btn.ghost{background:transparent;color:var(--ink2);border:1.5px solid var(--ink2)}
+.band{border-color:var(--line);color:var(--ink2)}
+.door,.door.kid,.door.adult,.door.home{background:transparent;border:2px solid var(--ink2);border-radius:50% 50% 12px 12px / 130px 130px 12px 12px;padding:64px 30px 30px;text-align:center}
+.door:hover{background:light-dark(rgba(31,36,32,.04),rgba(233,228,216,.06));border-color:var(--ink2)}
+.door p{margin-left:auto;margin-right:auto}
+.door .go,.door.adult .go,.door.home .go{background:transparent;color:var(--ink2);border:1.5px solid var(--ink2)}
+.member{text-align:center;margin-left:0}
+.gcard,.prog,.row,.game{border:1.5px solid var(--line)}
+.gcard:hover{border-color:var(--ink2)}
+.game b,.prog h3,.row h3{color:var(--ink2)}
+.game .ic{filter:grayscale(1) contrast(1.15);opacity:.8}
+.game .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.gpage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;padding:22px 0;border-top:1.5px solid var(--line)}
+.gpage img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.gpage h3{font-size:30px;margin:0 0 8px}
+.gpage p{font-size:17px;margin:0 0 12px}
+.gpage .how{font-size:15px;color:var(--muted)}
+@media(max-width:860px){.gpage{grid-template-columns:minmax(0,1fr)}}
+.game em{color:var(--muted)}
+.star-row button.on{color:var(--ink2)}
+.ages-pick button{border:1.5px solid var(--line)}
+.ages-pick button[aria-pressed="true"]{background:var(--ink2);border-color:var(--ink2);color:var(--bg)}
+.soon{border:1.5px dashed var(--line)}
+.masthead{text-align:center;padding:30px 0 4px}
+.masthead img{width:min(420px,80vw);height:auto;margin:0 auto}
+.masthead h1{font-size:clamp(40px,6vw,64px);margin:10px 0 4px}
+.masthead p{color:var(--muted);font-size:18px;margin:0}
 </style>
 <link rel="stylesheet" href="../mg.css">
 </head>
