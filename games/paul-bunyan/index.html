@@ -2771,10 +2771,22 @@
         updateHUD();
       }
 
+      function jumpOffLog(msg) {
+        const p = state.player, r = state.ride;
+        if (!r) return;
+        state.ride = null;
+        const side = r.off >= 0 ? 1 : -1;
+        p.x = riverCenterX(p.y) + side * 100; // well up the bank, out of the mud's reach
+        p.invuln = Math.max(p.invuln, 0.6);
+        AudioFX.playSplash();
+        spawnParticles(p.x - side * 50, p.y, 12, 'rgba(160,220,235,0.9)', 10, 90);
+        showToast(msg || '🦘 Paul leaps to the bank!');
+      }
       function performChop() {
         if (state.mode !== 'playing') return;
         const p = state.player;
-        if (state.ride || state.inBoat) return;
+        if (state.ride) { if (state.ride.armed) jumpOffLog(); return; }
+        if (state.inBoat) return;
         if (state.boat && dist(p.x, p.y, state.boat.x, state.boat.y) < 95 && !p.ridingBabe) {
           AudioFX.init();
           state.inBoat = true;
@@ -2785,10 +2797,10 @@
         }
         if (dist(p.x, p.y, riverCenterX(UPPER_CHECK), UPPER_CHECK) < 95 && !p.ridingBabe) {
           AudioFX.init();
-          state.ride = { t: 0, off: 0, speed: 230 };
+          state.ride = { t: 0, off: 0, speed: 230, eruptAt: Math.random() < 0.7 ? 1.5 + Math.random() * 6.5 : null, warned: false, armed: false };
           p.x = riverCenterX(UPPER_CHECK); p.y = UPPER_CHECK;
           AudioFX.playSplash();
-          showToast('🪵 On the log! Steer left and right around the snags. Ride to the Lower Check.');
+          showToast('🪵 On the log! Steer around the snags. Space or Chop jumps off. Ride to the Lower Check.');
           return;
         }
         if (p.swingCooldown > 0) return;
@@ -3338,6 +3350,7 @@
         if (state.ride) {
           const r = state.ride;
           r.t += dt;
+          if (!state.keys['Space'] && r.t > 0.15) r.armed = true; // a fresh press jumps off
           r.speed = Math.min(370, 230 + r.t * 10);
           const sl = riverSlope(p.y);
           const nlen = Math.hypot(1, sl);
@@ -3348,11 +3361,31 @@
           p.vx = 0; p.vy = 0; p.kbX = 0; p.kbY = 0;
           p.angle = Math.atan2(1, sl);
           state.mudTimer = Math.max(state.mudTimer, 6);
+          if (r.eruptAt !== null && r.t >= r.eruptAt && !state.mud) {
+            r.eruptAt = null;
+            const start = p.y - 820;
+            state.mud = { front: start, start, speed: 480, ride: true };
+            state.shake = Math.max(state.shake, 12);
+            AudioFX.playRumble();
+            spawnParticles(p.x, p.y - 60, 30, 'rgba(120,110,100,0.8)', 26, 60);
+            showToast('🌋 Mt. Clare erupts! Mud is racing down the river behind you. Jump off with Space or Chop!');
+          }
+          if (state.mud && state.mud.ride && !r.warned && p.y - state.mud.front < 320) {
+            r.warned = true;
+            showToast('⚠️ The mud is right behind you! JUMP!');
+          }
+          if (state.mud && p.y < state.mud.front) {
+            jumpOffLog('🌊 The mud caught Paul and threw him onto the bank! -1 ❤️');
+            p.invuln = 0;
+            hurtPlayer(1, 0, 0, '🌊 The mud caught Paul and threw him onto the bank! -1 ❤️');
+          }
           const hit = state.snags.find((sn) => Math.abs(sn.y - p.y) < 14 && Math.abs(sn.off - r.off) < sn.r + 4);
-          if (hit) {
+          if (!state.ride) {
+            // already off the log (caught by the mud this frame)
+          } else if (hit) {
             state.ride = null;
             const side = r.off >= 0 ? 1 : -1;
-            p.x = riverCenterX(p.y) + side * 72;
+            p.x = riverCenterX(p.y) + side * 100;
             state.shake = Math.max(state.shake, 7);
             AudioFX.playSplash();
             spawnParticles(p.x - side * 60, p.y, 18, 'rgba(160,220,235,0.9)', 14, 120);
@@ -3905,9 +3938,9 @@
         }
         if (state.mud) {
           const m = state.mud;
-          m.front += 330 * dt;
+          m.front += (m.speed || 330) * dt;
           const tail = Math.max(m.start, m.front - 750);
-          if (p.invuln <= 0 && p.y < m.front && p.y > tail && isNearRiver(p.x, p.y, 78)) {
+          if (!state.ride && p.invuln <= 0 && p.y < m.front && p.y > tail && isNearRiver(p.x, p.y, 78)) {
             const side = Math.sign(p.x - riverCenterX(p.y)) || 1;
             hurtPlayer(1, side * 430, 120, '🌊 Caught in the mud! -1 ❤️');
           }
