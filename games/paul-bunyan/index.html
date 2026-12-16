@@ -764,6 +764,7 @@
           <div class="brand-row">
             <span class="brand-title">Timber Claims</span>
             <span class="timber-badge" title="Collected Timber">🪵 <span id="timberCount">0</span></span>
+            <span class="timber-badge" title="Logs in Babe's cart" style="margin-left:6px">🛒 <span id="cartCount">0/8</span></span>
           </div>
           <div class="hearts-row">
             <span id="heartsDisplay" title="Paul's Health (Heal at Camp or with Flapjacks)">❤️❤️❤️❤️❤️</span>
@@ -850,7 +851,7 @@
           Paul Bunyan and <strong>Babe the Blue Ox (B)</strong> have four timber claims to clear before winter:
           <strong>North Creek</strong>, <strong>Little Stump Valley</strong>, <strong>Windy Ridge</strong> and <strong>Pete's Ditch</strong>.
           Mind the bears, mind <strong>Mt. Francis</strong> when it spits fire, and keep off the river when <strong>Mt. Clare</strong> sends mud down it.
-          Ride a log down the river from the <strong>Upper Check</strong> to the <strong>Lower Check</strong>, and take the rowboat out to the island in the lake. Somewhere far out in the woods stands <strong style="color:#9cc3e6;">Blue's Spruce</strong>. Find it.
+          Babe hauls each full cart of logs back to the landing at camp. Ride a log down the river from the <strong>Upper Check</strong> to the <strong>Lower Check</strong>, and take the rowboat out to the island in the lake. Somewhere far out in the woods stands <strong style="color:#9cc3e6;">Blue's Spruce</strong>. Find it.
         </p>
         <div class="controls-grid">
           <div class="ctrl-box"><strong>Move &amp; Chop</strong>WASD + Space / Click</div>
@@ -2000,6 +2001,8 @@
         inBoat: false,
         boatHint: 0,
         griddle: { found: false, next: 0 },
+        cart: 0,
+        landed: 0,
         elkSpeedTimer: 0,
         trees: [],
         fallingTrees: [],
@@ -2063,6 +2066,10 @@
         return false;
       }
 
+      // Babe's cart and the landing at camp where the logs are stacked
+      const LANDING = { x: 140, y: 40 };
+      const CART_SIZE = 8;
+
       // Log ride: from the Upper Check down the river to the Lower Check
       const UPPER_CHECK = -1500, LOWER_CHECK = 1700, LOG_HALF_WIDTH = 21;
       function makeSnags() {
@@ -2099,6 +2106,7 @@
           const ty = baseY + chunkRand(cx, cy, salt++) * CHUNK_SIZE;
           if (Math.abs(tx) > HALF_WORLD - 120 || Math.abs(ty) > HALF_WORLD - 120) continue;
           if (isWater(tx, ty, 62)) continue;
+            if (dist(tx, ty, LANDING.x + 60, LANDING.y + 15) < 150) continue; // the landing is a clearing
           if (dist(tx, ty, 0, 0) < 175) continue;
           if (state.goldenSpruce && dist(tx, ty, state.goldenSpruce.x, state.goldenSpruce.y) < 125) continue;
           if (ZONES.some((z) => dist(tx, ty, z.x, z.y) < z.radius + 28 && (inZone(z, tx, ty) || inZone(z, tx + 28, ty) || inZone(z, tx - 28, ty) || inZone(z, tx, ty + 28) || inZone(z, tx, ty - 28)))) continue;
@@ -2264,6 +2272,9 @@
         state.babe.y = 58;
         state.babe.angle = 0;
         state.babe.targetLogId = null;
+        state.babe.mode = 'follow';
+        state.cart = 0;
+        state.landed = 0;
 
         // Towering Pacific Northwest Volcano Landmarks across the vast peninsula
         state.landmarks.push(
@@ -2557,6 +2568,7 @@
       function toggleRideBabe() {
         if (state.mode !== 'playing') return;
         if (state.inBoat || state.ride) return;
+        if (state.babe.mode !== 'follow' && !state.player.ridingBabe) { showToast('🐂 Babe is hauling a load to the landing. He will be back soon.'); return; }
         AudioFX.init();
         const p = state.player;
         p.ridingBabe = !p.ridingBabe;
@@ -2599,6 +2611,7 @@
         if (state.mode !== 'playing') return;
         const b = state.babe;
         if (b.stampedeCooldown > 0 || b.stampedeTimer > 0) return;
+        if (b.mode !== 'follow') { showToast('🐂 Babe is hauling a load to the landing.'); return; }
 
         AudioFX.init();
         AudioFX.playBellow();
@@ -2961,6 +2974,7 @@
 
       function updateHUD() {
         document.getElementById('timberCount').textContent = state.timber;
+        document.getElementById('cartCount').textContent = state.cart + '/' + CART_SIZE + (state.babe.mode !== 'follow' ? ' 🐂→' : '');
         document.getElementById('modalTimber').textContent = state.timber;
 
         const list = document.getElementById('zoneList');
@@ -3576,31 +3590,61 @@
             }
           }
         } else {
-          let targetX = p.x - Math.cos(p.angle) * 58 - Math.sin(p.angle) * 24;
-          let targetY = p.y - Math.sin(p.angle) * 58 + Math.cos(p.angle) * 24;
+          // Babe keeps a respectful distance behind Paul, fetches logs that lie on land,
+          // and when the cart is full he hauls the load back to the landing at camp.
+          if (!babe.mode) babe.mode = 'follow';
+          let targetX = p.x - Math.cos(p.angle) * 115 - Math.sin(p.angle) * 40;
+          let targetY = p.y - Math.sin(p.angle) * 115 + Math.cos(p.angle) * 40;
+          let slack = 28, bSpeed = 170, nearestLog = null;
 
-          let nearestLog = null;
-          let nearestDist = 280;
-          for (const lg of state.logs) {
-            const d = dist(babe.x, babe.y, lg.x, lg.y);
-            if (d < nearestDist) {
-              nearestDist = d;
-              nearestLog = lg;
+          if (babe.mode === 'follow') {
+            if (state.cart >= CART_SIZE) {
+              babe.mode = 'haul';
+              showToast('🐂 The cart is full! Babe hauls the logs back to the landing at camp.');
+            } else {
+              let nearestDist = 260;
+              for (const lg of state.logs) {
+                if (isWater(lg.x, lg.y, 30)) continue; // logs in the water float on down the river
+                const d = dist(babe.x, babe.y, lg.x, lg.y);
+                if (d < nearestDist) { nearestDist = d; nearestLog = lg; }
+              }
+              if (nearestLog) { targetX = nearestLog.x; targetY = nearestLog.y; slack = 10; bSpeed = 210; }
             }
           }
-          if (nearestLog) {
-            targetX = nearestLog.x;
-            targetY = nearestLog.y;
+          if (babe.mode === 'haul') {
+            targetX = LANDING.x; targetY = LANDING.y; slack = 18; bSpeed = 240;
+            if (dist(babe.x, babe.y, LANDING.x, LANDING.y) < 40) {
+              const n = state.cart;
+              state.cart = 0;
+              state.landed += n;
+              state.timber += n;
+              state.totalTimberHauled += n;
+              AudioFX.playPickup();
+              spawnParticles(LANDING.x, LANDING.y, 16, '#c8a46a', 12, 90);
+              showToast(`🪵 Babe stacked ${n} logs at the landing (+${n} timber). ${state.landed} logs on the pile.`);
+              babe.mode = 'return';
+              updateHUD();
+            }
+          } else if (babe.mode === 'return') {
+            targetX = p.x; targetY = p.y; slack = 120; bSpeed = 260;
+            if (dist(babe.x, babe.y, p.x, p.y) < 140) { babe.mode = 'follow'; updateHUD(); }
           }
 
           const bdx = targetX - babe.x;
           const bdy = targetY - babe.y;
           const bd = Math.hypot(bdx, bdy);
-          if (bd > 14 && !inOpenLake(babe.x + (bdx / bd) * 20, babe.y + (bdy / bd) * 20, -8)) {
-            const bSpeed = nearestLog ? 210 : 170;
-            babe.x += (bdx / bd) * Math.min(bd, bSpeed * dt);
-            babe.y += (bdy / bd) * Math.min(bd, bSpeed * dt);
-            babe.angle = Math.atan2(bdy, bdx);
+          if (bd > slack) {
+            let ux = bdx / bd, uy = bdy / bd;
+            // walk around the lake rather than into it
+            if (inOpenLake(babe.x + ux * 24, babe.y + uy * 24, -8)) {
+              const lx = -uy, ly = ux;
+              const side = inOpenLake(babe.x + lx * 24, babe.y + ly * 24, -8) ? -1 : 1;
+              ux = lx * side; uy = ly * side;
+            }
+            const step = Math.min(bd - slack * 0.6, bSpeed * dt);
+            babe.x += ux * step;
+            babe.y += uy * step;
+            babe.angle = Math.atan2(uy, ux);
             babe.walkPhase += dt * 9;
           }
         }
@@ -3634,11 +3678,12 @@
             }
           }
 
+          if (isWater(lg.x, lg.y, 30)) continue; // floating logs go on down the river
           const dPaul = dist(p.x, p.y, lg.x, lg.y);
           const dBabe = dist(babe.x, babe.y, lg.x, lg.y);
-          if (dPaul < 38 || dBabe < babePickupRad) {
-            state.timber += 1;
-            state.totalTimberHauled += 1;
+          const cartHere = babe.mode === 'follow' && state.cart < CART_SIZE;
+          if (cartHere && (dBabe < babePickupRad || (dPaul < 38 && dist(p.x, p.y, babe.x, babe.y) < 200))) {
+            state.cart += 1;
             AudioFX.playPickup();
             spawnParticles(lg.x, lg.y, 10, '#ffd77a', 6, 65);
             state.logs.splice(i, 1);
@@ -4290,6 +4335,45 @@
             drawLog(state.player.x, state.player.y + 4, Math.atan2(1, riverSlope(state.player.y)));
           } else if (UPPER_CHECK > rMinY - 80 && UPPER_CHECK < rMaxY + 80) {
             drawLog(riverCenterX(UPPER_CHECK), UPPER_CHECK + 20, Math.atan2(1, riverSlope(UPPER_CHECK)));
+          }
+        }
+
+        // The landing at camp and its growing woodpile
+        {
+          ctx.save();
+          ctx.translate(LANDING.x, LANDING.y);
+          ctx.fillStyle = 'rgba(120, 96, 60, 0.55)';
+          ctx.beginPath(); ctx.roundRect(-18, -30, 150, 92, 10); ctx.fill();
+          ctx.font = '700 16px Inter, system-ui, sans-serif'; ctx.fillStyle = '#f3e6c8'; ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 4;
+          ctx.strokeText('Landing', -14, -38); ctx.fillText('Landing', -14, -38);
+          // logs laid side by side, row on row; each row of 6 is one tier, a new pile starts after 6 tiers
+          const n = Math.min(state.landed, 216);
+          for (let i = 0; i < n; i++) {
+            const pile = Math.floor(i / 36), k = i % 36, tier = Math.floor(k / 6), j = k % 6;
+            const x = pile * 0 + j * 9 - tier * 2 + (pile % 3) * 46, y = tier * -5 + Math.floor(pile / 3) * 30 + 18;
+            ctx.fillStyle = tier % 2 ? '#8a5a2e' : '#7a4f28';
+            ctx.beginPath(); ctx.roundRect(x, y - 16, 8, 34, 4); ctx.fill();
+            ctx.fillStyle = '#d9b07a'; ctx.beginPath(); ctx.ellipse(x + 4, y + 17, 4, 3, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+        // Babe's cart, hitched behind him
+        {
+          const b = state.babe;
+          if (!state.player.ridingBabe) {
+            const cxp = b.x - Math.cos(b.angle) * 74, cyp = b.y - Math.sin(b.angle) * 74;
+            ctx.save(); ctx.translate(cxp, cyp); ctx.rotate(b.angle); ctx.scale(1.35, 1.35);
+            ctx.strokeStyle = '#4a2f18'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(14, -6); ctx.lineTo(34, -3); ctx.moveTo(14, 6); ctx.lineTo(34, 3); ctx.stroke();
+            ctx.fillStyle = '#2d2016';
+            for (const wy of [-17, 17]) { ctx.beginPath(); ctx.ellipse(0, wy, 9, 4, 0, 0, Math.PI * 2); ctx.fill(); }
+            ctx.fillStyle = '#7a5532'; ctx.beginPath(); ctx.roundRect(-18, -14, 34, 28, 4); ctx.fill();
+            ctx.strokeStyle = '#4a2f18'; ctx.lineWidth = 2; ctx.strokeRect(-18, -14, 34, 28);
+            for (let i = 0; i < state.cart; i++) {
+              const col = i % 4, row = Math.floor(i / 4);
+              ctx.fillStyle = row ? '#9a6a3c' : '#8a5a2e';
+              ctx.beginPath(); ctx.roundRect(-15 + row * 3, -11 + col * 6 - row * 2, 28, 5, 2.5); ctx.fill();
+            }
+            ctx.restore();
           }
         }
 
