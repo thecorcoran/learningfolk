@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mill Scales · MindGarden · Learning Folk</title>
+<meta name="description" content="A balance-scale puzzle at the mill that climbs, level by level, from adding weights to finding two unknowns.">
+<link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../mg.css">
+<style>
+  .item.clickable:hover path:first-child{filter:brightness(1.08)}
+  .item.selected path:first-child{stroke:var(--gold);stroke-width:4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../">MindGarden <span>· The Mill Scales</span></a>
+    <a class="btn" href="/kids/" style="text-decoration:none">Learning Folk</a>
+  </header>
+  <p style="margin:0 0 6px;color:var(--muted)">At the mill by the river, the miller weighs every sack before it goes to the stone.</p>
+  <main id="game"></main>
+  <p class="foot">Your levels are kept on this computer. Nothing is sent anywhere.</p>
+</div>
+<script src="../mg.js"></script>
+<script src="balance.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

@@ -40,6 +40,7 @@
     // Games (moved here from thecorcoran.github.io in Dec 2026; the original repos stay on GitHub)
     { id: 'paulbunyan', name: 'Paul Bunyan: Timber Country', path: '/games/paul-bunyan/', program: null, worker: false, ls: ['learningfolk.paulbunyan.'], idb: [] },
     { id: 'fortross', name: 'Fort Ross: 1812', path: '/games/fort-ross/', program: null, worker: false, ls: [], idb: [] },
+    { id: 'mindgarden', name: 'MindGarden', path: '/games/mindgarden/', program: null, worker: false, ls: ['learningfolk.mindgarden.'], idb: [] },
     { id: 'southsound', name: 'South Sound 1850', path: '/games/south-sound/', program: null, worker: false, ls: ['south_sound_1850_'], idb: [] },
     // On The Frig
     { id: 'onthefrig', name: 'On The Frig', path: '/week/', program: null, worker: true, ls: ['onthefrig_'], idb: [] }

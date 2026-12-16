@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lamplighter · MindGarden · Learning Folk</title>
+<meta name="description" content="A lantern puzzle along the harbor street whose rules change as you climb: neighbours, corners, pictures, stones, wrap-around streets and the fewest taps.">
+<link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../mg.css">
+<style>
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../">MindGarden <span>· Lamplighter</span></a>
+    <a class="btn" href="/kids/" style="text-decoration:none">Learning Folk</a>
+  </header>
+  <p style="margin:0 0 6px;color:var(--muted)">At dusk the lamplighter walks the harbor street. Each lantern is tied to its neighbours by an old wire.</p>
+  <main id="game"></main>
+  <p class="foot">Your levels are kept on this computer. Nothing is sent anywhere.</p>
+</div>
+<script src="../mg.js"></script>
+<script src="lanterns.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>
