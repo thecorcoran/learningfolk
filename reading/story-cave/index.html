@@ -143,6 +143,9 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 .book .done{position:absolute;top:10px;right:10px;background:#ffd36b;color:#241634;border-radius:999px;padding:2px 10px;font-size:13px}
 .book[disabled]{opacity:.45;cursor:default}
 .book:not([disabled]):hover{transform:translateY(-3px)}
+.notes{margin:6px 0 0;padding-left:22px;display:grid;gap:6px;font-size:18px}
+.partname{margin:0 0 2px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.msg.part{background:var(--ink);color:var(--paper);font-weight:700}
 .prog{margin:8px 0 0;font-size:17px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.beam,.peck,.breath,.smoke circle,.zz text{animation:none}.zz text{opacity:1}}
 </style>
@@ -645,12 +648,61 @@ const FIRE={id:'fire-in-snow',title:'Fire in the Snow',scene:'snow',pocket:['tin
   jam:{name:'jar of jam',emoji:'🫙',look:'Blackberry jam. Old Sam picked the berries last summer. Maybe he will share it later.'},
   ironstove:{kind:'friend',name:'iron stove',emoji:'🔲',look:'A black iron stove. It is cold. Its little door is open.',talk:'The stove is cold and empty. It needs paper, kindling, logs, and a flame.',wants:['paper','kindling','logs','match2'],more:'Good. What else does the stove need?',done:'Whoosh! The fire roars up. The smoke goes up the pipe, just right. The iron ticks as it gets hot. Soon the whole cabin is warm. Then you hear boots on the porch. The door opens. It is Old Sam! He sniffs the warm air and smiles. "You kept the fire going," he says. "Who wants some jam on bread?" Yukon thumps his tail.',win:true,after:'The stove is warm. The fire crackles.'}
  }};
-const BUILT=[FIRE,HAT,CHIP,DRAGON,HEN,CHEESE,CRAB,LIGHT,LIBRARY,BELL,SNOW,CLOCK,BOTTLE];
+const MINE={id:'copper-hill-mine',title:'Down in Copper Hill',scene:'cave',
+ intro:'Grandma has brought you to the old Copper Hill Mine. It is a museum now. "My grandpa worked in this mine," she says. "His name was Tomas. Long ago, he lost something down there." Pip peeks out of your pocket. "A mine!" he squeaks. "I hope it is not too dark."',
+ start:'yard',
+ rooms:[
+  {id:'yard',part:'Part 1: Copper Hill',name:'The Mine Yard',text:'A tall wooden tower stands over the mine. Long ago, it lifted rocks up out of the hill. Old rails run across the yard to a dark hole in the hill. Grandma waits on a bench in the sun. A storm cloud is coming over the hill.',hint:'Talk to Grandma. Ask her about Great-Grandpa Tomas. Then look around the yard.',things:['grandma','cart'],exits:[{label:'Go in the lamp house',to:'lamphouse'},{label:'Go to the tag board',to:'tagboard'},{label:'Walk to the mine door',to:'mouth'}]},
+  {id:'lamphouse',part:'Part 1: Copper Hill',name:'The Lamp House',text:'This is where the miners got their lamps. Old lamps hang in rows on the wall. There are hard hats on hooks. A man in a blue shirt is sorting lamps. His name tag says MR. RUIZ, GUIDE.',hint:'Ask Mr. Ruiz about the old lamps. Take what a miner would take.',things:['ruiz','helmet','lamp','carbide','canteen','lampsign'],exits:[{label:'Go back to the yard',to:'yard'}]},
+  {id:'tagboard',part:'Part 1: Copper Hill',name:'The Tag Board',text:'A big board hangs on the wall of a little shed. It is full of hooks. Each hook has a number. Most hooks have a round brass tag on them. Some hooks are empty.',hint:'Look at the board. Which hook is Great-Grandpa\'s?',things:['board'],exits:[{label:'Go back to the yard',to:'yard'}]},
+  {id:'mouth',part:'Part 1: Copper Hill',name:'The Mine Door',text:'Here is the way into the hill. A thick wood door stands open. Inside, a string of electric bulbs lights the tunnel. Cool air blows out of the hill and onto your face.',hint:'A miner never goes in without a hard hat. Do you have one?',things:['door'],exits:[{label:'Go into the mine',to:'tunnel',needs:'helmet',blocked:'Mr. Ruiz holds up his hand. "Hard hat first!" he says. "The lamp house has them."'},{label:'Go back to the yard',to:'yard'}]},
+  {id:'tunnel',part:'Part 2: In the Dark',name:'The Main Tunnel',text:'You walk into the hill with Mr. Ruiz. The tunnel is cold and the walls are wet. Then, BOOM! Thunder shakes the hill. The bulbs blink. Click. Every light goes out. It is black as ink. Behind you, the wind slams the big door shut.',hint:'You need light. Look at your lamp. A carbide lamp needs carbide, then water, then a spark.',things:['ruiz2'],exits:[{label:'Feel your way deeper in',to:'junction',needs:'lamp_lit',blocked:'You can not see a thing. You need a light first.'},{label:'Go back to the door',to:'shut'}]},
+  {id:'shut',part:'Part 2: In the Dark',name:'The Shut Door',text:'You feel the big wood door with your hands. You push. It will not move. The storm must have dropped the bar outside. "We will go out the back way," says Mr. Ruiz. "The old tunnel to the other side of the hill."',hint:'This door will not open. Go back and find another way out.',things:[],exits:[{label:'Go back into the tunnel',to:'tunnel'}]},
+  {id:'junction',part:'Part 3: Follow the Air',name:'The Three Ways',text:'Your lamp makes a small, warm light. You come to a place where the tunnel splits three ways. One goes left. One goes right. One goes straight on. Someone scratched marks into a big wood beam.',hint:'Read the marks on the beam. Then hold up your lamp and look at its flame. Which way does the air go?',things:['beam','flame'],exits:[{label:'Take the left tunnel',to:'flooded'},{label:'Take the right tunnel',to:'shaft'},{label:'Go straight on',to:'lunch'},{label:'Go back toward the door',to:'tunnel'}]},
+  {id:'flooded',part:'Part 3: Follow the Air',name:'The Flooded Tunnel',text:'Splash! Your boots are in water. A little farther on, the water is deep and black. The air here is still and stale. This is not the way out.',hint:'The air does not move here. Go back.',things:[],exits:[{label:'Go back to the three ways',to:'junction'}]},
+  {id:'shaft',part:'Part 3: Follow the Air',name:'The Old Shaft',text:'The tunnel ends at an iron gate. A sign on it says DANGER. Behind the gate, a deep hole goes straight down into the dark. You drop a pebble. You count. One, two, three... plink. "Never past a gate like this," says Mr. Ruiz.',hint:'Do not go past the gate. Go back.',things:[],exits:[{label:'Go back to the three ways',to:'junction'}]},
+  {id:'lunch',part:'Part 3: Follow the Air',name:'The Miners\' Lunch Room',text:'This is a little room cut into the rock. There is a long bench and a table made of boards. The miners ate lunch here. Old things are still on the shelf. Your lamp flame leans toward a heavy door at the back.',hint:'Look at everything on the shelf. The air door is stuck. Is there something to help it open?',things:['pail','cage','oilcan','airdoor'],exits:[{label:'Go through the air door',to:'adit',needs:'airdoor_open',blocked:'The heavy door is stuck. Its hinges are rusty.'},{label:'Go back to the three ways',to:'junction'}]},
+  {id:'adit',part:'Part 3: Follow the Air',name:'The Back Door of the Hill',text:'Fresh air rushes past you. You see gray light ahead. Then you step out of the hill into the rain! The storm is over. Down the path, you see the museum, and Grandma under her umbrella.',hint:'Give Grandma what you found.',things:['grandma2'],exits:[]}
+ ],
+ things:{
+  grandma:{kind:'friend',name:'Grandma',emoji:'👵',look:'Grandma has a red scarf and kind eyes. She is looking at the tower.',talk:'"Go and look around," Grandma says. "Ask me if you want to know about the mine."',ask:[
+   {q:'about Great-Grandpa Tomas',a:'"He came here from far away when he was young," Grandma says. "He dug copper in this hill for thirty years. His number was 47."',note:'Great-Grandpa Tomas worked in the mine. His number was 47.'},
+   {q:'about what he lost',a:'"His brass tag," Grandma says. "One day there was a storm, and he left it in his lunch pail. He never went back for it. He used to laugh about it."',note:'Great-Grandpa Tomas left his brass tag in his lunch pail.'},
+   {q:'about the storm',a:'Grandma looks up. "That cloud looks big," she says. "Stay with Mr. Ruiz in the mine."'}]},
+  cart:{name:'ore cart',emoji:'🛒',look:'A rusty iron cart sits on the rails. Miners filled carts like this with rocks. Then mules pulled them out of the hill.'},
+  ruiz:{kind:'friend',name:'Mr. Ruiz',emoji:'👷',look:'Mr. Ruiz has gray hair and a big smile. He has a flashlight on his belt.',talk:'"Welcome to the lamp house," says Mr. Ruiz. "Ask me anything."',ask:[
+   {q:'about the old lamps',a:'"These are carbide lamps," says Mr. Ruiz. "Put carbide rocks in the bottom. Then drip in water. The water and carbide make a gas. Spin the little wheel, and SPARK! The gas burns bright."',note:'A carbide lamp: first carbide, then water, then say SPARK.'},
+   {q:'about the hard hats',a:'"Rocks can fall in a mine," says Mr. Ruiz. "Nobody goes in without a hard hat. Not even me."'},
+   {q:'about the tour',a:'"We go in the front door and walk the main tunnel," he says. "The lights are electric now. Nothing to worry about."'}]},
+  helmet:{name:'hard hat',emoji:'⛑️',take:true,look:'A hard hat. It is a little too big, but it will keep your head safe.'},
+  lamp:{name:'old lamp',emoji:'🏮',take:true,look:'A little brass lamp with a shiny dish on the front. There is a cup at the top for water and a place at the bottom for carbide. It is empty.',lookNote:'The old lamp has a place at the bottom for carbide and a cup at the top for water.'},
+  carbide:{name:'tin of carbide',emoji:'🥫',take:true,look:'A tin of gray carbide rocks. They look like little stones. Keep them dry!',useOn:{lamp:{text:'You put a few carbide rocks in the bottom of the lamp. Now it needs water.',becomes:'lamp_carb'},lamp_carb:{text:'There is carbide in it already.'}}},
+  canteen:{name:'water canteen',emoji:'🧴',take:true,look:'A metal canteen full of water.',useOn:{lamp:{text:'Water drips into the empty lamp and runs out the bottom. Nothing happens. It needs carbide first.'},lamp_carb:{text:'You fill the little cup with water. Drip, drip. The water drips onto the carbide. Hissss. The lamp smells funny. Now it needs a spark.',becomes:'lamp_ready'}}},
+  lampsign:{name:'sign',emoji:'🪧',look:'A wooden sign hangs by the door.',read:'NEVER GO IN WITHOUT A HARD HAT AND A LIGHT.'},
+  lamp_carb:{name:'lamp with carbide',emoji:'🏮',take:true,look:'The lamp has carbide in the bottom. The water cup is empty.'},
+  lamp_ready:{name:'hissing lamp',emoji:'🏮',take:true,look:'The lamp hisses softly. There is a little wheel on the side, like on a lighter. Say SPARK.',magicWord:'spark',magicText:'You spin the little wheel. SPARK! A bright flame pops up in front of the shiny dish. Now you can see!',becomes:'lamp_lit'},
+  lamp_lit:{name:'shining lamp',emoji:'🔆',take:true,look:'Your lamp shines with a small yellow flame. The shiny dish throws the light ahead of you.'},
+  board:{name:'tag board',emoji:'🔢',look:'You find hook 47. It is empty! Under it, someone wrote TOMAS in pencil, long ago. A sign says: HANG YOUR TAG WHEN YOU GO IN. TAKE IT WHEN YOU COME OUT.',lookNote:'Hook 47 on the tag board is empty.'},
+  door:{name:'big wood door',emoji:'🚪',look:'A thick, heavy door. On the outside, there is a wooden bar to lock it shut.'},
+  ruiz2:{kind:'friend',name:'Mr. Ruiz',emoji:'👷',look:'You can only hear Mr. Ruiz in the dark. He is right next to you.',talk:'"Do not worry," says Mr. Ruiz. "My flashlight is dead, but you have that old lamp. Can you get it going? You remember how?"',ask:[
+   {q:'how to get out',a:'"There is an old tunnel out the back of the hill," says Mr. Ruiz. "Fresh air comes in that way. If you get lost, follow the air. It always goes toward the way out."',note:'To find the way out, follow the air.'},
+   {q:'about the lamp',a:'"Carbide in the bottom, water in the top, then spark it," he says.'}]},
+  beam:{name:'marks on the beam',emoji:'🪵',look:'Someone cut words and arrows into the old beam with a knife.',read:'LEFT: WATER. RIGHT: OLD SHAFT, KEEP OUT. STRAIGHT: LUNCH AND AIR DOOR. — T.',note:'The beam says: left is water, right is the old shaft, straight is lunch and the air door.'},
+  flame:{name:'lamp flame',emoji:'🔥',look:'You hold your lamp still and watch. The little flame leans a bit. It leans toward the tunnel that goes straight on. The air is moving that way.',lookNote:'My lamp flame leans toward the tunnel that goes straight on.'},
+  pail:{name:'old lunch pail',emoji:'🪣',look:'A dented tin lunch pail. Scratched on the lid is a name: TOMAS. You lift the lid. Something round and brass is inside!',find:['tag47']},
+  tag47:{name:'brass tag 47',emoji:'🏅',take:true,look:'A round brass tag with a hole at the top. It says 47. It was Great-Grandpa Tomas\'s tag!',giveVerb:'Give',giveText:'You hold out the brass tag.'},
+  cage:{name:'bird cage',emoji:'🐦',look:'A small, empty bird cage. Long ago, miners brought canaries into the mine. If the air went bad, the little bird would get sleepy first. Then the miners knew to get out fast.',lookNote:'Miners took canaries into the mine to warn them about bad air.'},
+  oilcan:{name:'oil can',emoji:'🛢️',take:true,look:'A little oil can with a long thin spout. There is still some oil inside.',useOn:{airdoor:{text:'You drip oil on the rusty hinges. Squeak... squeak... The door swings open! Cool, fresh air pours in.',becomes:'airdoor_open'}}},
+  airdoor:{name:'air door',emoji:'🚪',look:'A heavy wood door. Miners used doors like this to keep the air moving the right way. The hinges are orange with rust. It is stuck.'},
+  airdoor_open:{name:'open air door',emoji:'🚪',look:'The air door is open. Fresh air blows through it.'},
+  grandma2:{kind:'friend',name:'Grandma',emoji:'👵',look:'Grandma runs up the path to you. She hugs you, hard hat and all.',talk:'"There you are!" Grandma says. "The power went out. I was so worried. Are you all right?"',wants:['tag47'],done:'Grandma takes the brass tag. She turns it over in her hand. "47," she whispers. "Grandpa\'s tag." Her eyes are wet, but she is smiling. Back at the tag board, she lets you hang it on hook 47. Now Tomas has come out of the mine at last. Pip pokes his head out. "That," he says, "was a good kind of dark."',win:true,after:'Grandma holds your hand all the way to the car.'}
+ }};
+const BUILT=[MINE,FIRE,HAT,CHIP,DRAGON,HEN,CHEESE,CRAB,LIGHT,LIBRARY,BELL,SNOW,CLOCK,BOTTLE];
 const SHELF=[
  {lv:0,t:'The Big Red Hat',em:'🎩',c:'#9c3d2f',id:'big-red-hat'},{lv:0,t:'Chip and the Fish',em:'🐟',c:'#2f7d5b',id:'chip-and-fish'},
  {lv:1,t:'The Sleepy Dragon',em:'🐉',c:'#b8392a',id:'sleepy-dragon'},{lv:1,t:'The Hen Got Out',em:'🐔',c:'#a0602e',id:'hen-got-out'},{lv:1,t:'Fire in the Snow',em:'🔥',c:'#b0502a',id:'fire-in-snow'},{lv:1,t:"Pip's Lost Cheese",em:'🧀',c:'#8a6a00',id:'pips-cheese'},
  {lv:2,t:"The Crab King's Crown",em:'🦀',c:'#1d6e7a',id:'crab-king'},{lv:2,t:'The Lighthouse Cat',em:'🐈',c:'#2f4f8a',id:'lighthouse-cat'},{lv:2,t:'The Library After Dark',em:'📚',c:'#5f3a96',id:'library-dark'},
- {lv:3,t:'The Lost Bell',em:'🔔',c:'#7a4a12',id:'lost-bell'},{lv:3,t:'The Snow Fort',em:'❄️',c:'#3d6a9a',id:'snow-fort'},{lv:3,t:'The Clockwork Garden',em:'🗝️',c:'#3f6b28',id:'clockwork-garden'},{lv:3,t:'The Map in the Bottle',em:'🍾',c:'#1f5a52',id:'map-bottle'}];
+ {lv:3,t:'The Lost Bell',em:'🔔',c:'#7a4a12',id:'lost-bell'},{lv:3,t:'The Snow Fort',em:'❄️',c:'#3d6a9a',id:'snow-fort'},{lv:3,t:'The Clockwork Garden',em:'🗝️',c:'#3f6b28',id:'clockwork-garden'},{lv:4,t:'Down in Copper Hill',em:'⛏️',c:'#6b4a2a',id:'copper-hill-mine'},{lv:3,t:'The Map in the Bottle',em:'🍾',c:'#1f5a52',id:'map-bottle'}];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -675,13 +727,15 @@ const room=id=>story.rooms.find(r=>r.id===id);
 const here=()=>(S.rt[S.room]||[]).filter(id=>T(id));
 const theName=t=>/^[A-Z]/.test(t.name)?t.name:'the '+t.name;
 const names=ids=>ids.filter(T).map(i=>T(i).emoji+' '+T(i).name).join(', ');
-function newState(){const rt={};story.rooms.forEach(r=>rt[r.id]=[...(r.things||[])]);return{room:story.start,pocket:[...(story.pocket||[])],rt,found:{},got:{},done:{},won:false,winText:'',log:story.intro?[{t:story.intro,k:'big'}]:[],sel:null}}
-function startStory(st,fresh){if(st.nodes){story=st;const sv=fresh?null:store.get('sd.game.'+st.id);S=(sv&&sv.node&&st.nodes[sv.node])?sv:{node:st.start,items:[...(st.items||[])],flags:[...(st.flags||[])],back:[],msg:''};renderPlay();return}story=st;const saved=fresh?null:store.get('sd.game.'+st.id);S=(saved&&room(saved.room)&&saved.rt)?saved:newState();renderPlay()}
+function newState(){const rt={};story.rooms.forEach(r=>rt[r.id]=[...(r.things||[])]);return{notes:[],parts:[],room:story.start,pocket:[...(story.pocket||[])],rt,found:{},got:{},done:{},won:false,winText:'',log:story.intro?[{t:story.intro,k:'big'}]:[],sel:null}}
+function startStory(st,fresh){if(st.nodes){story=st;const sv=fresh?null:store.get('sd.game.'+st.id);S=(sv&&sv.node&&st.nodes[sv.node])?sv:{node:st.start,items:[...(st.items||[])],flags:[...(st.flags||[])],back:[],msg:''};renderPlay();return}story=st;const saved=fresh?null:store.get('sd.game.'+st.id);S=(saved&&room(saved.room)&&saved.rt)?saved:newState();S.notes=S.notes||[];S.parts=S.parts||[];enterPart();renderPlay()}
 const save=()=>store.set('sd.game.'+story.id,S);
 function log(t,k=''){S.log.push({t,k});if(S.log.length>12)S.log.shift()}
 function place(id){if(S.pocket.includes(id)||Object.values(S.rt).some(a=>a.includes(id)))return;S.rt[S.room].push(id)}
-function look(id){const t=T(id);log(t.look||`It is ${theName(t)}.`);if(t.find?.length&&!S.found[id]){S.found[id]=1;t.find.filter(T).forEach(place);log('You found: '+names(t.find)+'!','big')}}
-function read(id){const t=T(id);if(t.read)log(t.read,'note');else log(`There are no words to read on ${theName(t)}.`)}
+function note(t){if(t&&!S.notes.includes(t)){S.notes.push(t);log('You write it in your notebook.','note')}}
+function enterPart(){const p=room(S.room)?.part;if(p&&!S.parts.includes(p)){S.parts.push(p);log(p,'part')}}
+function look(id){const t=T(id);log(t.look||`It is ${theName(t)}.`);if(t.lookNote)note(t.lookNote);if(t.find?.length&&!S.found[id]){S.found[id]=1;t.find.filter(T).forEach(place);log('You found: '+names(t.find)+'!','big')}}
+function read(id){const t=T(id);if(t.read){log(t.read,'note');if(t.note)note(t.note)}else log(`There are no words to read on ${theName(t)}.`)}
 function take(id){const t=T(id);if(!t.take||t.kind==='friend'){log(`You can not take ${theName(t)}.`);return}S.rt[S.room]=S.rt[S.room].filter(x=>x!==id);S.pocket.push(id);log(`You take ${theName(t)}. It is in your pocket now.`);S.sel=null}
 function talk(id){const t=T(id);log(S.done[id]?(t.after||t.done):(t.talk||`${cap(theName(t))} smiles at you.`))}
 function give(id,fid){const t=T(id),f=T(fid);if(!t||!f)return;const wants=(f.wants||[]).filter(T),got=S.got[fid]||(S.got[fid]=[]);
@@ -697,11 +751,19 @@ function magic(word,only){const w=String(word||'').trim().toLowerCase();if(!w)re
  const t=T(hit);log(t.magicText||'Something happens!','big');
  if(t.becomes&&T(t.becomes)){const swap=a=>a.map(x=>x===hit?t.becomes:x);S.pocket=swap(S.pocket);S.rt[S.room]=swap(S.rt[S.room])}
  (t.magicFind||[]).filter(T).forEach(place);S.sel=null;return true}
-function go(x){if(!x||!room(x.to))return;if(x.needs&&T(x.needs)&&!S.pocket.includes(x.needs)&&!here().includes(x.needs)){log(x.blocked||'You can not go that way yet.','pip');return}S.room=x.to;S.sel=null;S.log=[]}
+function useWith(id,tid){const t=T(id),o=T(tid);if(!t||!o)return;const u=(t.useOn||{})[tid];
+ if(!u){log(t.useFail||`You try the ${t.name} with ${theName(o)}. Nothing happens.`);S.sel=null;return}
+ log(u.text||'It works!',u.becomes||u.find||u.self?'big':'');
+ const swap=(a,from,to)=>a.map(x=>x===from?to:x);
+ if(u.becomes&&T(u.becomes)){S.pocket=swap(S.pocket,tid,u.becomes);S.rt[S.room]=swap(S.rt[S.room],tid,u.becomes)}
+ if(u.self==='gone')S.pocket=S.pocket.filter(x=>x!==id);else if(u.self&&T(u.self))S.pocket=swap(S.pocket,id,u.self);
+ (u.find||[]).filter(T).forEach(place);if(u.note)note(u.note);S.sel=null}
+function ask(fid,k){const f=T(fid),q=(f.ask||[])[k];if(!q)return;log(q.a);if(q.note)note(q.note);(q.gives||[]).filter(x=>T(x)&&!S.pocket.includes(x)).forEach(x=>{S.pocket.push(x);log('You got: '+names([x])+'!','big')})}
+function go(x){if(!x||!room(x.to))return;if(x.needs&&T(x.needs)&&!S.pocket.includes(x.needs)&&!here().includes(x.needs)){log(x.blocked||'You can not go that way yet.','pip');return}S.room=x.to;S.sel=null;S.log=[];enterPart()}
 function hint(){log(room(S.room).hint||'Tap things to see what you can do. Look at everything!','pip')}
 
 /* ---------- typing parser ---------- */
-const V={look:'look',l:'look',see:'look',x:'look',take:'take',get:'take',grab:'take',pick:'take',read:'read',talk:'talk',speak:'talk',ask:'talk',hi:'talk',hello:'talk',give:'give',sing:'give',put:'give',go:'go',walk:'go',run:'go',say:'say',help:'hint',hint:'hint',pip:'hint',pocket:'pocket',i:'pocket',bag:'pocket',inventory:'pocket'};
+const V={look:'look',l:'look',see:'look',x:'look',take:'take',get:'take',grab:'take',pick:'take',read:'read',talk:'talk',speak:'talk',ask:'talk',hi:'talk',hello:'talk',give:'give',sing:'give',put:'give',use:'use',ask:'ask',go:'go',walk:'go',run:'go',say:'say',help:'hint',hint:'hint',pip:'hint',pocket:'pocket',i:'pocket',bag:'pocket',inventory:'pocket'};
 const STOP=new Set(['a','an','the','to','at','on','with','my','up','in','of','go']);
 function findThing(ws,pool){ws=ws.filter(w=>!STOP.has(w));const nums=ws.filter(w=>/^\d+$/.test(w)),wd=ws.filter(w=>!/^\d+$/.test(w));
  return pool.find(id=>{const nw=T(id).name.toLowerCase().split(/\s+/),nn=nw.filter(w=>/^\d+$/.test(w));if(nums.length&&!nums.every(n=>nn.includes(n)))return false;return wd.some(w=>nw.some(n=>close(w,n)))||(!wd.length&&nums.length)})}
@@ -721,6 +783,12 @@ function parse(raw){raw=raw.trim();if(!raw)return;log('> '+raw,'you');const ws=r
   case 'talk':{const fr=here().filter(id=>T(id).kind==='friend');const id=findThing(rest,fr)||fr[0];if(!id)return log('There is no one here to talk to.','pip');talk(id);return}
   case 'give':{const id=need(findThing(rest,S.pocket),'Is it in your pocket?');if(!id)return;const fr=here().filter(x=>T(x).kind==='friend');const f=findThing(rest.filter(w=>!T(id).name.toLowerCase().split(' ').includes(w)),fr)||fr[0];if(!f)return log('There is no one here to give it to.','pip');give(id,f);return}
   case 'go':{const x=findExit(rest);if(x)go(x);else log('Pip does not see that way. Look at the ways to go.','pip');return}
+  case 'use':{const pi=rest.findIndex(w=>['on','with','in','into','to'].includes(w));const L=pi<0?rest:rest.slice(0,pi),R=pi<0?[]:rest.slice(pi+1);
+   let id=findThing(L,S.pocket);if(!id)return log('Pip can not find that. Is it in your pocket?','pip');
+   let tid=R.length?findThing(R,[...here(),...S.pocket].filter(x=>x!==id)):null;if(!tid)return log('Use it with what? Try: use the '+T(id).name+' on something.','pip');
+   if(!(T(id).useOn||{})[tid]&&S.pocket.includes(tid)&&(T(tid).useOn||{})[id])[id,tid]=[tid,id];
+   useWith(id,tid);return}
+  case 'ask':{const fr=here().filter(id=>T(id).kind==='friend');const f=findThing(rest,fr)||fr[0];if(!f)return log('There is no one here to ask.','pip');const qs=T(f).ask||[];const ab=rest.slice(rest.indexOf('about')+1);let k=qs.findIndex(q=>ab.some(w=>w.length>2&&q.q.toLowerCase().split(/\W+/).some(n=>close(w,n))));if(k<0){if(!qs.length)return talk(f);return log('You can ask '+qs.map(q=>q.q).join(', or ')+'.','pip')}ask(f,k);return}
   case 'say':{if(!magic(rest.join(' ')))log('Nothing happens.','pip');return}
   case 'hint':hint();return;
   case 'pocket':log(S.pocket.length?'In your pocket: '+names(S.pocket):'Your pocket is empty.');return}}
@@ -732,6 +800,8 @@ function panel(id){const t=T(id);if(!t)return'';const inP=S.pocket.includes(id),
  const b=['<button data-a="look">Look</button>'];if(t.read)b.push('<button data-a="read">Read</button>');if(t.kind==='friend')b.push('<button data-a="talk">Talk</button>');
  if(t.take&&inR&&t.kind!=='friend')b.push('<button data-a="take">Take</button>');
  if(inP)fr.forEach(f=>b.push(`<button data-a="give" data-to="${esc(f)}">${esc(t.giveVerb||'Give')} to ${esc(T(f).name)}</button>`));
+ if(inP&&t.useOn)[...here(),...S.pocket].filter(x=>x!==id&&T(x).kind!=='friend').forEach(x=>b.push(`<button data-a="use" data-to="${esc(x)}">Use with ${esc(T(x).name)}</button>`));
+ if(t.kind==='friend'&&inR)(t.ask||[]).forEach((q,k)=>b.push(`<button data-a="ask" data-k="${k}">Ask ${esc(q.q)}</button>`));
  if(canSpeak)b.push('<button data-a="hear">Hear it</button>');
  const m=t.magicWord?`<form class="magic"><label for="mw">Say a magic word:</label><div class="row"><input id="mw" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Say it</button></div></form>`:'';
  return`<div class="act"><div class="acthead">${esc(t.emoji||'')} ${esc(t.name)}</div><div class="row">${b.join('')}</div>${m}</div>`}
@@ -740,19 +810,20 @@ function renderPlay(){if(story.nodes)return renderChapter();$('#typeTg').hidden=
  const pg=$('#pg');
  if(S.won){pg.innerHTML=`<div class="win"><h2>You did it!</h2><p class="say">${words(S.winText)}</p>${spk(S.winText)}<div class="row"><button class="btn primary" data-a="restart">Play again</button><button class="btn" data-a="shelf">Pick another story</button><button class="btn" data-a="tomake">Make your own story</button></div></div>`;save();return}
  const r=room(S.room),h=here(),fr=h.filter(id=>T(id).kind==='friend'),it=h.filter(id=>T(id).kind!=='friend'),lg=S.log.slice(-4);
- pg.innerHTML=`<div class="rhead"><h2>${esc(r.name)}</h2>${spk(r.name+'. '+r.text)}</div>
+ pg.innerHTML=`${r.part?`<p class="partname">${esc(r.part)}</p>`:''}<div class="rhead"><h2>${esc(r.name)}</h2>${spk(r.name+'. '+r.text)}</div>
  <p class="say">${words(r.text)}</p>
  ${fr.length?`<h3>Who is here</h3>${row(fr)}${fr.map(id=>{const f=T(id),w=(f.wants||[]).filter(T);return w.length>1&&!S.done[id]?`<p class="prog">${esc(cap(theName(f)))} has ${(S.got[id]||[]).length} of ${w.length}.</p>`:''}).join('')}`:''}
  <h3>You see</h3>${row(it,'Nothing else here.')}
  ${lg.length?`<div class="log">${lg.map((m,i)=>`<div class="msg ${esc(m.k)} ${i===lg.length-1?'new':''}">${m.k==='pip'?'<svg class="pip" aria-label="Pip says"><use href="#i-pip"/></svg>':''}<span>${words(m.t)}</span>${m.k==='you'?'':spk(m.t)}</div>`).join('')}</div>`:''}
  <h3>Ways to go</h3><div class="go">${(r.exits||[]).filter(x=>room(x.to)).map((x,i)=>`<button data-a="go" data-i="${i}">${esc(x.label||'Go')}</button>`).join('')||'<p class="none">No ways out yet.</p>'}</div>
  <h3>In your pocket</h3>${row(S.pocket,'Nothing yet.')}
+ ${S.notes.length?`<h3>Your notebook</h3><ol class="notes">${S.notes.map(n=>`<li>${words(n)}</li>`).join('')}</ol>`:''}
  ${typing?`<form class="typing" id="typeForm"><label for="cmd">Type what to do (like: take lamp)</label><div class="row"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">Do it</button></div></form>`:''}
  <div class="tools"><button class="btn" data-a="hint"><svg width="28" height="28" aria-hidden="true" style="vertical-align:middle"><use href="#i-pip"/></svg> Ask Pip</button></div>`;
  save();if(typing&&fromTyping)$('#cmd')?.focus();const mw=$('#mw');if(mw&&!fromTyping)mw.focus({preventScroll:true});fromTyping=false}
 function act(a,el){if(story.nodes&&chapterAct(a,el))return;const id=S.sel;
  if(a==='look'&&id)look(id);else if(a==='read'&&id)read(id);else if(a==='take'&&id)take(id);else if(a==='talk'&&id)talk(id);
- else if(a==='give'&&id)give(id,el.dataset.to);else if(a==='hear'&&id){speak(T(id).name);return}
+ else if(a==='give'&&id)give(id,el.dataset.to);else if(a==='use'&&id)useWith(id,el.dataset.to);else if(a==='ask'&&id)ask(id,+el.dataset.k);else if(a==='hear'&&id){speak(T(id).name);return}
  else if(a==='go'){go((room(S.room).exits||[]).filter(x=>room(x.to))[+el.dataset.i])}
  else if(a==='hint')hint();else if(a==='restart'){startStory(story,true);return}else if(a==='tomake'){show('make');return}else if(a==='shelf'){show('play');return}
  renderPlay()}
@@ -765,10 +836,10 @@ $('#pg').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='type
 $('#typeTg').addEventListener('click',()=>{typing=!typing;store.set('sd.typing',typing);$('#typeTg').setAttribute('aria-pressed',typing);fromTyping=typing;renderPlay()});
 $('#restart').addEventListener('click',()=>startStory(story,true));
 // Shelf headings, with the Learning Folk reading stage each level suits (checked word by word).
-const LVL_NAMES={0:'Stages 2–3 · first adventures',1:'Stage 4 · read, explore and solve',2:'Stage 5 · longer adventures',3:'Stage 5 · the longest adventures'};
-const LVL_STAGE={0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
+const LVL_NAMES={4:'Stage 6 · stories in parts, with a notebook',0:'Stages 2–3 · first adventures',1:'Stage 4 · read, explore and solve',2:'Stage 5 · longer adventures',3:'Stage 5 · the longest adventures'};
+const LVL_STAGE={4:'Stage 6',0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
 function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv==='ch'?'Chapter book':o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
- $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
+ $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3,4].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
  <div class="lvl">Stage 5 and up · chapter adventures</div><div class="books">${CH.map(o=>card({t:o.title,em:o.em,c:o.c,lv:'ch'},o.id)).join('')}</div>
  <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
 $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||CH.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
