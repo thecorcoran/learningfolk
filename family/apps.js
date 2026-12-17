@@ -18,7 +18,7 @@
     // Reading Folk
     { id: 'soundstudio', name: 'Sound Studio', path: '/reading/sound-studio/', program: 'reading', worker: true, ls: ['learningfolk.soundstudio.'], idb: ['learningfolk-soundstudio'] },
     { id: 'wordcastle', name: 'Word Castle', path: '/reading/word-castle/', program: 'reading', worker: true, ls: ['word-castle:'], idb: ['word-castle-audio'] },
-    { id: 'storycave', name: 'Story Cave', path: '/reading/story-cave/', program: 'reading', worker: false, ls: ['sd.'], idb: [] },
+    { id: 'storycave', name: 'Story Cave', path: '/reading/story-cave/', program: 'reading', worker: false, ls: ['sd.', 'lf-sc-covers'], idb: [] },
     { id: 'readtome', name: 'Read to Me', path: '/reading/read-to-me/', program: 'reading', worker: true, ls: ['learningfolk.readtome.'], idb: ['learningfolk-readtome'] },
     { id: 'readitagain', name: 'Read It Again', path: '/reading/read-it-again/', program: 'reading', worker: false, ls: ['learningfolk.readitagain.'], idb: ['learningfolk-readitagain'] },
     { id: 'soundgames', name: 'Sound Games', path: '/reading/sound-games/', program: 'reading', worker: false, ls: ['learningfolk.soundgames.'], idb: [] },

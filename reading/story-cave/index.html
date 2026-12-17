@@ -168,10 +168,17 @@ h1,h2,.gtitle,.shelf-h h2,.win h2{font-family:Georgia,"Times New Roman",serif;fo
 .page{border:2px solid var(--line);box-shadow:none;border-radius:22px}
 .scene{border-bottom:1px solid var(--line)}
 .lvl{font-family:Georgia,serif;font-weight:400;font-size:20px;color:var(--ink)}
-.book{background:color-mix(in oklab,var(--c,#6a3fa3) 72%,#4b4136);box-shadow:inset 7px 0 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.08);font-family:Georgia,serif;font-size:17px;border-radius:6px 14px 14px 6px}
+:root[data-covers=muted] .book{background:color-mix(in oklab,var(--c,#6a3fa3) 72%,#4b4136)}
+.book{box-shadow:inset 7px 0 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.08);font-family:Georgia,serif;font-size:17px;border-radius:6px 14px 14px 6px}
 .book .lv{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
 .book .done{background:var(--bg);color:var(--ink)}
 .chip{background:var(--card)}
+.book .label{align-self:center;width:96px;height:96px;margin:2px 0 6px;background:#FBF6EA;border-radius:10px;display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(0,0,0,.06)}
+.book .label img{width:86px;height:86px}
+.books .book{width:176px}
+.covers{font-size:15px;color:var(--soft);display:flex;gap:6px;justify-content:center;align-items:center;margin-top:10px}
+.covers button{min-height:36px;padding:2px 14px;border-radius:999px;border:2px solid var(--line);background:transparent}
+.covers button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
 .msg{background:var(--paper)}
 </style>
 </head>
@@ -852,11 +859,13 @@ $('#typeTg').addEventListener('click',()=>{typing=!typing;store.set('sd.typing',
 $('#restart').addEventListener('click',()=>startStory(story,true));
 // Shelf headings, with the Learning Folk reading stage each level suits (checked word by word).
 const LVL_NAMES={6:'Reader 3 · typed adventures',5:'Reader 2 · chapter books',4:'Reader 1 · stories in parts',0:'Stages 2–3 · first adventures',1:'Stage 4 · read, explore and solve',2:'Stage 5 · longer adventures',3:'Stage 5 · the longest adventures'};
+const INK=new Set(["attic-trunk", "big-red-hat", "cabin-tunnel", "cape-flattery", "cedar-lantern", "chip-and-fish", "clock-tower", "clockwork-garden", "copper-hill-deep", "copper-hill-mine", "crab-king", "dig-sand", "down-the-crater", "duck-truck", "fire-in-snow", "fish-for-dad", "fossil-fish", "fox-in-box", "francis-wolf", "frog-on-log", "goat-roof", "heather-hunt", "hen-got-out", "hollow-tree", "in-between-wood", "island-cave", "key-in-ivy", "kite-tree", "library-after-dark", "lighthouse-cat", "lighthouse-log", "little-submarine", "lookout-peak", "lost-atlas", "lost-bell", "lost-pup", "map-in-bottle", "moving-mountain", "mud-on-rug", "nautilus", "night-train", "octopus-low-tide", "pips-cheese", "queen-bee-cake", "rain-boat", "robin-basket", "seed-thief", "ship-fog", "sleepy-dragon", "snail-mail", "snow-fort", "stockade", "thread-mountain", "treehouse-radio", "treehouse", "troll-pass", "tugboat-barge", "wild-wood", "windmill-storm"]);
+let COVERS=(()=>{try{return localStorage.getItem('lf-sc-covers')||'muted'}catch(e){return 'muted'}})();document.documentElement.dataset.covers=COVERS;
 const LVL_STAGE={6:'Reader 3',5:'Reader 2',4:'Reader 1',0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
-function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv==='ch'?'Chapter book':o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
- $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3,4,5,6].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
+function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}>${o.id&&INK.has(o.id)?`<span class="label"><img src="/img/ink/${esc(o.id)}.png" alt="" width="80" height="80" loading="lazy"></span>`:`<span class="em">${esc(o.em)}</span>`}<span class="bt">${esc(o.t)}</span><span class="lv">${on?(o.lv==='ch'?'Chapter book':o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
+ $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p><p class="covers" role="group" aria-label="Book colors">Book colors: <button data-covers="muted" aria-pressed="${COVERS==='muted'}">Muted</button><button data-covers="bright" aria-pressed="${COVERS==='bright'}">Bright</button></p></div>${[0,1,2,3,4,5,6].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
   <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
-$('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||CH.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
+$('#shelf').addEventListener('click',e=>{const cv=e.target.closest('button[data-covers]');if(cv){COVERS=cv.dataset.covers;try{localStorage.setItem('lf-sc-covers',COVERS)}catch(x){}document.documentElement.dataset.covers=COVERS;renderShelf();return}const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||CH.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
 function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;$('#backBtn').hidden=false;window.scrollTo(0,0)}
 $('#toShelf').addEventListener('click',()=>show('play'));
 $('#backBtn').addEventListener('click',()=>show('play'));
