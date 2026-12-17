@@ -1,0 +1,19 @@
+/* LearningFolk house frame for the big games: the title, help and menu cards are a sheet of
+   paper with the logo and the one menu; the play field keeps its own world. */
+.lf-cardbar{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;
+ margin:0 0 14px;padding:0 0 10px;border-bottom:1px solid #DDD5C7;text-align:left;
+ font:15px/1.4 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.lf-cardbar a{color:#2B2B2B;text-decoration:none}
+.lf-cardbar .lf-name{display:flex;align-items:center;gap:8px;font-family:Georgia,"Times New Roman",serif;font-size:18px}
+.lf-cardbar .lf-name b{font-weight:400;color:#2F7D5B}
+.lf-cardbar img{width:46px;height:auto;display:block}
+.lf-cardbar nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.lf-cardbar nav a{font-size:14px;white-space:nowrap}
+.lf-cardbar nav a:hover{color:#2F7D5B}
+.lf-cardbar nav a.today{border:1.5px solid #1F2420;border-radius:999px;padding:2px 10px}
+.lf-paper{background:#F6F1E7!important;color:#2B2B2B!important;border:2px solid #DDD5C7!important;
+ font-family:"Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif!important;
+ box-shadow:0 24px 60px rgba(0,0,0,.45)!important}
+.lf-paper h1,.lf-paper h2{font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;color:#2B2B2B!important}
+.lf-paper p,.lf-paper .lf-soft{color:#4A4A47!important}
+.lf-paper strong,.lf-paper b{color:#2F7D5B}

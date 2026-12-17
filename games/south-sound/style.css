@@ -148,3 +148,20 @@ body {
 .quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 4px}
 .quick button{font:inherit;font-size:13px;background:transparent;color:inherit;border:1px solid currentColor;opacity:.75;border-radius:999px;padding:5px 12px;cursor:pointer}
 .quick button:hover,.quick button:focus-visible{opacity:1}
+
+/* Learning Folk house look: on a light screen the log is ink on paper, like a ship's log;
+   on a dark screen it stays the night terminal. */
+.ss-bar{margin:-0.9rem -1rem 0.9rem;padding-left:1rem;padding-right:1rem;background:transparent}
+@media (prefers-color-scheme: light){
+  html,body{background:#F6F1E7;color:#2B2B2B}
+  .hud,.prompt-line,.feedback-bar{border-color:#DDD5C7}
+  .hud,.line.note,.prompt-glyph{color:#5E5E5E}
+  .line.echo{color:#8A8A82}
+  .line.title{color:#1F2420}
+  .line.warn{color:#9C3D2F}
+  #command{color:#1F2420}
+  #send-log-btn,.feedback-bar button{border-color:#C9C0B0;color:#5E5E5E}
+  #send-log-btn:hover,.feedback-bar button:hover:not(:disabled){border-color:#2B2B2B;color:#2B2B2B}
+  .feedback-bar input{background:#fff;border-color:#DDD5C7;color:#2B2B2B}
+  .quick button{color:#2F7D5B}
+}

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Paul Bunyan: Timber Country — Sprite-Stacked Forest Game</title>
+    <link rel="stylesheet" href="/lf-game.css" />
   <style>
 
     :root {
@@ -751,7 +752,14 @@
         align-items: flex-end;
       }
     }
-  </style>
+  
+    /* house look for the start card */
+    #startOverlay .ctrl-box{background:#fff;border-color:#DDD5C7;color:#2B2B2B}
+    #startOverlay .ctrl-box strong{color:#9C3D2F}
+    #startOverlay .cta-btn{background:#2F7D5B;color:#fff;box-shadow:none}
+    #startOverlay .cta-btn:hover{background:#276b4d}
+    #startOverlay .modal-card h1{font-size:30px}
+</style>
 </head>
 <body>
   <div id="game-wrap">
@@ -844,8 +852,8 @@
 
     <!-- Start Overlay -->
     <div class="overlay" id="startOverlay">
-      <div class="modal-card">
-        <span class="modal-badge">Sprite-Stacked 2.5D Engine</span>
+      <div class="modal-card lf-paper">
+        <div class="lf-cardbar"><a class="lf-name" href="/kids/"><img src="/img/logo-240.png" width="46" height="30" alt="">Learning <b>Folk</b></a><nav aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/">Family life</a><a class="today" href="/today/">Today</a></nav></div>
         <h1>Paul Bunyan:<br />Timber Country</h1>
         <p>
           Paul Bunyan and <strong>Babe the Blue Ox (B)</strong> have four timber claims to clear before winter:

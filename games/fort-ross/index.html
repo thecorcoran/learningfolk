@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Fort Ross: 1812 — Sprite-Stacking Pacific RTS</title>
+<link rel="stylesheet" href="/lf-game.css">
 <style>
   :root {
     --bg-dark: #14100d;
@@ -281,6 +282,21 @@
     .cmd-grid { grid-template-columns: repeat(2, 1fr); }
     .hide-sm { display: none; }
   }
+
+  /* house look for the start and help cards */
+  .lf-paper .modal-head{border-bottom-color:#DDD5C7}
+  .lf-paper .modal-head h2{font-size:24px}
+  .lf-paper p[style],.lf-paper div[style],#help-body{color:#4A4A47!important}
+  .lf-paper .faction-card{background:#fff;border-color:#DDD5C7}
+  .lf-paper .faction-card:hover{border-color:#2F7D5B;background:#fff}
+  .lf-paper .faction-card.selected{border-color:#2F7D5B;background:#EEF5F0;box-shadow:0 0 0 1px #2F7D5B}
+  .lf-paper .f-name{color:#2B2B2B}
+  .lf-paper .f-zone{color:#9C3D2F}
+  .lf-paper .f-desc{color:#4A4A47}
+  .lf-paper .f-swatch{border-color:rgba(0,0,0,.25)}
+  .lf-paper .primary-btn{background:#2F7D5B;border-color:#2F7D5B;color:#fff}
+  .lf-paper .close-btn{border-color:#2B2B2B;color:#2B2B2B}
+  .lf-paper #help-body b,.lf-paper #help-body strong,.lf-paper #help-body h3{color:#2F7D5B}
 </style>
 </head>
 <body>
@@ -358,10 +374,10 @@
 
 <!-- Start / Faction Modal -->
 <div class="modal-backdrop" id="start-modal">
-  <div class="modal-box">
+  <div class="modal-box lf-paper">
+    <div class="lf-cardbar"><a class="lf-name" href="/kids/"><img src="/img/logo-240.png" width="46" height="30" alt="">Learning <b>Folk</b></a><nav aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/">Family life</a><a class="today" href="/today/">Today</a></nav></div>
     <div class="modal-head">
       <h2>Fort Ross: 1812 — Pacific Crossroads</h2>
-      <span style="font-size:12px;color:var(--muted)">Sprite-Stacking Tactical RTS</span>
     </div>
     <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#dfd2bc">
       Command a settlement across <b>Bodega Bay</b>, <b>Sandy Cove</b>, the <b>Fort Ross Bluff</b>, and the <b>Redwood Hillsides</b>. Begin in 1812 historical realism—then forge alliances, dominate coastal shipping, or wage alternate-history war for Northern California.
@@ -392,7 +408,7 @@
 
 <!-- Help / Victory Modal -->
 <div class="modal-backdrop hidden" id="help-modal">
-  <div class="modal-box">
+  <div class="modal-box lf-paper">
     <div class="modal-head">
       <h2 id="help-title">Commander's Field Guide</h2>
       <button class="close-btn" id="close-help">Close</button>
