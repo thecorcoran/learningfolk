@@ -139,7 +139,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 @media(max-width:420px){.books .book{width:calc(50% - 7px)}}
 .book{position:relative;min-height:190px;border:0;border-radius:8px 18px 18px 8px;padding:16px 14px 14px 22px;text-align:left;background:var(--c,#6a3fa3);color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:inset 8px 0 0 rgba(0,0,0,.22),0 6px 14px rgba(36,22,52,.18);font-size:19px;font-weight:700;line-height:1.2}
 .book .em{font-size:44px;line-height:1}
-.book .lv{margin-top:auto;font-size:14px;font-weight:400;opacity:.9}
+.book{font-weight:400}.book .lv{margin-top:auto;font-size:14px;font-weight:400;opacity:.9}
 .book .done{position:absolute;top:10px;right:10px;background:#ffd36b;color:#241634;border-radius:999px;padding:2px 10px;font-size:13px}
 .book[disabled]{opacity:.45;cursor:default}
 .book:not([disabled]):hover{transform:translateY(-3px)}
@@ -151,6 +151,28 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 .msg.part{background:var(--ink);color:var(--paper);font-weight:700}
 .prog{margin:8px 0 0;font-size:17px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.beam,.peck,.breath,.smoke circle,.zz text{animation:none}.zz text{opacity:1}}
+
+/* ---------- LearningFolk house look (prototype) ---------- */
+:root{--bg:#F6F1E7;--card:#fff;--ink:#2B2B2B;--soft:#5E5E5E;--line:#DDD5C7;--ember:#9C3D2F;--onEmber:#fff;--violet:#2F7D5B;--gold:#8a6a10;--paper:#FBF6EA;--chip:#EDE6D6;--good:#2F7D5B}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#F6F1E7,#1F2022);--card:light-dark(#fff,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);--soft:light-dark(#5E5E5E,#B8B5AC);--line:light-dark(#DDD5C7,#3E4145);--ember:light-dark(#9C3D2F,#E08A7A);--onEmber:light-dark(#fff,#1F2022);--violet:light-dark(#2F7D5B,#5FB088);--gold:light-dark(#8a6a10,#D9A21B);--paper:light-dark(#FBF6EA,#33363A);--chip:light-dark(#EDE6D6,#33363A);--good:light-dark(#2F7D5B,#5FB088)}}
+.top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:14px max(4vw,14px)}
+.brand{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:24px}
+.brand .logo{width:58px;height:auto}
+@media (prefers-color-scheme: dark){.brand .logo{filter:invert(.92)}}
+.brand small{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:13px;color:var(--soft);margin-left:4px}
+.brand b{font-weight:400;color:var(--violet)}
+.back{background:transparent;border-color:var(--violet);color:var(--violet);white-space:nowrap}
+.tabs button{border-color:var(--line);color:var(--ink);font-weight:400}
+.tabs button[aria-selected=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+h1,h2,.gtitle,.shelf-h h2,.win h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.page{border:2px solid var(--line);box-shadow:none;border-radius:22px}
+.scene{border-bottom:1px solid var(--line)}
+.lvl{font-family:Georgia,serif;font-weight:400;font-size:20px;color:var(--ink)}
+.book{background:color-mix(in oklab,var(--c,#6a3fa3) 72%,#4b4136);box-shadow:inset 7px 0 0 rgba(0,0,0,.18),0 3px 0 rgba(0,0,0,.08);font-family:Georgia,serif;font-size:17px;border-radius:6px 14px 14px 6px}
+.book .lv{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.book .done{background:var(--bg);color:var(--ink)}
+.chip{background:var(--card)}
+.msg{background:var(--paper)}
 </style>
 </head>
 <body>
@@ -160,7 +182,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 </svg>
 
 <header class="top">
- <div class="brand"><button class="back" id="backBtn" hidden aria-label="Back to the shelf">&#8592; Shelf</button><svg width="30" height="30" aria-hidden="true"><use href="#i-pip"/></svg> Story Cave</div>
+ <div class="brand"><button class="back" id="backBtn" hidden aria-label="Back to the shelf">&#8592; Shelf</button><a href="/reading/" aria-label="Reading Folk"><img class="logo" src="/img/logo-240.png" width="58" height="37" alt=""></a> Story <b>Cave</b> <small>from Reading Folk</small></div>
  <nav class="tabs" role="tablist">
   <button role="tab" id="tabPlay" aria-selected="true">Play</button>
   <button role="tab" id="tabMake" aria-selected="false">Make a Story</button>
