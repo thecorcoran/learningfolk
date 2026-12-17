@@ -3917,5 +3917,6 @@
   <button type="button" onclick="document.getElementById('lf-mouse-note').remove()" style="font:16px system-ui;padding:10px 20px;border-radius:999px;border:1px solid #F6F1E7;background:none;color:#F6F1E7">Look anyway</button></div>
 </div>
 <script>if (window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) document.getElementById('lf-mouse-note').style.display = 'flex';</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
 </html>
