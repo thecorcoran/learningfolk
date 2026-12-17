@@ -69,6 +69,7 @@ h3{margin:22px 0 8px;font-size:16px;color:var(--soft);font-weight:700}
 .msg.note{background:var(--paper);font-style:italic}
 .msg.you{background:transparent;padding-block:2px;font-size:17px}
 .msg.big{background:var(--paper);color:var(--ink);font-weight:700}
+.msg.words{font-size:.82em;font-style:italic;color:var(--muted,#6b6459);background:transparent;border:1px dashed currentColor}
 .msg .pip{flex:none;width:36px;height:36px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:2px dashed var(--line)}
 .typing{margin-top:16px}
@@ -325,32 +326,32 @@ h1,h2,.gtitle,.shelf-h h2,.win h2{font-family:Georgia,"Times New Roman",serif;fo
 <script>
 {
 const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',scene:'cave',
- intro:'Pip the mouse is in your pocket. "The dragon is up again," Pip says. "Can you help him sleep?"',
+ words:['dragon','mushroom','Ember'], intro:'Pip the mouse is in your pocket. "The dragon is up once more," Pip says. "Can you help him sleep?"',
  start:'path',
  rooms:[
-  {id:'path',name:'The Hill Path',text:'You are on a path. A big hill is in front of you. GRUMBLE! GRUMBLE! It is the dragon. He can not sleep.',hint:'Read the sign. Then take the lamp.',things:['sign','lamp'],exits:[{label:'Go in the cave',to:'door'}]},
-  {id:'door',name:'The Cave Door',text:'You are at the door of the cave. It is cold. Inside, it is very, very dark.',hint:'Is your lamp on? Tap the lamp. Say the magic word from the sign.',things:[],exits:[{label:'Go into the dark',to:'hall',needs:'lamp_on',blocked:'It is too dark! You need a light.'},{label:'Go back out',to:'path'}]},
-  {id:'hall',name:'The Long Hall',text:'You are in a long hall. Your lamp shines on the rock. You see a green glow. You hear a drip, drip. Far away, the dragon says GRUMBLE.',hint:'There are many ways to go. Look in every room!',things:['page1'],exits:[{label:'Go to the green glow',to:'mush'},{label:'Go to the drip, drip',to:'pool'},{label:'Go up the little steps',to:'nest'},{label:'Go to the GRUMBLE',to:'bed'},{label:'Go back to the door',to:'door'}]},
-  {id:'mush',name:'The Mushroom Room',text:'Mushrooms grow here. They glow green, like little lamps. One mushroom is very, very big.',hint:'Look at the big mushroom.',things:['mushroom'],exits:[{label:'Go back to the hall',to:'hall'}]},
-  {id:'pool',name:'The Little Pool',text:'Drip, drip, drip. Water falls into a little pool. A frog sits on a rock. The frog looks sad.',hint:'Talk to the frog. What does the frog want?',things:['frog'],exits:[{label:'Go back to the hall',to:'hall'}]},
-  {id:'nest',name:'The Old Nest',text:'This is the old nest. The dragon slept here when he was little. It is soft and dusty.',hint:'Read the box. Say the word it tells you.',things:['blanket','box','shell'],exits:[{label:'Go down the steps',to:'hall'}]},
-  {id:'bed',name:"The Dragon's Bed",text:'Here is the dragon! His name is Ember. He is big and red. He sits on his rock bed, but he can not sleep. GRUMBLE!',hint:'Talk to Ember. Give him what he needs. Tap a page to sing it to him.',things:['ember'],exits:[{label:'Go back to the hall',to:'hall'}]}
+  {id:'path',name:'The Hill Path',text:'You are on a path. A big hill is in front of you. GROWL! GROWL! It is the dragon. He can not sleep.',hint:'Read the board. Then take the lamp.',things:['sign','lamp'],exits:[{label:'Go in the cave',to:'door'}]},
+  {id:'door',name:'The Cave Door',text:'You are at the door of the cave. It is cold. Inside, it is very, very dark.',hint:'Is your lamp on? Tap the lamp. Say the word on the board.',things:[],exits:[{label:'Go in the dark',to:'hall',needs:'lamp_on',blocked:'It is too dark! You need a light.'},{label:'Go back out',to:'path'}]},
+  {id:'hall',name:'The Long Hall',text:'You are in a long hall. Your lamp shines on the rock. You see a green glow. You hear a drip, drip. Far off, the dragon says GROWL.',hint:'There are many ways to go. Look in each room!',things:['page1'],exits:[{label:'Go to the green glow',to:'mush'},{label:'Go to the drip, drip',to:'pool'},{label:'Go up the small steps',to:'nest'},{label:'Go to the GROWL',to:'bed'},{label:'Go back to the door',to:'door'}]},
+  {id:'mush',name:'The Mushroom Room',text:'Mushrooms grow here. They glow green, like small lamps. One mushroom is very, very big.',hint:'Look at the big mushroom.',things:['mushroom'],exits:[{label:'Go back to the hall',to:'hall'}]},
+  {id:'pool',name:'The Small Pool',text:'Drip, drip, drip. A stream falls in a small pool. A frog sits on a rock. The frog looks sad.',hint:'Talk to the frog. What does the frog want?',things:['frog'],exits:[{label:'Go back to the hall',to:'hall'}]},
+  {id:'nest',name:'The Old Nest',text:'This is the old nest. The dragon slept here when he was small. It is soft and dusty.',hint:'Read the box. Say the word it tells you.',things:['blanket','box','shell'],exits:[{label:'Go down the steps',to:'hall'}]},
+  {id:'bed',name:"The Dragon's Bed",text:'Here is the dragon! He is Ember. He is big and red. He sits on his rock bed, but he can not sleep. GROWL!',hint:'Talk to Ember. Give him what he needs. Tap a page to sing it to him.',things:['ember'],exits:[{label:'Go back to the hall',to:'hall'}]}
  ],
  things:{
-  sign:{name:'sign',emoji:'🪧',look:'It is an old wood sign. It has words on it.',read:'Dark cave! Take the lamp. Say GLOW to make it shine.'},
+  sign:{name:'board',emoji:'🪧',look:'It is an old wood board. It has words on it.',read:'Dark cave! Take the lamp. Say GLOW to make it shine.'},
   lamp:{name:'lamp',emoji:'🏮',take:true,look:'It is an old lamp. It is not on.',magicWord:'glow',magicText:'You say GLOW. The lamp shines bright!',becomes:'lamp_on'},
-  lamp_on:{name:'shining lamp',emoji:'🔆',take:true,look:'Your lamp shines bright. Now you can see in the dark.'},
+  lamp_on:{name:'bright lamp',emoji:'🔆',take:true,look:'Your lamp shines bright. Now you can see in the dark.'},
   page1:{name:'page 1',emoji:'📜',take:true,look:'A page with words on it. It is part of a song!',read:'Close your eyes, the moon is high,',giveVerb:'Sing',giveText:'You sing: "Close your eyes, the moon is high."'},
-  mushroom:{name:'big mushroom',emoji:'🍄',look:'It is so big! Something is under it.',find:['page2']},
-  page2:{name:'page 2',emoji:'📜',take:true,look:'Another page of the song!',read:'Stars are blinking in the sky,',giveVerb:'Sing',giveText:'You sing: "Stars are blinking in the sky."'},
-  frog:{kind:'friend',name:'frog',emoji:'🐸',look:'A little green frog. It looks sad.',talk:'Ribbit. I am sad. I lost my shiny shell. Find it, and I will give you a page I found.',wants:['shell'],done:'Ribbit! My shell! I am so happy. Here is a page for you.',gives:['page3'],after:'Ribbit! I love my shell.'},
+  mushroom:{name:'big mushroom',emoji:'🍄',look:'It is so big! There is a page by it.',find:['page2']},
+  page2:{name:'page 2',emoji:'📜',take:true,look:'One more page of the song!',read:'Stars are bright up in the sky,',giveVerb:'Sing',giveText:'You sing: "Stars are bright up in the sky."'},
+  frog:{kind:'friend',name:'frog',emoji:'🐸',look:'A small green frog. It looks sad.',talk:'Croak. I am sad. I lost my shiny shell. Find it, and I will give you a page I found.',wants:['shell'],done:'Croak! My shell! I am so happy. Here is a page for you.',gives:['page3'],after:'Croak! I love my shell.'},
   page3:{name:'page 3',emoji:'📜',take:true,look:'The frog found this page. It is wet!',read:'Fold your wings and rest your head,',giveVerb:'Sing',giveText:'You sing: "Fold your wings and rest your head."'},
-  blanket:{name:'blanket',emoji:'🧶',take:true,look:'A soft, warm blanket. It is very big.',giveText:'You put the blanket on Ember. "Ahh. Warm," he says.'},
-  box:{name:'box',emoji:'📦',look:'A little box. It is shut tight. There are words on the lid.',read:'The lid says: Say OPEN.',magicWord:'open',magicText:'Click! The box opens. A page is inside!',becomes:'box_open',magicFind:['page4']},
-  box_open:{name:'open box',emoji:'📦',look:'The box is open. It is empty now.'},
+  blanket:{name:'quilt',emoji:'🧶',take:true,look:'A soft, warm quilt. It is very big.',giveText:'You put the quilt on Ember. "Ahh. Warm," he says.'},
+  box:{name:'box',emoji:'📦',look:'A small box. It is shut tight. There are words on the lid.',read:'The lid says: Say POP.',magicWord:'pop',magicText:'Click! The lid pops up. A page is inside!',becomes:'box_open',magicFind:['page4']},
+  box_open:{name:'box',emoji:'📦',look:'The lid is up. It is empty now.'},
   shell:{name:'shiny shell',emoji:'🐚',take:true,look:'A shiny pink shell. Who lost it?'},
   page4:{name:'page 4',emoji:'📜',take:true,look:'The last page of the song!',read:'Sleep now in your rocky bed.',giveVerb:'Sing',giveText:'You sing: "Sleep now in your rocky bed."'},
-  ember:{kind:'friend',name:'Ember',emoji:'🐉',look:'Ember is a big red dragon. His eyes are wide open.',talk:'GRUMBLE! I am so cold. And I can not sleep! My mom sang me a song, but I lost the pages. Can you help me?',wants:['blanket','page1','page2','page3','page4'],more:'Ember yawns a big yawn. "More, please," he says.',done:'Ember shuts his eyes. He smiles a big smile. Snore... snore... The hill is quiet at last.',win:true,after:'Snore... snore...'}
+  ember:{kind:'friend',name:'Ember',emoji:'🐉',look:'Ember is a big red dragon. His eyes are wide.',talk:'GROWL! I am so cold. And I can not sleep! My mom sang me a song, but I lost the pages. Can you help me?',wants:['blanket','page1','page2','page3','page4'],more:'Ember yawns a big yawn. "More, please," he says.',done:'Ember shuts his eyes. He smiles a big smile. Snore... snore... The hill is quiet at last.',win:true,after:'Snore... snore...'}
  }};
 
 const egg=n=>({name:'egg',emoji:'🥚',take:true,look:'A brown egg. Mom needs this!',giveText:'Mom puts the egg in her big bowl.'});
@@ -358,50 +359,50 @@ const HEN={id:'hen-got-out',title:'The Hen Got Out',scene:'farm',
  intro:'Pip the mouse is in your pocket. "Uh oh," says Pip. "The hen got out! Let us go help Mom."',
  start:'kitchen',
  rooms:[
-  {id:'kitchen',name:'The Kitchen',text:'It is morning. Mom is in the kitchen with a big bowl. A key hangs on a hook by the door.',hint:'Talk to Mom. Take the key. Then go look for eggs!',things:['mom','key','milk'],exits:[{label:'Go out to the porch',to:'porch'}]},
-  {id:'porch',name:'The Porch',text:'You are on the porch. There are boots by the door. You can see the garden, the woodshed, and the big red barn.',hint:'Look at the boots.',things:['boots'],exits:[{label:'Go to the garden',to:'garden'},{label:'Go to the woodshed',to:'shed'},{label:'Go to the red barn',to:'barn',needs:'key',blocked:'The barn door is locked. You need a key.'},{label:'Go back in the kitchen',to:'kitchen'}]},
-  {id:'garden',name:'The Garden',text:'The garden has peas and big green lettuce. A crow sits on the fence. He looks at you.',hint:'Look at the lettuce. Talk to the crow.',things:['lettuce','crow'],exits:[{label:'Go back to the porch',to:'porch'}]},
-  {id:'shed',name:'The Woodshed',text:'It is dark in here. It smells like wood. There is a big wood pile and a sack of corn.',hint:'Look at the wood pile. Hens love corn!',things:['woodpile','corn'],exits:[{label:'Go back to the porch',to:'porch'}]},
+  {id:'kitchen',name:'The House',text:'It is dawn. Mom is in the house with a big bowl. A key hangs on a hook by the door.',hint:'Talk to Mom. Take the key. Then go look for eggs!',things:['mom','key','milk'],exits:[{label:'Go out to the porch',to:'porch'}]},
+  {id:'porch',name:'The Porch',text:'You are on the porch. There are boots by the door. You can see the patch, the wood shed, and the big red barn.',hint:'Look at the boots.',things:['boots'],exits:[{label:'Go to the patch',to:'garden'},{label:'Go to the wood shed',to:'shed'},{label:'Go to the red barn',to:'barn',needs:'key',blocked:'The barn door is locked. You need a key.'},{label:'Go back in the house',to:'kitchen'}]},
+  {id:'garden',name:'The Patch',text:'The patch has peas and big green beans. A crow sits on the fence. He looks at you.',hint:'Look at the lettuce. Talk to the crow.',things:['lettuce','crow'],exits:[{label:'Go back to the porch',to:'porch'}]},
+  {id:'shed',name:'The Wood Shed',text:'It is dark in here. It smells like wood. There is a big wood pile and a sack of corn.',hint:'Look at the wood pile. Hens love corn!',things:['woodpile','corn'],exits:[{label:'Go back to the porch',to:'porch'}]},
   {id:'barn',name:'The Barn',text:'The barn is big. The hay goes up to the roof. The cat sits in a box. She will not get up.',hint:'Look at the hay. Talk to the cat. What does she want?',things:['hay','cat'],exits:[{label:'Go out the back door',to:'woods'},{label:'Go back to the porch',to:'porch'}]},
-  {id:'woods',name:'The Edge of the Woods',text:'Tall trees grow here. The bushes shake and shake. Something is in there! A little sign is on a tree.',hint:'Read the sign. Say the word to the bushes.',things:['sign','bushes'],exits:[{label:'Go back in the barn',to:'barn'}]}
+  {id:'woods',name:'By the Woods',text:'Tall trees grow here. The shrubs shake and shake. A thing is in there! A small board is on a tree.',hint:'Read the board. Say the word to the shrubs.',things:['sign','bushes'],exits:[{label:'Go back in the barn',to:'barn'}]}
  ],
  things:{
-  mom:{kind:'friend',name:'Mom',emoji:'👩',look:'Mom has a big bowl. It is empty.',talk:'The hen got out! She laid eggs all over the farm. Can you find six eggs for me?',wants:['egg1','egg2','egg3','egg4','egg5','egg6'],more:'"Good job!" says Mom. "Find more eggs!"',done:'Six eggs! Mom makes a big breakfast. Eggs and toast for everyone. Yum, yum!',win:true,after:'Yum, yum!'},
+  mom:{kind:'friend',name:'Mom',emoji:'👩',look:'Mom has a big bowl. It is empty.',talk:'The hen got out! She laid eggs all round the farm. Can you find six eggs for me?',wants:['egg1','egg2','egg3','egg4','egg5','egg6'],more:'"Good job!" says Mom. "Find more eggs!"',done:'Six eggs! Mom makes a big meal. Eggs and toast for everyone. Yum, yum!',win:true,after:'Yum, yum!'},
   key:{name:'barn key',emoji:'🔑',take:true,look:'A big old key. It is for the barn door.'},
-  milk:{name:'cup of milk',emoji:'🥛',take:true,look:'A little cup of milk. Who likes milk?'},
-  boots:{name:'boots',emoji:'👢',look:'Big muddy boots. Look! Something is in one!',find:['egg1']},
-  lettuce:{name:'lettuce',emoji:'🥬',look:'Big green leaves. You see something under them!',find:['egg2']},
+  milk:{name:'cup of milk',emoji:'🥛',take:true,look:'A small cup of milk. Who likes milk?'},
+  boots:{name:'boots',emoji:'👢',look:'Big muddy boots. Look! A thing is in one!',find:['egg1']},
+  lettuce:{name:'lettuce',emoji:'🥬',look:'Big green leaves. You spot a thing by them!',find:['egg2']},
   crow:{kind:'friend',name:'crow',emoji:'🐦',look:'A big black crow on the fence.',talk:'Caw! I saw the hen! She ran past the barn to the woods. Caw, caw!'},
   woodpile:{name:'wood pile',emoji:'🪵',look:'So much wood! Look, an egg is on top!',find:['egg3']},
-  corn:{name:'corn',emoji:'🌽',take:true,look:'Yellow corn. Hens love corn!'},
-  hay:{name:'hay',emoji:'🌾',look:'Soft hay. Something is in it!',find:['egg4']},
-  cat:{kind:'friend',name:'cat',emoji:'🐈',look:'A gray cat in a box. She looks warm.',talk:'Mew. I am sitting on an egg. It is so warm here. But I would get up for some milk.',wants:['milk'],done:'The cat jumps up to drink the milk. She left an egg in the box!',gives:['egg5'],after:'Purr, purr.'},
-  sign:{name:'sign',emoji:'🪧',look:'A little wood sign on a tree.',read:'To call a hen, say COME.'},
-  bushes:{name:'bushes',emoji:'🌳',look:'The bushes shake and shake. Cluck?',magicWord:'come',magicText:'You say COME. Out pops the hen! Cluck, cluck!',magicFind:['hen']},
+  corn:{name:'corn',emoji:'🌽',take:true,look:'Gold corn. Hens love corn!'},
+  hay:{name:'hay',emoji:'🌾',look:'Soft hay. A thing is in it!',find:['egg4']},
+  cat:{kind:'friend',name:'cat',emoji:'🐈',look:'A gray cat in a box. She looks warm.',talk:'Mew. I sit on an egg. It is so warm here. But I would get up for some milk.',wants:['milk'],done:'The cat jumps up to drink the milk. She left an egg in the box!',gives:['egg5'],after:'Purr, purr.'},
+  sign:{name:'board',emoji:'🪧',look:'A small wood board on a tree.',read:'To call a hen, say COME.'},
+  bushes:{name:'shrubs',emoji:'🌳',look:'The shrubs shake and shake. Cluck?',magicWord:'come',magicText:'You say COME. Out pops the hen! Cluck, cluck!',magicFind:['hen']},
   hen:{kind:'friend',name:'hen',emoji:'🐔',look:'A brown hen. She looks hungry.',talk:'Cluck! I ran too far. I am so hungry. Do you have any corn?',wants:['corn'],done:'The hen eats the corn. Then she lays an egg, just for you! She runs home to her coop.',gives:['egg6'],after:'Cluck, cluck!'},
   egg1:egg(),egg2:egg(),egg3:egg(),egg4:egg(),egg5:egg(),egg6:egg()
  }};
 const CHEESE={id:'pips-cheese',title:"Pip's Lost Cheese",scene:'book',
- intro:'Pip the mouse hops out of your pocket. "Oh no!" he says. "Our party cheese is gone! Will you help me find it?"',
+ words:['spider','button','Cricket'], intro:'Pip the mouse hops out of your pocket. "Oh no!" he says. "Our party cheese is gone! Will you help me find it?"',
  start:'hole',
  rooms:[
-  {id:'hole',name:'The Mouse Hole',text:'This is Pip\'s home. It is small and warm. Dot is here. She is Pip\'s little sister. She looks sad.',hint:'Talk to Dot. Then go into the wall.',things:['dot'],exits:[{label:'Go into the wall',to:'wall'}]},
-  {id:'wall',name:'Inside the Wall',text:'It is dark in the wall. You see little foot prints in the dust. You can go up, or down, or to the stairs.',hint:'Look at the foot prints. Where do they go?',things:['prints'],exits:[{label:'Climb up high',to:'shelf',needs:'rope',blocked:'It is too high! You need a rope.'},{label:'Go down to the stove',to:'stove'},{label:'Go to the stairs',to:'stairs'},{label:'Go back home',to:'hole'}]},
-  {id:'stove',name:'Behind the Stove',text:'It is warm here. A spider sits in a big web. She waves a leg at you.',hint:'Talk to the spider. What does she want?',things:['spider'],exits:[{label:'Go back up the wall',to:'wall'}]},
-  {id:'stairs',name:'Under the Stairs',text:'It is dusty under the stairs. There is an old boot. There is a big red button on the floor.',hint:'Take the button. Look in the boot.',things:['button','boot'],exits:[{label:'Go back to the wall',to:'wall'}]},
-  {id:'shelf',name:'The Top Shelf',text:'You are up high! There are jars and cans. There is a little door in the wall. It is shut.',hint:'Read the little door. Say the word.',things:['door'],exits:[{label:'Climb back down',to:'wall'}]}
+  {id:'hole',name:'The Mouse Hole',text:'This is Pip\'s home. It is small and warm. Dot is here. She is Pip\'s small sis. She looks sad.',hint:'Talk to Dot. Then go in the wall.',things:['dot'],exits:[{label:'Go in the wall',to:'wall'}]},
+  {id:'wall',name:'Inside the Wall',text:'It is dark in the wall. You see small foot prints in the dust. You can go up, or down, or to the stairs.',hint:'Look at the foot prints. Where do they go?',things:['prints'],exits:[{label:'Go up high',to:'shelf',needs:'rope',blocked:'It is too high! You need a rope.'},{label:'Go down to the stove',to:'stove'},{label:'Go to the stairs',to:'stairs'},{label:'Go back home',to:'hole'}]},
+  {id:'stove',name:'In Back of the Stove',text:'It is warm here. A spider sits in a big web. She waves a leg at you.',hint:'Talk to the spider. What does she want?',things:['spider'],exits:[{label:'Go back up the wall',to:'wall'}]},
+  {id:'stairs',name:'Down by the Stairs',text:'It is dusty down by the stairs. There is an old boot. There is a big red button on the floor.',hint:'Take the button. Look in the boot.',things:['button','boot'],exits:[{label:'Go back to the wall',to:'wall'}]},
+  {id:'shelf',name:'The Top Shelf',text:'You are up high! There are jars and cans. There is a small door in the wall. It is shut.',hint:'Read the small door. Say the word.',things:['door'],exits:[{label:'Go back down',to:'wall'}]}
  ],
  things:{
-  dot:{kind:'friend',name:'Dot',emoji:'🐭',look:'Dot is a little gray mouse with a pink bow.',talk:'Our cheese is gone! It was for the party. Can you find it? Please?',wants:['cheese'],done:'Cheese! Dot claps her paws. Now the party can start! Squeak, squeak, hooray!',win:true,after:'Squeak! Thank you!'},
-  prints:{name:'foot prints',emoji:'🐾',look:'Little foot prints. Six little feet! They go up, up, up. Someone took the cheese up high.'},
-  spider:{kind:'friend',name:'spider',emoji:'🕷️',look:'A big black spider. She is very kind.',talk:'Hello! I can make you a long rope. But first, I want a shiny button for my web.',wants:['button'],done:'The spider puts the button in her web. It looks so pretty! She spins a long rope for you.',gives:['rope'],after:'My web is the best web now!'},
+  dot:{kind:'friend',name:'Dot',emoji:'🐭',look:'Dot is a small gray mouse with a pink bow.',talk:'Our cheese is gone! It was for the party. Can you find it? Please?',wants:['cheese'],done:'Cheese! Dot claps her paws. Now the party can start! Squeak, squeak, yay!',win:true,after:'Squeak! Thank you!'},
+  prints:{name:'foot prints',emoji:'🐾',look:'Small foot prints. Six small feet! They go up, up, up. Someone took the cheese up high.'},
+  spider:{kind:'friend',name:'spider',emoji:'🕷️',look:'A big black spider. She is very kind.',talk:'Hi! I can make you a long rope. But first, I want a shiny button for my web.',wants:['button'],done:'The spider puts the button in her web. It looks so pretty! She spins a long rope for you.',gives:['rope'],after:'My web is the best web now!'},
   button:{name:'red button',emoji:'🔴',take:true,look:'A big, shiny red button.'},
-  boot:{name:'old boot',emoji:'🥾',look:'An old boot. You look inside. Just a sock. Phew, it smells!'},
+  boot:{name:'old boot',emoji:'🥾',look:'An old boot. You look inside. Just a sock. Yuck, it smells!'},
   rope:{name:'rope',emoji:'🪢',take:true,look:'A long spider rope. It is thin but very strong.'},
-  door:{name:'little door',emoji:'🚪',look:'A little door. It is just the right size for a mouse.',read:'This door opens if you say SQUEAK.',magicWord:'squeak',magicText:'You say SQUEAK. The little door opens!',becomes:'door_open',magicFind:['cheese','note']},
-  door_open:{name:'open door',emoji:'🚪',look:'The little door is open.'},
-  cheese:{name:'cheese',emoji:'🧀',take:true,look:'The party cheese! It is big and yellow.',giveText:'You give the cheese to Dot.'},
-  note:{name:'note',emoji:'✉️',take:true,look:'A tiny note. Who wrote it?',read:'I am sorry I took your cheese. It was so big and yellow. I just wanted to look at it. From, Cricket'}
+  door:{name:'small door',emoji:'🚪',look:'A small door. It is just the right size for a mouse.',read:'Say SQUEAK, and this door will swing back.',magicWord:'squeak',magicText:'You say SQUEAK. The small door swings back!',becomes:'door_open',magicFind:['cheese','note']},
+  door_open:{name:'door',emoji:'🚪',look:'The small door swings wide.'},
+  cheese:{name:'cheese',emoji:'🧀',take:true,look:'The party cheese! It is big and gold.',giveText:'You give the cheese to Dot.'},
+  note:{name:'note',emoji:'✉️',take:true,look:'A tiny note. Who is it from?',read:'I am sorry I took your cheese. It was so big and gold. I just had to look at it. From, Cricket'}
  }};
 
 const CRAB={id:'crab-king',title:"The Crab King's Crown",scene:'sea',
@@ -520,7 +521,7 @@ const SNOW={id:'snow-fort',title:'The Snow Fort',scene:'snow',
   {id:'yard',name:'The Front Yard',text:'Snow covers everything, as deep as your knees. Your brother Sam is in the yard. He wants to build the biggest snow fort ever. There is a big tree by the gate.',hint:'Talk to Sam. He will tell you what you need.',things:['sam'],exits:[{label:'Go to the garage',to:'garage'},{label:'Go in the house',to:'house'},{label:'Go to the big tree',to:'tree'},{label:'Go next door to Rosa\'s yard',to:'rosa'},{label:'Go up the hill',to:'hill'}]},
   {id:'garage',name:'The Garage',text:'The garage is cold and dim. There is a snow shovel, a ladder, and a bike with flat tires.',hint:'Take the shovel and the ladder.',things:['shovel','ladder'],exits:[{label:'Go back to the yard',to:'yard'}]},
   {id:'house',name:'The House',text:'The house is warm. It smells like cocoa. A small door in the ceiling goes up to the attic.',hint:'You need the ladder from the garage to get to the attic.',things:['cocoa'],exits:[{label:'Climb up to the attic',to:'attic',needs:'ladder',blocked:'The attic door is too high. You need a ladder.'},{label:'Go back out to the yard',to:'yard'}]},
-  {id:'attic',name:'The Attic',text:'The attic is dusty and full of boxes. There is an old trunk with brass corners.',hint:'Look in the trunk.',things:['trunk'],exits:[{label:'Climb back down',to:'house'}]},
+  {id:'attic',name:'The Attic',text:'The attic is dusty and full of boxes. There is an old trunk with brass corners.',hint:'Look in the trunk.',things:['trunk'],exits:[{label:'Go back down',to:'house'}]},
   {id:'rosa',name:"Rosa's Yard",text:'Your friend Rosa lives next door. She is making a snow angel, but her hands are red and cold. She has a bag of bird seed for the birds.',hint:'Talk to Rosa. What does she need?',things:['rosa'],exits:[{label:'Go back to your yard',to:'yard'}]},
   {id:'tree',name:'The Big Tree',text:'A little red bird sits on a branch of the big tree. She is puffed up like a ball. Snow is piled up by the gate.',hint:'Talk to the bird. What does she want to eat?',things:['bird'],exits:[{label:'Go back to the yard',to:'yard'}]},
   {id:'hill',name:'The Hill',text:'This is the best sled hill on the street. Your sled is at the top. But it is stuck in thick ice!',hint:'The magic word is in the attic.',things:['sled_ice'],exits:[{label:'Go back down to the yard',to:'yard'}]}
@@ -556,22 +557,22 @@ const CLOCK={id:'clockwork-garden',title:'The Clockwork Garden',scene:'book',
   rabbit:{kind:'friend',name:'tin rabbit',emoji:'🐇',look:'A tin rabbit with a key hole in its back.',talk:'The rabbit does not move. It needs a key.',wants:['key1'],done:'You wind the rabbit up. Tick, tick, tick! It hops in a circle and gives you a gold gear.',gives:['gear1'],after:'The rabbit hops and hops.'},
   stone1:{name:'riddle stone',emoji:'🪨',look:'A flat stone with words carved in it.',read:'I have a face and two hands, but no eyes. I tell you when it is time for lunch. What am I?'},
   box1:{name:'locked box',emoji:'📦',look:'A little box with a lock shaped like a mouth. It is waiting for an answer.',magicWord:'clock',magicText:'You say CLOCK. That is right! The box pops open. A gold key is inside!',becomes:'box1_open',magicFind:['key1']},
-  box1_open:{name:'open box',emoji:'📦',look:'The box is open and empty.'},
+  box1_open:{name:'box',emoji:'📦',look:'The box is open and empty.'},
   key1:{name:'rose key',emoji:'🗝️',take:true,look:'A gold key with a rose on it.',giveVerb:'Wind up',giveText:'You put the key in the rabbit and turn it.'},
   frog:{kind:'friend',name:'tin frog',emoji:'🐸',look:'A tin frog on a glass lily pad.',talk:'The frog does not move. It needs a key.',wants:['key2'],done:'You wind the frog up. Ribbit, click! It jumps into the glass pond and back out with a gold gear.',gives:['gear2'],after:'Ribbit, click!'},
   stone2:{name:'riddle stone',emoji:'🪨',look:'A flat stone with words carved in it.',read:'You have to break me before you can use me. Hens lay me. What am I?'},
   box2:{name:'locked box',emoji:'📦',look:'A little box with a lock shaped like a mouth.',magicWord:'egg',magicText:'You say EGG. That is right! The box pops open. A gold key is inside!',becomes:'box2_open',magicFind:['key2']},
-  box2_open:{name:'open box',emoji:'📦',look:'The box is open and empty.'},
+  box2_open:{name:'box',emoji:'📦',look:'The box is open and empty.'},
   key2:{name:'frog key',emoji:'🗝️',take:true,look:'A gold key with a frog on it.',giveVerb:'Wind up',giveText:'You put the key in the frog and turn it.'},
   bee:{kind:'friend',name:'tin bee',emoji:'🐝',look:'A tin bee stopped in the air.',talk:'The bee does not move. It needs a key.',wants:['key3'],done:'You wind the bee up. Bzzz, click! It flies to a bee box and brings you a gold gear.',gives:['gear3'],after:'Bzzz, bzzz!'},
   stone3:{name:'riddle stone',emoji:'🪨',look:'A flat stone with words carved in it.',read:'I have four legs, but I can not walk. You eat your dinner on me. What am I?'},
   box3:{name:'locked box',emoji:'📦',look:'A little box with a lock shaped like a mouth.',magicWord:'table',magicText:'You say TABLE. That is right! The box pops open. A gold key is inside!',becomes:'box3_open',magicFind:['key3']},
-  box3_open:{name:'open box',emoji:'📦',look:'The box is open and empty.'},
+  box3_open:{name:'box',emoji:'📦',look:'The box is open and empty.'},
   key3:{name:'bee key',emoji:'🗝️',take:true,look:'A gold key with a bee on it.',giveVerb:'Wind up',giveText:'You put the key in the bee and turn it.'},
   owl:{kind:'friend',name:'tin owl',emoji:'🦉',look:'A tin owl with its eyes shut.',talk:'The owl does not move. It needs a key.',wants:['key4'],done:'You wind the owl up. Hoo, click! Its eyes open wide. It drops a gold gear into your hands.',gives:['gear4'],after:'Hoo, hoo, click!'},
   stone4:{name:'riddle stone',emoji:'🪨',look:'A flat stone with words carved in it.',read:'I fall from the sky but I never get hurt. I make the flowers grow. What am I?'},
   box4:{name:'locked box',emoji:'📦',look:'A little box with a lock shaped like a mouth.',magicWord:'rain',magicText:'You say RAIN. That is right! The box pops open. A gold key is inside!',becomes:'box4_open',magicFind:['key4']},
-  box4_open:{name:'open box',emoji:'📦',look:'The box is open and empty.'},
+  box4_open:{name:'box',emoji:'📦',look:'The box is open and empty.'},
   key4:{name:'owl key',emoji:'🗝️',take:true,look:'A gold key with an owl on it.',giveVerb:'Wind up',giveText:'You put the key in the owl and turn it.'},
   gear1:{name:'gold gear',emoji:'⚙️',take:true,look:'A shiny gold gear.'},
   gear2:{name:'gold gear',emoji:'⚙️',take:true,look:'A shiny gold gear.'},
@@ -719,7 +720,7 @@ const room=id=>story.rooms.find(r=>r.id===id);
 const here=()=>(S.rt[S.room]||[]).filter(id=>T(id));
 const theName=t=>/^[A-Z]/.test(t.name)?t.name:'the '+t.name;
 const names=ids=>ids.filter(T).map(i=>T(i).emoji+' '+T(i).name).join(', ');
-function newState(){const rt={};story.rooms.forEach(r=>rt[r.id]=[...(r.things||[])]);return{flags:[],chosen:{},seen:[story.start],clock:null,lost:null,snap:null,notes:[],parts:[],room:story.start,pocket:[...(story.pocket||[])],rt,found:{},got:{},done:{},won:false,winText:'',log:story.intro?[{t:story.intro,k:'big'}]:[],sel:null}}
+function newState(){const rt={};story.rooms.forEach(r=>rt[r.id]=[...(r.things||[])]);return{flags:[],chosen:{},seen:[story.start],clock:null,lost:null,snap:null,notes:[],parts:[],room:story.start,pocket:[...(story.pocket||[])],rt,found:{},got:{},done:{},won:false,winText:'',log:[...(story.words&&story.words.length?[{t:'For the grown-up: new words in this story, to read together first: '+story.words.join(', ')+'.',k:'words'}]:[]),...(story.intro?[{t:story.intro,k:'big'}]:[])],sel:null}}
 function startStory(st,fresh){if(st.nodes){story=st;const sv=fresh?null:store.get('sd.game.'+st.id);S=(sv&&sv.node&&st.nodes[sv.node])?sv:{node:st.start,items:[...(st.items||[])],flags:[...(st.flags||[])],back:[],msg:''};renderPlay();return}story=st;const saved=fresh?null:store.get('sd.game.'+st.id);S=(saved&&room(saved.room)&&saved.rt)?saved:newState();S.notes=S.notes||[];S.parts=S.parts||[];S.flags=S.flags||[];S.chosen=S.chosen||{};S.seen=S.seen||[S.room];enterPart();renderPlay()}
 const save=()=>store.set('sd.game.'+story.id,S);
 function log(t,k=''){S.log.push({t,k});if(S.log.length>12)S.log.shift()}

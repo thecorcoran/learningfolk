@@ -185,18 +185,24 @@ const PATTERNS = [ // [pattern, what it is, the shelf level from which it is tau
   [/oo/, 'oo', 1], [/ew/, 'ew', 1], [/(?<!q)ue/, 'ue', 1], [/[^aeiou]y$/, 'y as a vowel', 1],
   [/c[eiy]/, 'soft c', 1], [/ge$|gy$|dge/, 'soft g', 1], [/al[lkt]/, 'al', 1],
   [/[aeiou][^aeiou]e[sd]?$/, 'silent e', 1],
-  [/kn|wr|gn|mb/, 'silent letters', 2], [/ph/, 'ph', 2], [/tion/, 'tion', 2], [/le$/, '-le', 2],
+  [/kn|wr|gn|mb/, 'silent letters', 2], [/ph/, 'ph', 2], [/tion/, 'tion', 2], [/[^aeiou]le$/, '-le', 2],
   [/^.*[aeiou].*(ed|ing)$/, 'an ending (-ed, -ing)', 2], [/[aeiou][^aeiou]+[aeiou]/, 'two syllables', 2],
 ];
+function readText(st) { // everything a child reads on screen: the story, plus names, hints, buttons and the ending
+  const t = [storyText(st), st.title || '', st.win || '', st.end || '', st.ending || ''];
+  st.rooms.forEach((r) => { t.push(r.name || '', r.hint || ''); (r.exits || []).forEach((e) => t.push(e.label || '')); });
+  Object.values(st.things).forEach((x) => { t.push(x.name || '', x.giveVerb || ''); (x.ask || []).forEach((q) => t.push(q.q || '')); });
+  return t.filter((v) => typeof v === 'string').join(' ');
+}
 function untaught(st, lv) {
   const out = new Map();
-  const words = storyText(st).replace(/[’]/g, "'").toLowerCase().match(/[a-z']+/g) || [];
+  const words = readText(st).replace(/[’]/g, "'").toLowerCase().match(/[a-z']+/g) || [];
   for (let w of words) {
     w = w.replace(/^'+|'+$/g, '').replace(/'s$/, '');
-    if (!w || TRICKY.has(w) || NAMES.has(w)) continue;
+    if (!w || TRICKY.has(w) || NAMES.has(w) || (st.words || []).some((x) => { x = x.toLowerCase(); return w === x || w === x + 's' || (x.endsWith('y') && w === x.slice(0, -1) + 'ies'); })) continue;
     for (const [re, what, from] of PATTERNS) {
       if (lv >= from) continue;
-      if (what === 'two syllables' && /[aeiou][^aeiou]e[sd]?$/.test(w)) continue;
+      if (what === 'two syllables' && /[aeiou](?:[^aeiou]|nc|ng|rc|rg|rs|rv|ns|lv)e[sd]?$/.test(w)) continue;
       if (what === 'an ending (-ed, -ing)' && w.length < 5) continue;
       if (re.test(w)) { out.set(w, what); break; }
     }
@@ -216,8 +222,8 @@ for (const st of BUILT) {
     if (m.wps < lv.wps[0] || m.wps > lv.wps[1]) bad(st.id, `${m.wps.toFixed(1)} words a sentence; ${lv.name} stories run ${lv.wps[0]}–${lv.wps[1]}`);
     fit = lv.name;
   }
-  if (level[st.id] === 0) { // the Stages 2–3 shelf is held to its sounds
-    const u = untaught(st, 0);
+  if (level[st.id] <= 1) { // the Stages 2–3 and Stage 4 shelves are held to their sounds
+    const u = untaught(st, level[st.id]);
     if (u.size) bad(st.id, `uses ${u.size} word(s) with sounds not yet taught at ${lv.name}: ` + [...u].slice(0, 12).map(([w, k]) => `${w} (${k})`).join(', '));
   }
   if (r.won) console.log(`  ok   ${st.title}: won in ${r.actions} steps (${r.moves} moves) · ${m.words} words · ${m.wps.toFixed(1)} a sentence · ${fit}`);

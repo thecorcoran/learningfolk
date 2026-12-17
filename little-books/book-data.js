@@ -689,7 +689,7 @@ const advancedPhonicsBooks = {
         'Focus': 'Vowel Team (igh)',
         'Cover': 'The Kite in Flight',
         'Story1': 'Jen has a bright kite.',
-        'Story2': 'It is night, but the sky is light.',
+        'Story2': 'It is night, but the kite is bright.',
         'Story3': 'The kite is up high.',
         'Story4': '"Hang on tight!" said Mom.',
         'Story5': 'The kite is in flight. What a sight!',
@@ -700,7 +700,7 @@ const advancedPhonicsBooks = {
         'Tier': 'Stage 4: VCe & Vowel Teams',
         'Focus': 'Vowel Teams (ie, igh)',
         'Cover': 'The Pie with a Tie',
-        'Story1': 'A crow flies high in the sky.',
+        'Story1': 'A crow flies up high.',
         'Story2': 'He has a bright red tie.',
         'Story3': 'He spies a pie.',
         'Story4': 'The pie is on a high shelf.',
@@ -793,7 +793,7 @@ const advancedPhonicsBooks = {
         'Story3': 'The fawn yawns.',
         'Story4': 'Paul sits on the lawn.',
         'Story5': 'Paul draws the hawk.',
-        'Story6': 'Fly high, hawk of the dawn!',
+        'Story6': 'Go high, hawk of the dawn!',
         'TheEnd': 'The End'
     },
     'moon_and_spoon': {

@@ -650,8 +650,6 @@ export function computeBadges(state) {
 
 export const BADGE_LABELS = {
   first_watering: 'First Watering',
-  streak_3: '3-Day Garden',
-  streak_5: '5 Days in a Row',
   first_bloom: 'First Bloom',
   blooms_10: '10 Blooms',
   blooms_50: '50 Blooms',

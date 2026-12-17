@@ -117,18 +117,6 @@ function isFactThirsty(fact, now = Date.now()) {
   return fact.due < now && toLocalDateString(fact.lastSeen) !== toLocalDateString(now);
 }
 
-function updateStreak(now = Date.now()) {
-  const today = toLocalDateString(now);
-  const yesterday = toLocalDateString(localMidnightTimestamp(now, -1));
-  if (state.streak.lastDay === today) return;
-  if (state.streak.lastDay === yesterday) {
-    state.streak.days += 1;
-  } else {
-    state.streak.days = 1;
-  }
-  state.streak.lastDay = today;
-}
-
 function clearPlayTimers() {
   if (playIdleTimer) {
     clearTimeout(playIdleTimer);
@@ -941,7 +929,6 @@ function completeSession() {
     errors: session.errorsCount
   };
   state.sessions.push(record);
-  updateStreak(now);
 
   const tomorrowEnd = localMidnightTimestamp(now, 2) - 1;
   const dueTomorrow = ALL_FACT_KEYS
