@@ -287,6 +287,7 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 <script src="stories.js"></script>
 <script src="reader2.js"></script>
 <script src="early.js"></script>
+<script src="reader3.js"></script>
 <script>
 {
 const DRAGON={id:'sleepy-dragon',title:'The Sleepy Dragon',scene:'cave',
@@ -719,6 +720,10 @@ function useWith(id,tid){const t=T(id),o=T(tid);if(!t||!o)return;const u=(t.useO
  (u.find||[]).filter(T).forEach(place);if(u.note)note(u.note);if(u.clock&&S.clock)S.clock.left+=u.clock;setFlag(u.sets);if(u.stopClock)S.clock=null;S.sel=null}
 function ask(fid,k){const f=T(fid),q=(f.ask||[])[k];if(!q)return;if(q.group&&S.chosen[fid+':'+q.group]!=null)return;log(q.a,q.group?'big':'');if(q.note)note(q.note);setFlag(q.sets);if(q.group)S.chosen[fid+':'+q.group]=k;(q.gives||[]).filter(x=>T(x)&&!S.pocket.includes(x)).forEach(x=>{S.pocket.push(x);log('You got: '+names([x])+'!','big')})}
 const have=id=>S.pocket.includes(id)||here().includes(id);
+function openThing(id){const t=T(id),o=t.open;if(!o){log(`You can not open ${theName(t)}.`);return}
+ if(S.found['open:'+id]){log(o.already||`${cap(theName(t))} is already open.`);return}
+ if(o.needs&&!S.pocket.includes(o.needs)){log(o.locked||`${cap(theName(t))} is locked.`,'pip');return}
+ S.found['open:'+id]=1;log(o.text||`You open ${theName(t)}.`,'big');if(o.becomes&&T(o.becomes)){const sw=a=>a.map(x=>x===id?o.becomes:x);S.pocket=sw(S.pocket);S.rt[S.room]=sw(S.rt[S.room])}(o.find||[]).filter(T).forEach(place);setFlag(o.sets);if(o.note)note(o.note)}
 function go(x){if(!x||!room(x.to))return;if(x.needsFlag&&!flag(x.needsFlag)){log(x.blocked||'You can not go that way yet.','pip');return}if(x.needs&&T(x.needs)&&!have(x.needs)){log(x.blocked||'You can not go that way yet.','pip');return}
  if(x.danger&&!(x.danger.unless&&have(x.danger.unless))){S.lost=x.danger.text;S.sel=null;return}
  S.room=x.to;S.sel=null;S.log=[];if(!S.seen.includes(x.to))S.seen.push(x.to);if(!enterPart())tick()}
@@ -726,19 +731,21 @@ function tick(){if(!S.clock)return;const c=(story.clocks||{})[S.clock.part];if(!
 function hint(){log(room(S.room).hint||'Tap things to see what you can do. Look at everything!','pip')}
 
 /* ---------- typing parser ---------- */
-const V={look:'look',l:'look',see:'look',x:'look',take:'take',get:'take',grab:'take',pick:'take',read:'read',talk:'talk',speak:'talk',ask:'talk',hi:'talk',hello:'talk',give:'give',sing:'give',put:'give',use:'use',ask:'ask',go:'go',walk:'go',run:'go',say:'say',help:'hint',hint:'hint',pip:'hint',pocket:'pocket',i:'pocket',bag:'pocket',inventory:'pocket'};
+const V={look:'look',l:'look',see:'look',x:'look',take:'take',get:'take',grab:'take',pick:'take',read:'read',talk:'talk',speak:'talk',ask:'talk',hi:'talk',hello:'talk',give:'give',sing:'give',put:'put',use:'use',ask:'ask',go:'go',walk:'go',run:'go',enter:'go',climb:'go',say:'say',open:'open',unlock:'open',close:'close',shut:'close',examine:'look',inspect:'look',listen:'look',hear:'look',watch:'look',fill:'use',search:'look',wait:'wait',z:'wait',n:'dir',s:'dir',e:'dir',w:'dir',u:'dir',d:'dir',north:'dir',south:'dir',east:'dir',west:'dir',up:'dir',down:'dir',northeast:'dir',northwest:'dir',southeast:'dir',southwest:'dir',ne:'dir',nw:'dir',se:'dir',sw:'dir',out:'dir',inside:'dir',help:'hint',hint:'hint',pip:'hint',pocket:'pocket',i:'pocket',bag:'pocket',inventory:'pocket'};
 const STOP=new Set(['a','an','the','to','at','on','with','my','up','in','of','go']);
 function findThing(ws,pool){ws=ws.filter(w=>!STOP.has(w));const nums=ws.filter(w=>/^\d+$/.test(w)),wd=ws.filter(w=>!/^\d+$/.test(w));
  return pool.find(id=>{const nw=T(id).name.toLowerCase().split(/\s+/),nn=nw.filter(w=>/^\d+$/.test(w));if(nums.length&&!nums.every(n=>nn.includes(n)))return false;return wd.some(w=>nw.some(n=>close(w,n)))||(!wd.length&&nums.length)})}
-function findExit(ws){const ex=exitsHere();let best=null,score=0;
+const DIRS={n:'north',s:'south',e:'east',w:'west',u:'up',d:'down',ne:'northeast',nw:'northwest',se:'southeast',sw:'southwest',inside:'in'};
+function findExit(ws){const ex=exitsHere();let best=null,score=0;const dw=ws.map(w=>DIRS[w]||w);const byDir=ex.find(x=>x.dir&&dw.includes(x.dir));if(byDir)return byDir;
  ws=ws.filter(w=>w.length>1&&!['go','to','the'].includes(w));ex.forEach(x=>{const lw=String(x.label).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,'').split(/\s+/);const s=ws.filter(w=>lw.some(n=>close(w,n))).length;if(s>score){score=s;best=x}});return best}
-function parse(raw){raw=raw.trim();if(!raw)return;log('> '+raw,'you');const ws=raw.toLowerCase().replace(/[^\p{L}\p{N}\s']/gu,' ').split(/\s+/).filter(Boolean);
+function parse(raw){raw=raw.trim();if(!raw)return;S.turns=(S.turns||0)+1;log('> '+raw,'you');const ws=raw.toLowerCase().replace(/[^\p{L}\p{N}\s']/gu,' ').split(/\s+/).filter(Boolean);
  let v=V[ws[0]];if(!v){const k=Object.keys(V).find(k=>k.length>3&&lev(k,ws[0])<=1);if(k)v=V[k]}
  const rest=ws.slice(1),vis=[...here(),...S.pocket];
  if(!v){if(magic(raw))return;const x=findExit(ws);if(x)return go(x);
   if([...here(),...S.pocket].some(id=>T(id).magicWord))return log('Nothing happens. Is that the right word?','pip');
   return log('Pip does not know that. Try LOOK, TAKE, READ, TALK, or GO.','pip')}
  const need=(id,what)=>{if(!id)log(`Pip can not find that. ${what}`,'pip');return id};
+ if(v==='put')v=rest.some(w=>['in','into','on','onto','under'].includes(w))?'use':'give';
  switch(v){
   case 'look':{if(!rest.length){log(room(S.room).text);return}const id=need(findThing(rest,vis),'Look at the list of things.');if(id)look(id);return}
   case 'read':{const id=need(findThing(rest,vis),'What do you want to read?');if(id)read(id);return}
@@ -754,6 +761,10 @@ function parse(raw){raw=raw.trim();if(!raw)return;log('> '+raw,'you');const ws=r
   case 'ask':{const fr=here().filter(id=>T(id).kind==='friend');const f=findThing(rest,fr)||fr[0];if(!f)return log('There is no one here to ask.','pip');const qs=T(f).ask||[];const ab=rest.slice(rest.indexOf('about')+1);let k=qs.findIndex(q=>ab.some(w=>w.length>2&&q.q.toLowerCase().split(/\W+/).some(n=>close(w,n))));if(k<0){if(!qs.length)return talk(f);return log('You can ask '+qs.map(q=>q.q).join(', or ')+'.','pip')}ask(f,k);return}
   case 'say':{if(!magic(rest.join(' ')))log('Nothing happens.','pip');return}
   case 'hint':hint();return;
+  case 'open':{const id=need(findThing(rest,vis),'What do you want to open?');if(id)openThing(id);return}
+  case 'close':{const id=need(findThing(rest,vis),'What do you want to close?');if(id)log(`You close ${theName(T(id))}.`);return}
+  case 'wait':log('You wait. Time passes.');tick();return;
+  case 'dir':{const x=findExit(ws);if(x)go(x);else log('You can not go that way.','pip');return}
   case 'pocket':log(S.pocket.length?'In your pocket: '+names(S.pocket):'Your pocket is empty.');return}}
 
 /* ---------- play view ---------- */
@@ -773,6 +784,7 @@ function renderPlay(){if(story.nodes)return renderChapter();$('#typeTg').hidden=
  const pg=$('#pg');
  if(S.lost){pg.innerHTML=`<div class="win lost"><h2>Oh no!</h2><p class="say">${words(S.lost)}</p>${spk(S.lost)}<div class="row"><button class="btn primary" data-a="retry">Try this part again</button><button class="btn" data-a="restart">Start the story over</button></div></div>`;save();return}
  if(S.won){pg.innerHTML=`<div class="win"><h2>You did it!</h2><p class="say">${words(S.winText)}</p>${spk(S.winText)}<div class="row"><button class="btn primary" data-a="restart">Play again</button><button class="btn" data-a="shelf">Pick another story</button><button class="btn" data-a="tomake">Make your own story</button></div></div>`;save();return}
+ if(story.typingOnly)return renderTyped();
  const r=room(S.room),h=here(),fr=h.filter(id=>T(id).kind==='friend'),it=h.filter(id=>T(id).kind!=='friend'),lg=S.log.slice(-4);
  pg.innerHTML=`${r.part?`<p class="partname">${esc(r.part)}</p>`:''}${S.clock?`<p class="clock">${esc(S.clock.label)}: ${S.clock.left} ${S.clock.left===1?'move':'moves'} left</p>`:''}<div class="rhead"><h2>${esc(r.name)}</h2>${spk(r.name+'. '+r.text)}</div>
  <p class="say">${words(roomText(r))}</p>
@@ -786,6 +798,20 @@ function renderPlay(){if(story.nodes)return renderChapter();$('#typeTg').hidden=
  ${typing?`<form class="typing" id="typeForm"><label for="cmd">Type what to do (like: take lamp)</label><div class="row"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">Do it</button></div></form>`:''}
  <div class="tools"><button class="btn" data-a="hint"><svg width="28" height="28" aria-hidden="true" style="vertical-align:middle"><use href="#i-pip"/></svg> Ask Pip</button></div>`;
  save();if(typing&&fromTyping)$('#cmd')?.focus();const mw=$('#mw');if(mw&&!fromTyping)mw.focus({preventScroll:true});fromTyping=false}
+/* ---------- typed adventures: words only, like the old text games ---------- */
+function renderTyped(){$('#typeTg').hidden=true;const pg=$('#pg'),r=room(S.room),h=here(),lg=S.log.slice(-8);
+ const list=ids=>ids.map(id=>{const t=T(id);return /^[A-Z]/.test(t.name)?t.name:(/^[aeiou]/i.test(t.name)?'an ':'a ')+t.name}).join(', ');
+ const ways=exitsHere().map(x=>x.dir?x.dir.toUpperCase():x.label).join(' · ');
+ pg.innerHTML=`${r.part?`<p class="partname">${esc(r.part)}</p>`:''}${S.clock?`<p class="clock">${esc(S.clock.label)}: ${S.clock.left} ${S.clock.left===1?'move':'moves'} left</p>`:''}<div class="rhead"><h2>${esc(r.name)}</h2>${spk(r.name+'. '+roomText(r))}</div>
+ <p class="say">${words(roomText(r))}</p>
+ ${h.length?`<p class="say typed">${words('You see '+list(h)+'.')}</p>`:''}
+ <p class="seen">Ways out: ${esc(ways||'none')}</p>
+ ${lg.length?`<div class="log">${lg.map((m,i)=>`<div class="msg ${esc(m.k)} ${i===lg.length-1?'new':''}">${m.k==='pip'?'<svg class="pip" aria-label="Pip says"><use href="#i-pip"/></svg>':''}<span>${words(m.t)}</span>${m.k==='you'?'':spk(m.t)}</div>`).join('')}</div>`:''}
+ <form class="typing" id="typeForm"><label for="cmd">What do you do? (Try: LOOK, EXAMINE, TAKE, OPEN, USE ... ON ..., ASK ... ABOUT ..., GO NORTH, INVENTORY)</label><div class="row"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">Do it</button></div></form>
+ <p class="seen">Carrying: ${esc(S.pocket.length?list(S.pocket):'nothing')} · Turns: ${S.turns||0}</p>
+ ${S.notes.length?`<h3>Your notebook</h3><ol class="notes">${S.notes.map(n=>`<li>${words(n)}</li>`).join('')}</ol>`:''}
+ <div class="tools"><button class="btn" data-a="hint"><svg width="28" height="28" aria-hidden="true" style="vertical-align:middle"><use href="#i-pip"/></svg> Ask Pip</button></div>`;
+ save();$('#cmd')?.focus({preventScroll:!fromTyping});fromTyping=false}
 function act(a,el){if(story.nodes&&chapterAct(a,el))return;const id=S.sel;
  if(a==='look'&&id)look(id);else if(a==='read'&&id)read(id);else if(a==='take'&&id)take(id);else if(a==='talk'&&id)talk(id);
  else if(a==='give'&&id)give(id,el.dataset.to);else if(a==='use'&&id)useWith(id,el.dataset.to);else if(a==='ask'&&id)ask(id,+el.dataset.k);else if(a==='hear'&&id){speak(T(id).name);return}
@@ -801,10 +827,10 @@ $('#pg').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='type
 $('#typeTg').addEventListener('click',()=>{typing=!typing;store.set('sd.typing',typing);$('#typeTg').setAttribute('aria-pressed',typing);fromTyping=typing;renderPlay()});
 $('#restart').addEventListener('click',()=>startStory(story,true));
 // Shelf headings, with the Learning Folk reading stage each level suits (checked word by word).
-const LVL_NAMES={5:'Reader 2 · chapter books',4:'Reader 1 · stories in parts',0:'Stages 2–3 · first adventures',1:'Stage 4 · read, explore and solve',2:'Stage 5 · longer adventures',3:'Stage 5 · the longest adventures'};
-const LVL_STAGE={5:'Reader 2',4:'Reader 1',0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
+const LVL_NAMES={6:'Reader 3 · typed adventures',5:'Reader 2 · chapter books',4:'Reader 1 · stories in parts',0:'Stages 2–3 · first adventures',1:'Stage 4 · read, explore and solve',2:'Stage 5 · longer adventures',3:'Stage 5 · the longest adventures'};
+const LVL_STAGE={6:'Reader 3',5:'Reader 2',4:'Reader 1',0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
 function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv==='ch'?'Chapter book':o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
- $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3,4,5].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
+ $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3,4,5,6].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
   <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
 $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||CH.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
 function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;$('#backBtn').hidden=false;window.scrollTo(0,0)}

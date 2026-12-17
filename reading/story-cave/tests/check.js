@@ -15,6 +15,7 @@ global.window = {};
 require(path.join(dir, 'stories.js'));
 require(path.join(dir, 'reader2.js'));
 require(path.join(dir, 'early.js'));
+require(path.join(dir, 'reader3.js'));
 const block = html.slice(html.indexOf('const DRAGON={'), html.indexOf('\nconst $=s=>'));
 const { BUILT, SHELF } = new Function('window', block + ';return {BUILT,SHELF}')(global.window);
 const level = Object.fromEntries(SHELF.map((s) => [s.id, s.lv]));
@@ -26,7 +27,8 @@ const LEVELS = {
   2: { name: 'Stage 5', words: [400, 1300], wps: [4, 7.5] },
   3: { name: 'Stage 5', words: [400, 1400], wps: [4, 7.5] },
   4: { name: 'Reader 1', words: [1200, 3000], wps: [7, 11] },
-  5: { name: 'Reader 2', words: [2400, 4500], wps: [8.5, 12] }
+  5: { name: 'Reader 2', words: [2400, 4500], wps: [8.5, 12] },
+  6: { name: 'Reader 3', words: [4000, 9000], wps: [9.5, 14] }
 };
 
 let problems = 0;
@@ -39,6 +41,7 @@ function storyText(st) {
     ['look', 'read', 'talk', 'done', 'more', 'after', 'magicText', 'giveText'].forEach((k) => x[k] && t.push(x[k]));
     (x.ask || []).forEach((q) => t.push(q.a));
     Object.values(x.useOn || {}).forEach((u) => u.text && t.push(u.text));
+    if (x.open && x.open.text) t.push(x.open.text);
   });
   return t.join(' ');
 }
@@ -131,6 +134,7 @@ function solve(st) {
       });
       [...here(S), ...S.pocket].forEach((id) => {
         const t = T[id];
+        if (t.open && !S.found['open:' + id] && (!t.open.needs || S.pocket.includes(t.open.needs))) { const n = copy(S); n.found['open:' + id] = 1; if (t.open.becomes) swap(n, id, t.open.becomes); placeAll(n, t.open.find || []); setF(n, t.open.sets); out.push(n); }
         if (t.magicWord && (t.becomes || t.magicFind)) { const n = copy(S); if (t.becomes) swap(n, id, t.becomes); placeAll(n, t.magicFind || []); out.push(n); }
       });
       S.pocket.forEach((id) => {
