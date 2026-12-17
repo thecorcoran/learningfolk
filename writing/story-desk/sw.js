@@ -1,5 +1,5 @@
 // Story Desk: works offline after the first visit. Bump the version when files change.
-const CACHE = 'lf-storydesk-v4';
+const CACHE = 'lf-storydesk-v5';
 const FILES = ['./', './index.html', './app.js', './manifest.json', './icon.svg',
   '../../little-books/print.js', '../../little-books/vendor/pdf-lib.min.js', '../../little-books/vendor/fontkit.umd.min.js',
   '../../little-books/vendor/Andika-Regular.ttf', '../../little-books/vendor/Andika-Bold.ttf', '/family/family.js'];

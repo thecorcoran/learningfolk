@@ -16,13 +16,13 @@
   --bg:#F6F1E7;--surface:#FFFFFF;--ink:#2B2B2B;--muted:#5E5E5E;--border:#DDD5C7;--green:#2F7D5B;--green-dark:#256449;
   --green-soft:#DCEBDF;--brick:#9C3D2F;--gold:#D9A21B;--soft:#EDE6D6;--wood:#B98A5A;--wood-dark:#8A6340}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--green)}
 button{font:inherit;cursor:pointer;color:inherit}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0}
 [hidden]{display:none!important}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(3vw,14px) 40px}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:14px 0}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:18px 0}
 .brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .brand .home{font-family:Georgia,serif;font-size:22px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:0}
 .brand .home svg{align-self:center}
@@ -45,7 +45,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:10p
 
 /* desk (home) */
 .hello{margin:10px 0 18px}
-.hello h1{font-size:clamp(32px,5vw,44px)}
+.hello h1{font-size:clamp(34px,5vw,48px)}
 .starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:28px}
 .start{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--surface);border:2px solid var(--border);border-radius:22px;padding:20px}
 .start.main{border-color:var(--green);background:var(--green-soft)}
@@ -98,7 +98,7 @@ details.grown summary{cursor:pointer;color:var(--muted);font-weight:700;font-siz
 
 /* bookshelf */
 .shelfhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
-.shelfhead h1{font-size:clamp(32px,5vw,44px)}
+.shelfhead h1{font-size:clamp(34px,5vw,48px)}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;padding:18px 18px 0;background:linear-gradient(var(--bg),var(--bg));position:relative}
 .shelfrow{border-bottom:14px solid var(--wood);border-radius:0 0 4px 4px;box-shadow:0 10px 0 -4px var(--wood-dark);margin-bottom:34px}
 .cover{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column}

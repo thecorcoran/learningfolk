@@ -16,3 +16,4 @@
 header .lf-logo{width:56px;height:auto;display:inline-block;vertical-align:middle;margin-right:10px;flex:none}
 @media (prefers-color-scheme: dark){header .lf-logo{filter:invert(.92)}}
 @media print{header .lf-logo{filter:none}}
+header .brand:has(.lf-logo){align-items:center}
