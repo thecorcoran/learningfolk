@@ -14,6 +14,7 @@ const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 global.window = {};
 require(path.join(dir, 'stories.js'));
 require(path.join(dir, 'reader2.js'));
+require(path.join(dir, 'early.js'));
 const block = html.slice(html.indexOf('const DRAGON={'), html.indexOf('\nconst $=s=>'));
 const { BUILT, SHELF } = new Function('window', block + ';return {BUILT,SHELF}')(global.window);
 const level = Object.fromEntries(SHELF.map((s) => [s.id, s.lv]));
