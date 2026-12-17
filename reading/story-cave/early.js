@@ -12,14 +12,14 @@ window.SC_STORIES = (window.SC_STORIES || []).concat([
  intro: 'Pip is in your pocket. A fox is stuck in a box! Can you help him?',
  start: 'dock',
  rooms: [
-  { id: 'dock', name: 'The Dock', text: 'You are on a dock. A big box is on the dock. A fox is in the box. The lid has a lock.', hint: 'Tap the fox. He needs a key.', things: ['fox', 'box'], exits: [{ label: 'Go to the hut', to: 'hut' }, { label: 'Go to the pond', to: 'pond' }] },
+  { id: 'dock', name: 'The Dock', text: 'You are on a dock. A big box is on the dock. A fox is in the box. The lid has a lock.', hint: 'Tap the fox. He must get a key.', things: ['fox', 'box'], exits: [{ label: 'Go to the hut', to: 'hut' }, { label: 'Go to the pond', to: 'pond' }] },
   { id: 'hut', name: 'The Hut', text: 'You are in a hut. A cat sits on a mat. The cat has a key on a string. The cat is sad.', hint: 'Tap the cat. What does she want?', things: ['cat'], exits: [{ label: 'Go to the dock', to: 'dock' }] },
   { id: 'pond', name: 'The Pond', text: 'You are at a pond. A net is in the pond. It is wet. Is a fish in it?', hint: 'Tap the net.', things: ['net'], exits: [{ label: 'Go to the dock', to: 'dock' }] }
  ],
  things: {
-  fox: { kind: 'friend', name: 'fox', emoji: '🦊', look: 'It is a red fox. He is in the box. He is sad.', talk: 'I hid in the box. Then the lid shut! Get the key. The cat has it.', wants: ['key'], done: 'Click! The lock pops. The lid lifts. The fox hops up and out! He is glad. He licks you on the chin. Pip grins.', win: true, after: 'The fox is on the dock. He is glad.' },
+  fox: { kind: 'friend', name: 'fox', emoji: '🦊', look: 'It is a red fox. He is in the box. He is sad.', talk: 'I hid in the box. Then the lid shut! Get the key. The cat has it.', wants: ['key'], done: 'Click! The lock pops. The lid lifts. The fox hops up and off the box! He is glad. He licks you on the chin. Pip grins.', win: true, after: 'The fox is on the dock. He is glad.' },
   box: { name: 'box', emoji: '📦', look: 'It is a big box. It has a lid and a lock. The fox is in it.' },
-  cat: { kind: 'friend', name: 'cat', emoji: '🐈', look: 'It is a big cat. She has a key on a string.', talk: 'I am hungry. I want a fish. Get me a fish, and you can have the key.', wants: ['fish'], done: 'The cat gets the fish. Yum! She drops the key in your hand.', gives: ['key'], after: 'The cat naps on the mat.' },
+  cat: { kind: 'friend', name: 'cat', emoji: '🐈', look: 'It is a big cat. She has a key on a string.', talk: 'I want a snack. I want a fish. Get me a fish, and you can have the key.', wants: ['fish'], done: 'The cat gets the fish. Yum! She drops the key in your hand.', gives: ['key'], after: 'The cat naps on the mat.' },
   net: { name: 'net', emoji: '🕸️', look: 'It is a wet net. A fish is in it!', find: ['fish'] },
   fish: { name: 'fish', emoji: '🐟', take: true, look: 'It is a big fish. It is wet.' },
   key: { name: 'key', emoji: '🔑', take: true, look: 'It is a key on a string. It fits the lock.' }
@@ -28,16 +28,16 @@ window.SC_STORIES = (window.SC_STORIES || []).concat([
 { shelf: { lv: 0, em: '🐶', c: '#a0602e' }, story: {
  id: 'lost-pup', title: 'The Lost Pup', scene: 'farm',
  intro: 'Pip is in your pocket. Sam has lost his pup. Can you find it?',
- start: 'yard',
+ start: 'pen',
  rooms: [
-  { id: 'yard', name: 'The Yard', text: 'You are in the yard. Sam is on the step. Sam is sad. His pup is lost.', hint: 'Tap Sam.', things: ['sam'], exits: [{ label: 'Run to the shed', to: 'shed' }, { label: 'Run to the shop', to: 'shop' }] },
-  { id: 'shed', name: 'The Shed', text: 'You are in the shed. It is dim. A rug is on a box. The rug has a bump.', hint: 'Tap the rug. Is the pup in it?', things: ['rug'], exits: [{ label: 'Run to the yard', to: 'yard' }] },
-  { id: 'shop', name: 'The Shop', text: 'You are at a shop. Ham and buns sit on a shelf. Mom is at the shop.', hint: 'Tap Mom.', things: ['mom'], exits: [{ label: 'Run to the yard', to: 'yard' }] }
+  { id: 'pen', name: 'The Pen', text: 'You are in the pen. Sam is on the step. Sam is sad. His pup is lost.', hint: 'Tap Sam.', things: ['sam'], exits: [{ label: 'Run to the shed', to: 'shed' }, { label: 'Run to the shop', to: 'shop' }] },
+  { id: 'shed', name: 'The Shed', text: 'You are in the shed. It is dim. A rug is on a box. The rug has a bump.', hint: 'Tap the rug. Is the pup in it?', things: ['rug'], exits: [{ label: 'Run to the pen', to: 'pen' }] },
+  { id: 'shop', name: 'The Shop', text: 'You are at a shop. Ham and buns sit on a shelf. Mom is at the shop.', hint: 'Tap Mom.', things: ['mom'], exits: [{ label: 'Run to the pen', to: 'pen' }] }
  ],
  things: {
-  sam: { kind: 'friend', name: 'Sam', emoji: '👦', look: 'It is Sam. He is sad. He has lost his pup.', talk: 'My pup ran off! His name is Bud. Can you find him? Bring him back to me.', wants: ['bud'], done: 'Sam hugs Bud. Bud licks Sam. Sam is so glad! Sam hugs you too. Pip gets a lick on his nose!', win: true, after: 'Sam and Bud run and run.' },
-  rug: { name: 'rug', emoji: '🟫', look: 'You lift the rug. It is a pup! He is a bit scared. He will not come.', find: ['pup'] },
-  pup: { kind: 'friend', name: 'pup', emoji: '🐶', look: 'It is Bud. He is a tan pup with a black spot. He sits in the box.', talk: 'Bud will not get up. He is hungry. Get him a snack.', wants: ['ham'], done: 'Bud gulps the ham. He wags and wags. Now he will run with you!', gives: ['bud'], after: 'Bud wags.' },
+  sam: { kind: 'friend', name: 'Sam', emoji: '👦', look: 'It is Sam. He is sad. He has lost his pup.', talk: 'My pup ran off! He is Bud. Can you find him? Bring him back to me.', wants: ['bud'], done: 'Sam hugs Bud. Bud licks Sam. Sam is so glad! Sam hugs you and Pip. Pip gets a lick on his chin!', win: true, after: 'Sam and Bud run and run.' },
+  rug: { name: 'rug', emoji: '🟫', look: 'You lift the rug. It is a pup! He is a bit sad. He will not come.', find: ['pup'] },
+  pup: { kind: 'friend', name: 'pup', emoji: '🐶', look: 'It is Bud. He is a tan pup with a black spot. He sits in the box.', talk: 'Bud will not get up. He wants ham. Get him a snack.', wants: ['ham'], done: 'Bud gulps the ham. He wags and wags. Then he will run with you!', gives: ['bud'], after: 'Bud wags.' },
   mom: { kind: 'friend', name: 'Mom', emoji: '👩', look: 'It is Mom. She has a bag.', talk: 'A pup? A pup will come for ham. Here is a bit of ham.', ask: [{ q: 'for ham', gives: ['ham'], a: 'Mom gives you a bit of ham. Pups love ham!' }] },
   ham: { name: 'ham', emoji: '🍖', take: true, look: 'It is a bit of ham.' },
   bud: { name: 'Bud the pup', emoji: '🐶', take: true, look: 'Bud runs next to you. He is glad.' }
@@ -45,25 +45,25 @@ window.SC_STORIES = (window.SC_STORIES || []).concat([
 
 { shelf: { lv: 0, em: '🐷', c: '#9c3d6f' }, story: {
  id: 'mud-on-rug', title: 'Mud on the Rug', scene: 'farm',
- intro: 'Pip is in your pocket. Oh, no! A pig got in, and the rug has mud on it! Mom will be upset.',
+ intro: 'Pip is in your pocket. Oh, no! A pig got in, and the rug has mud on it! Mom will be cross.',
  start: 'den',
  rooms: [
   { id: 'den', name: 'The Den', text: 'You are in the den. A big pig sits on the rug. The rug has mud on it. Mud, mud, mud!', hint: 'Tap the pig. Can you get him back to his pen?', things: ['pig', 'rug2'], exits: [{ label: 'Go to the pen', to: 'pen' }, { label: 'Go to the tub', to: 'tub' }] },
-  { id: 'pen', name: 'The Pen', text: 'You are at the pen. The pen has a gap. That is how the pig got out. A bin of cobs is next to the pen.', hint: 'Tap the bin.', things: ['bin'], exits: [{ label: 'Go to the den', to: 'den' }] },
+  { id: 'pen', name: 'The Pen', text: 'You are at the pen. The pen has a gap. The pig got in at that gap. A bin of cobs is next to the pen.', hint: 'Tap the bin.', things: ['bin'], exits: [{ label: 'Go to the den', to: 'den' }] },
   { id: 'tub', name: 'The Tub', text: 'You are at the tub. It has hot suds in it. Mom is at the tub.', hint: 'Tap Mom.', things: ['mom2'], exits: [{ label: 'Go to the den', to: 'den' }] }
  ],
  things: {
-  pig: { kind: 'friend', name: 'pig', emoji: '🐷', look: 'It is a big pig. He is pink, with mud on him. He sits on the rug.', talk: 'Oink! The pig will not get up. Pigs love cobs. Get him a cob.', wants: ['cob'], done: 'The pig sees the cob. He jumps up and runs back to his pen. Now you can get the rug!', gives: ['rug'], after: 'The pig is in his pen.' },
+  pig: { kind: 'friend', name: 'pig', emoji: '🐷', look: 'It is a big pig. He is pink, with mud on him. He sits on the rug.', talk: 'Grunt! The pig will not get up. Pigs love cobs. Get him a cob.', wants: ['cob'], done: 'The pig spots the cob. He jumps up and runs back to his pen. Then you can get the rug!', gives: ['rug'], after: 'The pig is in his pen.' },
   rug2: { name: 'rug', emoji: '🟫', look: 'It is the rug. It has mud on it. The pig sits on it.' },
   bin: { name: 'bin', emoji: '🪣', look: 'It is a bin of cobs. You get a cob.', find: ['cob'] },
   cob: { name: 'cob', emoji: '🌽', take: true, look: 'It is a cob. Pigs love cobs.' },
   rug: { name: 'rug with mud', emoji: '🟫', take: true, look: 'It is the rug. It has lots of mud on it.' },
-  mom2: { kind: 'friend', name: 'Mom', emoji: '👩', look: 'It is Mom. She is at the tub.', talk: 'Is that mud on the rug? Get the rug, and we can scrub it in the tub.', wants: ['rug'], done: 'You and Mom scrub and scrub. Rub, rub, rub! The mud is gone. The rug is fresh. Mom grins and says, Well done! Pip gets in the suds. Splash!', win: true, after: 'The rug is on the line in the sun.' }
+  mom2: { kind: 'friend', name: 'Mom', emoji: '👩', look: 'It is Mom. She is at the tub.', talk: 'Is that mud on the rug? Get the rug, and we can scrub it in the tub.', wants: ['rug'], done: 'You and Mom scrub and scrub. Rub, rub, rub! The mud is off. The rug is fresh. Mom grins and says, That is the best rug! Pip gets in the suds. Splash!', win: true, after: 'The rug is on the rack in the sun.' }
  } } },
 
 { shelf: { lv: 0, em: '🐸', c: '#2f7d5b' }, story: {
  id: 'frog-on-log', title: 'Frog on a Log', scene: 'sea',
- intro: 'Pip is in your pocket. A frog is on a log in the pond. The log is stuck. The frog cannot get back!',
+ intro: 'Pip is in your pocket. A frog is on a log in the pond. The log is stuck. The frog can not get back!',
  start: 'bank',
  rooms: [
   { id: 'bank', name: 'The Bank', text: 'You are on the bank of a pond. In the pond is a log. A frog is on the log. The log is stuck in the mud.', hint: 'Tap the frog.', things: ['frog'], exits: [{ label: 'Go to the shed', to: 'shed2' }, { label: 'Go to the hill', to: 'hill2' }] },
@@ -71,63 +71,63 @@ window.SC_STORIES = (window.SC_STORIES || []).concat([
   { id: 'hill2', name: 'The Hill', text: 'You are on a hill. Bugs zip and buzz. A fat duck is on the hill.', hint: 'Tap the duck.', things: ['duck'], exits: [{ label: 'Go to the bank', to: 'bank' }] }
  ],
  things: {
-  frog: { kind: 'friend', name: 'frog', emoji: '🐸', look: 'It is a green frog. He is on a log. He is stuck.', talk: 'Ribbit! I am stuck on this log. It is too far to hop. Can you get a plank, so I can hop back?', wants: ['plank'], done: 'You set the plank from the bank to the log. The frog hops, hop, hop, hop, back to the bank! He is so glad. Ribbit! Pip hops too.', win: true, after: 'The frog sits on the bank. Ribbit.' },
-  rock: { name: 'rock', emoji: '🪨', look: 'It is a big rock on the plank. You push and push. The rock rolls off! Now you can get the plank.', find: ['plank'] },
+  frog: { kind: 'friend', name: 'frog', emoji: '🐸', look: 'It is a big frog. He is on a log. He is stuck.', talk: 'Glub! I am stuck on this log. It is a long hop. Can you get a plank, so I can hop back?', wants: ['plank'], done: 'You set the plank from the bank to the log. The frog hops, hop, hop, hop, back to the bank! He is so glad. Glub! Pip hops as well.', win: true, after: 'The frog sits on the bank. Glub.' },
+  rock: { name: 'rock', emoji: '🪨', look: 'It is a big rock on the plank. You push and push. The rock rolls off! Then you can get the plank.', find: ['plank'] },
   plank: { name: 'plank', emoji: '🪵', take: true, look: 'It is a long plank. It can go from the bank to the log.' },
   duck: { kind: 'friend', name: 'duck', emoji: '🦆', look: 'It is a fat duck. She is on the hill.', talk: 'Quack! That frog is my pal. A plank is in the shed. A big rock is on it. Push the rock!' }
  } } },
 
 { shelf: { lv: 0, em: '🚚', c: '#3d6a9a' }, story: {
  id: 'duck-truck', title: 'The Duck and the Truck', scene: 'farm',
- intro: 'Pip is in your pocket. A duck hid in the back of a truck. The truck must go! Get the duck out.',
+ intro: 'Pip is in your pocket. A duck hid in the back of a truck. The truck must go! Get the duck off the truck.',
  start: 'lot',
  rooms: [
-  { id: 'lot', name: 'The Lot', text: 'You are at a lot. A red truck is in the lot. A duck is in the back of the truck. Dad has to drive the truck to the mill.', hint: 'Tap the duck. Then tap Dad.', things: ['duck2', 'dad'], exits: [{ label: 'Run to the bins', to: 'bins' }, { label: 'Run to the pond', to: 'pond2' }] },
-  { id: 'bins', name: 'The Bins', text: 'You are at the bins. One bin has grit in it. One bin has crumbs in it.', hint: 'Tap the bins.', things: ['crumbbin'], exits: [{ label: 'Run to the lot', to: 'lot' }] },
+  { id: 'lot', name: 'The Lot', text: 'You are at a lot. A red truck is in the lot. A duck is in the back of the truck. Dad has to get the truck to the mill.', hint: 'Tap the duck. Then tap Dad.', things: ['duck2', 'dad'], exits: [{ label: 'Run to the bins', to: 'bins' }, { label: 'Run to the pond', to: 'pond2' }] },
+  { id: 'bins', name: 'The Bins', text: 'You are at the bins. One bin has grit in it. One bin has scraps in it.', hint: 'Tap the bins.', things: ['crumbbin'], exits: [{ label: 'Run to the lot', to: 'lot' }] },
   { id: 'pond2', name: 'The Pond', text: 'You are at the pond. It is wet and flat. The ducks swim in it. A mom duck is on the bank.', hint: 'Tap the mom duck.', things: ['momduck'], exits: [{ label: 'Run to the lot', to: 'lot' }] }
  ],
  things: {
-  duck2: { kind: 'friend', name: 'duck', emoji: '🦆', look: 'It is a little duck in the back of the truck. Quack!', talk: 'Quack! This truck is fun. I will not get out! Well, I might, for a snack.', wants: ['crumbs'], done: 'The duck sees the crumbs. Quack! She hops out of the truck and runs to you.', gives: ['duckling'], after: 'Quack.' },
-  dad: { kind: 'friend', name: 'Dad', emoji: '👨', look: 'It is Dad. He has the truck keys.', talk: 'I cannot go with a duck in the truck! Get the duck out, and get her back to the pond.' },
-  crumbbin: { name: 'bin of crumbs', emoji: '🪣', look: 'It is a bin of crumbs. You get a bunch of crumbs.', find: ['crumbs'] },
-  crumbs: { name: 'crumbs', emoji: '🍞', take: true, look: 'It is a bunch of crumbs. Ducks love crumbs.' },
-  duckling: { name: 'little duck', emoji: '🐤', take: true, look: 'The little duck runs next to you. Quack!' },
-  momduck: { kind: 'friend', name: 'mom duck', emoji: '🦆', look: 'It is a mom duck. She is upset. Quack, quack!', talk: 'Quack! Did you see my little duck? She ran off!', wants: ['duckling'], done: 'The little duck runs to the mom duck. They swim off in the pond. Quack, quack! Dad honks the truck. Honk, honk! He can go to the mill. Pip waves to the ducks.', win: true, after: 'The ducks swim in the pond.' }
+  duck2: { kind: 'friend', name: 'duck', emoji: '🦆', look: 'It is a duck chick in the back of the truck. Quack!', talk: 'Quack! This truck is fun. I will not get off! Well, I will, for a snack.', wants: ['scraps'], done: 'The duck spots the scraps. Quack! She hops off the truck and runs to you.', gives: ['duckling'], after: 'Quack.' },
+  dad: { kind: 'friend', name: 'Dad', emoji: '👨', look: 'It is Dad. He has the truck keys.', talk: 'I can not go with a duck in the truck! Get the duck off the truck, and get it back to the pond.' },
+  crumbbin: { name: 'bin of scraps', emoji: '🪣', look: 'It is a bin of scraps. You get a bunch of scraps.', find: ['scraps'] },
+  scraps: { name: 'scraps', emoji: '🍞', take: true, look: 'It is a bunch of scraps. Ducks love scraps.' },
+  duckling: { name: 'duck chick', emoji: '🐤', take: true, look: 'The chick runs next to you. Quack!' },
+  momduck: { kind: 'friend', name: 'mom duck', emoji: '🦆', look: 'It is a mom duck. She is cross. Quack, quack!', talk: 'Quack! Did you spot my duck chick? She ran off!', wants: ['duckling'], done: 'The chick runs to the mom duck. They swim off in the pond. Quack, quack! Dad honks the truck. Honk, honk! He can go to the mill. Pip yells to the ducks.', win: true, after: 'The ducks swim in the pond.' }
  } } },
 
 { shelf: { lv: 0, em: '🦀', c: '#b0802a' }, story: {
  id: 'dig-sand', title: 'Dig in the Sand', scene: 'sea',
- intro: 'Pip is in your pocket. It is Mom’s big day. You want to get her a shell. The best shells are in the sand!',
+ intro: 'Pip is in your pocket. Mom has a big wish. You want to get Mom a shell. The best shells are in the sand!',
  start: 'sand',
  rooms: [
-  { id: 'sand', name: 'The Sand', text: 'You are on the sand. It is hot. Mom sits on a mat. A crab sits on a rock. The crab has a spade!', hint: 'Tap the crab. Can you get the spade?', things: ['mom3', 'crab'], exits: [{ label: 'Run to the dock', to: 'dock2' }, { label: 'Run to the dig spot', to: 'spot' }] },
+  { id: 'sand', name: 'The Sand', text: 'You are on the sand. It is hot. Mom sits on a mat. A crab sits on a rock. The crab has a cup!', hint: 'Tap the crab. Can you get the cup?', things: ['mom3', 'crab'], exits: [{ label: 'Run to the dock', to: 'dock2' }, { label: 'Run to the dig spot', to: 'spot' }] },
   { id: 'dock2', name: 'The Dock', text: 'You are on the dock. A man has a net. He has lots of fish.', hint: 'Tap the man.', things: ['man'], exits: [{ label: 'Run to the sand', to: 'sand' }] },
-  { id: 'spot', name: 'The Dig Spot', text: 'You are at a wet spot. The sand is soft. A shell might be under it!', hint: 'You need the spade to dig.', things: ['digspot'], exits: [{ label: 'Run to the sand', to: 'sand' }] }
+  { id: 'spot', name: 'The Dig Spot', text: 'You are at a wet spot. The sand is soft. A shell is in it!', hint: 'You must have the cup to dig.', things: ['digspot'], exits: [{ label: 'Run to the sand', to: 'sand' }] }
  ],
  things: {
-  mom3: { kind: 'friend', name: 'Mom', emoji: '👩', look: 'It is Mom. She is on the mat in the sun.', talk: 'It is fun to sit in the sun!', wants: ['shell'], done: 'You give Mom the shell. It is pink and has a swirl. Mom hugs you. This is the best gift! she says. Pip hugs Mom too.', win: true, after: 'Mom has the shell in her lap.' },
-  crab: { kind: 'friend', name: 'crab', emoji: '🦀', look: 'It is a red crab. He has a spade.', talk: 'Snip, snap! I will swap the spade for a fish.', wants: ['fish2'], done: 'Snip, snap! The crab gets the fish. You get the spade.', gives: ['spade'], after: 'The crab naps.' },
+  mom3: { kind: 'friend', name: 'Mom', emoji: '👩', look: 'It is Mom. She is on the mat in the sun.', talk: 'It is fun to sit in the sun!', wants: ['shell'], done: 'You give Mom the shell. It is pink and has a twist. Mom hugs you. This is the best gift! she says. Pip hugs Mom as well.', win: true, after: 'Mom grabs the shell and hugs it.' },
+  crab: { kind: 'friend', name: 'crab', emoji: '🦀', look: 'It is a red crab. He has a cup.', talk: 'Snip, snap! I will swap the cup for a fish.', wants: ['fish2'], done: 'Snip, snap! The crab gets the fish. You get the cup.', gives: ['cup'], after: 'The crab naps.' },
   man: { kind: 'friend', name: 'man', emoji: '🧔', look: 'It is a man with a net. He has lots of fish.', talk: 'Do you want a fish? Here you go!', ask: [{ q: 'for a fish', gives: ['fish2'], a: 'The man gives you a fish. Thanks!' }] },
   fish2: { name: 'fish', emoji: '🐟', take: true, look: 'It is a fish.' },
-  spade: { name: 'spade', emoji: '🪣', take: true, look: 'It is a red spade. You can dig with it.', giveVerb: 'Dig with' },
-  digspot: { kind: 'friend', name: 'wet sand', emoji: '🏝️', look: 'It is soft, wet sand. Dig!', talk: 'You need the spade to dig.', wants: ['spade'], done: 'Dig, dig, dig! Under the sand is a shell! It is pink, with a swirl.', gives: ['shell'], after: 'It is a big pit in the sand.' },
-  shell: { name: 'shell', emoji: '🐚', take: true, look: 'It is a pink shell with a swirl. Mom will love it.' }
+  cup: { name: 'cup', emoji: '🪣', take: true, look: 'It is a red cup. You can dig with it.', giveVerb: 'Dig with' },
+  digspot: { kind: 'friend', name: 'wet sand', emoji: '🏝️', look: 'It is soft, wet sand. Dig!', talk: 'You must have the cup to dig.', wants: ['cup'], done: 'Dig, dig, dig! In the sand is a shell! It is pink, with a twist.', gives: ['shell'], after: 'It is a big pit in the sand.' },
+  shell: { name: 'shell', emoji: '🐚', take: true, look: 'It is a pink shell with a twist. Mom will love it.' }
  } } },
 
 { shelf: { lv: 0, em: '⛵', c: '#2f4f8a' }, story: {
  id: 'ship-fog', title: 'The Ship in the Fog', scene: 'sea',
- intro: 'Pip is in your pocket. Fog is on the sea. Dad is on his ship. He cannot see the dock!',
+ intro: 'Pip is in your pocket. Fog is thick on the dock. Dad is on his ship. He can not spot the dock!',
  start: 'dock3',
  rooms: [
-  { id: 'dock3', name: 'The Dock', text: 'You are on the dock. Fog is thick. You cannot see the ship, but you can hear it. Dad is on the ship.', hint: 'Tap the ship. Dad needs a lamp to see the dock.', things: ['ship'], exits: [{ label: 'Go to the hut', to: 'hut3' }, { label: 'Go to the shop', to: 'shop3' }] },
-  { id: 'hut3', name: 'The Hut', text: 'You are in the hut. It is dim. A lamp is on a shelf. It is not lit.', hint: 'Tap the lamp. Say the word to light it.', things: ['lamp'], exits: [{ label: 'Go to the dock', to: 'dock3' }] },
+  { id: 'dock3', name: 'The Dock', text: 'You are on the dock. Fog is thick. You can not spot the ship, but it has a bell. Ding! Dad is on the ship.', hint: 'Tap the ship. Dad must have a lamp to spot the dock.', things: ['ship'], exits: [{ label: 'Go to the hut', to: 'hut3' }, { label: 'Go to the shop', to: 'shop3' }] },
+  { id: 'hut3', name: 'The Hut', text: 'You are in the hut. It is dim. A lamp is on a shelf. It is not lit.', hint: 'Tap the lamp. Say LIT, and it will be lit.', things: ['lamp'], exits: [{ label: 'Go to the dock', to: 'dock3' }] },
   { id: 'shop3', name: 'The Shop', text: 'You are at the shop. Gran is at the shop. She has a bell.', hint: 'Tap Gran.', things: ['gran'], exits: [{ label: 'Go to the dock', to: 'dock3' }] }
  ],
  things: {
-  ship: { kind: 'friend', name: 'ship', emoji: '⛵', look: 'You cannot see the ship. It is in the fog. You can hear Dad.', talk: 'Dad calls, I cannot see the dock! Get a lamp! Hold it up!', wants: ['lamp_lit'], done: 'You hold up the lamp. It is red and big in the fog. Dad sees it! The ship comes to the dock. Bump! Dad hops off and hugs you. You got me back! Pip claps.', win: true, after: 'The ship is at the dock.' },
+  ship: { kind: 'friend', name: 'ship', emoji: '⛵', look: 'You can not spot the ship. It is in the fog. Dad yells to you.', talk: 'Dad yells, I can not spot the dock! Get a lamp! Hold it up!', wants: ['lamp_lit'], done: 'You hold up the lamp. It is red and big in the fog. Dad spots it! The ship gets to the dock. Bump! Dad hops off and hugs you. You got me back! Pip claps.', win: true, after: 'The ship is at the dock.' },
   lamp: { name: 'lamp', emoji: '🏮', take: true, look: 'It is a red lamp. It is not lit. On it is a tag. It says: Say LIT.', read: 'Say LIT.', magicWord: 'lit', magicText: 'You say LIT. The lamp is lit! It is red and big.', becomes: 'lamp_lit' },
   lamp_lit: { name: 'lit lamp', emoji: '🔴', take: true, look: 'The lamp is lit. It is red and big.' },
-  gran: { kind: 'friend', name: 'Gran', emoji: '👵', look: 'It is Gran. She has a bell.', talk: 'In fog, a ship needs a lamp. The lamp is in the hut. Say LIT to light it.' }
+  gran: { kind: 'friend', name: 'Gran', emoji: '👵', look: 'It is Gran. She has a bell.', talk: 'In fog, a ship must have a lamp. The lamp is in the hut. Say LIT, and it will be lit.' }
  } } },
 
 { shelf: { lv: 0, em: '🎣', c: '#1d6e7a' }, story: {
@@ -137,13 +137,13 @@ window.SC_STORIES = (window.SC_STORIES || []).concat([
  rooms: [
   { id: 'bed', name: 'The Bed', text: 'You are in the hut. Dad is in bed. He is sick. He has a hot cup.', hint: 'Tap Dad.', things: ['dad2'], exits: [{ label: 'Run to the shed', to: 'shed3' }, { label: 'Run to the pond', to: 'pond3' }] },
   { id: 'shed3', name: 'The Shed', text: 'You are in the shed. A rod is in the shed. A can of mud is on the shelf.', hint: 'Tap the can.', things: ['can'], exits: [{ label: 'Run to the hut', to: 'bed' }] },
-  { id: 'pond3', name: 'The Pond', text: 'You are at the pond. The fish swim and splash. A big fish is in the pond.', hint: 'You need a worm.', things: ['pondfish'], exits: [{ label: 'Run to the hut', to: 'bed' }] }
+  { id: 'pond3', name: 'The Pond', text: 'You are at the pond. The fish swim and splash. A big fish is in the pond.', hint: 'You must have a bug.', things: ['pondfish'], exits: [{ label: 'Run to the hut', to: 'bed' }] }
  ],
  things: {
-  dad2: { kind: 'friend', name: 'Dad', emoji: '🤒', look: 'It is Dad. He is sick in bed. He has a red nose.', talk: 'I am sick. I want a fish for lunch. The rod is in the shed. Get a worm, and get a fish.', wants: ['fish3'], done: 'You give Dad the fish. Dad gets up. You and Dad cook the fish in a pan. Yum! Dad is not as sick. Thanks, kid! he says. Pip gets a bit of fish too.', win: true, after: 'Dad naps. He is glad.' },
-  can: { name: 'can of mud', emoji: '🥫', look: 'It is a can of mud. A worm is in it!', find: ['worm'] },
-  worm: { name: 'worm', emoji: '🪱', take: true, look: 'It is a pink worm. Fish love worms.' },
-  pondfish: { kind: 'friend', name: 'big fish', emoji: '🐟', look: 'It is a big fish. It swims in the pond.', talk: 'Splash! The fish swims past. It wants a snack.', wants: ['worm'], done: 'Plop! The worm is on the hook. Tug, tug! You get the fish!', gives: ['fish3'], after: 'Splash.' },
+  dad2: { kind: 'friend', name: 'Dad', emoji: '🤒', look: 'It is Dad. He is sick in bed. He has a red cap.', talk: 'I am sick. I want a fish for lunch. The rod is in the shed. Get a bug, and get a fish.', wants: ['fish3'], done: 'You give Dad the fish. Dad gets up. You and Dad set the fish in a hot pan. Yum! Dad is not as sick. Thanks, kid! he says. Pip gets a bit of fish as well.', win: true, after: 'Dad naps. He is glad.' },
+  can: { name: 'can of mud', emoji: '🥫', look: 'It is a can of mud. A bug is in it!', find: ['bug'] },
+  bug: { name: 'bug', emoji: '🪱', take: true, look: 'It is a big bug. Fish love bugs.' },
+  pondfish: { kind: 'friend', name: 'big fish', emoji: '🐟', look: 'It is a big fish. It swims in the pond.', talk: 'Splash! The fish swims past. It wants a snack.', wants: ['bug'], done: 'Plop! The bug is on the rod. Tug, tug! You get the fish!', gives: ['fish3'], after: 'Splash.' },
   fish3: { name: 'fish', emoji: '🐟', take: true, look: 'It is a big fish for Dad.' }
  } } },
 /* ===================== Stage 4 ===================== */

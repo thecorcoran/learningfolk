@@ -174,6 +174,36 @@ function solve(st) {
   return { won: false, states: seen.size };
 }
 
+// 4. the stage word check: a story on a phonics shelf uses only the spelling patterns taught by
+//    that stage, plus a short list of tricky (heart) words, and the names of its people and animals.
+const TRICKY = new Set(('a are by from has he his i is me my no of one said she so the to two was we what you ' +
+  'have your give gives come comes love here do does for say says pocket').split(' '));
+const NAMES = new Set('pip sam bud mom dad kit nan max tom ben deb meg ted'.split(' '));
+const PATTERNS = [ // [pattern, what it is, the shelf level from which it is taught]
+  [/igh/, 'igh', 1], [/ai|ay/, 'ai, ay', 1], [/ee|ea/, 'ee, ea', 1], [/oa|oe/, 'oa', 1], [/ie/, 'ie', 1],
+  [/ar|or|er|ir|ur/, 'r after a vowel', 1], [/oi|oy/, 'oi, oy', 1], [/ou|ow/, 'ou, ow', 1], [/au|aw/, 'au, aw', 1],
+  [/oo/, 'oo', 1], [/ew/, 'ew', 1], [/(?<!q)ue/, 'ue', 1], [/[^aeiou]y$/, 'y as a vowel', 1],
+  [/c[eiy]/, 'soft c', 1], [/ge$|gy$|dge/, 'soft g', 1], [/al[lkt]/, 'al', 1],
+  [/[aeiou][^aeiou]e[sd]?$/, 'silent e', 1],
+  [/kn|wr|gn|mb/, 'silent letters', 2], [/ph/, 'ph', 2], [/tion/, 'tion', 2], [/le$/, '-le', 2],
+  [/^.*[aeiou].*(ed|ing)$/, 'an ending (-ed, -ing)', 2], [/[aeiou][^aeiou]+[aeiou]/, 'two syllables', 2],
+];
+function untaught(st, lv) {
+  const out = new Map();
+  const words = storyText(st).replace(/[’]/g, "'").toLowerCase().match(/[a-z']+/g) || [];
+  for (let w of words) {
+    w = w.replace(/^'+|'+$/g, '').replace(/'s$/, '');
+    if (!w || TRICKY.has(w) || NAMES.has(w)) continue;
+    for (const [re, what, from] of PATTERNS) {
+      if (lv >= from) continue;
+      if (what === 'two syllables' && /[aeiou][^aeiou]e[sd]?$/.test(w)) continue;
+      if (what === 'an ending (-ed, -ing)' && w.length < 5) continue;
+      if (re.test(w)) { out.set(w, what); break; }
+    }
+  }
+  return out;
+}
+
 console.log('Story Cave stories');
 for (const st of BUILT) {
   names(st);
@@ -185,6 +215,10 @@ for (const st of BUILT) {
     if (m.words < lv.words[0] || m.words > lv.words[1]) bad(st.id, `${m.words} words; ${lv.name} stories run ${lv.words[0]}–${lv.words[1]}`);
     if (m.wps < lv.wps[0] || m.wps > lv.wps[1]) bad(st.id, `${m.wps.toFixed(1)} words a sentence; ${lv.name} stories run ${lv.wps[0]}–${lv.wps[1]}`);
     fit = lv.name;
+  }
+  if (level[st.id] === 0) { // the Stages 2–3 shelf is held to its sounds
+    const u = untaught(st, 0);
+    if (u.size) bad(st.id, `uses ${u.size} word(s) with sounds not yet taught at ${lv.name}: ` + [...u].slice(0, 12).map(([w, k]) => `${w} (${k})`).join(', '));
   }
   if (r.won) console.log(`  ok   ${st.title}: won in ${r.actions} steps (${r.moves} moves) · ${m.words} words · ${m.wps.toFixed(1)} a sentence · ${fit}`);
 }
