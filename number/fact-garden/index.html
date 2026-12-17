@@ -10,8 +10,17 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="/lf-app.css" />
+  <style>
+  /* house look */
+  :root{--color-bg:#F6F1E7;--color-border:#DDD5C7;--shadow-card:none}
+  @media (prefers-color-scheme: dark){:root{--color-bg:#1F2022;--color-surface:#2A2C2E;--color-border:#3E4145}}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+  .card,.stat-card,.modal-card{border:2px solid var(--color-border)}
+  </style>
 </head>
 <body>
+  <header class="lf-bar"><a class="lf-name" href="/number/"><img src="/img/logo-240.png" width="58" height="37" alt="">Fact <b>Garden</b> <small>from Number Folk</small></a><a class="lf-home" href="/kids/">All games</a></header>
   <!-- Reusable inline SVG plant symbols for the Fact Garden -->
   <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
     <defs>

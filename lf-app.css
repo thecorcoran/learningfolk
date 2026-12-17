@@ -1,0 +1,13 @@
+/* LearningFolk house bar and skin for the apps (Fact Garden, Sound Studio, Word Castle, ...).
+   An app keeps its own screens; this gives it the house paper, type and top bar. */
+.lf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,14px);
+ background:light-dark(#F6F1E7,#1F2022);color:light-dark(#2B2B2B,#F1EFE8);border-bottom:1px solid light-dark(#DDD5C7,#3E4145);
+ font:16px/1.4 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;color-scheme:light dark}
+.lf-bar a{color:inherit;text-decoration:none}
+.lf-bar .lf-name{display:flex;align-items:center;gap:10px;font-family:Georgia,"Times New Roman",serif;font-size:23px}
+.lf-bar .lf-name b{font-weight:400;color:light-dark(#2F7D5B,#5FB088)}
+.lf-bar .lf-name small{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:13px;color:light-dark(#5E5E5E,#B8B5AC)}
+.lf-bar img{width:58px;height:auto;display:block}
+@media (prefers-color-scheme: dark){.lf-bar img{filter:invert(.92)}}
+.lf-bar .lf-home{font-size:15px;border:1.5px solid currentColor;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.lf-bar .lf-home:hover{background:light-dark(#2B2B2B,#F1EFE8);color:light-dark(#F6F1E7,#1F2022)}

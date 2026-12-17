@@ -1,6 +1,6 @@
 // Network first, so updates (and the shared /family/family.js) arrive whenever the device is online;
 // the saved copy is used when it is not. Clears only its own caches, since every tool shares one address.
-const CACHE_NAME = 'lf-fact-garden-v6';
+const CACHE_NAME = 'lf-fact-garden-v7';
 
 const ASSETS = [
   './',
