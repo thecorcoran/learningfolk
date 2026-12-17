@@ -284,7 +284,6 @@ summary .kind{font-weight:400;font-size:14px;color:var(--soft);border:1px solid 
 </main>
 
 <script src="/family/family.js"></script>
-<script src="chapters.js"></script>
 <script src="stories.js"></script>
 <script src="reader2.js"></script>
 <script>
@@ -805,8 +804,7 @@ const LVL_NAMES={5:'Reader 2 · chapter books',4:'Reader 1 · stories in parts',
 const LVL_STAGE={5:'Reader 2',4:'Reader 1',0:'Stages 2–3',1:'Stage 4',2:'Stage 5',3:'Stage 5'};
 function renderShelf(){const ms=Object.values(mine);const card=(o,on)=>`<button class="book" style="--c:${o.c}" ${on?`data-open="${esc(on)}"`:'disabled'}><span class="em">${esc(o.em)}</span>${esc(o.t)}<span class="lv">${on?(o.lv==='ch'?'Chapter book':o.lv in LVL_STAGE?LVL_STAGE[o.lv]:'Our story'):'Coming soon'}</span>${on&&fin[on]?'<span class="done">Finished</span>':''}</button>`;
  $('#shelf').innerHTML=`<div class="shelf-h"><h2>Pick a story</h2><p>Tap a book to step inside.</p></div>${[0,1,2,3,4,5].map(l=>`<div class="lvl">${LVL_NAMES[l]}</div><div class="books">${SHELF.filter(o=>o.lv===l).map(o=>card(o,BUILT.some(b=>b.id===o.id)?o.id:'')).join('')}</div>`).join('')}
- <div class="lvl">More choose-your-path adventures</div><div class="books">${CH.map(o=>card({t:o.title,em:o.em,c:o.c,lv:'ch'},o.id)).join('')}</div>
- <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
+  <div class="lvl">Stories we made</div>${ms.length?`<div class="books">${ms.map(m=>card({t:m.title||'My Story',em:Object.values(m.things||{})[0]?.emoji||'📖',c:'#6a3fa3'},problems(m).length?'':m.id)).join('')}</div>`:`<p class="none">None yet. Tap Make a Story to write one!</p>`}`}
 $('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=b.dataset.open,st=BUILT.find(x=>x.id===id)||CH.find(x=>x.id===id)||(mine[id]&&clone(mine[id]));if(!st)return;openGame();startStory(st)});
 function openGame(){$('#shelf').hidden=true;$('#game').hidden=false;$('#backBtn').hidden=false;window.scrollTo(0,0)}
 $('#toShelf').addEventListener('click',()=>show('play'));
