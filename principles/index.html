@@ -6,6 +6,7 @@
 <title>How we work · Learning Folk</title>
 <meta name="description" content="Learning Folk's approach: the research on what to teach, the family as the first school, and why your child's work stays at home.">
 <link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lf-app.css">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
@@ -101,12 +102,17 @@ nav a.today:hover{color:#fff;opacity:.9}
  .road .name{margin-top:10px}
  .road .bar{grid-column:1 !important;height:auto;padding:8px 12px;white-space:normal}
  .kinds,.strip{grid-template-columns:minmax(0,1fr)}}
+
+/* match the home page's top bar */
+nav a.today{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+nav a.today:hover{background:var(--ink);color:var(--bg);opacity:1}
+.brand b{color:inherit}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2F7D5B"/><path d="M9 24c4-8 14-8 18 0" stroke="#F6F1E7" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="13" r="3" fill="#D9A21B"/></svg>Learning <b>Folk</b></a>
+    <a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a>
     <nav aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/">Family life</a><a class="today" href="/today/">Today</a></nav>
   </header>
   <section aria-labelledby="h1" style="padding-bottom:0">

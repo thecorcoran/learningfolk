@@ -65,7 +65,7 @@ On The Frig is designed to work anywhere, anytime without requiring internet:
 ```
 OnTheFrig/
 ├── index.html       # Main web application entry
-├── schedule.html    # Web application mirror
+├── schedule.html    # Old address; now just sends you to index.html
 ├── style.css        # Responsive layout, print rules, and theme styles
 ├── script.js        # State, scheduling, speech synthesis & PWA logic
 ├── sw.js            # Service worker for offline caching

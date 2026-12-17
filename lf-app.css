@@ -11,3 +11,8 @@
 @media (prefers-color-scheme: dark){.lf-bar img{filter:invert(.92)}}
 .lf-bar .lf-home{font-size:15px;border:1.5px solid currentColor;border-radius:999px;padding:4px 14px;white-space:nowrap}
 .lf-bar .lf-home:hover{background:light-dark(#2B2B2B,#F1EFE8);color:light-dark(#F6F1E7,#1F2022)}
+
+/* The ink logo in every page's own top bar */
+header .lf-logo{width:56px;height:auto;display:inline-block;vertical-align:middle;margin-right:10px;flex:none}
+@media (prefers-color-scheme: dark){header .lf-logo{filter:invert(.92)}}
+@media print{header .lf-logo{filter:none}}
