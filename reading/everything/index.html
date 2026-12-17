@@ -88,8 +88,9 @@ footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted)
 <div class="wrap">
   <header class="top">
     <div class="brand"><a href="/reading/" style="color:inherit;text-decoration:none"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Reading <b>Folk</b></a> <a class="maker" href="/">from Learning Folk</a></div>
-    <nav aria-label="Main"><a href="/today/" id="todayLink" hidden>Today</a><a href="#path">The path</a><a href="#tools">Every tool</a><a href="#why">Our approach</a><a href="/family/shelf/">Bookshelf</a><a href="/">Learning Folk</a></nav>
+    <nav class="lf-menu" aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/">Family life</a><a href="/today/" class="today">Today</a></nav>
   </header>
+<nav aria-label="In this section" class="lf-sub"><a href="#path">The path</a><a href="#tools">Every tool</a><a href="#why">Our approach</a><a href="/family/shelf/">Bookshelf</a></nav>
 
   <section class="hero">
     <div>
@@ -217,6 +218,6 @@ footer{border-top:1px solid var(--border);padding:22px 0 40px;color:var(--muted)
 </div>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 <script src="/family/family.js"></script>
-<script>if (window.LFFamily && LFFamily.children().length) document.getElementById('todayLink').hidden = false;</script>
+<script>if (window.LFFamily && LFFamily.children().length) { const t = document.getElementById('todayLink'); if (t) t.hidden = false; }</script>
 </body>
 </html>

@@ -17,3 +17,20 @@ header .lf-logo{width:56px;height:auto;display:inline-block;vertical-align:middl
 @media (prefers-color-scheme: dark){header .lf-logo{filter:invert(.92)}}
 @media print{header .lf-logo{filter:none}}
 header .brand:has(.lf-logo){align-items:center}
+
+/* One menu everywhere (the home page's): Students, Parents, Family life, Today */
+header nav.lf-menu{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0}
+header nav.lf-menu a{margin:0;color:light-dark(#2B2B2B,#F1EFE8);text-decoration:none;font:16px/1.4 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-weight:400;white-space:nowrap;background:none;border:0;padding:0}
+header nav.lf-menu a:hover{color:light-dark(#2F7D5B,#5FB088)}
+header nav.lf-menu a.today{border:1.5px solid light-dark(#1F2420,#E9E4D8);color:light-dark(#1F2420,#E9E4D8);border-radius:999px;padding:4px 14px}
+header nav.lf-menu a.today:hover{background:light-dark(#1F2420,#E9E4D8);color:light-dark(#F6F1E7,#1F2022)}
+header nav.lf-menu a[aria-current]{font-weight:700}
+@media print{header nav.lf-menu{display:none}}
+/* A section's own links sit on a quiet line under the top bar */
+nav.lf-sub{display:flex;flex-wrap:wrap;gap:4px 18px;margin:-4px 0 14px;font:15px/1.4 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+nav.lf-sub a{color:light-dark(#5E5E5E,#B8B5AC);text-decoration:none;margin:0}
+nav.lf-sub a:hover{color:light-dark(#2F7D5B,#5FB088)}
+nav.lf-sub a[aria-current]{color:light-dark(#2B2B2B,#F1EFE8);font-weight:700}
+@media print{nav.lf-sub{display:none}}
+nav.lf-sub button{font:inherit;background:none;border:0;padding:0;margin:0;color:light-dark(#5E5E5E,#B8B5AC);cursor:pointer}
+nav.lf-sub button:hover{color:light-dark(#2F7D5B,#5FB088)}
