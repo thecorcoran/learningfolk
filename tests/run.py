@@ -69,6 +69,7 @@ def static_checks():
             if line.lstrip().startswith(('//', '*', '/*')): continue  # usage notes in comments are not requests
             for pat in pats:
                 for m in re.finditer(pat, line, re.I):
+                    if line.lstrip().startswith('<link rel="canonical" href="https://learningfolk.com/'): continue  # the page's own address, not a request
                     bad.append(f'{rel(p)}: {line[m.start():m.start() + 90]!r}')
     if bad: [fail('outside request: ' + b) for b in bad]
     else: ok('nothing loads from outside the site')

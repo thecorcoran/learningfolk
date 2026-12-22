@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curriculum of the River · Math by hand, grades 6–10 · Learning Folk</title>
+<meta name="description" content="Math on paper for grades 6 to 10. Each plate asks one real question and gives your child room to work out why. Print the first ten free.">
+<link rel="canonical" href="https://learningfolk.com/river/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://learningfolk.com/river/">
+<meta property="og:title" content="Why do we flip and multiply?">
+<meta property="og:description" content="Math on paper, grades 6 to 10. One question at a time, with room to work out why. Print the first ten plates free.">
+<meta property="og:image" content="https://learningfolk.com/river/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lf-app.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#5E5E5E,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);
+  --btn:#2F7D5B;--brick:light-dark(#9C3D2F,#E08A7A);--slate:light-dark(#33566A,#9DBFD0);--wash:light-dark(#D9E4EA,#3A505C)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,18px)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 0}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px;display:flex;align-items:center;color:var(--ink);text-decoration:none;gap:5px}
+.brand b{color:var(--green);font-weight:400}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,64px);letter-spacing:-.015em}
+h2{font-size:clamp(28px,4vw,38px)}
+h3{font-size:22px}
+p{margin:0 0 14px;max-width:62ch}
+.name{color:var(--slate);font-family:Georgia,serif;font-size:19px;margin:0 0 12px}
+.hero{padding:34px 0 10px}
+.lede{font-size:21px;line-height:1.5;margin:18px 0 24px;max-width:36em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;font:700 17px/1.3 "Atkinson Hyperlegible","Trebuchet MS",system-ui,sans-serif;background:var(--btn);color:#fff;text-decoration:none;border:2px solid var(--btn);border-radius:14px;padding:13px 22px;cursor:pointer}
+.btn:hover{background:#245F46;border-color:#245F46}
+.btn.quiet{background:none;color:var(--green);border-color:var(--green)}
+.btn.quiet:hover{background:var(--btn);color:#fff}
+:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+.small{font-size:16px;color:var(--muted)}
+.acts + .small{margin-top:14px}
+section{padding:52px 0 0}
+section>h2{margin-bottom:14px}
+figure{margin:0}
+.sheet{display:block;background:#fff;border:1px solid var(--border);box-shadow:0 12px 30px -18px rgba(40,50,55,.55)}
+.sheet img{display:block;width:100%;height:auto}
+.hero figure{margin-top:36px}
+figcaption{font-size:16px;color:var(--muted);margin-top:10px}
+/* the bar, cut and counted */
+.try{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--slate);padding:24px clamp(16px,4vw,34px) 28px;margin-top:20px}
+.try svg{display:block;width:100%;height:auto;margin:10px 0 6px;overflow:visible}
+.try .say{font-family:Georgia,serif;font-size:21px;line-height:1.4;min-height:3em;margin:0 0 14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.74em;line-height:1.05;margin:0 .12em}
+.fr i{font-style:normal;padding:0 .22em}.fr i+i{border-top:1.5px solid currentColor}
+.cut,.grp{transition:opacity .35s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.asks{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--border)}
+.asks li{display:grid;grid-template-columns:6.5em 1fr;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.asks .g{color:var(--slate);padding-top:5px;font-size:16px}
+.asks q{display:block;quotes:none;font-family:Georgia,serif;font-size:23px;line-height:1.25}
+.asks span.w{display:block;color:var(--muted);font-size:16px;margin-top:4px}
+.plain{padding:0;margin:0;list-style:none}
+.plain li{padding:11px 0;border-bottom:1px solid var(--border)}
+.plain li:first-child{border-top:1px solid var(--border)}
+.plain a{font-weight:700}
+details{border-bottom:1px solid var(--border);padding:14px 0}
+details:first-of-type{border-top:1px solid var(--border)}
+summary{cursor:pointer;font-family:Georgia,serif;font-size:20px}
+details p{margin:10px 0 2px}
+form{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--slate);padding:24px clamp(16px,4vw,30px)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid light-dark(#8D8779,#7B7E82);border-radius:10px;padding:10px 12px}
+.check{display:flex;gap:11px;align-items:flex-start;margin:2px 0 18px}
+.check input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--btn)}
+#out{margin:12px 0 0}
+footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+@media (max-width:760px){.two{grid-template-columns:1fr;gap:26px}.hero{padding-top:14px}.asks li{grid-template-columns:1fr}.hero figure{margin-top:28px}.btn{width:100%;text-align:center}section{padding-top:44px}}
+@media print{header,form,.acts,footer{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a>
+    <nav class="lf-menu" aria-label="Main"><a href="/kids/">Students</a><a href="/parents/" aria-current="true">Parents</a><a href="/home/">Family life</a><a href="/today/" class="today">Today</a></nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <p class="name">Curriculum of the River · math by hand, grades 6 to 10</p>
+    <h1>Why do we flip and multiply?</h1>
+    <p class="lede">Most of us learned the rule and never the reason. By the fourth plate, a sixth grader can work out the reason with a pencil, and prove it.</p>
+    <div class="acts">
+      <a class="btn" id="get" href="/river/files/River_Grade6_First_Ten_Plates.pdf">Print the first ten plates, free</a>
+      <button class="btn quiet" id="send" type="button">Send this page to yourself</button>
+    </div>
+    <p class="small">No sign-up. Ten plates is about a month of math. On your phone? Send yourself the page and print from a computer.</p>
+    <figure>
+      <a class="sheet" href="/river/files/River_Grade6_Plate_1.pdf">
+        <picture>
+          <source media="(max-width:760px)" srcset="/river/img/plate-1-today.webp" width="900" height="1361">
+          <img src="/river/img/plate-1-front.webp" width="1870" height="1210" alt="Plate 1, How many times does a fraction fit? The left column explains and works an example with a drawn bar. The middle and right columns leave room for the child to work five problems.">
+        </picture>
+      </a>
+      <figcaption>Plate 1. A plate is one 11 × 17 sheet: read and try on the front, work on the back. Tap to open it full size.</figcaption>
+    </figure>
+  </div>
+
+  <section aria-labelledby="try-h">
+    <h2 id="try-h">Try the first idea</h2>
+    <p>How many <span class="fr" role="img" aria-label="three fourths"><i>3</i><i>4</i></span>-cup scoops are in 3 cups? Your child draws it before anyone names a rule.</p>
+    <div class="try">
+      <svg viewBox="0 0 720 112" role="img" aria-label="A bar of three wholes, cut into twelve fourths and marked off in four groups of three">
+        <g id="fills"></g><g id="cuts"></g>
+        <g fill="none" stroke="var(--ink)" stroke-width="2.5"><rect x="6" y="14" width="708" height="50"/><path d="M242 14v50M478 14v50"/></g>
+        <g id="grps" fill="none" stroke="var(--slate)" stroke-width="2.5"></g>
+      </svg>
+      <p class="say" id="say" aria-live="polite">Cut each cup into fourths: 12 fourths. Mark off groups of three. There are 4 groups, so 4 scoops.</p>
+      <button class="btn" id="step" type="button" hidden>Cut each cup into fourths</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="ask-h">
+    <h2 id="ask-h">Every plate asks a real question</h2>
+    <p>The settings are things a family could meet: a sack of goat feed, a creek, a woodshed, the tide. Each idea comes with the people who first needed it, from the scribes of Egypt to Euclid and Ptolemy.</p>
+    <ul class="asks">
+      <li><span class="g">Grade 6</span><div><q>What numbers are below zero?</q><span class="w">Fractions, decimals, ratio, percent, first equations, area and volume.</span></div></li>
+      <li><span class="g">Grade 7</span><div><q>How did Thales measure the pyramid?</q><span class="w">Signed numbers, proportion, equations, angles, circles, chance.</span></div></li>
+      <li><span class="g">Grade 8</span><div><q>How far can you see?</q><span class="w">Functions, slope, systems, powers and roots, the right triangle.</span></div></li>
+      <li><span class="g">Grade 9</span><div><q>How wide is the creek?</q><span class="w">Euclid: proof, constructions, quadratics, circles, similar figures.</span></div></li>
+      <li><span class="g">Grade 10</span><div><q>How far is Venus?</q><span class="w">Ptolemy: trigonometry, the turning wheel, the planets, conics, a sundial.</span></div></li>
+    </ul>
+    <p class="small" style="margin-top:14px">Each grade is 100 plates, a full school year. Grades 11 and 12 are still being made.</p>
+  </section>
+
+  <section class="two" aria-label="For the parent">
+    <div>
+      <h2 style="margin-bottom:14px">You don’t have to remember it</h2>
+      <p>The parent notes tell you what each set of plates is for, what to have on the table, and where children usually stumble. The answer key is the same sheets with the answers filled in.</p>
+      <p>A plate is one idea, not one day. Stay with it as long as it takes. There are no scores and nothing is timed.</p>
+    </div>
+    <ul class="plain">
+      <li><a href="/river/files/River_Grade6_First_Ten_Plates.pdf">First ten plates</a><br><span class="small">Grade 6, dividing by a fraction. 12 sheets, printed both sides, with a sheet of history and a sheet of practice.</span></li>
+      <li><a href="/river/files/River_Grade6_First_Ten_Parent_Notes.pdf">Parent notes</a><br><span class="small">12 letter-size pages.</span></li>
+      <li><a href="/river/files/River_Grade6_First_Ten_Answer_Key.pdf">Answer key</a></li>
+      <li><a href="/river/files/River_Grade6_Plate_1.pdf">Just plate 1</a><br><span class="small">One sheet, to see how it goes.</span></li>
+    </ul>
+  </section>
+
+  <section class="two" aria-label="Write to Jon">
+    <div>
+      <h2 style="margin-bottom:14px">Try it with your child, and tell me how it goes</h2>
+      <p>I’m Jon, a teacher and homeschooling father in Olympia, Washington. The River is new. Grades 6 to 10 are written, and I’m getting the full years ready to sell.</p>
+      <p>First I’d like a few families to use these ten plates and tell me where a child got stuck. Leave your email and I’ll write when your grade is ready.</p>
+    </div>
+    <form id="f" action="https://formspree.io/f/mqadvwvo" method="POST">
+      <input type="hidden" name="_subject" value="The River: a family is interested">
+      <input type="hidden" name="page" value="/river/">
+      <input type="hidden" name="came_from" id="from" value="">
+      <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+      <div class="field"><label for="em">Your email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="gr">Which grade are you looking for?</label><select id="gr" name="grade"><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>More than one</option><option>Not sure yet</option></select></div>
+      <label class="check"><input type="checkbox" name="will_try" value="yes"><span>We’ll try the first ten plates and tell you how it went.</span></label>
+      <div class="field"><label for="msg">Anything you’d like me to know (optional)</label><textarea id="msg" name="message" rows="3"></textarea></div>
+      <button class="btn" type="submit" id="go">Write to me when it’s ready</button>
+      <p id="out" role="status"></p>
+      <p class="small" style="margin:12px 0 0">Your note comes to my inbox through Formspree, a small form service, with the name of the link that brought you here. I’ll use your email only to write to you about the River.</p>
+    </form>
+  </section>
+
+  <section aria-labelledby="q-h">
+    <h2 id="q-h">Questions parents ask</h2>
+    <details><summary>I don’t have an 11 × 17 printer.</summary><p>Most copy shops can print it: ask for 11 × 17, black and white, both sides. To try one at home, print plate 1 and choose “fit to page.” On letter paper the type is small, but it can be read.</p></details>
+    <details><summary>What should my child already know?</summary><p>To start Grade 6: dividing whole numbers, and adding, subtracting and multiplying fractions.</p></details>
+    <details><summary>Does it follow the school standards?</summary><p>It covers fractions, ratio, percent, equations, geometry and data, but it wasn’t built from a list of standards. Each plate rests on the plates before it.</p></details>
+    <details><summary>Is it religious?</summary><p>The plates are mathematics and its history. My reasons for making them this way come from Aristotle and St. Thomas Aquinas: we know first through the senses, and mathematics is found, not invented. You can read those reasons in <a href="/river/files/River_Charter.pdf">the charter</a>.</p></details>
+    <details><summary>What will it cost?</summary><p>I haven’t set the price yet. These ten plates are free. When a full year is ready you’ll buy it once, not rent it.</p></details>
+  </section>
+  </main>
+
+  <footer>
+    <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact us</a></span>
+    <span><a href="/games/">Games</a> · <a href="/principles/">How we work</a> · <a href="/tools/">All the tools</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
+  </footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, NS = 'http://www.w3.org/2000/svg';
+  // Which ad or link brought them (?from=...). Any click ID an ad site adds is dropped, never kept.
+  try {
+    var u = new URL(location.href), from = u.searchParams.get('from') || u.searchParams.get('utm_content') || u.searchParams.get('utm_source') || '';
+    $('from').value = from.slice(0, 60);
+    if (u.search) history.replaceState(null, '', u.pathname + u.hash);
+  } catch (e) {}
+
+  // The bar: cut, mark, count
+  function el(p, n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; $(p).appendChild(e); return e; }
+  var W = 59, i;
+  for (i = 0; i < 4; i++) el('fills', 'rect', { x: 6 + i * W * 3, y: 14, width: W * 3, height: 50, fill: i % 2 ? 'transparent' : 'var(--wash)', 'class': 'grp' });
+  for (i = 1; i < 12; i++) if (i % 4) el('cuts', 'path', { d: 'M' + (6 + i * W) + ' 14v50', stroke: 'var(--ink)', 'stroke-width': 1.5, 'class': 'cut' });
+  for (i = 0; i < 4; i++) {
+    var x = 6 + i * W * 3;
+    el('grps', 'path', { d: 'M' + (x + 4) + ' 70v7h' + (W * 3 - 8) + 'v-7', 'class': 'grp' });
+    el('grps', 'text', { x: x + W * 1.5, y: 104, 'text-anchor': 'middle', 'font-size': 24, 'font-family': 'Georgia,serif', fill: 'var(--ink)', stroke: 'none', 'class': 'num' }, String(i + 1));
+  }
+  var fr = function (a, b) { return '<span class="fr"><i>' + a + '</i><i>' + b + '</i></span>'; };
+  var S = [
+    ['Here are 3 cups, drawn as a bar.', 'Cut each cup into fourths'],
+    ['Now there are 12 fourths. A scoop holds 3 of them.', 'Mark off the scoops'],
+    ['Each group is one scoop. How many are there?', 'Count them'],
+    ['Four. So 3 ÷ ' + fr(3, 4) + ' = 4. Dividing made the number bigger. Is that strange?', 'Draw it again']
+  ], n = 0;
+  function show() {
+    var set = function (c, on) { document.querySelectorAll('.try .' + c).forEach(function (e) { e.style.opacity = on ? 1 : 0; }); };
+    set('cut', n > 0); set('grp', n > 1); set('num', n > 2);
+    $('say').innerHTML = S[n][0]; $('step').textContent = S[n][1];
+  }
+  $('step').hidden = false; $('step').onclick = function () { n = (n + 1) % 4; show(); }; show();
+
+  // Send the page to yourself: the phone's own share sheet, or an email you address
+  $('send').onclick = function () {
+    var d = { title: 'Curriculum of the River', text: 'Print the first ten math plates (Grade 6):', url: 'https://learningfolk.com/river/' };
+    if (navigator.share) navigator.share(d).catch(function () {});
+    else location.href = 'mailto:?subject=' + encodeURIComponent(d.title) + '&body=' + encodeURIComponent(d.text + ' ' + d.url);
+  };
+
+  var f = $('f'), out = $('out'), go = $('go');
+  function fail() {
+    out.textContent = 'That did not go through. Your words are still here. ';
+    var a = document.createElement('a');
+    a.href = 'mailto:jon@learningfolk.com?subject=' + encodeURIComponent('The River: ' + $('gr').value) + '&body=' + encodeURIComponent($('msg').value);
+    a.textContent = 'Send it from your own email instead.'; out.appendChild(a);
+  }
+  f.onsubmit = function (e) {
+    e.preventDefault(); go.disabled = true; out.textContent = 'Sending…';
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw 0; f.reset(); out.textContent = 'Thank you. I have your note, and I’ll write when your grade is ready. The ten plates are yours to print now.'; })
+      .catch(fail).then(function () { go.disabled = false; });
+  };
+})();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>
