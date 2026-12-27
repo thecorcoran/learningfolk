@@ -91,6 +91,9 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 .grades li{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--border)}
 .grades b{font-family:Georgia,serif;font-weight:400;font-size:22px;margin-right:14px}
 .grades .btn{padding:9px 18px}
+.libs{width:100%;max-width:720px;border-collapse:collapse;margin:14px 0 16px}
+.libs th,.libs td{text-align:left;font-weight:400;padding:10px 14px 10px 0;border-bottom:1px solid var(--border);vertical-align:top}
+.libs thead th{color:var(--slate);font-size:16px;vertical-align:bottom}.libs th:last-child,.libs td:last-child{text-align:right;padding-right:0}
 @media (max-width:760px){.sizes{grid-template-columns:1fr;gap:38px}}
 </style>
 </head>
@@ -173,6 +176,31 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
     <h2 id="buy-h">The full year</h2>
     <p>Each grade is one download: 100 questions in all three paper sizes, the parent book with every answer, and a full-size answer key. You buy it once and print it for your own family as often as you like. A year is about 120 sheets of 11 × 17, or about 240 sheets of the smaller sizes.</p>
     <ul class="grades" id="grades"></ul>
+  </section>
+
+  <section id="library" aria-labelledby="lib-h">
+    <h2 id="lib-h">Your library may print it free</h2>
+    <p>Many public libraries give cardholders some free printing. On 8½ × 11 paper a decade is 48 printed sides, and it lasts about a month. At several Washington libraries, one week’s allowance covers it.</p>
+    <details><summary>Free printing at Washington libraries</summary>
+      <table class="libs">
+        <thead><tr><th scope="col">Library</th><th scope="col">Free with a card</th><th scope="col">Black-and-white sides</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://krl.org/copy-print-fax">Kitsap Regional</a></th><td>$10 a week</td><td>100</td></tr>
+          <tr><th scope="row"><a href="https://www.scld.org/">Spokane County</a></th><td>80 pages a week</td><td>80</td></tr>
+          <tr><th scope="row"><a href="https://www.sno-isle.org/computers-printing/">Sno-Isle</a></th><td>$7 a week</td><td>70</td></tr>
+          <tr><th scope="row"><a href="https://mypcls.org/visit-the-library/computers-technology/">Pierce County</a></th><td>$5 a week</td><td>50</td></tr>
+          <tr><th scope="row"><a href="https://tacomalibrary.org/printing">Tacoma</a></th><td>$5 a week</td><td>50</td></tr>
+          <tr><th scope="row"><a href="https://trl.org/printing">Timberland</a></th><td>$20 a month</td><td>200</td></tr>
+          <tr><th scope="row"><a href="https://epls.org/236/Print-Copy-Scan">Everett</a></th><td>$3.50 a week</td><td>35</td></tr>
+          <tr><th scope="row"><a href="https://kcls.org/print-from-your-own-device">King County</a></th><td>$5 a week</td><td>33</td></tr>
+          <tr><th scope="row"><a href="https://www.fvrl.org/faq/general-questions">Fort Vancouver</a></th><td>$3 a week</td><td>Ask</td></tr>
+          <tr><th scope="row"><a href="https://www.nols.org/print/">North Olympic</a></th><td>$2.50 a week</td><td>About 32</td></tr>
+          <tr><th scope="row"><a href="https://www.spokanelibrary.org/computers-printers">Spokane (city)</a></th><td>50 prints a month</td><td>50</td></tr>
+          <tr><th scope="row"><a href="https://www.spl.org/print">Seattle</a></th><td>10 pages a week</td><td>10</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Checked December 2026. Libraries change these, so look at yours before you go. Most count each side of the paper as a page. Ask for black and white, two-sided, flipped on the short edge. If a decade is more than your allowance, print part of it each week.</p>
+    </details>
   </section>
 
   <section aria-label="For the parent">

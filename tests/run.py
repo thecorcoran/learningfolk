@@ -207,6 +207,7 @@ def browser_checks():
         ok('the River has three sample sizes, five grades and the three-grade set') if (n, g) == (3, 6) else fail(f'River: {n} sizes, {g} rows')
         ok('the 2027 Challenge is there to print') if pg.request.get(B + pg.locator('#\\32 027 a.btn').get_attribute('href')).status == 200 else fail('the 2027 sheet is missing')
         t = pg.locator('#grades').inner_text(); ok('the River shows its prices') if (t.count('$39'), t.count('$99')) == (3, 1) else fail('River prices are wrong')
+        pg.click('#library summary'); n = pg.locator('.libs tbody tr:visible').count(); ok('the River lists 12 libraries that print free') if n == 12 else fail(f'River: {n} libraries')
         pg.click('#grades [data-g="Grade 8"]'); ok('asking about a grade fills in the form') if pg.input_value('#gr') == 'Grade 8' else fail('the grade was not filled in')
         # Tools that were part of the old programs still work alone
         pg.goto(B + '/number/games/'); pg.wait_for_timeout(400)
