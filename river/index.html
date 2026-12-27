@@ -164,7 +164,7 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 
   <section aria-labelledby="buy-h">
     <h2 id="buy-h">The full year</h2>
-    <p>Each grade is one download: 100 questions in all three paper sizes, and the parent book with every answer. You buy it once and print it for your own family as often as you like. A year is about 120 sheets of 11 × 17, or about 240 sheets of the smaller sizes.</p>
+    <p>Each grade is one download: 100 questions in all three paper sizes, the parent book with every answer, and a full-size answer key. You buy it once and print it for your own family as often as you like. A year is about 120 sheets of 11 × 17, or about 240 sheets of the smaller sizes.</p>
     <ul class="grades" id="grades"></ul>
   </section>
 
@@ -177,7 +177,7 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
   <section class="two" id="write" aria-label="Write to Jon">
     <div>
       <h2 style="margin-bottom:14px">Try it with your child, and tell me how it goes</h2>
-      <p>I’m Jon, a teacher and homeschooling father in Olympia, Washington. The River is new. Grades 6 to 10 are written, and I’m getting the full years ready to sell.</p>
+      <p>I’m Jon, a teacher and homeschooling father in Olympia, Washington. The River is new. Grades 6 to 10 are written. The first three are ready to print and will go on sale here soon.</p>
       <p>First I’d like a few families to use these ten questions and tell me where a child got stuck. Leave your email and I’ll write when your grade is ready.</p>
     </div>
     <form id="f" action="https://formspree.io/f/mqadvwvo" method="POST">
@@ -201,7 +201,7 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
     <details><summary>What should my child already know?</summary><p>To start Grade 6: dividing whole numbers, and adding, subtracting and multiplying fractions.</p></details>
     <details><summary>Does it follow the school standards?</summary><p>It covers fractions, ratio, percent, equations, geometry and data, but it wasn’t built from a list of standards. Each question rests on the ones before it.</p></details>
     <details><summary>Is it religious?</summary><p>The questions are mathematics and its history. My reasons for making them this way come from Aristotle and St. Thomas Aquinas: we know first through the senses, and mathematics is found, not invented. You can read those reasons in <a href="/river/files/River_Charter.pdf">the charter</a>.</p></details>
-    <details><summary>What will it cost?</summary><p>I haven’t set the price yet. The sample is free. When a grade is ready you’ll buy it once, not rent it.</p></details>
+    <details><summary>What will it cost?</summary><p>Grades 6, 7 and 8 will be $39 each, or $99 for all three. That is a one-time price for your whole family, with no subscription. You print it yourself, so allow for paper and ink too. The sample is free. Grades 9 and 10 don’t have a price yet.</p></details>
   </section>
   </main>
 
@@ -254,14 +254,15 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 
   // For sale: when a grade is ready, put its price and checkout link here and its Buy button appears.
   var SHOP = [
-    { g: 'Grade 6', what: 'Fractions to first equations', price: '', buy: '' },
-    { g: 'Grade 7', what: 'Signed numbers, proportion, circles', price: '', buy: '' },
-    { g: 'Grade 8', what: 'Functions, slope, the right triangle', price: '', buy: '' },
+    { g: 'Grade 6', what: 'Fractions to first equations', price: '$39', buy: '' },
+    { g: 'Grade 7', what: 'Signed numbers, proportion, circles', price: '$39', buy: '' },
+    { g: 'Grade 8', what: 'Functions, slope, the right triangle', price: '$39', buy: '' },
+    { g: 'Grades 6, 7 and 8', what: 'All three together', price: '$99', buy: '' },
     { g: 'Grade 9', what: 'Euclid and proof', price: '', buy: '' },
     { g: 'Grade 10', what: 'Ptolemy, trigonometry, the planets', price: '', buy: '' }
   ];
   $('grades').innerHTML = SHOP.map(function (x) {
-    return '<li><span><b>' + x.g + '</b>' + x.what + '</span>' + (x.buy ? '<a class="btn" href="' + x.buy + '">Buy ' + x.g + ', ' + x.price + '</a>' : '<a class="want" href="#write" data-g="' + x.g + '">Not for sale yet. Tell me when it is</a>') + '</li>';
+    return '<li><span><b>' + x.g + '</b>' + x.what + '</span>' + (x.buy ? '<a class="btn" href="' + x.buy + '">Buy ' + x.g + ', ' + x.price + '</a>' : '<a class="want" href="#write" data-g="' + (/ and /.test(x.g) ? 'More than one' : x.g) + '">' + (x.price ? x.price + ', opening soon. Tell me when' : 'Not for sale yet. Tell me when it is') + '</a>') + '</li>';
   }).join('');
   $('grades').onclick = function (e) { var a = e.target.closest('.want'); if (a) $('gr').value = a.dataset.g; };
 

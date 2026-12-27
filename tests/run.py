@@ -204,7 +204,8 @@ def browser_checks():
         # The River: three paper sizes to print, and a way to ask for every grade
         pg.goto(B + '/river/'); pg.wait_for_timeout(400)
         n, g = pg.locator('.sizes .btn').count(), pg.locator('#grades li').count()
-        ok('the River has three sample sizes and five grades') if (n, g) == (3, 5) else fail(f'River: {n} sizes, {g} grades')
+        ok('the River has three sample sizes, five grades and the three-grade set') if (n, g) == (3, 6) else fail(f'River: {n} sizes, {g} rows')
+        t = pg.locator('#grades').inner_text(); ok('the River shows its prices') if (t.count('$39'), t.count('$99')) == (3, 1) else fail('River prices are wrong')
         pg.click('#grades [data-g="Grade 8"]'); ok('asking about a grade fills in the form') if pg.input_value('#gr') == 'Grade 8' else fail('the grade was not filled in')
         # Tools that were part of the old programs still work alone
         pg.goto(B + '/number/games/'); pg.wait_for_timeout(400)
