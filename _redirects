@@ -44,3 +44,11 @@
 /number/table/*  /tools/                 301
 /check          /tools/                  301
 /check/*        /tools/                  301
+
+# The River: plates became Questions and decads became decades (Dec 2026).
+/river/files/River_Grade6_First_Ten_Plates.pdf         /river/files/River_Grade6_Decade1_11x17.pdf         301
+/river/files/River_Grade6_First_Ten_Plates_Legal.pdf   /river/files/River_Grade6_Decade1_Legal.pdf         301
+/river/files/River_Grade6_First_Ten_Plates_Letter.pdf  /river/files/River_Grade6_Decade1_Letter.pdf        301
+/river/files/River_Grade6_First_Ten_Parent_Notes.pdf   /river/files/River_Grade6_Decade1_Parent_Notes.pdf  301
+/river/files/River_Grade6_First_Ten_Answer_Key.pdf     /river/files/River_Grade6_Decade1_Answer_Key.pdf    301
+/river/files/River_Grade6_Plate_1.pdf                  /river/files/River_Grade6_Question_1.pdf            301
