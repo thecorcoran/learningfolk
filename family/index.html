@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Our Family · Learning Folk</title>
+<title>Names and backup · Learning Folk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/lf-app.css">
@@ -58,10 +58,10 @@ nav a{display:inline-block;white-space:nowrap}
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a><nav class="lf-menu" aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/" aria-current="page">Family life</a><a href="/today/" class="today">Today</a></nav></header>
-<nav aria-label="In this section" class="lf-sub"><a href="/reading/everything/" data-prog="reading">Reading Folk</a><a href="/writing/everything/" data-prog="writing">Writing Folk</a><a href="/number/everything/" data-prog="number">Number Folk</a><a href="/family/shelf/">Bookshelf</a><a href="/family/" aria-current="page">Our family</a></nav>
+<header class="top"><a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a><nav class="lf-menu" aria-label="Main"><a href="/">Games</a><a href="/tools/" aria-current="true">Tools</a><a href="/river/">The River</a></nav></header>
+<nav aria-label="In this section" class="lf-sub"><a href="/family/shelf/">Bookshelf</a><a href="/family/" aria-current="page">Names and backup</a></nav>
 <main id="app"></main>
-<footer>Your family list stays on this device. Every tool in Learning Folk uses it: Today, Sound Studio, Word Castle, Story Cave, Read to Me, Little Books, Story Desk and the other Writing Folk tools, Fact Garden and On The Frig.</footer>
+<footer>Your family list stays on this device. The tools use it: Sound Studio, Word Castle, Story Cave, Read to Me, Little Books, Story Desk, the writing tools, Fact Garden and On The Frig.</footer>
 </div>
 <script src="family.js"></script>
 <script>document.querySelectorAll('nav [data-prog]').forEach(a => { a.hidden = LFFamily.mode(a.dataset.prog) === 'off'; });</script>
@@ -78,42 +78,9 @@ const MHINT = { 1: 'counting things, about ages 4–5', 2: 'adding and taking aw
 const WHINT = { 6: 'retelling in paragraphs, about grades 2–3', 7: 'describing and explaining, about grades 4–5', 8: 'comparing and weighing, about grades 6–7', 9: 'the question from both sides, about grade 8', 10: 'high school, year 1', 11: 'high school, year 2', 12: 'high school, year 3', 13: 'high school, year 4' };
 const wLine = c => { const ws = LFWriting.stageOf(c); return `Writing: Stage ${ws} · ${LFFamily.writingStageName(ws)}${c.stage <= 5 ? ' (follows reading)' : ''}${ws >= 10 ? (c.track === 'own' ? ' · our own reading' : ' · Great Books track') : ''}`; };
 const progLine = c => [
-  LFFamily.mode('reading') === 'off' ? null : LFFamily.uses(c, 'reading') ? `Reading: ${SLABEL(c.stage)} · ${STAGES[c.stage]}` : 'Not doing Reading Folk',
-  LFFamily.mode('writing') === 'off' ? null : LFFamily.uses(c, 'writing') ? wLine(c) : 'Not doing Writing Folk',
-  LFFamily.mode('number') === 'off' ? null : LFFamily.uses(c, 'number') ? `Math: Stage ${c.math} · ${MSTAGES[c.math]}` : 'Not doing Number Folk'].filter(Boolean).map(esc).join('<br>');
+  LFFamily.mode('reading') === 'off' ? null : LFFamily.uses(c, 'reading') ? `Reading: ${SLABEL(c.stage)} · ${STAGES[c.stage]}` : 'Not using reading'].filter(Boolean).map(esc).join('<br>');
 
 // ---- How we use Learning Folk: one setting per program for the whole family ----
-const HOW = [
-  { id: 'reading', name: 'Reading <b>Folk</b>', subject: 'reading', api: () => window.LFReading },
-  { id: 'writing', name: 'Writing <b>Folk</b>', subject: 'writing', api: () => window.LFWriting },
-  { id: 'number', name: 'Number <b>Folk</b>', subject: 'math', api: () => window.LFNumber }
-];
-function how() {
-  const box = document.getElementById('how'); if (!box) return;
-  const s = LFFamily.settings();
-  box.innerHTML = `<h3 style="font-size:22px">How we use Learning Folk</h3>
-    <p class="lead" style="font-size:16px;margin:4px 0 8px">For the whole family. Each child's stages above still decide what fits them. Nothing is deleted when you turn something off.</p>
-    ${HOW.map(p => { const m = s.programs[p.id], tools = (p.api() && p.api().TOOLS) || [];
-      return `<div class="how-prog"><h4>${p.name}</h4>
-      <fieldset class="modes"><legend class="toolhead" style="width:100%">How we use it</legend>
-        <label><input type="radio" name="m-${p.id}" value="path" ${m === 'path' ? 'checked' : ''}><span>Our ${p.subject} program<small>The whole path, planned each day on Today.</small></span></label>
-        <label><input type="radio" name="m-${p.id}" value="tools" ${m === 'tools' ? 'checked' : ''}><span>Just some tools<small>Alongside another ${p.subject} curriculum. Only what you pick shows on Today.</small></span></label>
-        <label><input type="radio" name="m-${p.id}" value="off" ${m === 'off' ? 'checked' : ''}><span>Not using<small>Hidden from Today and from the forms above.</small></span></label>
-      </fieldset>
-      ${m === 'off' ? '' : `<p class="toolhead">${m === 'path' ? 'Today plans the day with the ticked tools. Untick any you would rather leave out:' : 'Tick the tools you want on Today:'}</p>
-      <ul class="tools">${tools.map(t => { const on = m === 'path' ? !s.leaveOut[p.id].includes(t.key) : s.include[p.id].includes(t.key);
-        return `<li><label><input type="checkbox" data-prog="${p.id}" data-tool="${esc(t.key)}" ${on ? 'checked' : ''}><span>${esc(t.name)}<small>${esc(t.what)}</small></span></label></li>`; }).join('')}</ul>`}
-      </div>`; }).join('')}`;
-  box.querySelectorAll('input[type=radio]').forEach(r => r.onchange = () => {
-    const st = LFFamily.settings(); st.programs[r.name.slice(2)] = r.value; LFFamily.saveSettings(st); render(); document.getElementById('how').scrollIntoView({ block: 'nearest' });
-  });
-  box.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => {
-    const st = LFFamily.settings(), p = c.dataset.prog, k = c.dataset.tool;
-    if (st.programs[p] === 'tools') st.include[p] = c.checked ? [...new Set([...st.include[p], k])] : st.include[p].filter(x => x !== k);
-    else st.leaveOut[p] = c.checked ? st.leaveOut[p].filter(x => x !== k) : [...new Set([...st.leaveOut[p], k])];
-    LFFamily.saveSettings(st);
-  });
-}
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let opened = false;
@@ -121,7 +88,7 @@ try { opened = sessionStorage.getItem('lf-family-open') === '1'; } catch (e) {}
 
 function gate() {
   const a = 3 + Math.floor(Math.random() * 7), b = 4 + Math.floor(Math.random() * 6);
-  app.innerHTML = `<h1>Our family</h1><div class="card gate"><p><b>Grown-ups only.</b> What is ${a} + ${b}?</p>
+  app.innerHTML = `<h1>Names and backup</h1><div class="card gate"><p><b>Grown-ups only.</b> What is ${a} + ${b}?</p>
     <div class="row" style="justify-content:center"><input id="ans" inputmode="numeric" aria-label="Answer"><button class="btn" id="ok">Enter</button></div><p id="fb" class="lead" aria-live="polite"></p>
     <p><a href="shelf/">Looking for the bookshelf? It's here.</a></p></div>`;
   const ans = document.getElementById('ans'); ans.focus();
@@ -132,22 +99,21 @@ function gate() {
 function render() {
   if (!opened && LFFamily.children().length) return gate();
   const kids = LFFamily.children(), act = LFFamily.active();
-  app.innerHTML = `<h1>Our family</h1>
-    ${kids.length ? `<p><a class="btn" href="/today/">See ${esc(kids.length === 1 ? kids[0].name + '\'s' : 'each child\'s')} day</a></p>` : ''}
-    <p class="lead">Add each child once, with a stage for reading, writing and math. Every Learning Folk tool then knows who is using it and where they are, and keeps each child's progress apart. Children tap their name in the bottom corner of any tool to say who's here.</p>
+  app.innerHTML = `<h1>Names and backup</h1>
+    ${kids.length ? `<p hidden><a class="btn" href="/tools/">See ${esc(kids.length === 1 ? kids[0].name + '\'s' : 'each child\'s')} day</a></p>` : ''}
+    <p class="lead">You don’t have to fill this in to play. If more than one child shares this device, add their names and each keeps their own progress. Children tap their name in the bottom corner of any tool to say who's here.</p>
     ${kids.map(c => `<div class="card kid"><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>
       <div><h2>${esc(c.name)}</h2><div class="meta">${progLine(c)}${act && act.id === c.id ? '<br>Using the tools now' : ''}</div></div>
       <div class="acts"><a class="btn line" href="shelf/?child=${encodeURIComponent(c.id)}">Bookshelf</a><button class="btn line" data-edit="${esc(c.id)}">Change</button></div></div>`).join('')}
     <div class="card" id="form"></div>
-    <div class="card" id="how"></div>
     ${kids.length ? `<p class="note">Progress saved before you set up the family belongs to <b>${esc(kids[0].name)}</b>, the first child on the list.</p>` : ''}
-    <div class="card"><h3 style="font-size:22px">One home for each child's learning</h3>
-      <p style="font-size:16px">Everything your children do in Learning Folk stays on this device and is never sent to us, so it does not follow them to another device. We chose that on purpose: give each child one device, one place and one short time of day. <a href="/principles/#home">Why we work this way</a>. Questions? <a href="/contact/">Write to us</a>.</p>
-      <p style="font-size:16px">Replacing a device, or moving a child for good? Save everything to one file, carry it to the new device yourself (a USB stick, or a cable to your computer), and bring it back there. It never passes through us.</p>
+    <div class="card"><h3 style="font-size:22px">Backup</h3>
+      <p style="font-size:16px">Everything your children do in Learning Folk stays on this device and is never sent to me, so it does not follow them to another device. <a href="/principles/">How it works</a>. Questions? <a href="/contact/">Write to us</a>.</p>
+      <p style="font-size:16px">Replacing a device, or moving a child for good? Save everything to one file, carry it to the new device yourself (a USB stick, or a cable to your computer), and bring it back there. It never passes through me.</p>
       <div class="row"><button class="btn" id="saveAll">Save everything to a file</button><button class="btn line" id="loadAll">Bring it back from a file</button><input type="file" id="loadFile" accept=".json,application/json" hidden></div>
       <p id="moveMsg" class="lead" style="font-size:15px;margin:10px 0 0" aria-live="polite"></p>
       <div id="safe" class="safe"></div></div>`;
-  how();
+
   safe();
   document.getElementById('saveAll').onclick = saveAll;
   document.getElementById('loadAll').onclick = () => document.getElementById('loadFile').click();
@@ -160,13 +126,13 @@ function form(c) {
   const box = document.getElementById('form');
   box.innerHTML = `<h3 style="font-size:22px">${c ? 'Change ' + esc(c.name) : (LFFamily.children().length ? 'Add a child' : 'Add your first child')}</h3>
     <div class="row"><div class="field" style="flex:1 1 200px"><label for="nm">Name</label><input id="nm" value="${c ? esc(c.name) : ''}" autocomplete="off"></div>
-    <div class="field" style="flex:1 1 260px" ${LFFamily.mode('reading') === 'off' ? 'hidden' : ''}><label for="st">Reading stage</label><select id="st">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${!(c && c.reading === false) && (c ? c.stage === n : n === 1) ? 'selected' : ''}>${SLABEL(n)} · ${STAGES[n]}</option>`).join('')}<option value="off" ${c && c.reading === false ? 'selected' : ''}>Not doing Reading Folk</option></select></div></div>
-    <p class="lead" style="font-size:15px;margin:0 0 10px" ${LFFamily.mode('reading') === 'off' ? 'hidden' : ''}>Not sure of the reading stage? Sound Studio's <b>Grown-ups → Starting point</b> takes three minutes. Choose <b>Reader</b> for a child who already reads chapter books on their own.</p>
-    <div class="row" ${LFFamily.mode('writing') === 'off' ? 'hidden' : ''}><div class="field" style="flex:1 1 100%"><label for="ws">Writing stage</label><select id="ws"><option value="follow" ${c && c.writing === false ? '' : c && c.wstage ? '' : 'selected'}>Follows the reading stage (stages 1–5); stage 6 once they are a Reader</option>${[6, 7, 8, 9, 10, 11, 12, 13].map(n => `<option value="${n}" ${c && c.writing !== false && c.wstage === n ? 'selected' : ''}>Stage ${n} · ${LFFamily.writingStageName(n)} (${WHINT[n]})</option>`).join('')}<option value="off" ${c && c.writing === false ? 'selected' : ''}>Not doing Writing Folk</option></select></div></div>
-    <div class="row" ${LFFamily.mode('writing') === 'off' ? 'hidden' : ''}><div class="field" style="flex:1 1 100%"><label for="tk">High school track (writing stages 10 to 13)</label><select id="tk"><option value="greatbooks" ${c && c.track === 'own' ? '' : 'selected'}>Great Books: the Angelicum four-year sequence, through Angelicum Academy or our free guide; a written answer each week</option><option value="own" ${c && c.track === 'own' ? 'selected' : ''}>Our own reading: another high school program, or books you choose; an essay each week</option></select></div></div>
-    <p class="lead" style="font-size:15px;margin:0 0 10px" ${LFFamily.mode('writing') === 'off' ? 'hidden' : ''}>Until a child is a Reader, writing follows reading: they spell with the sounds they can read. After that, writing has its own stage. Stages 6 to 13 take effect once the reading stage is Reader.</p>
-    <div class="row" ${LFFamily.mode('number') === 'off' ? 'hidden' : ''}><div class="field" style="flex:1 1 100%"><label for="ms">Math stage</label><select id="ms"><option value="off" ${c && c.math != null ? '' : 'selected'}>Not doing Number Folk</option>${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${c && c.math === n ? 'selected' : ''}>Stage ${n} · ${MSTAGES[n]} (${MHINT[n]})</option>`).join('')}</select></div></div>
-    <p class="lead" style="font-size:15px;margin:0 0 10px" ${LFFamily.mode('number') === 'off' ? 'hidden' : ''}>Math has its own stage, apart from reading. Choose the stage your child is working in now, not the one they have finished.</p>
+    <div class="field" style="flex:1 1 260px" ${LFFamily.mode('reading') === 'off' ? 'hidden' : ''}><label for="st">Reading</label><select id="st">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${!(c && c.reading === false) && (c ? c.stage === n : n === 1) ? 'selected' : ''}>${SLABEL(n)} · ${STAGES[n]}</option>`).join('')}<option value="off" ${c && c.reading === false ? 'selected' : ''}>Not using reading</option></select></div></div>
+    <p class="lead" style="font-size:15px;margin:0 0 10px" ${LFFamily.mode('reading') === 'off' ? 'hidden' : ''}>Not sure? This helps the reading and writing tools pick words that fit. Sound Studio's <b>Grown-ups → Starting point</b> takes three minutes. Choose <b>Reader</b> for a child who already reads chapter books on their own.</p>
+    <div class="row" hidden style="display:none"><div class="field" style="flex:1 1 100%"><label for="ws">Writing stage</label><select id="ws"><option value="follow" ${c && c.writing === false ? '' : c && c.wstage ? '' : 'selected'}>Follows the reading stage (stages 1–5); stage 6 once they are a Reader</option>${[6, 7, 8, 9, 10, 11, 12, 13].map(n => `<option value="${n}" ${c && c.writing !== false && c.wstage === n ? 'selected' : ''}>Stage ${n} · ${LFFamily.writingStageName(n)} (${WHINT[n]})</option>`).join('')}<option value="off" ${c && c.writing === false ? 'selected' : ''}>Not using writing</option></select></div></div>
+    <div class="row" hidden style="display:none"><div class="field" style="flex:1 1 100%"><label for="tk">High school track (writing stages 10 to 13)</label><select id="tk"><option value="greatbooks" ${c && c.track === 'own' ? '' : 'selected'}>Great Books: the Angelicum four-year sequence, through Angelicum Academy or our free guide; a written answer each week</option><option value="own" ${c && c.track === 'own' ? 'selected' : ''}>Our own reading: another high school program, or books you choose; an essay each week</option></select></div></div>
+    <p class="lead" style="display:none" hidden>Until a child is a Reader, writing follows reading: they spell with the sounds they can read. After that, writing has its own stage. Stages 6 to 13 take effect once the reading stage is Reader.</p>
+    <div class="row" hidden style="display:none"><div class="field" style="flex:1 1 100%"><label for="ms">Math stage</label><select id="ms"><option value="off" ${c && c.math != null ? '' : 'selected'}>Not using math</option>${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${c && c.math === n ? 'selected' : ''}>Stage ${n} · ${MSTAGES[n]} (${MHINT[n]})</option>`).join('')}</select></div></div>
+    <p class="lead" style="display:none" hidden>Math has its own stage, apart from reading. Choose the stage your child is working in now, not the one they have finished.</p>
     <div class="row"><button class="btn" id="save">${c ? 'Save' : 'Add'}</button>${c ? `<button class="quiet" id="cancel">Cancel</button><button class="quiet" id="del" style="margin-left:auto;color:#9C3D2F">Remove ${esc(c.name)}</button>` : ''}</div>`;
   const nm = document.getElementById('nm');
   document.getElementById('save').onclick = () => {

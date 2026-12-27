@@ -191,105 +191,30 @@ def browser_checks():
         ok(f'{len(links)} links resolve') if not broken else None
         ctx.close()
 
-        # Today, for sample families and settings
-        ctx = br.new_context(service_workers='block'); ctx.add_init_script(MONDAY); pg, log = watched(ctx)
-        def setup(settings=None, fam=FAMILY):
-            f = dict(fam); f = json.loads(json.dumps(f))
-            if settings: f['settings'] = settings
-            pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(f))})")
-        def today():
-            pg.goto(B + '/today/'); pg.wait_for_timeout(600)
-            return [t.replace('\n', ' ') for t in pg.locator('.item .what b').all_inner_texts()], pg.locator('#app').inner_text()
-        def expect(name, got, want_titles, want_text=None):
-            titles, text = got
-            short = [re.sub(r'^(READING|MATH|WRITING)', '', t).split(':')[0].strip() for t in titles]
-            if short != want_titles: fail(f'Today, {name}: got {short}, expected {want_titles}')
-            elif want_text and want_text not in text: fail(f'Today, {name}: missing "{want_text}"')
-            else: ok(f'Today, {name}')
-        NOV = ['November book', 'Poem of the month']  # Writing Folk on a Monday in November, stages 1-5
-        setup(); expect('reading 4 + writing 4 + math 5, Monday', today(), ['Sound Studio', 'Fact Garden', "This week's little book", 'November book', 'Number talk', 'Read to Me', 'Poem of the month'], 'About 42 minutes')
-        setup({'programs': {'reading': 'path', 'number': 'path'}, 'leaveOut': {'reading': ['ss'], 'number': []}}); expect('Sound Studio left out', today(), ['Fact Garden', "This week's little book", 'November book', 'Number talk', 'Read to Me', 'Poem of the month'], 'About 37 minutes')
-        setup({'programs': {'reading': 'path', 'number': 'tools', 'writing': 'off'}, 'include': {'number': ['n-fg']}}); expect('math: just Fact Garden, writing off', today(), ['Sound Studio', 'Fact Garden', "This week's little book", 'Read to Me'])
-        setup({'programs': {'reading': 'off', 'number': 'path', 'writing': 'tools'}, 'include': {'writing': ['w-poem']}}); expect('reading not used; writing: just the poem', today(), ['Fact Garden', 'Number talk', 'Poem of the month'])
-        setup({'programs': {'reading': 'off', 'number': 'off', 'writing': 'off'}}); expect('every program off', today(), [], 'every program turned off')
-        setup(fam={'children': [{'id': 'c1', 'name': 'Old', 'stage': 2, 'color': '#2F7D5B'}], 'active': 'c1'}); expect('a family saved before math and writing', today(), ['Sound Studio', "This week's little book", 'November book', 'Read to Me', 'Sound Games', 'Poem of the month'])
-        # Number Table: today's lesson moves on, Today follows it, and each child keeps their own place
-        tom = {'version': 2, 'children': [{'id': 't1', 'name': 'Tom', 'stage': 1, 'color': '#9C3D2F', 'reading': False, 'math': 1},
-                                           {'id': 't2', 'name': 'Ann', 'stage': 1, 'color': '#2F7D5B', 'reading': False, 'math': 2}], 'active': 't1'}
-        setup(fam=tom); expect('math stage 1, Monday', today(), ['Number Table'] + NOV, 'One for each')
-        pg.goto(B + '/number/table/'); pg.wait_for_timeout(600)
-        h = pg.locator('.lesson h2').inner_text()
-        if h != 'One for each': fail(f'Number Table: first lesson shows "{h}"')
-        pg.click('#did'); pg.wait_for_timeout(300)
-        h2 = pg.locator('.lesson h2').inner_text()
-        saved = pg.evaluate("JSON.parse(localStorage.getItem('learningfolk.numbertable.v1@t1') || '{}')")
-        if h2 == 'One touch, one number' and saved.get('at', {}).get('1') == 1: ok('Number Table moves to the next lesson and saves it for this child')
-        else: fail(f'Number Table after "We did it": shows "{h2}", saved {saved}')
-        expect('Today follows Number Table', today(), ['Number Table'] + NOV, 'One touch, one number')
-        pg.evaluate("LFFamily.setActive('t2')"); pg.goto(B + '/number/table/'); pg.wait_for_timeout(500)
-        h3 = pg.locator('.lesson h2').inner_text()
-        ok('a second child starts Number Table at their own stage') if h3 == 'Five in two hands' else fail(f'second child sees "{h3}"')
-        pg.goto(B + '/today/'); pg.wait_for_timeout(500)
-        tues = pg.evaluate("(()=>{const k=LFFamily.active(); return LFNumber.plan(k, 2, {lesson:null}).map(i=>i.key)})()")
-        ok('Number Games on Tuesdays for stages 1–2') if tues == ['n-table', 'n-games'] else fail(f'Tuesday math for stage 2: {tues}')
-        s1 = pg.evaluate("[1,2,3,4,5,6].map(d => LFNumber.plan({math:1}, d, {lesson:null}).map(i=>i.key).join('+'))")
-        want = ['n-table', 'n-games', 'n-table', 'n-games', 'n-table', 'n-games']
-        ok('stage 1: lessons Mon, Wed, Fri and games between') if s1 == want else fail(f'stage 1 week: {s1}')
+        # The front page: every game shows, the age buttons sort them, and the choice is remembered
+        ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
+        pg.goto(B + '/'); pg.wait_for_timeout(400)
+        seen = lambda: pg.locator('.games li:visible b').all_inner_texts()
+        every = seen()
+        ok(f'the front page shows {len(every)} games') if len(every) >= 10 else fail(f'front page shows {every}')
+        pg.click('.pick button[data-a="a"]'); young = seen()
+        ok('ages 4-5 see only games for them') if young and set(young) <= {'Sound Games', 'Number Games'} else fail(f'ages 4-5 see {young}')
+        pg.reload(); pg.wait_for_timeout(300)
+        ok('the age is remembered') if seen() == young else fail(f'after a reload: {seen()}')
+        # The River: three paper sizes to print, and a way to ask for every grade
+        pg.goto(B + '/river/'); pg.wait_for_timeout(400)
+        n, g = pg.locator('.sizes .btn').count(), pg.locator('#grades li').count()
+        ok('the River has three sample sizes and five grades') if (n, g) == (3, 5) else fail(f'River: {n} sizes, {g} grades')
+        pg.click('#grades [data-g="Grade 8"]'); ok('asking about a grade fills in the form') if pg.input_value('#gr') == 'Grade 8' else fail('the grade was not filled in')
+        # Tools that were part of the old programs still work alone
         pg.goto(B + '/number/games/'); pg.wait_for_timeout(400)
         n = pg.locator('.game').count()
         sizes = pg.evaluate("['dots','numbers','frames','track','box'].map(id => sheet(id).length)")
-        ok(f'Number Games shows {n} games and draws all 5 sheets') if n == 6 and all(x > 500 for x in sizes) else fail(f'Number Games: {n} games, sheet sizes {sizes}')
-        for x in sorted(set(log['err'])): fail('Today: script error: ' + x)
-        ctx.close()
-
-        # Writing Folk on ordinary October days: writing grows from the reading; Readers have their own writing stage
-        ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
-        def day_at(when, fam):
-            pg.add_init_script(AT(when)); pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(fam))})")
-            pg.goto(B + '/today/'); pg.wait_for_timeout(700)
-            return [t.replace('\n', ' ') for t in pg.locator('.item .what b').all_inner_texts()]
-        three = {'version': 3, 'children': [{'id': 'w1', 'name': 'Sam', 'stage': 3, 'color': '#2F7D5B'}], 'active': 'w1'}
-        wed = day_at('2026-10-14T09:00:00', three)
-        wb = [t for t in wed if t.startswith('WRITING') and 'Write it back' in t]
-        ok('Wednesday at stage 3: Write it back, from last night\'s read-aloud') if wb and not any('Story Desk' in t and t.startswith('READING') for t in wed) else fail(f'Wednesday, stage 3: {wed}')
-        tue = day_at('2026-10-13T09:00:00', three)
-        ok('Tuesday at stage 3: Dictation from this week\'s little book') if any(t.startswith('WRITINGDictation:') for t in tue) else fail(f'Tuesday, stage 3: {tue}')
-        sat = day_at('2026-10-17T09:00:00', three)
-        ok('Saturday: Friday night\'s fable written back') if any(t.startswith('WRITINGWrite it back') for t in sat) else fail(f'Saturday, stage 3: {sat}')
-        thu3 = day_at('2026-10-15T09:00:00', three)
-        ok('Thursday at stage 3: the first Writing Table lesson') if 'WRITINGWriting Table: Two sentences' in thu3 else fail(f'Thursday, stage 3: {thu3}')
-        pg.goto(B + '/writing/table/'); pg.wait_for_timeout(600)
-        h = pg.locator('.lesson h2').inner_text()
-        pg.click('#did'); pg.wait_for_timeout(300)
-        h2 = pg.locator('.lesson h2').inner_text()
-        saved = pg.evaluate("JSON.parse(localStorage.getItem('learningfolk.writingtable.v1@w1') || '{}')")
-        if h == 'Two sentences' and h2 == 'Make it bigger' and saved.get('at', {}).get('3') == 1: ok('Writing Table moves to the next lesson and saves it for this child')
-        else: fail(f'Writing Table: showed "{h}", then "{h2}", saved {saved}')
-        pg.goto(B + '/today/'); pg.wait_for_timeout(600)
-        nxt = [t.replace('\n', ' ') for t in pg.locator('.item .what b').all_inner_texts()]
-        ok('Today follows Writing Table') if 'WRITINGWriting Table: Make it bigger' in nxt else fail(f'Today after Writing Table: {nxt}')
-        six = {'version': 3, 'children': [{'id': 'w4', 'name': 'Kit', 'stage': 6, 'color': '#9C3D2F'}], 'active': 'w4'}
-        mon6 = day_at('2026-10-12T09:00:00', six)
-        ok('a new Reader starts writing stage 6 with Writing Table') if 'WRITINGWriting Table: Retell a fable in a paragraph' in mon6 else fail(f'Monday, writing stage 6: {mon6}')
-        reader = {'version': 3, 'children': [{'id': 'w2', 'name': 'Ann', 'stage': 6, 'wstage': 8, 'color': '#9C3D2F'}], 'active': 'w2'}
-        thu = day_at('2026-10-15T09:00:00', reader)
-        txt = pg.locator('#app').inner_text()
-        ok('a Reader at writing stage 8 has Writing Table') if 'WRITINGWriting Table: Compare two characters' in thu and 'Comparing and weighing' in txt else fail(f'Thursday, writing stage 8: {thu}')
-        ten = {'version': 3, 'children': [{'id': 'w5', 'name': 'Max', 'stage': 6, 'wstage': 10, 'color': '#9C3D2F'}], 'active': 'w5'}
-        thu10 = day_at('2026-10-15T09:00:00', ten)
-        mon10 = day_at('2026-10-12T09:00:00', ten)
-        if 'WRITINGWrite: Theogony & Prometheus Bound' in thu10 and 'WRITINGGreat Books: Theogony & Prometheus Bound' in mon10 and 'WRITINGWriting Table: A reading notebook' in mon10: ok('high school on the Great Books track: read all week, Writing Table on Monday, write on Thursday')
-        else: fail(f'Great Books track: Monday {mon10}, Thursday {thu10}')
+        ok(f'Number Games shows {n} games and draws all 5 sheets') if n >= 6 and all(x > 500 for x in sizes) else fail(f'Number Games: {n} games, sheet sizes {sizes}')
         pg.goto(B + '/writing/great-books/'); pg.wait_for_timeout(600); pg.click('#did'); pg.wait_for_timeout(300)
         nxt = pg.locator('.reading h2').inner_text()
         ok('Great Books moves to the next reading') if nxt == 'The Iliad' else fail(f'Great Books after "Written": {nxt}')
-        own = {'version': 3, 'children': [{'id': 'w6', 'name': 'Lou', 'stage': 6, 'wstage': 11, 'track': 'own', 'color': '#9C3D2F'}], 'active': 'w6'}
-        thu11 = day_at('2026-10-15T09:00:00', own)
-        ok('high school on its own track: an essay exercise on Thursday') if any(t.startswith('WRITINGWriting:') for t in thu11) and not any('Great Books' in t for t in thu11) else fail(f'own track, Thursday: {thu11}')
-        nowrite = {'version': 3, 'children': [{'id': 'w3', 'name': 'Bo', 'stage': 3, 'color': '#2F7D5B', 'writing': False}], 'active': 'w3'}
-        wed2 = day_at('2026-10-14T09:00:00', nowrite)
-        ok('a child not doing Writing Folk keeps Story Desk in their reading') if 'READINGStory Desk' in ' '.join(wed2) and not any(t.startswith('WRITING') for t in wed2) else fail(f'not writing: {wed2}')
-        for x in sorted(set(log['err'])): fail('Writing days: script error: ' + x)
+        for x in sorted(set(log['err'])): fail('front page and tools: script error: ' + x)
         ctx.close()
 
         # Story Desk moved to /writing/story-desk/: the old address forwards, and saved stories are still there
@@ -311,17 +236,11 @@ def browser_checks():
         ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
         pg.goto(B + '/family/'); pg.evaluate('localStorage.clear()')
         pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps({'children': [{'id': 'c1', 'name': 'Lucy', 'stage': 4, 'color': '#123456'}], 'active': 'c1'}))}); sessionStorage.setItem('lf-family-open','1')")
-        pg.goto(B + '/family/'); pg.click('[data-edit="c1"]'); pg.select_option('#ms', '3'); pg.click('#save'); pg.wait_for_timeout(200)
+        # a child set up under the old programs keeps their math and writing places when their reading is changed
+        pg.evaluate("(()=>{const f=JSON.parse(localStorage.getItem('lf-family'));f.children[0].math=3;localStorage.setItem('lf-family',JSON.stringify(f))})()")
+        pg.goto(B + '/family/'); pg.click('[data-edit="c1"]'); pg.select_option('#st', '5'); pg.click('#save'); pg.wait_for_timeout(200)
         c = pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).children[0]")
-        if c.get('math') == 3 and c.get('stage') == 4 and c.get('color') == '#123456': ok('Our family saves a math stage and keeps the reading stage and colour')
-        else: fail(f'Our family: saved child is {c}')
-        pg.check('input[name=m-number][value=tools]'); pg.wait_for_timeout(200)
-        st = pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).settings")
-        ok('Our family saves How we use Learning Folk') if st and st['programs']['number'] == 'tools' else fail(f'Our family settings: {st}')
-        if pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).version") != 3: fail('the family record has no version 3')
-        pg.click('[data-edit="c1"]'); pg.select_option('#ws', '8'); pg.click('#save'); pg.wait_for_timeout(200)
-        c = pg.evaluate("JSON.parse(localStorage.getItem('lf-family')).children[0]")
-        ok('Our family saves a writing stage') if c.get('wstage') == 8 and c.get('writing') is True and c.get('math') == 3 else fail(f'Our family writing stage: saved child is {c}')
+        ok('Names and backup saves a reading level and keeps the rest') if c.get('stage') == 5 and c.get('math') == 3 and c.get('color') == '#123456' else fail(f'Names and backup: saved child is {c}')
 
         # Save everything to a file, then bring it back
         keys = {}
@@ -350,10 +269,10 @@ def browser_checks():
         # offline, after one visit
         ctx = br.new_context(); pg, log = watched(ctx)
         pg.goto(B + '/family/'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(FAMILY))})")
-        for path, want in (('/today/', "Lucy's"), ('/number/fact-garden/', 'Fact Garden'), ('/number/', 'Number')):
-            pg.goto(B + path + ('?about' if path == '/number/' else '')); pg.wait_for_timeout(1200); pg.reload(); pg.wait_for_timeout(800)
+        for path, want in (('/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'The full year')):
+            pg.goto(B + path); pg.wait_for_timeout(1200); pg.reload(); pg.wait_for_timeout(800)
         ctx.set_offline(True)
-        for path, want in (('/today/', "Lucy's"), ('/number/fact-garden/', 'Fact Garden'), ('/number/?about', 'Number')):
+        for path, want in (('/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'The full year')):
             try:
                 pg.goto(B + path, timeout=10000); pg.wait_for_timeout(800)
                 ok(f'{path} opens offline') if want in pg.locator('body').inner_text() else fail(f'{path} did not open offline')

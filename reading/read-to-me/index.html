@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Read to Me · Reading Folk</title>
+<title>Read to Me · Learning Folk</title>
 <meta name="description" content="Fables, fairy tales and poems to read aloud, a little each day, with a way to keep your child's own retellings.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -77,8 +77,8 @@ footer{color:var(--muted);font-size:14px;margin-top:40px;border-top:2px solid va
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="../"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Reading Folk</a>
-  <nav class="lf-menu" aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/">Family life</a><a href="/today/" class="today">Today</a></nav>
+  <a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a>
+  <nav class="lf-menu" aria-label="Main"><a href="/">Games</a><a href="/tools/" aria-current="true">Tools</a><a href="/river/">The River</a></nav>
 </header>
 <nav class="noprint lf-sub" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#/">This week</a><a class="btn" href="#/shelf">All stories</a><a class="btn" href="#/mine">Our keepsakes</a></nav>
 <main id="app"><p class="muted">Opening the story shelf…</p></main>
@@ -139,7 +139,7 @@ function viewWeek() {
     <h2>Poem of the month</h2>
     <div class="card">
       <a href="#/read/${plan.poem}/0" style="text-decoration:none;color:inherit"><h3 style="font-size:24px">${esc(poem.title)}</h3></a>
-      <p class="muted" style="margin:4px 0 10px">Read it together a few times a week. Don't ask your child to memorize it; by the end of the month most children have it by heart, and they can say it to the family. It is the same poem as Writing Folk's Poem of the Month.</p>
+      <p class="muted" style="margin:4px 0 10px">Read it together a few times a week. Don't ask your child to memorize it; by the end of the month most children have it by heart, and they can say it to the family. It is the same poem as Poem of the Month.</p>
       <a class="btn primary" href="#/read/${plan.poem}/0">Read the poem</a>
       ${S.poems[plan.poem] ? '<span class="muted" style="margin-left:8px">✓ Learned by heart</span>' : ''}
     </div>`;

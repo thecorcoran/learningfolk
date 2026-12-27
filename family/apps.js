@@ -14,7 +14,7 @@
   'use strict';
   const APPS = [
     // the house
-    { id: 'family', name: 'Our family and Today', path: '/family/', program: null, worker: false, ls: ['lf-family', 'lf-adopted:', 'lf-backup-saved', 'lf-today-done', 'learningfolk.stars.v1'], idb: [] },
+    { id: 'family', name: 'Our family', path: '/family/', program: null, worker: false, ls: ['lf-family', 'learningfolk.age.', 'lf-adopted:', 'lf-backup-saved', 'lf-today-done', 'learningfolk.stars.v1'], idb: [] },
     // Reading Folk
     { id: 'soundstudio', name: 'Sound Studio', path: '/reading/sound-studio/', program: 'reading', worker: true, ls: ['learningfolk.soundstudio.'], idb: ['learningfolk-soundstudio'] },
     { id: 'wordcastle', name: 'Word Castle', path: '/reading/word-castle/', program: 'reading', worker: true, ls: ['word-castle:'], idb: ['word-castle-audio'] },
@@ -22,11 +22,11 @@
     { id: 'readtome', name: 'Read to Me', path: '/reading/read-to-me/', program: 'reading', worker: true, ls: ['learningfolk.readtome.'], idb: ['learningfolk-readtome'] },
     { id: 'readitagain', name: 'Read It Again', path: '/reading/read-it-again/', program: 'reading', worker: false, ls: ['learningfolk.readitagain.'], idb: ['learningfolk-readitagain'] },
     { id: 'soundgames', name: 'Sound Games', path: '/reading/sound-games/', program: 'reading', worker: false, ls: ['learningfolk.soundgames.'], idb: [] },
-    { id: 'check', name: 'Stage Check', path: '/reading/check/', program: 'reading', worker: false, ls: ['learningfolk.check.'], idb: [] },
+    { id: 'check', name: 'Stage Check', path: '/tools/', program: 'reading', worker: false, ls: ['learningfolk.check.'], idb: [] },
     { id: 'littlebooks', name: 'Little Books', path: '/little-books/', program: 'reading', worker: false, ls: ['lf-littlebooks-', 'minibook_og_tracker_state'], idb: [] },
     // Writing Folk (Story Desk moved here from /reading/story-desk/ in Nov 2026; its keys and database are unchanged)
     { id: 'storydesk', name: 'Story Desk', path: '/writing/story-desk/', program: 'writing', worker: true, ls: ['lf-sd-'], idb: ['lf-story-desk'] },
-    { id: 'writingtable', name: 'Writing Table', path: '/writing/table/', program: 'writing', worker: false, ls: ['learningfolk.writingtable.'], idb: [] },
+    { id: 'writingtable', name: 'Writing Table', path: '/tools/', program: 'writing', worker: false, ls: ['learningfolk.writingtable.'], idb: [] },
     { id: 'greatbooks', name: 'Great Books track', path: '/writing/great-books/', program: 'writing', worker: false, ls: ['learningfolk.greatbooks.'], idb: [] },
     { id: 'dictation', name: 'Dictation', path: '/writing/dictation/', program: 'writing', worker: false, ls: ['learningfolk.dictation.'], idb: [] },
     { id: 'letterbox', name: 'Letter Box', path: '/writing/letters/', program: 'writing', worker: false, ls: ['learningfolk.letterbox.'], idb: [] },
@@ -34,7 +34,7 @@
     { id: 'november', name: 'November', path: '/writing/november/', program: 'writing', worker: false, ls: ['learningfolk.november.'], idb: [] },
     { id: 'papershelf', name: 'Paper Shelf', path: '/writing/paper-shelf/', program: 'writing', worker: false, ls: [], idb: ['learningfolk-papershelf'] },
     // Number Folk
-    { id: 'numbertable', name: 'Number Table', path: '/number/table/', program: 'number', worker: false, ls: ['learningfolk.numbertable.'], idb: [] },
+    { id: 'numbertable', name: 'Number Table', path: '/tools/', program: 'number', worker: false, ls: ['learningfolk.numbertable.'], idb: [] },
     { id: 'numbergames', name: 'Number Games', path: '/number/games/', program: 'number', worker: false, ls: ['learningfolk.numbergames.'], idb: [] },
     { id: 'factgarden', name: 'Fact Garden', path: '/number/fact-garden/', program: 'number', worker: true, ls: ['factGarden_'], idb: [] },
     // Games (moved here from thecorcoran.github.io in Dec 2026; the original repos stay on GitHub)

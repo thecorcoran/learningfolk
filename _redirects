@@ -7,11 +7,40 @@
 /handwriting/*  /writing/handwriting/:splat  301
 /read-it-again  /reading/read-it-again/  301
 /read-it-again/*  /reading/read-it-again/:splat  301
-/check          /reading/check/          301
-/check/*        /reading/check/:splat    301
 /real-books     /reading/real-books/     301
 /real-books/*   /reading/real-books/:splat   301
 # Handwriting Sheets moved into Writing Folk (Nov 2026). Story Desk moved too, but /reading/story-desk/ is a
 # real page (it replaces the old offline worker registered there), so it is not redirected here.
 /reading/handwriting    /writing/handwriting/    301
 /reading/handwriting/*  /writing/handwriting/:splat  301
+
+# Learning Folk became games, tools and the River (Dec 2026). The old program pages go to the nearest thing that stayed.
+/kids           /                        301
+/kids/*         /                        301
+/games          /                        301
+/games/         /                        301
+/parents        /tools/                  301
+/parents/*      /tools/                  301
+/home           /tools/                  301
+/home/*         /tools/                  301
+/today          /tools/                  301
+/today/*        /tools/                  301
+/reading        /tools/                  301
+/reading/       /tools/                  301
+/reading/everything/*  /tools/           301
+/reading/start/*  /tools/                301
+/reading/try/*  /tools/                  301
+/reading/today/*  /tools/                301
+/reading/check/*  /tools/                301
+/writing        /tools/                  301
+/writing/       /tools/                  301
+/writing/everything/*  /tools/           301
+/writing/try/*  /tools/                  301
+/writing/table/*  /tools/                301
+/number         /tools/                  301
+/number/        /tools/                  301
+/number/everything/*  /tools/            301
+/number/try/*   /tools/                  301
+/number/table/*  /tools/                 301
+/check          /tools/                  301
+/check/*        /tools/                  301

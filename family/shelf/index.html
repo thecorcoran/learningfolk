@@ -53,8 +53,8 @@ nav a{display:inline-block;white-space:nowrap}
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a><nav class="lf-menu" aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/" aria-current="page">Family life</a><a href="/today/" class="today">Today</a></nav></header>
-<nav aria-label="In this section" class="lf-sub"><a href="/reading/everything/" data-prog="reading">Reading Folk</a><a href="/writing/everything/" data-prog="writing">Writing Folk</a><a href="/number/everything/" data-prog="number">Number Folk</a><a href="/family/shelf/" aria-current="page">Bookshelf</a><a href="/family/">Our family</a></nav>
+<header class="top"><a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a><nav class="lf-menu" aria-label="Main"><a href="/">Games</a><a href="/tools/" aria-current="true">Tools</a><a href="/river/">The River</a></nav></header>
+<nav aria-label="In this section" class="lf-sub"><a href="/family/shelf/" aria-current="page">Bookshelf</a><a href="/family/">Names and backup</a></nav>
 <main id="app"></main>
 <footer>The bookshelf shows what is saved on this device. Nothing here is a score: it is a record of what has been made, read and learned.</footer>
 </div>
@@ -86,7 +86,7 @@ const getJSON = async u => { try { const r = await fetch(u); return r.ok ? r.jso
 async function render() {
   const kids = LFFamily.children();
   if (!kids.length) {
-    app.innerHTML = `<h1>Family Bookshelf</h1><div class="note">Add your children on <a href="../">Our family</a>, and their bookshelves appear here.</div>`;
+    app.innerHTML = `<h1>Family Bookshelf</h1><div class="note">Add your children on <a href="../">Names and backup</a>, and their bookshelves appear here.</div>`;
     return;
   }
   const want = new URLSearchParams(location.search).get('child');
@@ -213,7 +213,7 @@ async function render() {
 
   app.innerHTML = `<div class="kids">${kids.map(c => `<a href="?child=${encodeURIComponent(c.id)}" ${c.id === kid.id ? 'aria-current="page"' : ''}><span class="dot" style="background:${esc(c.color)}">${esc(c.name[0].toUpperCase())}</span>${esc(c.name)}</a>`).join('')}</div>
     <h1>${esc(kid.name)}'s bookshelf</h1>
-    <p class="lead">${kid.stage >= 6 ? 'A Reader' : 'Stage ' + kid.stage} in Reading Folk${LFFamily.uses(kid, 'writing') ? `, stage ${kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)} in Writing Folk` : ''}${kid.math != null ? `, stage ${kid.math} in Number Folk` : ''}. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
+    <p class="lead">${kid.stage >= 6 ? 'A Reader' : 'Stage ' + kid.stage}${LFFamily.uses(kid, 'writing') ? `, stage ${kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)} in writing` : ''}${kid.math != null ? `, stage ${kid.math} in math` : ''}. Everything ${esc(kid.name)} has made, read and learned across Learning Folk, in one place.</p>
     ${parts.join('') || `<div class="note">Nothing on ${esc(kid.name)}'s shelf yet. Stories from <a href="/writing/story-desk/">Story Desk</a>, little books read in <a href="/reading/read-it-again/">Read It Again</a>, and sounds from <a href="/reading/sound-studio/">Sound Studio</a> will gather here.</div>`}`;
 }
 render();

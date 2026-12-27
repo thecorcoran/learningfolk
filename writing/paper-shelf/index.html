@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paper Shelf · Writing Folk</title>
+<title>Paper Shelf · Learning Folk</title>
 <meta name="description" content="Paper Shelf: take a photo of a finished piece of writing done on paper (a letter, a poem, a book, a chapter) so it sits on the family bookshelf. Kept on this device.">
 <link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/writing/wf.css">
@@ -28,10 +28,10 @@ dialog.big::backdrop{background:rgba(0,0,0,.7)}
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><a class="home" href="/writing/paper-shelf/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Paper <b>Shelf</b></a> <a class="maker" href="/writing/everything/">from Writing Folk</a></div>
-    <nav class="lf-menu" aria-label="Main"><a href="/kids/">Students</a><a href="/parents/">Parents</a><a href="/home/">Family life</a><a href="/today/" class="today">Today</a></nav>
+    <div class="brand"><a class="home" href="/writing/paper-shelf/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Paper <b>Shelf</b></a> <a class="maker" href="/tools/">from Learning Folk</a></div>
+    <nav class="lf-menu" aria-label="Main"><a href="/">Games</a><a href="/tools/" aria-current="true">Tools</a><a href="/river/">The River</a></nav>
   </header>
-<nav aria-label="In this section" class="lf-sub"><a href="/family/shelf/">Bookshelf</a><a href="/writing/everything/">Writing Folk</a></nav>
+<nav aria-label="In this section" class="lf-sub"><a href="/family/shelf/">Bookshelf</a></nav>
   <main id="app"><p>Loading…</p></main>
   <footer>The photos stay on this device and go into "Save everything to a file" in Our family. The paper itself is the real thing: keep it in a folder or a box.</footer>
 </div>
@@ -61,7 +61,7 @@ async function render(msg) {
   urls.splice(0).forEach(u => URL.revokeObjectURL(u));
   const mine = (await all()).filter(p => !kid || p.child === kid.id).sort((a, b) => b.date.localeCompare(a.date));
   app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) : 'Paper Shelf'}</p><h1>Finished on paper</h1></div></div>
-    <p class="lead">Most writing in Writing Folk is done on paper, as it should be. When a piece is finished, take its picture here so it takes its place on the family bookshelf beside everything else.</p>
+    <p class="lead">Most writing is best done on paper. When a piece is finished, take its picture here so it takes its place on the family bookshelf beside everything else.</p>
     <div class="card"><h2>Put a piece on the shelf</h2>
       <fieldset class="kinds" style="border:0;padding:0;margin:0 0 8px"><legend class="lead" style="margin:0 0 4px;font-size:15px">What is it?</legend>${KINDS.map(([k, n], i) => `<label><input type="radio" name="kind" value="${k}" ${i === 0 ? 'checked' : ''}>${n}</label>`).join('')}</fieldset>
       <div class="row"><div class="field" style="flex:1 1 240px"><label for="ti">Title</label><input id="ti" autocomplete="off" placeholder="My letter to Grandpa"></div>
