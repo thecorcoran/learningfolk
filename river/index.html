@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Curriculum of the River · Math by hand, grades 3–12 · Learning Folk</title>
-<meta name="description" content="Math on paper for grades 3 to 12. Each lesson is one real question, with room for your child to work out why. Print the first ten free.">
+<meta name="description" content="Math on paper for grades 3 to 12. One real question at a time, with room for your child to work out why, and a parent book with every answer. Print a sample free.">
 <link rel="canonical" href="https://learningfolk.com/river/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://learningfolk.com/river/">
@@ -61,9 +61,9 @@ figcaption{font-size:16px;color:var(--muted);margin-top:10px}
 .cut,.grp{transition:opacity .35s}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
 .asks{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--border)}
-.asks li{display:grid;grid-template-columns:6.5em 1fr;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.asks li{display:grid;grid-template-columns:8.5em 1fr;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--border)}
 .asks .g{color:var(--slate);padding-top:5px;font-size:16px}
-.asks q{display:block;quotes:none;font-family:Georgia,serif;font-size:23px;line-height:1.25}
+.asks .q{display:block;font-weight:400;font-family:Georgia,serif;font-size:23px;line-height:1.25}
 .asks span.w{display:block;color:var(--muted);font-size:16px;margin-top:4px}
 .plain{padding:0;margin:0;list-style:none}
 .plain li{padding:11px 0;border-bottom:1px solid var(--border)}
@@ -87,10 +87,8 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 .sizes li{display:flex;flex-direction:column}.sizes svg{height:128px;width:auto;align-self:flex-start;filter:drop-shadow(0 6px 10px rgba(40,50,55,.18))}
 .sizes h3{margin:16px 0 6px;font-size:26px}.sizes p{flex:1}.sizes .btn{text-align:center}
 .also{margin-top:26px}
-.grades{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--border)}
-.grades li{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--border)}
-.grades b{font-family:Georgia,serif;font-weight:400;font-size:22px;margin-right:14px}
-.grades .btn{padding:9px 18px}
+.asks .btn{padding:9px 18px;margin-top:10px}.asks .want{display:inline-block;margin-top:6px;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 0}.jump a{padding:4px 0}
 .libs{width:100%;max-width:720px;border-collapse:collapse;margin:14px 0 16px}
 .libs th,.libs td{text-align:left;font-weight:400;padding:10px 14px 10px 0;border-bottom:1px solid var(--border);vertical-align:top}
 .libs thead th{color:var(--slate);font-size:16px;vertical-align:bottom}.libs th:nth-child(n+3),.libs td:nth-child(n+3){text-align:center}.libs th:last-child,.libs td:last-child{padding-right:0}
@@ -107,14 +105,16 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 
   <main>
   <div class="hero">
-    <p class="name">Curriculum of the River · math by hand, grades 3 to 12</p>
+    <p class="name">The Curriculum of the River</p>
     <h1>Why do we flip and multiply?</h1>
     <p class="lede">Most of us learned the rule and never the reason. By the fourth question, a sixth grader can work out the reason with a pencil, and prove it.</p>
+    <p class="lede">The River is a math course for grades 3 to 12, on paper you print. Your child works by hand, one real question at a time, and a parent book gives you the answers.</p>
     <div class="acts">
       <a class="btn" href="#sample">Print a sample, free</a>
       <button class="btn quiet" id="send" type="button">Send this page to yourself</button>
     </div>
-    <p class="small">No sign-up. The sample is the first ten questions of Grade 6, about a month of math. On your phone? Send yourself the page and print from a computer.</p>
+    <p class="small">No sign-up. There’s a sample for Grade 6 and one for Grade 3. On your phone? Send yourself the page and print from a computer.</p>
+    <p class="jump"><a href="#how">How it works</a> <a href="#full-year">Grades and prices</a> <a href="#questions">Questions parents ask</a> <a href="#puzzles">Free puzzles</a></p>
     <figure>
       <a class="sheet" href="/river/files/River_Grade6_Question_1.pdf">
         <picture>
@@ -141,8 +141,8 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
   </section>
 
   <section id="sample" aria-labelledby="sam-h">
-    <h2 id="sam-h">Print a sample on the paper you have</h2>
-    <p>The same ten questions, laid out for three sizes. The problems and the words are the same on each, in 12 point type.</p>
+    <h2 id="sam-h">Print a sample, free</h2>
+    <p>These are the first ten questions of Grade 6, about a month of math. Pick the paper you have. The problems and the words are the same on each.</p>
     <ul class="sizes">
       <li><svg viewBox="6.8 0 156.5 120" aria-hidden="true"><rect x="7.75" y="18" width="154.5" height="100" fill="#fff" stroke="#8D8779"/><g stroke="#33566A" stroke-width="1.4"><path d="M15.75 32h138"/></g><g stroke="#C9C2B4"><path d="M60.75 38v68M111.75 38v68"/></g><g stroke="#B9B2A4" stroke-width="1.6"><path d="M17.75 44h36M17.75 51h30M17.75 58h34M69.75 44h30M69.75 76h26M119.75 44h30M119.75 66h26"/></g></svg><h3>11 × 17</h3><p><b>1 sheet a question.</b> The size it was made for. The example and all the first problems side by side. Most copy shops can print it.</p><a class="btn" href="/river/files/River_Grade6_Decade1_11x17.pdf">Print the 11 × 17 sample</a></li>
       <li><svg viewBox="6.8 0 156.5 120" aria-hidden="true"><rect x="21.4" y="40.7" width="127.3" height="77.3" fill="#fff" stroke="#8D8779"/><path d="M28.4 53.7h113.3" stroke="#33566A" stroke-width="1.4"/><path d="M85.0 59.7v51.3" stroke="#C9C2B4"/><path d="M29.4 63.7h45.65M29.4 69.7h39.65M29.4 75.7h43.65M92.0 63.7h37.65" stroke="#B9B2A4" stroke-width="1.6"/></svg><h3>8½ × 14</h3><p><b>2 sheets a question.</b> Legal paper, which many home printers take. A wide page with extra room to work.</p><a class="btn" href="/river/files/River_Grade6_Decade1_Legal.pdf">Print the 8½ × 14 sample</a></li>
@@ -152,69 +152,46 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
   </section>
 
   <section id="younger" aria-labelledby="yo-h">
-    <h2 id="yo-h">For a younger child: Grades 3 to 5</h2>
+    <h2 id="yo-h">A sample for a younger child</h2>
     <p>Grade 3 begins with a shepherd who cannot count, a bowl of pebbles, and one question: <em>Can you keep count without numbers?</em> One question is one sheet, front and back. You read it together, do it with beans or sticks, and then your child works it on paper.</p>
-    <p>Print the first ten questions of Grade 3, free. That is 13 sheets on any of the three sizes, about three weeks of math.</p>
+    <p>These are the first ten questions of Grade 3, also free: 13 sheets on any of the three sizes, about three weeks of math.</p>
     <p class="acts"><a class="btn" href="/river/files/River_Grade3_Decade1_Letter.pdf">Print it on 8½ × 11</a> <a class="btn quiet" href="/river/files/River_Grade3_Decade1_Legal.pdf">8½ × 14</a> <a class="btn quiet" href="/river/files/River_Grade3_Decade1_11x17.pdf">11 × 17</a> <a class="btn quiet" href="/river/files/River_Grade3_Decade1_Parent_Notes.pdf">Notes and answers, for you</a></p>
   </section>
 
-  <section id="2027" aria-labelledby="y-h">
-    <h2 id="y-h">The 2027 Challenge</h2>
-    <p>Use the digits 2, 0, 2 and 7, each one once. How many of the numbers from 1 to 100 can your family make? With only +, −, × and ÷ there are exactly 16. With powers, square roots and factorials there are at least 86, and fourteen are still not found.</p>
-    <p>It is one sheet to hang on the wall, and one of answers to keep back. Any age that can add can start.</p>
-    <p><a class="btn" href="/river/files/River_2027_Challenge.pdf">Print the 2027 Challenge, free</a></p>
+  <section id="how" aria-labelledby="ask-h">
+    <h2 id="ask-h">How it works</h2>
+    <p>The questions come in tens. I call each ten a decade, and it opens with a disagreement. In the first one for Grade 6, one person says, “Dividing means sharing, so dividing makes a number smaller.” Another says, “I had 3 cups of flour and a half-cup scoop. That was 6 scoops, and 6 is more than 3.”</p>
+    <p>Your child writes a first answer, right or not. Then come the ten questions. Each has a short reading, a worked example, and problems to do by hand. At the end they turn the first sheet over, answer again, show it, and say what was true on the other side.</p>
+    <p>Most of the problems are about things a family could meet: a sack of goat feed, a creek, a woodshed, the tide. You also meet the people who worked these things out, from the scribes of Egypt to Euclid, Descartes and Newton.</p>
+    <h3 style="margin:28px 0 10px">What you do</h3>
+    <p>You don’t have to remember your own school math. The parent book tells you what each ten is for, what to have on the table, and where children usually stumble. It has every answer, with a drawing where the problem needs one.</p>
+    <p>A question is one idea, not one day. Allow about three weeks for ten questions in Grades 3 to 5, and about four in Grades 6 and up. There are no scores and nothing is timed.</p>
   </section>
 
-  <section id="puzzles" aria-labelledby="z-h">
-    <h2 id="z-h">A hundred puzzles</h2>
-    <p>A wolf, a goat, a cabbage, and one small boat. Seven bridges to cross, each only once. People have worried at these for hundreds of years, and your family can start tonight. They’re free.</p>
-    <p>They come in tens, and each ten sits under one question. Each puzzle is one sheet, front and back, with a nudge for when you are stuck, more to try, and the story of where it came from. For Grades 6 to 12, easiest first.</p>
-    <p class="acts"><a class="btn" href="/river/files/River_A_Hundred_Puzzles.pdf">The whole book, free</a> <a class="btn quiet" href="/river/files/River_A_Hundred_Puzzles_For_Grown_Ups.pdf">All the answers</a></p>
-    <p>The book is 112 sheets of paper. You may like to print ten puzzles at a time:</p>
-    <ol>
-      <li><strong>How do you begin, when no one has shown you how?</strong> A wolf, a goat, and a cabbage; seven bridges; seventeen camels. <a href="/river/files/River_Puzzles_Decade1.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade1_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>Is it the same when you have cut it up?</strong> Scissors and card. A square of 64 that turns into 65. <a href="/river/files/River_Puzzles_Decade2.pdf">Puzzles, 12 sheets</a> · <a href="/river/files/River_Puzzles_Decade2_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>Who is telling the truth?</strong> Liars, hats, and one false coin. <a href="/river/files/River_Puzzles_Decade3.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade3_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>How do you win?</strong> Ten games for two, and the secret of each. <a href="/river/files/River_Puzzles_Decade4.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade4_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>How can you be sure it cannot be done?</strong> Dominoes, cups, and a box of sliding tiles. <a href="/river/files/River_Puzzles_Decade5.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade5_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>How many ways are there?</strong> Queens, seating, and shaking hands. <a href="/river/files/River_Puzzles_Decade6.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade6_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>What is hidden in the numbers?</strong> A hundred fowls, and an age carved on a tomb. <a href="/river/files/River_Puzzles_Decade7.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade7_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>Why does good sense go wrong?</strong> A rope around the earth, three doors, and shared birthdays. <a href="/river/files/River_Puzzles_Decade8.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade8_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>What is the best way?</strong> The spider and the fly, and the shortest road. <a href="/river/files/River_Puzzles_Decade9.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade9_For_Grown_Ups.pdf">answers</a></li>
-      <li><strong>What has no one ever solved?</strong> Ten that a child can understand, and no one can finish. <a href="/river/files/River_Puzzles_Decade10.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade10_For_Grown_Ups.pdf">answers</a></li>
-    </ol>
-    <p class="small">Ordinary paper, printed on both sides and flipped on the short edge.</p>
-  </section>
-
-  <section aria-labelledby="ask-h">
-    <h2 id="ask-h">Ten questions, under one larger one</h2>
-    <p>I call each set of ten a decade. It opens with a disagreement. In the first, one person says, “Dividing means sharing, so dividing makes a number smaller.” Another says, “I had 3 cups of flour and a half-cup scoop. That was 6 scoops, and 6 is more than 3.”</p>
-    <p>Your child writes a first answer, right or not. Ten questions later they turn that sheet over, answer again, show it, and say what was true on the other side.</p>
-    <p>The settings are things a family could meet: a sack of goat feed, a creek, a woodshed, the tide. Each idea comes with the people who first needed it, from the scribes of Egypt to Euclid and Ptolemy.</p>
-    <ul class="asks">
-      <li><span class="g">Grade 3</span><div><q>Can you keep count without numbers?</q><span class="w">Adding and taking away, rows and sharing, measuring, time, first fractions.</span></div></li>
-      <li><span class="g">Grade 4</span><div><q>Is there a last number?</q><span class="w">Great numbers, long multiplication, dividing, equal fractions, angles, maps.</span></div></li>
-      <li><span class="g">Grade 5</span><div><q>How long is a year?</q><span class="w">Long division, adding and multiplying fractions, decimals, volume, compass and ruler.</span></div></li>
-      <li><span class="g">Grade 6</span><div><q>What numbers are below zero?</q><span class="w">Fractions, decimals, ratio, percent, first equations, area and volume.</span></div></li>
-      <li><span class="g">Grade 7</span><div><q>How did Thales measure the pyramid?</q><span class="w">Signed numbers, proportion, equations, angles, circles, chance.</span></div></li>
-      <li><span class="g">Grade 8</span><div><q>How far can you see?</q><span class="w">Functions, slope, systems, powers and roots, the right triangle.</span></div></li>
-      <li><span class="g">Grade 9</span><div><q>How wide is the creek?</q><span class="w">Euclid: proof, constructions, quadratics, circles, similar figures.</span></div></li>
-      <li><span class="g">Grade 10</span><div><q>How far is Venus?</q><span class="w">Ptolemy: trigonometry, the turning wheel, the planets, conics, a sundial.</span></div></li>
-      <li><span class="g">Grade 11</span><div><q>What is a fair share of a game that was never finished?</q><span class="w">Descartes to Pascal: curves, polynomials, logarithms, chance.</span></div></li>
-      <li><span class="g">Grade 12</span><div><q>Why do the planets keep Kepler’s rules?</q><span class="w">Archimedes to Newton: statistics, limits, the derivative, the integral.</span></div></li>
+  <section id="full-year" aria-labelledby="buy-h">
+    <h2 id="buy-h">Grades and prices</h2>
+    <p>The full year for each grade is one download: 100 questions in all three paper sizes, the parent book, and a full-size answer key. You buy it once and print it for your own family as often as you like.</p>
+    <p>Grades 6, 7 and 8 will go on sale first. Under each grade is one of the questions it asks.</p>
+    <!-- For sale: when a grade is ready, put its price in data-price and its checkout link in data-buy, and its Buy button appears. -->
+    <ul class="asks" id="grades">
+      <li data-g="Grade 3" data-price="" data-buy=""><span class="g">Grade 3</span><div><b class="q">Can you keep count without numbers?</b><span class="w">Adding and taking away, rows and sharing, measuring, time, first fractions.</span><a class="want" href="#write" data-g="Grade 3">Not for sale yet. Tell me when it is</a></div></li>
+      <li data-g="Grade 4" data-price="" data-buy=""><span class="g">Grade 4</span><div><b class="q">Is there a last number?</b><span class="w">Great numbers, long multiplication, dividing, equal fractions, angles, maps.</span><a class="want" href="#write" data-g="Grade 4">Not for sale yet. Tell me when it is</a></div></li>
+      <li data-g="Grade 5" data-price="" data-buy=""><span class="g">Grade 5</span><div><b class="q">How long is a year?</b><span class="w">Long division, adding and multiplying fractions, decimals, volume, compass and ruler.</span><a class="want" href="#write" data-g="Grade 5">Not for sale yet. Tell me when it is</a></div></li>
+      <li data-g="Grade 6" data-price="$39" data-buy=""><span class="g">Grade 6</span><div><b class="q">What numbers are below zero?</b><span class="w">Dividing by fractions, decimals, ratio, percent, first equations, area and volume.</span><a class="want" href="#write" data-g="Grade 6">$39, opening soon. Tell me when</a></div></li>
+      <li data-g="Grade 7" data-price="$39" data-buy=""><span class="g">Grade 7</span><div><b class="q">How did Thales measure the pyramid?</b><span class="w">Signed numbers, proportion, equations, angles, circles, chance.</span><a class="want" href="#write" data-g="Grade 7">$39, opening soon. Tell me when</a></div></li>
+      <li data-g="Grade 8" data-price="$39" data-buy=""><span class="g">Grade 8</span><div><b class="q">How far can you see?</b><span class="w">Functions, slope, two equations at once, powers and roots, the right triangle.</span><a class="want" href="#write" data-g="Grade 8">$39, opening soon. Tell me when</a></div></li>
+      <li data-g="Grades 6, 7 and 8" data-price="$99" data-buy=""><span class="g">Grades 6, 7 and 8</span><div><b class="q">All three together</b><span class="w">Three years in one download. Bought one at a time, they come to $117.</span><a class="want" href="#write" data-g="More than one">$99, opening soon. Tell me when</a></div></li>
+      <li data-g="Grade 9" data-price="" data-buy=""><span class="g">Grade 9</span><div><b class="q">How wide is the creek?</b><span class="w">Euclid and proof, factoring, quadratic equations, the parabola, circles, similar figures.</span><a class="want" href="#write" data-g="Grade 9">Not for sale yet. Tell me when it is</a></div></li>
+      <li data-g="Grade 10" data-price="" data-buy=""><span class="g">Grade 10</span><div><b class="q">How far is Venus?</b><span class="w">Trigonometry, Ptolemy’s table, the planets, the parabola and ellipse, a sundial.</span><a class="want" href="#write" data-g="Grade 10">Not for sale yet. Tell me when it is</a></div></li>
+      <li data-g="Grade 11" data-price="" data-buy=""><span class="g">Grade 11</span><div><b class="q">What is a fair share of a game that was never finished?</b><span class="w">Coordinates, polynomials, complex numbers, matrices, logarithms, probability.</span><a class="want" href="#write" data-g="Grade 11">Not for sale yet. Tell me when it is</a></div></li>
+      <li data-g="Grade 12" data-price="" data-buy=""><span class="g">Grade 12</span><div><b class="q">Why do the planets keep Kepler’s rules?</b><span class="w">Statistics, then calculus: limits, the derivative, the integral. It ends with gravity.</span><a class="want" href="#write" data-g="Grade 12">Not for sale yet. Tell me when it is</a></div></li>
     </ul>
-    <p class="small" style="margin-top:14px">Each grade is ten decades, 100 questions in all: a full school year. All ten grades are written.</p>
-  </section>
-
-  <section aria-labelledby="buy-h">
-    <h2 id="buy-h">The full year</h2>
-    <p>Each grade is one download: 100 questions in all three paper sizes, the parent book with every answer, and a full-size answer key. You buy it once and print it for your own family as often as you like. For Grades 6 and up a year is about 120 sheets of 11 × 17, or about 240 sheets of the smaller sizes. For Grades 3 to 5 it is 130 sheets on any size.</p>
-    <ul class="grades" id="grades"></ul>
+    <p class="small" style="margin-top:14px">Paper for a year: about 120 sheets of 11 × 17, or 240 of the smaller sizes, for Grades 6 and up. For Grades 3 to 5 it’s about 130 sheets on any size.</p>
   </section>
 
   <section id="library" aria-labelledby="lib-h">
     <h2 id="lib-h">Your library may print it free</h2>
-    <p>Many public libraries give cardholders some free printing. On 8½ × 11 paper a decade is 48 printed sides, and it lasts about a month. At several Washington libraries, one week’s allowance covers it.</p>
+    <p>Many public libraries give cardholders some free printing. In Grades 6 and up, ten questions on 8½ × 11 paper are 48 printed sides, and they last about a month. At several Washington libraries, one week’s allowance covers it.</p>
     <p><a class="btn" href="/river/files/River_Print_at_the_Library.pdf">Print the library guide, free</a></p>
     <p class="small">One page to take with you: the printer settings, which paper sizes each library has, and how far its free printing goes.</p>
     <details><summary>Free printing at Washington libraries</summary>
@@ -235,22 +212,26 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
           <tr><th scope="row"><a href="https://www.spl.org/print">Seattle</a></th><td>10 pages a week</td><td>10</td><td>Yes*</td><td>Yes*</td></tr>
         </tbody>
       </table>
-      <p class="small">* From a library computer, not from home. On 8½ × 14 a decade is 46 sides, and on 11 × 17 it is 24. Most that print 11 × 17 charge double for it, so the cost comes out the same. “Ask” means the library’s website isn’t clear.</p>
-      <p class="small">Checked December 2026. Libraries change these, so look at yours before you go. Most count each side of the paper as a page. Ask for black and white, two-sided, flipped on the short edge. If a decade is more than your allowance, print part of it each week.</p>
+      <p class="small">* From a library computer, not from home. On 8½ × 14 ten questions are 46 sides, and on 11 × 17 it is 24. Most that print 11 × 17 charge double for it, so the cost comes out the same. “Ask” means the library’s website isn’t clear.</p>
+      <p class="small">Checked December 2026. Libraries change these, so look at yours before you go. Most count each side of the paper as a page. Ask for black and white, two-sided, flipped on the short edge. If ten questions are more than your allowance, print part of it each week.</p>
     </details>
   </section>
 
-  <section aria-label="For the parent">
-      <h2 style="margin-bottom:14px">You don’t have to remember it</h2>
-      <p>The parent book is the only one you need. It tells you what each decade is for, what to have on the table, and where children usually stumble. Every answer is worked out, with its drawing.</p>
-      <p>A question is one idea, not one day. Stay with it as long as it takes. There are no scores and nothing is timed.</p>
+  <section id="questions" aria-labelledby="q-h">
+    <h2 id="q-h">Questions parents ask</h2>
+    <details><summary>Which paper size should I choose?</summary><p>11 × 17 if you can get it. The child sees the example while working beside it, and a question is one sheet. If not, print 8½ × 14 or 8½ × 11 at home. The problems, the history and the practice are the same on all three.</p></details>
+    <details><summary>Which grade should we start with?</summary><p>Go by what your child can do, not by age. Each grade builds on the one before, so if you’re unsure, start with the lower one.</p><p><b>Grade 3:</b> can count to 100, and add and take away small numbers.</p><p><b>Grade 6:</b> can divide whole numbers, and add, subtract and multiply fractions.</p><p><b>Grade 9:</b> can solve a simple equation, graph a line, and use the rule for the sides of a right triangle.</p></details>
+    <details><summary>What would I call Grades 9 to 12 on a transcript?</summary><p>They follow the history of mathematics, so they don’t match school courses exactly. The nearest are Geometry with quadratic equations for Grade 9, Trigonometry with conic sections for Grade 10, Algebra 2 with much of Precalculus for Grade 11, and Statistics with first-year Calculus for Grade 12. It isn’t written for the AP exams. Check what your state or your child’s college asks for.</p></details>
+    <details><summary>Does it follow the school standards?</summary><p>It covers the usual topics: fractions, ratio, percent, equations, geometry, data and more. But it wasn’t built from a list of standards. Each question rests on the ones before it, so some topics come earlier or later than they do in school.</p></details>
+    <details><summary>Is it religious?</summary><p>The questions are mathematics and its history. My reasons for making them this way come from Aristotle and St. Thomas Aquinas: we know first through the senses, and mathematics is found, not invented. You can read those reasons in <a href="/river/files/River_Charter.pdf">the charter</a>.</p></details>
+    <details><summary>What will it cost?</summary><p>Grades 6, 7 and 8 will be $39 each, or $99 for all three. That’s a one-time price for your whole family, with no subscription. You print it yourself, so allow for paper and ink too. The samples, the puzzles and the 2027 Challenge are free. The other grades don’t have a price yet.</p></details>
   </section>
 
   <section class="two" id="write" aria-label="Write to Jon">
     <div>
       <h2 style="margin-bottom:14px">Try it with your child, and tell me how it goes</h2>
-      <p>I’m Jon, a teacher and homeschooling father in Olympia, Washington. The River is new. Grades 3 to 12 are written. Grades 6, 7 and 8 will go on sale here first.</p>
-      <p>First I’d like a few families to use these ten questions and tell me where a child got stuck. Leave your email and I’ll write when your grade is ready.</p>
+      <p>I’m Jon, a teacher and homeschooling father in Olympia, Washington. The River is new. All ten grades are written, and Grades 6, 7 and 8 will go on sale here first.</p>
+      <p>First I’d like a few families to try one of the free samples and tell me where a child got stuck. Leave your email and I’ll write when your grade is ready.</p>
     </div>
     <form id="f" action="https://formspree.io/f/mqadvwvo" method="POST">
       <input type="hidden" name="_subject" value="The River: a family is interested">
@@ -258,7 +239,7 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
       <input type="hidden" name="came_from" id="from" value="">
       <p style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <div class="field"><label for="em">Your email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="gr">Which grade are you looking for?</label><select id="gr" name="grade"><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>More than one</option><option>Not sure yet</option></select></div>
+      <div class="field"><label for="gr">Which grade are you looking for?</label><select id="gr" name="grade" required><option value="">Choose one</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>More than one</option><option>Not sure yet</option></select></div>
       <label class="check"><input type="checkbox" name="will_try" value="yes"><span>We’ll try the first ten questions and tell you how it went.</span></label>
       <div class="field"><label for="msg">Anything you’d like me to know (optional)</label><textarea id="msg" name="message" rows="3"></textarea></div>
       <button class="btn" type="submit" id="go">Write to me when it’s ready</button>
@@ -267,13 +248,34 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
     </form>
   </section>
 
-  <section aria-labelledby="q-h">
-    <h2 id="q-h">Questions parents ask</h2>
-    <details><summary>Which paper size should I choose?</summary><p>11 × 17 if you can get it. The child sees the example while working beside it, and a question is one sheet. If not, print 8½ × 14 or 8½ × 11 at home. The problems, the history and the practice are the same on all three.</p></details>
-    <details><summary>What should my child already know?</summary><p>To start Grade 3: counting to 100, and adding and taking away small numbers. To start Grade 6: dividing whole numbers, and adding, subtracting and multiplying fractions.</p></details>
-    <details><summary>Does it follow the school standards?</summary><p>It covers fractions, ratio, percent, equations, geometry and data, but it wasn’t built from a list of standards. Each question rests on the ones before it.</p></details>
-    <details><summary>Is it religious?</summary><p>The questions are mathematics and its history. My reasons for making them this way come from Aristotle and St. Thomas Aquinas: we know first through the senses, and mathematics is found, not invented. You can read those reasons in <a href="/river/files/River_Charter.pdf">the charter</a>.</p></details>
-    <details><summary>What will it cost?</summary><p>Grades 6, 7 and 8 will be $39 each, or $99 for all three. That is a one-time price for your whole family, with no subscription. You print it yourself, so allow for paper and ink too. The sample is free. The other grades don’t have a price yet.</p></details>
+  <section id="puzzles" aria-labelledby="z-h">
+    <h2 id="z-h">A hundred puzzles</h2>
+    <p>A wolf, a goat, a cabbage, and one small boat. Seven bridges to cross, each only once. People have worried at these for hundreds of years, and your family can start tonight. They’re free.</p>
+    <p>They come in tens, and each ten sits under one question. Each puzzle is one sheet, front and back, with a nudge for when you are stuck, more to try, and the story of where it came from. For Grades 6 to 12, easiest first.</p>
+    <p class="acts"><a class="btn" href="/river/files/River_A_Hundred_Puzzles.pdf">The whole book, free</a> <a class="btn quiet" href="/river/files/River_A_Hundred_Puzzles_For_Grown_Ups.pdf">All the answers</a></p>
+    <p>The book is 112 sheets of paper, so you may like to print ten puzzles at a time.</p>
+    <details><summary>Print ten puzzles at a time</summary>
+    <ol>
+      <li><strong>How do you begin, when no one has shown you how?</strong> A wolf, a goat, and a cabbage; seven bridges; seventeen camels. <a href="/river/files/River_Puzzles_Decade1.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade1_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>Is it the same when you have cut it up?</strong> Scissors and card. A square of 64 that turns into 65. <a href="/river/files/River_Puzzles_Decade2.pdf">Puzzles, 12 sheets</a> · <a href="/river/files/River_Puzzles_Decade2_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>Who is telling the truth?</strong> Liars, hats, and one false coin. <a href="/river/files/River_Puzzles_Decade3.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade3_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>How do you win?</strong> Ten games for two, and the secret of each. <a href="/river/files/River_Puzzles_Decade4.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade4_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>How can you be sure it cannot be done?</strong> Dominoes, cups, and a box of sliding tiles. <a href="/river/files/River_Puzzles_Decade5.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade5_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>How many ways are there?</strong> Queens, seating, and shaking hands. <a href="/river/files/River_Puzzles_Decade6.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade6_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>What is hidden in the numbers?</strong> A hundred fowls, and an age carved on a tomb. <a href="/river/files/River_Puzzles_Decade7.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade7_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>Why does good sense go wrong?</strong> A rope around the earth, three doors, and shared birthdays. <a href="/river/files/River_Puzzles_Decade8.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade8_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>What is the best way?</strong> The spider and the fly, and the shortest road. <a href="/river/files/River_Puzzles_Decade9.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade9_For_Grown_Ups.pdf">answers</a></li>
+      <li><strong>What has no one ever solved?</strong> Ten that a child can understand, and no one can finish. <a href="/river/files/River_Puzzles_Decade10.pdf">Puzzles, 11 sheets</a> · <a href="/river/files/River_Puzzles_Decade10_For_Grown_Ups.pdf">answers</a></li>
+    </ol>
+    </details>
+    <p class="small" style="margin-top:14px">Ordinary paper, printed on both sides and flipped on the short edge.</p>
+  </section>
+
+  <section id="2027" aria-labelledby="y-h">
+    <h2 id="y-h">The 2027 Challenge</h2>
+    <p>Use the digits 2, 0, 2 and 7, each one once. How many of the numbers from 1 to 100 can your family make? With only +, −, × and ÷ there are exactly 16. With powers, square roots and factorials there are at least 86, and fourteen are still not found.</p>
+    <p>It is one sheet to hang on the wall, and one of answers to keep back. Any age that can add can start.</p>
+    <p><a class="btn" href="/river/files/River_2027_Challenge.pdf">Print the 2027 Challenge, free</a></p>
   </section>
   </main>
 
@@ -324,23 +326,12 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
     else location.href = 'mailto:?subject=' + encodeURIComponent(d.title) + '&body=' + encodeURIComponent(d.text + ' ' + d.url);
   };
 
-  // For sale: when a grade is ready, put its price and checkout link here and its Buy button appears.
-  var SHOP = [
-    { g: 'Grade 3', what: 'Counting, rows, sharing, the foot rule', price: '', buy: '' },
-    { g: 'Grade 4', what: 'Long multiplication, equal fractions, maps', price: '', buy: '' },
-    { g: 'Grade 5', what: 'Long division, fractions, decimals', price: '', buy: '' },
-    { g: 'Grade 6', what: 'Fractions to first equations', price: '$39', buy: '' },
-    { g: 'Grade 7', what: 'Signed numbers, proportion, circles', price: '$39', buy: '' },
-    { g: 'Grade 8', what: 'Functions, slope, the right triangle', price: '$39', buy: '' },
-    { g: 'Grades 6, 7 and 8', what: 'All three together', price: '$99', buy: '' },
-    { g: 'Grade 9', what: 'Euclid and proof', price: '', buy: '' },
-    { g: 'Grade 10', what: 'Ptolemy, trigonometry, the planets', price: '', buy: '' },
-    { g: 'Grade 11', what: 'Descartes to Pascal', price: '', buy: '' },
-    { g: 'Grade 12', what: 'Archimedes to Newton', price: '', buy: '' }
-  ];
-  $('grades').innerHTML = SHOP.map(function (x) {
-    return '<li><span><b>' + x.g + '</b>' + x.what + '</span>' + (x.buy ? '<a class="btn" href="' + x.buy + '">Buy ' + x.g + ', ' + x.price + '</a>' : '<a class="want" href="#write" data-g="' + (/ and /.test(x.g) ? 'More than one' : x.g) + '">' + (x.price ? x.price + ', opening soon. Tell me when' : 'Not for sale yet. Tell me when it is') + '</a>') + '</li>';
-  }).join('');
+  // A grade with a checkout link (data-buy) shows a Buy button in place of "tell me".
+  document.querySelectorAll('#grades li').forEach(function (li) {
+    var d = li.dataset; if (!d.buy) return;
+    var a = document.createElement('a'); a.className = 'btn'; a.href = d.buy; a.textContent = 'Buy ' + d.g + ', ' + d.price;
+    li.querySelector('.want').replaceWith(a);
+  });
   $('grades').onclick = function (e) { var a = e.target.closest('.want'); if (a) $('gr').value = a.dataset.g; };
 
   var f = $('f'), out = $('out'), go = $('go');

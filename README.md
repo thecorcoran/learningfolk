@@ -2,7 +2,10 @@
 
 The site at **learningfolk.com**, served by Cloudflare (a Worker connected to this repo; every push to `main` deploys).
 
-- `/` is the **Learning Folk** house page: the science of reading, with the family as the child's first teacher.
+**What it is now (Dec 2026):** three doors, and nothing that calls itself a program. `/` is the games, sorted by age. `/tools/` is things for a family to read, write and make with. `/river/` is the Curriculum of the River, math on paper for grades 3 to 12, the one thing for sale (each `<li>` in `#grades` has `data-price` and `data-buy`; put the checkout link in `data-buy` and its Buy button appears). The free samples, A Hundred Puzzles, the 2027 Challenge and the charter are in `/river/files/`; their sources are in the MS-Math repository, branch `river-print-ready`.
+
+The notes below were written when Reading, Writing and Number Folk were programs. Their tools still work as described, but the program pages (Today, Try a day, the lesson tables) are gone and forward to `/tools/`.
+
 - `/reading/` is **Reading Folk**, the learning-to-read program: the five-stage path plus Read to Me, Sound Games, Read It Again, Stage Check and First Real Books. Story Desk and Handwriting Sheets are shared with Writing Folk, which now holds them.
 - `/little-books/` is **Little Books**, the printable decodable books (formerly MiniBook), on its own and as part of Reading Folk. Open a stage with `?stage=1`…`5` (or `?shelf=together` / `draw`); add `&from=reading` for a link back to the path. `book-data.js` holds every book; `print.js` makes the one-sheet PDF with the bundled `vendor/pdf-lib.min.js` (MIT). `editor.html` is Make your own; `tracker.html` is the skills tracker for teachers.
 - **The house (moved in Nov 2026).** Every app now lives here: `/reading/sound-studio/`, `/reading/word-castle/` (built copy; source in the wordcastle repo, see its BUILD.md), `/reading/story-cave/`, `/number/fact-garden/` and `/week/` (On The Frig). Their old thecorcoran.github.io addresses show a one-time page that brings each family's saved progress across (`/move/`: `apps.js` lists exactly which browser keys and databases each app owns; `send.js` runs on the old address, `index.html` receives here) and then forwards. Every service worker here clears only its own caches, since all the apps now share one address.

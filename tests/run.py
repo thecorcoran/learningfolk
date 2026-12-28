@@ -211,7 +211,7 @@ def browser_checks():
         t = pg.locator('#grades').inner_text(); ok('the River shows its prices') if (t.count('$39'), t.count('$99')) == (3, 1) else fail('River prices are wrong')
         ok('the library guide is there to print') if pg.request.get(B + pg.locator('#library a.btn').get_attribute('href')).status == 200 else fail('the library guide is missing')
         pg.click('#library summary'); n = pg.locator('.libs tbody tr:visible').count(); ok('the River lists 12 libraries that print free') if n == 12 else fail(f'River: {n} libraries')
-        pg.click('#grades [data-g="Grade 8"]'); ok('asking about a grade fills in the form') if pg.input_value('#gr') == 'Grade 8' else fail('the grade was not filled in')
+        pg.click('#grades  .want[data-g="Grade 8"]'); ok('asking about a grade fills in the form') if pg.input_value('#gr') == 'Grade 8' else fail('the grade was not filled in')
         # Tools that were part of the old programs still work alone
         pg.goto(B + '/number/games/'); pg.wait_for_timeout(400)
         n = pg.locator('.game').count()
@@ -275,10 +275,10 @@ def browser_checks():
         # offline, after one visit
         ctx = br.new_context(); pg, log = watched(ctx)
         pg.goto(B + '/family/'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(FAMILY))})")
-        for path, want in (('/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'The full year')):
+        for path, want in (('/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'Grades and prices')):
             pg.goto(B + path); pg.wait_for_timeout(1200); pg.reload(); pg.wait_for_timeout(800)
         ctx.set_offline(True)
-        for path, want in (('/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'The full year')):
+        for path, want in (('/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'Grades and prices')):
             try:
                 pg.goto(B + path, timeout=10000); pg.wait_for_timeout(800)
                 ok(f'{path} opens offline') if want in pg.locator('body').inner_text() else fail(f'{path} did not open offline')
