@@ -206,7 +206,7 @@ def browser_checks():
         n, g = pg.locator('.sizes .btn').count(), pg.locator('#grades li').count()
         ok('the River has three sample sizes, five grades and the three-grade set') if (n, g) == (3, 6) else fail(f'River: {n} sizes, {g} rows')
         ok('the 2027 Challenge is there to print') if pg.request.get(B + pg.locator('#\\32 027 a.btn').get_attribute('href')).status == 200 else fail('the 2027 sheet is missing')
-        n = [pg.request.get(B + a.get_attribute('href')).status for a in pg.locator('#puzzles a.btn').all()]; ok('the ten puzzles and their answers are there to print') if n == [200, 200] else fail(f'puzzles: {n}')
+        n = [pg.request.get(B + a.get_attribute('href')).status for a in pg.locator('#puzzles li a').all()]; ok('the puzzles and their answers are there to print') if len(n) >= 8 and len(n) % 2 == 0 and set(n) == {200} else fail(f'puzzles: {n}')
         t = pg.locator('#grades').inner_text(); ok('the River shows its prices') if (t.count('$39'), t.count('$99')) == (3, 1) else fail('River prices are wrong')
         ok('the library guide is there to print') if pg.request.get(B + pg.locator('#library a.btn').get_attribute('href')).status == 200 else fail('the library guide is missing')
         pg.click('#library summary'); n = pg.locator('.libs tbody tr:visible').count(); ok('the River lists 12 libraries that print free') if n == 12 else fail(f'River: {n} libraries')
