@@ -204,8 +204,9 @@ def browser_checks():
         # The River: three paper sizes to print, and a way to ask for every grade
         pg.goto(B + '/river/'); pg.wait_for_timeout(400)
         n, g = pg.locator('.sizes .btn').count(), pg.locator('#grades li').count()
-        ok('the River has three sample sizes, five grades and the three-grade set') if (n, g) == (3, 6) else fail(f'River: {n} sizes, {g} rows')
+        ok('the River has three sample sizes, ten grades and the three-grade set') if (n, g) == (3, 11) else fail(f'River: {n} sizes, {g} rows')
         ok('the 2027 Challenge is there to print') if pg.request.get(B + pg.locator('#\\32 027 a.btn').get_attribute('href')).status == 200 else fail('the 2027 sheet is missing')
+        y = [pg.request.get(B + a.get_attribute('href')).status for a in pg.locator('#younger a').all()]; ok('the Grade 3 sample is there to print') if y == [200] * 4 else fail(f'grade 3 sample: {y}')
         n = [pg.request.get(B + a.get_attribute('href')).status for a in pg.locator('#puzzles li a, #puzzles .acts a').all()]; ok('the puzzles and their answers are there to print') if len(n) == 22 and set(n) == {200} else fail(f'puzzles: {n}')
         t = pg.locator('#grades').inner_text(); ok('the River shows its prices') if (t.count('$39'), t.count('$99')) == (3, 1) else fail('River prices are wrong')
         ok('the library guide is there to print') if pg.request.get(B + pg.locator('#library a.btn').get_attribute('href')).status == 200 else fail('the library guide is missing')
