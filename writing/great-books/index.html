@@ -30,6 +30,7 @@ ol.all .done{color:var(--green)}ol.all .now{font-weight:700}
 .years button[aria-pressed=true]{background:var(--brick);color:#fff}
 @media(max-width:640px){.part{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media print{.acts,details,.years,.note{display:none!important}}
+.works{padding-left:1.2em}.works li{margin:.45em 0}
 </style>
 <link rel="canonical" href="https://learningfolk.com/writing/great-books/">
 </head>
@@ -71,17 +72,22 @@ function place(g, i, b) {
 }
 const ext = (u, t) => u ? `<a href="${esc(u)}" rel="noopener">${t}</a>` : '';
 
+// one line for each work in the reading: its translator, its text, its recording
+const by = t => !t ? '' : /^(edited|from|translator)/.test(t) ? t : 'translated by ' + t;
+const workLine = w => `<li><b>${esc(w.title)}</b>${w.translator ? ', ' + esc(by(w.translator)) : ''}${[ext(w.text, 'The text'), ext(w.audio, 'The recording')].filter(Boolean).map(x => ' · ' + x).join('')}${w.note ? `<br>${esc(w.note)}` : ''}</li>`;
+
 function card(g, b, i, current) {
   const done = S.done[g] && S.done[g][i];
   const p = current ? place(g, i, b) : null;
   const when = p && p.n > 1 ? ` · week ${Math.min(p.k, p.n)} of ${p.n}` + (p.last ? ', the last: talk it over and write' : '') : '';
   return `<article class="card reading">
     <p class="eyebrow">${esc(b.week)} · ${esc(b.semester)}${when}${done ? ' · written ' + esc(done) : ''}</p>
-    <h2>${esc(b.title)}</h2><p class="by">${esc(b.author)}${b.translator ? ' · translated by ' + esc(b.translator) : ''}</p>
+    <h2>${esc(b.title)}</h2><p class="by">${esc(b.author)}</p>
     <div class="part"><h3>Read it</h3><div><p>${esc(b.about)}</p>
       ${b.focus ? `<p><b>Read closely:</b> ${esc(b.focus)}.</p>` : ''}
       <p>The book open, the recording playing, a pencil in hand. Mark five things that matter, each with its book and line or chapter and page, and copy one sentence worth keeping into the commonplace book.</p>
-      <p class="forms">${[ext(b.text, 'The text'), ext(b.audio, 'The recording'), ext('https://github.com/thecorcoran/GreatBooks', 'The Great Books guide')].filter(Boolean).join(' · ')}</p></div></div>
+      <ul class="works">${b.works.map(workLine).join('')}</ul>
+      <p class="forms">${ext('https://github.com/thecorcoran/GreatBooks', 'The Great Books guide')}</p></div></div>
     ${b.talk ? `<div class="part"><h3>Talk it over</h3><div><p class="q">${esc(b.talk)}</p><p class="forms">At dinner, in the reading's last week, before writing. Ask for reasons; give yours last.</p></div></div>` : ''}
     <div class="part"><h3>Write it</h3><div><p class="q">${esc(b.question)}</p><p><span class="kind">${esc(FORM[b.form])}</span></p><p>${esc(b.task)}</p>
       <p class="forms">On paper, by hand. Then someone else reads it and asks one question about it.</p></div></div>

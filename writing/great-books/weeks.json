@@ -10,7 +10,7 @@
      "semester": "Semester I",
      "author": "Hesiod & Aeschylus",
      "title": "Theogony & Prometheus Bound",
-     "translator": "Hugh G. Evelyn-White (Hesiod) / E.H. Plumptre (Aeschylus)",
+     "translator": "Hugh G. Evelyn-White / Theodore Alois Buckley",
      "scope": "Full Work",
      "focus": "Theogony ll. 1–115, 507–616; Prometheus ll. 1–127, 436–506",
      "about": "The mythic origins of the Greek cosmos and the suffering titan's defiance of Zeus.",
@@ -19,7 +19,23 @@
      "task": "In one page: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why.",
      "talk": "How does Hesiod's cosmic order emerge from Chaos, and what role do the Muses play in establishing divine truth?",
      "text": "https://www.gutenberg.org/ebooks/348",
-     "audio": "https://archive.org/details/worksdaystheogonyshieldofheracles_1509_librivox"
+     "audio": "https://archive.org/details/worksdaystheogonyshieldofheracles_1509_librivox",
+     "works": [
+      {
+       "title": "Theogony",
+       "translator": "Hugh G. Evelyn-White",
+       "text": "https://www.gutenberg.org/ebooks/348",
+       "audio": "https://librivox.org/works-and-days-the-theogony-and-the-shield-of-heracles-by-hesiod/",
+       "note": "The Theogony is the second section of the recording."
+      },
+      {
+       "title": "Prometheus Bound",
+       "translator": "Theodore Alois Buckley",
+       "text": "https://www.gutenberg.org/ebooks/27458",
+       "audio": "https://librivox.org/prometheus-bound-by-aeschylus/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 2-3",
@@ -27,7 +43,7 @@
      "semester": "Semester I",
      "author": "Homer",
      "title": "The Iliad",
-     "translator": "Samuel Butler (Prose)",
+     "translator": "Samuel Butler",
      "scope": "Full Work (Core Books: 1, 6, 9, 16, 18, 22, 24)",
      "focus": "Iliad I.1–244 (Wrath), VI.390–502 (Hector & Andromache), IX (Embassy), XXIV.468–676 (Priam's Ransom)",
      "about": "The wrath of Achilles, the heroic code of honor, and the tragic mortality of the Trojan War.",
@@ -36,7 +52,16 @@
      "task": "In one page: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page).",
      "talk": "How does the meeting between Priam and Achilles in Book 24 transform the meaning of tragic human mortality and grief?",
      "text": "https://www.gutenberg.org/ebooks/2199",
-     "audio": "https://archive.org/details/illiad_0801_librivox3"
+     "audio": "https://archive.org/details/iliadv2_2407_librivox",
+     "works": [
+      {
+       "title": "The Iliad",
+       "translator": "Samuel Butler",
+       "text": "https://www.gutenberg.org/ebooks/2199",
+       "audio": "https://librivox.org/the-iliad-version-2-by-homer/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 4-5",
@@ -44,7 +69,7 @@
      "semester": "Semester I",
      "author": "Homer",
      "title": "The Odyssey",
-     "translator": "Samuel Butler (Prose)",
+     "translator": "Samuel Butler",
      "scope": "Full Work (Core Books: 1, 5, 9–12, 16, 19, 21–23)",
      "focus": "Odyssey I.1–21 (Invocation), IX.105–566 (Cyclops & Metis), XIX (Penelope), XXII (Suitor Slaughter)",
      "about": "Odysseus's perilous nostos (homecoming) to Ithaca, testing cunning against fate and hubris.",
@@ -53,7 +78,16 @@
      "task": "In one page: how the two are alike, how they differ, and which is greater or truer, and why, each with a short passage cited by book and line (or chapter and page).",
      "talk": "In what ways is xenia (sacred hospitality) presented as the foundational moral test of classical civilization?",
      "text": "https://www.gutenberg.org/ebooks/1727",
-     "audio": "https://archive.org/details/odyssey_butler_librivox"
+     "audio": "https://archive.org/details/odyssey_2409_librivox",
+     "works": [
+      {
+       "title": "The Odyssey",
+       "translator": "Samuel Butler",
+       "text": "https://www.gutenberg.org/ebooks/1727",
+       "audio": "https://librivox.org/the-odyssey-version-4-by-homer/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 6",
@@ -61,7 +95,7 @@
      "semester": "Semester I",
      "author": "Aeschylus",
      "title": "The Oresteia (Agamemnon, Libation Bearers, Eumenides)",
-     "translator": "E.D.A. Morshead",
+     "translator": "E. D. A. Morshead",
      "scope": "Full Trilogy",
      "focus": "Agamemnon ll. 160–257 (Hymn to Zeus / Pathei Mathos); Eumenides ll. 566–777 (Areopagus Trial)",
      "about": "Tragic trilogy tracing the shift from tribal blood-feud vengeance to civic justice and the rule of law.",
@@ -69,8 +103,17 @@
      "form": "explain",
      "task": "In one page: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page).",
      "talk": "What does Athena's transformation of the Furies into the Eumenides reveal about the necessary role of reverence and fear in justice?",
-     "text": "https://www.gutenberg.org/ebooks/8714",
-     "audio": "https://archive.org/details/oresteia_1002_librivox"
+     "text": "https://www.gutenberg.org/ebooks/8604",
+     "audio": "https://archive.org/details/oresteia_1002_librivox",
+     "works": [
+      {
+       "title": "The Oresteia",
+       "translator": "E. D. A. Morshead",
+       "text": "https://www.gutenberg.org/ebooks/8604",
+       "audio": "https://librivox.org/the-oresteia-by-aeschylus/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 7",
@@ -86,8 +129,24 @@
      "form": "both",
      "task": "In one page: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why.",
      "talk": "How does Euripides expose the brutality and moral degradation of imperial conquest through the captive Trojan women?",
-     "text": "https://www.gutenberg.org/ebooks/3517",
-     "audio": "https://archive.org/details/thetrojanwomen_1008_librivox"
+     "text": "https://www.gutenberg.org/ebooks/10096",
+     "audio": "https://archive.org/details/thetrojanwomen_1008_librivox",
+     "works": [
+      {
+       "title": "The Trojan Women",
+       "translator": "Gilbert Murray",
+       "text": "https://www.gutenberg.org/ebooks/10096",
+       "audio": "https://librivox.org/the-trojan-women-by-euripides/",
+       "note": ""
+      },
+      {
+       "title": "Alcestis",
+       "translator": "Gilbert Murray",
+       "text": "https://www.gutenberg.org/ebooks/10523",
+       "audio": "https://librivox.org/alcestis-by-euripides/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 8",
@@ -95,7 +154,7 @@
      "semester": "Semester I",
      "author": "Aesop",
      "title": "Aesop's Fables",
-     "translator": "V.S. Vernon Jones",
+     "translator": "V. S. Vernon Jones",
      "scope": "Selected Fables",
      "focus": "Fables: Wolf and Lamb, Town & Country Mouse, Tortoise & Hare, Belly & Members",
      "about": "Classical moral exemplars, allegories, and ethical animal fables.",
@@ -103,8 +162,17 @@
      "form": "both",
      "task": "In one page: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why.",
      "talk": "How do animal allegories function as indirect critiques of political tyranny and human hypocrisy?",
-     "text": "https://www.gutenberg.org/ebooks/21",
-     "audio": "https://archive.org/details/aesop_fables_volume_one_librivox"
+     "text": "https://www.gutenberg.org/ebooks/11339",
+     "audio": "https://archive.org/details/aesops_fables_-_new_translation_1407_librivox",
+     "works": [
+      {
+       "title": "Aesop's Fables",
+       "translator": "V. S. Vernon Jones",
+       "text": "https://www.gutenberg.org/ebooks/11339",
+       "audio": "https://librivox.org/aesops-fables-new-translation-by-aesop/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 9",
@@ -112,7 +180,7 @@
      "semester": "Semester I",
      "author": "Sophocles",
      "title": "Oedipus Rex & Oedipus at Colonus",
-     "translator": "F. Storr (Loeb Classical Library)",
+     "translator": "Francis Storr",
      "scope": "Full Plays",
      "focus": "Oedipus Rex ll. 1–150, 1086–1222; Colonus ll. 1556–1669",
      "about": "Fate, divine justice, self-discovery, and the tragic redemption of Oedipus.",
@@ -121,7 +189,23 @@
      "task": "In one page: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why.",
      "talk": "How does the blind, wandering Oedipus in Colonus become transformed into a source of sacred blessing for Athens?",
      "text": "https://www.gutenberg.org/ebooks/31",
-     "audio": "https://archive.org/details/oedipus_rex_1008_librivox"
+     "audio": "https://archive.org/details/oedipus_rex_1008_librivox",
+     "works": [
+      {
+       "title": "Oedipus Rex",
+       "translator": "Francis Storr",
+       "text": "https://www.gutenberg.org/ebooks/31",
+       "audio": "https://librivox.org/oedipus-rex-by-sophocles/",
+       "note": ""
+      },
+      {
+       "title": "Oedipus at Colonus",
+       "translator": "Francis Storr",
+       "text": "https://www.gutenberg.org/ebooks/31",
+       "audio": "https://librivox.org/oedipus-at-colonus-by-sophocles/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 10",
@@ -129,7 +213,7 @@
      "semester": "Semester I",
      "author": "Sophocles & Euripides",
      "title": "Antigone & Hippolytus",
-     "translator": "F. Storr (Antigone) / Gilbert Murray (Hippolytus)",
+     "translator": "Francis Storr / Gilbert Murray",
      "scope": "Full Plays",
      "focus": "Antigone ll. 440–525 (Unwritten Laws), 781–800 (Ode to Eros); Hippolytus ll. 373–430",
      "about": "Divine law versus human edicts in Antigone, and holy passion versus pride in Hippolytus.",
@@ -138,7 +222,23 @@
      "task": "In one page: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why.",
      "talk": "How do Aphrodite and Artemis represent irreconcilable psychological and cosmic forces in human nature?",
      "text": "https://www.gutenberg.org/ebooks/31",
-     "audio": "https://archive.org/details/antigone_1009_librivox"
+     "audio": "https://archive.org/details/antigone_1009_librivox",
+     "works": [
+      {
+       "title": "Antigone",
+       "translator": "Francis Storr",
+       "text": "https://www.gutenberg.org/ebooks/31",
+       "audio": "https://librivox.org/antigone-by-sophocles/",
+       "note": ""
+      },
+      {
+       "title": "Hippolytus",
+       "translator": "Gilbert Murray",
+       "text": "https://www.gutenberg.org/ebooks/8418",
+       "audio": "https://librivox.org/hippolytus-by-euripides/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 11-14",
@@ -146,7 +246,7 @@
      "semester": "Semester I",
      "author": "Herodotus",
      "title": "The Histories",
-     "translator": "George Rawlinson",
+     "translator": "A. D. Godley",
      "scope": "Selected Books (Books 1, 7, 8)",
      "focus": "Book I.29–33 (Solon & Croesus), VII.201–239 (Thermopylae), VIII.83–96 (Salamis)",
      "about": "The origin of history: the Persian Empire, Greek freedom, Marathon, Thermopylae, and Salamis.",
@@ -154,8 +254,24 @@
      "form": "define",
      "task": "In one page: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page).",
      "talk": "How does Herodotus explain the ideological clash between Greek civic freedom (isonomia) and Persian imperial autocracy?",
-     "text": "https://www.gutenberg.org/ebooks/2707",
-     "audio": "https://archive.org/details/herodotus_histories1_0811_librivox1"
+     "text": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
+     "audio": "https://archive.org/details/herodotus_histories1_0811_librivox1",
+     "works": [
+      {
+       "title": "Histories, Book 1",
+       "translator": "A. D. Godley",
+       "text": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
+       "audio": "https://librivox.org/herodotus-histories-vol-1/",
+       "note": ""
+      },
+      {
+       "title": "Histories, Books 7 and 8",
+       "translator": "A. D. Godley",
+       "text": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0126",
+       "audio": "https://librivox.org/herodotus-histories-vol-3-by-herodotus-of-halicarnassus/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 15",
@@ -163,7 +279,7 @@
      "semester": "Semester I",
      "author": "Plutarch",
      "title": "Greek Lives (Lycurgus, Solon, Pericles, Alcibiades)",
-     "translator": "John Dryden (Rev. Arthur Hugh Clough)",
+     "translator": "Bernadotte Perrin",
      "scope": "Selected Lives",
      "focus": "Life of Lycurgus §8–14 (Spartan Agoge), Life of Pericles §12–14 (Parthenon Building)",
      "about": "Foundational moral and political biographies of legendary Athenian and Spartan leaders.",
@@ -171,8 +287,31 @@
      "form": "compare",
      "task": "In one page: how the two are alike, how they differ, and which is greater or truer, and why, each with a short passage cited by book and line (or chapter and page).",
      "talk": "How does the career of Alcibiades demonstrate the volatility of charisma and unbridled ambition in a democratic state?",
-     "text": "https://www.gutenberg.org/ebooks/674",
-     "audio": "https://archive.org/details/livesofgreekstatesmen_2402_librivox"
+     "text": "https://archive.org/details/plutarchslives01plut2",
+     "audio": "https://archive.org/details/parallel_lives01_0810_librivox1",
+     "works": [
+      {
+       "title": "Lycurgus and Solon",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/plutarchslives01plut2",
+       "audio": "https://librivox.org/plutarchs_parallel_lives_vol_1/",
+       "note": ""
+      },
+      {
+       "title": "Pericles",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/liveswithenglish03plutuoft",
+       "audio": "https://librivox.org/parallel-lives-of-the-noble-greeks-and-romans-vol-3-by-lucius-mestrius-plutarchus/",
+       "note": ""
+      },
+      {
+       "title": "Alcibiades",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/plutarchslives04plutuoft",
+       "audio": "https://librivox.org/parallel-lives-of-the-noble-greeks-and-romans-vol-4-by-lucius-mestrius-plutarchus/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 16",
@@ -188,8 +327,24 @@
      "form": "explain",
      "task": "In one page: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page).",
      "talk": "What does King Pentheus's destruction reveal about the fatal danger of repressing the irrational and the sacred?",
-     "text": "https://www.gutenberg.org/ebooks/3517",
-     "audio": "https://archive.org/details/medea_1204_librivox"
+     "text": "https://www.gutenberg.org/ebooks/35451",
+     "audio": "https://archive.org/details/medea_1204_librivox",
+     "works": [
+      {
+       "title": "Medea",
+       "translator": "Gilbert Murray",
+       "text": "https://www.gutenberg.org/ebooks/35451",
+       "audio": "https://librivox.org/medea-by-euripides/",
+       "note": ""
+      },
+      {
+       "title": "The Bacchae",
+       "translator": "Gilbert Murray",
+       "text": "https://www.gutenberg.org/ebooks/8418",
+       "audio": "https://librivox.org/the-bacchae-by-euripides/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 18-19",
@@ -206,7 +361,16 @@
      "task": "In one page: how the two are alike, how they differ, and which is greater or truer, and why, each with a short passage cited by book and line (or chapter and page).",
      "talk": "How does the Melian Dialogue ('The strong do what they can and the weak suffer what they must') challenge traditional classical morality?",
      "text": "https://www.gutenberg.org/ebooks/7142",
-     "audio": "https://archive.org/details/history_peloponnesian_war_librivox"
+     "audio": "https://archive.org/details/historyofthepeloponnesianwar2_2603_librivox",
+     "works": [
+      {
+       "title": "The Peloponnesian War",
+       "translator": "Richard Crawley",
+       "text": "https://www.gutenberg.org/ebooks/7142",
+       "audio": "https://archive.org/details/historyofthepeloponnesianwar2_2603_librivox",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 20",
@@ -222,8 +386,17 @@
      "form": "explain",
      "task": "In one page: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page).",
      "talk": "Why does Parmenides argue that non-being is strictly unthinkable and change is an illusion of mortal senses?",
-     "text": "https://www.gutenberg.org/ebooks/44140",
-     "audio": null
+     "text": "https://www.gutenberg.org/ebooks/67097",
+     "audio": "",
+     "works": [
+      {
+       "title": "Early Greek Philosophy (the fragments, with commentary)",
+       "translator": "John Burnet",
+       "text": "https://www.gutenberg.org/ebooks/67097",
+       "audio": "",
+       "note": "LibriVox has no recording of Burnet."
+      }
+     ]
     },
     {
      "week": "Weeks 21-22",
@@ -239,8 +412,31 @@
      "form": "both",
      "task": "In one page: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why.",
      "talk": "How does Socrates refute Callicles' claim that justice is merely a convention constructed by the weak to restrain the strong?",
-     "text": "https://www.gutenberg.org/ebooks/1643",
-     "audio": "https://archive.org/details/ion_spz_librivox"
+     "text": "https://www.gutenberg.org/ebooks/1635",
+     "audio": "https://archive.org/details/ion_spz_librivox",
+     "works": [
+      {
+       "title": "Ion",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/1635",
+       "audio": "https://librivox.org/ion-by-plato/",
+       "note": ""
+      },
+      {
+       "title": "Meno",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/1643",
+       "audio": "https://librivox.org/meno-by-plato-2/",
+       "note": ""
+      },
+      {
+       "title": "Gorgias",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/1672",
+       "audio": "https://librivox.org/gorgias-by-plato-platon/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 23-24",
@@ -256,8 +452,17 @@
      "form": "define",
      "task": "In one page: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page).",
      "talk": "Why must the philosopher who has escaped the cave into the sunlight be compelled to return into the darkness to govern?",
-     "text": "https://www.gutenberg.org/ebooks/1497",
-     "audio": "https://archive.org/details/platos_republic_0902_librivox1"
+     "text": "https://www.gutenberg.org/ebooks/150",
+     "audio": "https://archive.org/details/republic_version_2_1310_librivox",
+     "works": [
+      {
+       "title": "The Republic",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/150",
+       "audio": "https://librivox.org/the-republic-version-2-by-plato/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 25",
@@ -274,7 +479,16 @@
      "task": "In one page: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page).",
      "talk": "Trace the ascent of the soul on the Ladder of Beauty from physical form to the transcendent Form of the Beautiful itself.",
      "text": "https://www.gutenberg.org/ebooks/1600",
-     "audio": "https://archive.org/details/symposium_0909_librivox"
+     "audio": "https://archive.org/details/symposium_1403_librivox",
+     "works": [
+      {
+       "title": "Symposium",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/1600",
+       "audio": "https://librivox.org/the-symposium-by-plato-2/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 26-27",
@@ -290,8 +504,38 @@
      "form": "define",
      "task": "In one page: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page).",
      "talk": "Why does Socrates refuse to escape from prison in Crito, even though he was condemned by an unjust verdict?",
-     "text": "https://www.gutenberg.org/ebooks/1656",
-     "audio": "https://archive.org/details/peggys_trial_1202_librivox"
+     "text": "https://www.gutenberg.org/ebooks/1642",
+     "audio": "https://archive.org/details/euthyphro_librivox",
+     "works": [
+      {
+       "title": "Euthyphro",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/1642",
+       "audio": "https://librivox.org/euthyphro-by-plato/",
+       "note": ""
+      },
+      {
+       "title": "Apology",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/1656",
+       "audio": "https://librivox.org/apology-by-plato/",
+       "note": ""
+      },
+      {
+       "title": "Crito",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/1657",
+       "audio": "",
+       "note": "LibriVox has no English recording. It is short enough to read aloud together."
+      },
+      {
+       "title": "Phaedo",
+       "translator": "Benjamin Jowett",
+       "text": "https://www.gutenberg.org/ebooks/1658",
+       "audio": "https://librivox.org/phaedo-by-plato/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 28-29",
@@ -299,7 +543,7 @@
      "semester": "Semester II",
      "author": "Aristotle",
      "title": "Poetics, Nicomachean Ethics, & On the Soul",
-     "translator": "S.H. Butcher (Poetics) / W.D. Ross (Ethics & De Anima)",
+     "translator": "Ingram Bywater / Thomas Taylor / J. A. Smith",
      "scope": "Selected Treatises",
      "focus": "Poetics 1449b (Catharsis); Ethics I.7 1097b (Ergon Argument), II.6 1106b (Mean); De Anima II.1 412a",
      "about": "The structure of tragedy, virtue as the golden mean, happiness (eudaimonia), and the nature of the soul.",
@@ -307,8 +551,31 @@
      "form": "explain",
      "task": "In one page: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page).",
      "talk": "Why does Aristotle claim in Poetics that poetry is more philosophical and serious than history?",
-     "text": "https://www.gutenberg.org/ebooks/8438",
-     "audio": "https://archive.org/details/poetics_librivox"
+     "text": "https://www.gutenberg.org/ebooks/6763",
+     "audio": "https://archive.org/details/poetics_librivox",
+     "works": [
+      {
+       "title": "Poetics",
+       "translator": "Ingram Bywater",
+       "text": "https://www.gutenberg.org/ebooks/6763",
+       "audio": "https://librivox.org/poetics-by-aristotle/",
+       "note": ""
+      },
+      {
+       "title": "Nicomachean Ethics",
+       "translator": "Thomas Taylor",
+       "text": "https://archive.org/details/rhetoricpoetica00taylgoog",
+       "audio": "https://librivox.org/the-nicomachean-ethics-by-aristotle/",
+       "note": ""
+      },
+      {
+       "title": "On the Soul",
+       "translator": "J. A. Smith",
+       "text": "https://classics.mit.edu/Aristotle/soul.html",
+       "audio": "",
+       "note": "LibriVox has no recording."
+      }
+     ]
     },
     {
      "week": "Week 31",
@@ -316,7 +583,7 @@
      "semester": "Semester II",
      "author": "Plutarch",
      "title": "Lives (Aristides & Alexander the Great)",
-     "translator": "John Dryden (Rev. Arthur Hugh Clough)",
+     "translator": "Bernadotte Perrin",
      "scope": "Selected Lives",
      "focus": "Life of Aristides §7 (Ostracism); Life of Alexander §6 (Bucephalus), §14 (Diogenes), §31 (Gaugamela)",
      "about": "Comparative studies in civic justice (Aristides the Just) and imperial glory (Alexander).",
@@ -324,8 +591,24 @@
      "form": "both",
      "task": "In one page: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why.",
      "talk": "Compare Aristides' selfless commitment to civic justice with Alexander's quest for world empire.",
-     "text": "https://www.gutenberg.org/ebooks/674",
-     "audio": "https://archive.org/details/plutarchslivesvol01_1804_librivox"
+     "text": "https://archive.org/details/plutarchslives02plutuoft",
+     "audio": "https://archive.org/details/parallel_lives_02_1002_librivox",
+     "works": [
+      {
+       "title": "Aristides",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/plutarchslives02plutuoft",
+       "audio": "https://librivox.org/parallel-lives-of-the-noble-greeks-and-romans-vol-2-by-lucius-mestrius-plutarchus/",
+       "note": ""
+      },
+      {
+       "title": "Alexander",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/plutarchslives07plut",
+       "audio": "https://librivox.org/parallel-lives-vol-7-by-lucius-mestrius-plutarchus/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 32-33",
@@ -333,7 +616,7 @@
      "semester": "Semester II",
      "author": "Hippocrates & Euclid",
      "title": "The Oath, Ancient Medicine, & Elements",
-     "translator": "Francis Adams (Hippocrates) / Thomas L. Heath (Euclid)",
+     "translator": "Francis Adams / John Casey",
      "scope": "Selected Treatises",
      "focus": "Hippocratic Oath; Euclid Elements Book I: Defs 1–23, Postulates 1–5, Prop. 47 (Pythagorean)",
      "about": "Foundations of classical medical ethics and axiomatic geometric reasoning.",
@@ -341,8 +624,31 @@
      "form": "explain",
      "task": "In one page: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page).",
      "talk": "What core ethical duties regarding patient sanctity and confidentiality are codified in the Hippocratic Oath?",
-     "text": "https://www.gutenberg.org/ebooks/2107",
-     "audio": null
+     "text": "https://classics.mit.edu/Hippocrates/hippooath.html",
+     "audio": "",
+     "works": [
+      {
+       "title": "The Oath",
+       "translator": "Francis Adams",
+       "text": "https://classics.mit.edu/Hippocrates/hippooath.html",
+       "audio": "",
+       "note": "LibriVox has no stand-alone recording. The Oath takes about two minutes to read aloud."
+      },
+      {
+       "title": "On Ancient Medicine",
+       "translator": "Francis Adams",
+       "text": "https://classics.mit.edu/Hippocrates/ancimed.html",
+       "audio": "",
+       "note": "LibriVox has no recording."
+      },
+      {
+       "title": "Elements, Books 1 to 6",
+       "translator": "John Casey",
+       "text": "https://www.gutenberg.org/ebooks/21076",
+       "audio": "",
+       "note": "No recording, and none needed: work the propositions with a straightedge and compass."
+      }
+     ]
     }
    ]
   },
@@ -355,7 +661,7 @@
      "semester": "Semester I",
      "author": "Virgil",
      "title": "The Aeneid",
-     "translator": "John Dryden (Verse)",
+     "translator": "John Dryden",
      "scope": "Full Epic (Core Books: I, II, IV, VI, XII)",
      "focus": "Book I.1–33 (Arma virumque cano), II (Fall of Troy), IV (Dido), VI (Underworld & Anchises), XII (Turnus)",
      "about": "Aeneas's flight from burning Troy, the tragedy of Dido, and the epic founding of the Roman destiny.",
@@ -364,7 +670,16 @@
      "task": "In one to two pages: how the two are alike, how they differ, and which is greater or truer, and why, each with a short passage cited by book and line (or chapter and page). Answer the best case for the other.",
      "talk": "How does Roman pietas (duty to gods, fatherland, and family) compel Aeneas to sacrifice his personal desires?",
      "text": "https://www.gutenberg.org/ebooks/228",
-     "audio": "https://archive.org/details/the_aeneid_prose_1405_librivox"
+     "audio": "https://archive.org/details/aeneid_of_virgil_1708_librivox",
+     "works": [
+      {
+       "title": "The Aeneid",
+       "translator": "John Dryden",
+       "text": "https://www.gutenberg.org/ebooks/228",
+       "audio": "https://librivox.org/the-aeneid-of-virgil-version-2-by-virgil/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 3-4",
@@ -372,7 +687,7 @@
      "semester": "Semester I",
      "author": "Livy",
      "title": "History of Rome (Ab Urbe Condita)",
-     "translator": "Rev. Canon Roberts",
+     "translator": "Canon Roberts",
      "scope": "Selected Books (Book 1 & Early Republic)",
      "focus": "Preface (Moral purpose of history), Book I.4–7 (Romulus & Remus), I.57–60 (Lucretia & Expulsion of Kings)",
      "about": "The mythic beginnings, kings, and early republican struggles for Roman liberty.",
@@ -380,8 +695,17 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does the myth of Lucretia symbolize the founding moral ethos of the Roman Republic?",
-     "text": "https://www.gutenberg.org/ebooks/19725",
-     "audio": "https://archive.org/details/the_history_of_rome_volume_2_2302_librivox"
+     "text": "https://en.wikisource.org/wiki/From_the_Founding_of_the_City",
+     "audio": "https://archive.org/details/history_of_rome_volume_1_2205_librivox",
+     "works": [
+      {
+       "title": "The History of Rome, volume 1",
+       "translator": "Canon Roberts",
+       "text": "https://en.wikisource.org/wiki/From_the_Founding_of_the_City",
+       "audio": "https://librivox.org/the-history-of-rome-volume-1-by-titus-livius/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 5",
@@ -389,7 +713,7 @@
      "semester": "Semester I",
      "author": "Plutarch",
      "title": "Roman Lives (Romulus, Numa Pompilius, Coriolanus, Caesar)",
-     "translator": "John Dryden (Rev. Arthur Hugh Clough)",
+     "translator": "Bernadotte Perrin",
      "scope": "Selected Lives",
      "focus": "Life of Numa §3–10 (Religious institutions), Life of Caesar §60–69 (Ides of March)",
      "about": "Portraits of Rome's mythic founder, lawgiver king, tragic patrician, and dictator.",
@@ -397,8 +721,31 @@
      "form": "both",
      "task": "In one to two pages: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why. Then answer the strongest objection to your side.",
      "talk": "How does Numa Pompilius use religious reverence rather than military force to civilize early Rome?",
-     "text": "https://www.gutenberg.org/ebooks/674",
-     "audio": "https://archive.org/details/lives_of_twelve_caesars_0810_librivox1"
+     "text": "https://archive.org/details/plutarchslives01plut2",
+     "audio": "https://archive.org/details/parallel_lives01_0810_librivox1",
+     "works": [
+      {
+       "title": "Romulus and Numa",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/plutarchslives01plut2",
+       "audio": "https://librivox.org/plutarchs_parallel_lives_vol_1/",
+       "note": ""
+      },
+      {
+       "title": "Coriolanus",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/plutarchslives04plutuoft",
+       "audio": "https://librivox.org/parallel-lives-of-the-noble-greeks-and-romans-vol-4-by-lucius-mestrius-plutarchus/",
+       "note": ""
+      },
+      {
+       "title": "Caesar",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/plutarchslives07plut",
+       "audio": "https://librivox.org/parallel-lives-vol-7-by-lucius-mestrius-plutarchus/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 6",
@@ -406,7 +753,7 @@
      "semester": "Semester I",
      "author": "Julius Caesar",
      "title": "The Conquest of Gaul (Commentaries)",
-     "translator": "W.A. McDevitte & W.S. Bohn",
+     "translator": "T. Rice Holmes",
      "scope": "Full Work",
      "focus": "Book I.1 (Gallia est omnis divisa in partes tres), IV.20–38 (First expedition to Britain), VII (Siege of Alesia)",
      "about": "Caesar's firsthand military accounts of the Gallic campaigns, crossing the Rhine, and siege warfare.",
@@ -414,8 +761,17 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What leadership qualities and strategic principles distinguish Caesar's victory at Alesia?",
-     "text": "https://www.gutenberg.org/ebooks/1065",
-     "audio": "https://archive.org/details/bellum_gallicum_1210_librivox"
+     "text": "https://archive.org/details/commentariesonga00caesuoft",
+     "audio": "https://archive.org/details/commentaries_gallic_war_1105_librivox",
+     "works": [
+      {
+       "title": "The Gallic War",
+       "translator": "T. Rice Holmes",
+       "text": "https://archive.org/details/commentariesonga00caesuoft",
+       "audio": "https://librivox.org/commentaries-on-the-gallic-war-by-caesar-gaius-julius/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 7",
@@ -423,7 +779,7 @@
      "semester": "Semester I",
      "author": "Plutarch",
      "title": "Late Republic Lives (Cato the Younger, Antony, Brutus, Cicero)",
-     "translator": "John Dryden (Rev. Arthur Hugh Clough)",
+     "translator": "Bernadotte Perrin / Dryden and Clough",
      "scope": "Selected Lives",
      "focus": "Life of Cato the Younger §65–70 (Death at Utica), Life of Cicero §46–49",
      "about": "The moral collapse, philosophical resistance, and final civil wars of the Roman Republic.",
@@ -431,8 +787,24 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Plutarch evaluate Brutus's decision to assassinate Caesar in defense of republican liberty?",
-     "text": "https://www.gutenberg.org/ebooks/674",
-     "audio": "https://archive.org/details/plutarchslivesvol04_1804_librivox"
+     "text": "https://archive.org/details/plutarchslives07plut",
+     "audio": "https://archive.org/details/parallel_lives_7_2007_librivox",
+     "works": [
+      {
+       "title": "Cicero",
+       "translator": "Bernadotte Perrin",
+       "text": "https://archive.org/details/plutarchslives07plut",
+       "audio": "https://librivox.org/parallel-lives-vol-7-by-lucius-mestrius-plutarchus/",
+       "note": ""
+      },
+      {
+       "title": "Cato the Younger, Antony and Brutus",
+       "translator": "Dryden and Clough",
+       "text": "https://www.gutenberg.org/ebooks/674",
+       "audio": "",
+       "note": "LibriVox has not recorded these three Lives yet."
+      }
+     ]
     },
     {
      "week": "Week 8",
@@ -440,7 +812,7 @@
      "semester": "Semester I",
      "author": "Cicero",
      "title": "On Duties (De Officiis) & On Friendship (Laelius)",
-     "translator": "Walter Miller (De Officiis) / E.S. Shuckburgh (Laelius)",
+     "translator": "Walter Miller / E. S. Shuckburgh",
      "scope": "Selected Treatises",
      "focus": "De Officiis I.11–17 (Four Cardinal Virtues), III.19–28 (Honestum vs Utile); Laelius §18–27",
      "about": "Stoic ethics applied to public duty, natural law, statesmanship, and noble friendship.",
@@ -449,7 +821,23 @@
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "Why does Cicero argue that true friendship can only exist among virtuous people?",
      "text": "https://www.gutenberg.org/ebooks/47001",
-     "audio": "https://archive.org/details/onduties_1503_librivox"
+     "audio": "https://archive.org/details/onduties_1503_librivox",
+     "works": [
+      {
+       "title": "On Duties",
+       "translator": "Walter Miller",
+       "text": "https://www.gutenberg.org/ebooks/47001",
+       "audio": "https://librivox.org/on-duties-by-marcus-tullius-cicero/",
+       "note": ""
+      },
+      {
+       "title": "On Friendship",
+       "translator": "E. S. Shuckburgh",
+       "text": "https://www.gutenberg.org/ebooks/2808",
+       "audio": "https://librivox.org/treatises-on-friendship-and-old-age-by-marcus-tullius-cicero/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 9",
@@ -457,7 +845,7 @@
      "semester": "Semester I",
      "author": "Tacitus",
      "title": "The Annals of Imperial Rome",
-     "translator": "Alfred John Church & William Jackson Brodribb",
+     "translator": "A. J. Church and W. J. Brodribb",
      "scope": "Selected Books (Books 1, 14, 15)",
      "focus": "Book I.1–10 (Decline of liberty under Augustus), XIV.1–13 (Nero murders Agrippina), XV.38–44 (Great Fire of Rome)",
      "about": "A scathing historical examination of the Julio-Claudian emperors and imperial despotism.",
@@ -465,8 +853,24 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "Can a virtuous citizen maintain moral integrity under an imperial tyranny according to Tacitus?",
-     "text": "https://www.gutenberg.org/ebooks/2847",
-     "audio": "https://archive.org/details/annals_1211_librivox"
+     "text": "https://classics.mit.edu/Tacitus/annals.html",
+     "audio": "https://archive.org/details/annals1_tacitus_0908_libtivox1",
+     "works": [
+      {
+       "title": "Annals, volume 1",
+       "translator": "A. J. Church and W. J. Brodribb",
+       "text": "https://classics.mit.edu/Tacitus/annals.html",
+       "audio": "https://librivox.org/annals-vol-1-by-tacitus/",
+       "note": ""
+      },
+      {
+       "title": "Annals, volume 3 (for the later books)",
+       "translator": "A. J. Church and W. J. Brodribb",
+       "text": "https://classics.mit.edu/Tacitus/annals.html",
+       "audio": "https://librivox.org/tacitus-annals-vol-3-church-and-brodribb/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 10",
@@ -474,7 +878,7 @@
      "semester": "Semester I",
      "author": "Lucretius",
      "title": "On the Nature of Things (De Rerum Natura)",
-     "translator": "William Ellery Leonard (Blank Verse)",
+     "translator": "William Ellery Leonard",
      "scope": "Selected Books (Books I, II, III)",
      "focus": "Book I.1–43 (Hymn to Venus), I.62–101 (Sacrifice of Iphigenia), III.830–869 (Death is nothing to us)",
      "about": "Epicurean atomism, materialist physics, and the liberation of the mind from superstitious fear.",
@@ -483,7 +887,16 @@
      "task": "In one to two pages: how the two are alike, how they differ, and which is greater or truer, and why, each with a short passage cited by book and line (or chapter and page). Answer the best case for the other.",
      "talk": "How does Lucretius use physical atomism to argue against the fear of death and the fear of divine punishment?",
      "text": "https://www.gutenberg.org/ebooks/785",
-     "audio": "https://archive.org/details/on_the_nature_of_things_1001_librivox"
+     "audio": "https://archive.org/details/natureofthings_dv_librivox",
+     "works": [
+      {
+       "title": "On the Nature of Things",
+       "translator": "William Ellery Leonard",
+       "text": "https://www.gutenberg.org/ebooks/785",
+       "audio": "https://librivox.org/on-the-nature-of-things-by-lucretius-2/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 11",
@@ -499,8 +912,24 @@
      "form": "define",
      "task": "In one to two pages: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page).",
      "talk": "How does Marcus Aurelius construct an 'Inner Citadel' to preserve serenity while governing an empire in crisis?",
-     "text": "https://www.gutenberg.org/ebooks/2680",
-     "audio": "https://archive.org/details/discourses_of_epictetus_2211_librivox"
+     "text": "https://www.gutenberg.org/ebooks/10661",
+     "audio": "https://archive.org/details/selection_discourses_with_encheiridion_2203_librivox",
+     "works": [
+      {
+       "title": "Discourses (selected) and Enchiridion",
+       "translator": "George Long",
+       "text": "https://www.gutenberg.org/ebooks/10661",
+       "audio": "https://librivox.org/a-selection-from-the-discourses-of-epictetus-with-the-encheiridion-by-epictetus/",
+       "note": ""
+      },
+      {
+       "title": "Meditations",
+       "translator": "George Long",
+       "text": "https://www.gutenberg.org/ebooks/15877",
+       "audio": "https://librivox.org/the-meditations-of-marcus-aurelius/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 12-14",
@@ -508,7 +937,7 @@
      "semester": "Semester I",
      "author": "Ptolemy, Galen, & Plotinus",
      "title": "Almagest, Natural Faculties, & The Enneads",
-     "translator": "Arthur John Brock (Galen) / Thomas Taylor (Plotinus)",
+     "translator": "Arthur John Brock / Kenneth Sylvan Guthrie",
      "scope": "Selected Excerpts",
      "focus": "Enneads I.6 (On Beauty), V.1 (The Three Primary Hypostases: The One, Intellect, Soul)",
      "about": "Classical geocentric astronomy, Hellenistic teleological physiology, and Neoplatonic emanation.",
@@ -516,8 +945,31 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does the human soul achieve mystical return (epistrophe) to the source of Divine Beauty?",
-     "text": "https://www.gutenberg.org/ebooks/58925",
-     "audio": null
+     "text": "https://www.gutenberg.org/ebooks/43383",
+     "audio": "https://archive.org/details/enneads_-plotinus_1806_librivox",
+     "works": [
+      {
+       "title": "Almagest",
+       "translator": "",
+       "text": "",
+       "audio": "",
+       "note": "We have not found a free English text. Use a library copy."
+      },
+      {
+       "title": "On the Natural Faculties",
+       "translator": "Arthur John Brock",
+       "text": "https://www.gutenberg.org/ebooks/43383",
+       "audio": "",
+       "note": "LibriVox has no recording."
+      },
+      {
+       "title": "The Enneads",
+       "translator": "Kenneth Sylvan Guthrie",
+       "text": "https://www.gutenberg.org/ebooks/42930",
+       "audio": "https://librivox.org/enneads-by-plotinus/",
+       "note": "The recording covers all four volumes (54 hours). The text link opens volume 1. Pick the treatises you need."
+      }
+     ]
     },
     {
      "week": "Weeks 17-18",
@@ -525,7 +977,7 @@
      "semester": "Semester II",
      "author": "Sacred Scripture",
      "title": "The New Testament & The Apocalypse of St. John",
-     "translator": "Douay-Rheims Version",
+     "translator": "Douay-Rheims",
      "scope": "Gospels, Epistles, & Revelation",
      "focus": "Matthew 5–7 (Sermon on the Mount); John 1:1–18 (Prologue); Romans 8; 1 Corinthians 13; Revelation 21–22",
      "about": "The life, death, and resurrection of Christ, early Christian epistles, and the apocalyptic vision.",
@@ -533,8 +985,17 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does the Prologue of John synthesize the Hebrew concept of the Creative Word with the Greek philosophical Logos?",
-     "text": "https://www.gutenberg.org/ebooks/1581",
-     "audio": "https://archive.org/details/web_new_testament_0811_librivox1"
+     "text": "https://www.gutenberg.org/ebooks/1582",
+     "audio": "https://archive.org/details/rheims_new_testament_1302_librivox",
+     "works": [
+      {
+       "title": "The New Testament",
+       "translator": "Douay-Rheims",
+       "text": "https://www.gutenberg.org/ebooks/1582",
+       "audio": "https://librivox.org/the-bible-douay-rheims-new-testament-by-douay-rheims-version/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 19-20",
@@ -542,7 +1003,7 @@
      "semester": "Semester II",
      "author": "St. Augustine",
      "title": "The Confessions",
-     "translator": "E.B. Pusey",
+     "translator": "E. B. Pusey",
      "scope": "Full Work (Books I-XIII; Core: Books I, II, VIII, IX, XI)",
      "focus": "Book I.1 (Restless heart), II.4 (Pear tree theft), VIII.12 (Tolle lege garden conversion), XI.14 (Nature of Time)",
      "about": "Spiritual autobiography of grace, memory, psychological interiority, and divine conversion.",
@@ -551,7 +1012,16 @@
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Augustine's psychological journey culminate in the garden at Milan (Tolle, lege) through the intervention of grace?",
      "text": "https://www.gutenberg.org/ebooks/3296",
-     "audio": "https://archive.org/details/confessions_augustine_0911_librivox"
+     "audio": "https://archive.org/details/confessions_1510_librivox",
+     "works": [
+      {
+       "title": "The Confessions",
+       "translator": "E. B. Pusey",
+       "text": "https://www.gutenberg.org/ebooks/3296",
+       "audio": "https://librivox.org/the-confessions-by-saint-augustine-of-hippo/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 21",
@@ -559,7 +1029,7 @@
      "semester": "Semester II",
      "author": "Boethius",
      "title": "The Consolation of Philosophy",
-     "translator": "W.V. Cooper (Temple Classics)",
+     "translator": "H. R. James",
      "scope": "Full Work",
      "focus": "Book I (Lady Philosophy arrives), II (Wheel of Fortune), III.pr.9–12 (Supreme Good), V.pr.6 (God's Eternal Present)",
      "about": "Lady Philosophy consoles the imprisoned senator on fortune, providence, evil, and supreme good.",
@@ -567,8 +1037,17 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Boethius reconcile divine foreknowledge with human free will through God's eternal 'now' in Book V?",
-     "text": "https://www.gutenberg.org/ebooks/482",
-     "audio": "https://archive.org/details/the_consolation_of_philosophy_librivox"
+     "text": "https://www.gutenberg.org/ebooks/14328",
+     "audio": "https://archive.org/details/the_consolation_of_philosophy_librivox",
+     "works": [
+      {
+       "title": "The Consolation of Philosophy",
+       "translator": "H. R. James",
+       "text": "https://www.gutenberg.org/ebooks/14328",
+       "audio": "https://librivox.org/the-consolation-of-philosophy-by-boethius/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 22-23",
@@ -576,7 +1055,7 @@
      "semester": "Semester II",
      "author": "St. Augustine",
      "title": "The City of God (De Civitate Dei)",
-     "translator": "Rev. Marcus Dods",
+     "translator": "Marcus Dods",
      "scope": "Selected Books (Books I, XIV, XIX, XXII)",
      "focus": "Book XIV.28 (Two Loves made two cities), XIX.11–17 (Peace as the tranquility of order - tranquilitas ordinis)",
      "about": "The two loves building two cities: the earthly empire and the heavenly communion of saints.",
@@ -585,7 +1064,16 @@
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Augustine define peace as the 'tranquility of order' (tranquillitas ordinis) in civic and domestic life?",
      "text": "https://www.gutenberg.org/ebooks/45304",
-     "audio": "https://archive.org/details/city_of_god_ds_librivox"
+     "audio": "https://archive.org/details/city_of_god_ds_librivox",
+     "works": [
+      {
+       "title": "The City of God",
+       "translator": "Marcus Dods",
+       "text": "https://www.gutenberg.org/ebooks/45304",
+       "audio": "https://librivox.org/the-city-of-god-by-st-augustine-of-hippo/",
+       "note": "The text link opens volume 1 (Books 1 to 13)."
+      }
+     ]
     },
     {
      "week": "Week 24",
@@ -593,7 +1081,7 @@
      "semester": "Semester II",
      "author": "The Qur'an",
      "title": "The Qur'an (Selected Surahs)",
-     "translator": "J.M. Rodwell",
+     "translator": "Marmaduke Pickthall",
      "scope": "Selected Surahs (Al-Fatiha, Al-Baqarah, Maryam, Al-Ikhlas)",
      "focus": "Surah 1 (The Opening), 19 (Mary), 24:35 (Ayat an-Nur / Light Verse), 112 (Unity of God)",
      "about": "Foundational Islamic sacred text arranged in historical/thematic order.",
@@ -601,8 +1089,17 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What theological concepts of divine unity (Tawhid) and judgment are emphasized in early Meccan Surahs?",
-     "text": "https://www.gutenberg.org/ebooks/7440",
-     "audio": "https://archive.org/details/the_holy_quran_1010_librivox"
+     "text": "https://www.gutenberg.org/ebooks/16955",
+     "audio": "https://archive.org/details/meaning_glorious_koran_0810_librivox",
+     "works": [
+      {
+       "title": "The Qur'an",
+       "translator": "Marmaduke Pickthall",
+       "text": "https://www.gutenberg.org/ebooks/16955",
+       "audio": "https://archive.org/details/meaning_glorious_koran_0810_librivox",
+       "note": "The text sets three translations side by side. Follow the lines marked P."
+      }
+     ]
     },
     {
      "week": "Week 25",
@@ -610,7 +1107,7 @@
      "semester": "Semester II",
      "author": "St. Bede the Venerable",
      "title": "Ecclesiastical History of the English People",
-     "translator": "A.M. Sellar",
+     "translator": "A. M. Sellar",
      "scope": "Selected Books (Books 1, 2, 4)",
      "focus": "Book I.25–26 (Augustine of Canterbury arrives in Kent), II.13 (Sparrow in the banquet hall), IV.24 (Caedmon's Hymn)",
      "about": "The conversion of the Anglo-Saxons and the growth of the English Church.",
@@ -619,7 +1116,16 @@
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Bede synthesize political history with the providential narrative of spiritual conversion?",
      "text": "https://www.gutenberg.org/ebooks/38326",
-     "audio": "https://archive.org/details/ecclesiastical_history_english_people_2004_librivox"
+     "audio": "https://archive.org/details/history_england_1209_librivox",
+     "works": [
+      {
+       "title": "Ecclesiastical History of England",
+       "translator": "A. M. Sellar",
+       "text": "https://www.gutenberg.org/ebooks/38326",
+       "audio": "https://librivox.org/ecclesiastical-history-of-england-by-the-venerable-bede/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 26",
@@ -627,7 +1133,7 @@
      "semester": "Semester II",
      "author": "Anonymous & Alfred Lord Tennyson",
      "title": "Sir Gawain and the Green Knight & Sir Galahad",
-     "translator": "Jessie L. Weston (Gawain)",
+     "translator": "Jessie L. Weston",
      "scope": "Full Poems",
      "focus": "Gawain Fitts I (The Beheading Challenge), II (The Pentangle shield), III (The Temptations), IV (The Green Chapel)",
      "about": "Chivalric virtue, holy purity, loyalty, and Christian transformation of Arthurian romance.",
@@ -635,8 +1141,24 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "Why does Gawain accept the Green Girdle, and how does his confession at the Green Chapel redefine his understanding of honor?",
-     "text": "https://www.gutenberg.org/ebooks/14595",
-     "audio": "https://archive.org/details/gawain_mj_librivox"
+     "text": "https://www.gutenberg.org/ebooks/66084",
+     "audio": "https://archive.org/details/sirgawain_2112_librivox",
+     "works": [
+      {
+       "title": "Sir Gawain and the Green Knight",
+       "translator": "Jessie L. Weston",
+       "text": "https://www.gutenberg.org/ebooks/66084",
+       "audio": "https://librivox.org/sir-gawain-and-the-green-knight-by-jessie-laidlay-weston/",
+       "note": ""
+      },
+      {
+       "title": "Sir Galahad",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/8601",
+       "audio": "",
+       "note": "A short poem inside this Tennyson collection. Good for reading aloud."
+      }
+     ]
     },
     {
      "week": "Week 28",
@@ -644,7 +1166,7 @@
      "semester": "Semester II",
      "author": "Thomas à Kempis",
      "title": "The Imitation of Christ",
-     "translator": "Rev. William Benham",
+     "translator": "William Benham",
      "scope": "Full Work (Books I-IV)",
      "focus": "Book I.1 (Imitation of Christ and contempt of worldly vanities), II.12 (The Royal Road of the Holy Cross), III.5 (Divine Love)",
      "about": "Devotio Moderna classic on spiritual humility, contemplation, and interior peace.",
@@ -653,7 +1175,16 @@
      "task": "In one to two pages: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page).",
      "talk": "Why does Thomas à Kempis argue that intellectual erudition without humility is spiritually worthless?",
      "text": "https://www.gutenberg.org/ebooks/1653",
-     "audio": "https://archive.org/details/imitation_of_christ_librivox"
+     "audio": "https://archive.org/details/imitation_of_christ_librivox",
+     "works": [
+      {
+       "title": "The Imitation of Christ",
+       "translator": "William Benham",
+       "text": "https://www.gutenberg.org/ebooks/1653",
+       "audio": "https://librivox.org/the-imitation-of-christ-by-thomas-a-kempis/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 30-32",
@@ -661,7 +1192,7 @@
      "semester": "Semester II",
      "author": "Dante Alighieri",
      "title": "The Divine Comedy (Inferno, Purgatorio, Paradiso)",
-     "translator": "Henry Francis Cary (Verse)",
+     "translator": "Henry Wadsworth Longfellow",
      "scope": "Curated Canticas (Core: Inferno I–V, XXVI, XXXIII–XXXIV; Purg. I, XXVII–XXX; Para. I, XXXI–XXXIII)",
      "focus": "Inferno I.1–3 (Dark Wood), V.127–142 (Paolo & Francesca), XXVI (Ulysses); Paradiso XXXIII.143–145 (The Love that moves the sun)",
      "about": "The soul's journey guided by Virgil and Beatrice through sin, purgation, and the Beatific Vision.",
@@ -669,8 +1200,17 @@
      "form": "explain",
      "task": "In one to two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Dante's vision of the Beatific Vision in Paradiso XXXIII synthesize theological intellect and divine love?",
-     "text": "https://www.gutenberg.org/ebooks/8800",
-     "audio": "https://archive.org/details/divine_comedy_librivox"
+     "text": "https://www.gutenberg.org/ebooks/1004",
+     "audio": "https://archive.org/details/divine_comedy_librivox",
+     "works": [
+      {
+       "title": "The Divine Comedy",
+       "translator": "Henry Wadsworth Longfellow",
+       "text": "https://www.gutenberg.org/ebooks/1004",
+       "audio": "https://librivox.org/the-divine-comedy-by-dante-alighieri/",
+       "note": ""
+      }
+     ]
     }
    ]
   },
@@ -683,7 +1223,7 @@
      "semester": "Semester I",
      "author": "Geoffrey Chaucer",
      "title": "The Canterbury Tales",
-     "translator": "Modernized / Middle English Edition (Skeat / Purves)",
+     "translator": "edited by D. Laing Purves",
      "scope": "Selected Tales (General Prologue, Knight's Tale, Miller's Tale, Wife of Bath's Tale, Pardoner's Tale)",
      "focus": "General Prologue ll. 1–42 (Whan that Aprille), Wife of Bath Prologue ll. 1–25, Pardoner's Tale ll. 463–968 (Radix malorum)",
      "about": "Pilgrims journeying to Canterbury share tales of courtly romance, ribald comedy, and moral corruption.",
@@ -691,8 +1231,17 @@
      "form": "explain",
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does the Pardoner's Tale expose the psychological irony of a corrupt preacher delivering a sermon against greed?",
-     "text": "https://www.gutenberg.org/ebooks/221",
-     "audio": "https://archive.org/details/canterburytales_librivox"
+     "text": "https://www.gutenberg.org/ebooks/2383",
+     "audio": "https://archive.org/details/canterburytales_librivox",
+     "works": [
+      {
+       "title": "The Canterbury Tales",
+       "translator": "edited by D. Laing Purves",
+       "text": "https://www.gutenberg.org/ebooks/2383",
+       "audio": "https://librivox.org/the-canterbury-tales-by-geoffrey-chaucer/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 3-7",
@@ -700,7 +1249,7 @@
      "semester": "Semester I",
      "author": "St. Thomas Aquinas",
      "title": "Summa Theologiae (Treatise on God & Treatise on Law)",
-     "translator": "Fathers of the English Dominican Province",
+     "translator": "English Dominican Province",
      "scope": "Selected Questions (ST I, q. 1–2, 13; ST I-II, q. 90–97)",
      "focus": "ST I, q. 2, a. 3 (The Five Ways to Prove God's Existence); ST I-II, q. 90, a. 4 (Definition of Law), q. 94 (Natural Law)",
      "about": "Masterwork synthesizing Aristotelian philosophy and Catholic revelation, reason, and natural law.",
@@ -709,7 +1258,23 @@
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Aquinas define law as 'an ordinance of reason for the common good, made by him who has care of the community and promulgated'?",
      "text": "https://www.gutenberg.org/ebooks/17611",
-     "audio": "https://archive.org/details/summa_1_01_jr_0901_librivox"
+     "audio": "https://archive.org/details/summa_1_01_jr_0901_librivox",
+     "works": [
+      {
+       "title": "Summa, First Part: questions 1 to 26",
+       "translator": "English Dominican Province",
+       "text": "https://www.gutenberg.org/ebooks/17611",
+       "audio": "https://librivox.org/summa-theologica-prima-pars-questions-1-26-by-thomas-aquinas/",
+       "note": ""
+      },
+      {
+       "title": "Summa, Treatise on Law",
+       "translator": "English Dominican Province",
+       "text": "https://www.gutenberg.org/ebooks/17897",
+       "audio": "https://librivox.org/summa-theologica-09-pars-prima-secundae-treatise-on-law-and-grace-by-saint-thomas-aquinas/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 8",
@@ -717,7 +1282,7 @@
      "semester": "Semester I",
      "author": "Niccolò Machiavelli",
      "title": "The Prince (Il Principe)",
-     "translator": "W.K. Marriott",
+     "translator": "W. K. Marriott",
      "scope": "Full Work (Chapters 1–26)",
      "focus": "Ch. 15 (Things for which princes are praised or blamed), Ch. 17 (Loved or feared), Ch. 18 (Lion and Fox), Ch. 25 (Fortune vs Virtù)",
      "about": "Foundational treatise on political realism, power dynamics, virtue (virtù), and statecraft.",
@@ -726,7 +1291,16 @@
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "Why does Machiavelli argue that a ruler must know how to imitate both the lion and the fox?",
      "text": "https://www.gutenberg.org/ebooks/1232",
-     "audio": "https://archive.org/details/prince_pa_librivox"
+     "audio": "https://archive.org/details/prince_bn_librivox",
+     "works": [
+      {
+       "title": "The Prince",
+       "translator": "W. K. Marriott",
+       "text": "https://www.gutenberg.org/ebooks/1232",
+       "audio": "https://librivox.org/the-prince-by-niccolo-machiavelli-3/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 9",
@@ -734,7 +1308,7 @@
      "semester": "Semester I",
      "author": "Sir Thomas More",
      "title": "Utopia",
-     "translator": "Ralph Robinson",
+     "translator": "Gilbert Burnet",
      "scope": "Full Work (Books I & II)",
      "focus": "Book I (Dialogue of counsel & critique of enclosure), Book II (Geography, communal property, war, and religion in Utopia)",
      "about": "Humanist dialogue examining social justice, common property, and the ideal commonwealth.",
@@ -743,7 +1317,16 @@
      "task": "Write it as a disputed question, two pages: \"It seems that…\" (the side you will answer, with its best reasons), \"On the contrary…\", \"I answer that…\" (your answer and its reasons, each with a short passage cited by book and line (or chapter and page)), then a reply to each objection.",
      "talk": "How does More's critique of private property in Book I address the social inequality of Renaissance Europe?",
      "text": "https://www.gutenberg.org/ebooks/2130",
-     "audio": "https://archive.org/details/utopia_j_librivox"
+     "audio": "https://archive.org/details/utopia_j_librivox",
+     "works": [
+      {
+       "title": "Utopia",
+       "translator": "Gilbert Burnet",
+       "text": "https://www.gutenberg.org/ebooks/2130",
+       "audio": "https://librivox.org/utopia-by-thomas-more/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 10",
@@ -759,8 +1342,17 @@
      "form": "explain",
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "In what ways does Folly's praise of herself satirize the vanity and pedantry of late medieval scholarship?",
-     "text": "https://www.gutenberg.org/ebooks/9301",
-     "audio": "https://archive.org/details/folly_erasmus_0811_librivox"
+     "text": "https://www.gutenberg.org/ebooks/9371",
+     "audio": "https://archive.org/details/folly_erasmus_0811_librivox",
+     "works": [
+      {
+       "title": "The Praise of Folly",
+       "translator": "John Wilson",
+       "text": "https://www.gutenberg.org/ebooks/9371",
+       "audio": "https://librivox.org/the-praise-of-folly-by-erasmus/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 11",
@@ -768,7 +1360,7 @@
      "semester": "Semester I",
      "author": "Nicolaus Copernicus & Francis Bacon",
      "title": "Revolutions of Heavenly Spheres & Novum Organum",
-     "translator": "Charles Glenn Wallis (Copernicus) / Spedding & Ellis (Bacon)",
+     "translator": "from the Harvard Classics / edited by Joseph Devey",
      "scope": "Selected Prefaces & Aphorisms",
      "focus": "Copernicus Preface to Pope Paul III; Bacon Novum Organum Book I: Aphorisms 38–68 (The Four Idols of the Mind)",
      "about": "The heliocentric mathematical revolution and Bacon's inductive scientific method.",
@@ -776,8 +1368,24 @@
      "form": "explain",
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How did the Copernican heliocentric model mathematically challenge the classical Aristotelian-Ptolemaic cosmos?",
-     "text": "https://www.gutenberg.org/ebooks/45988",
-     "audio": null
+     "text": "https://www.gutenberg.org/ebooks/13182",
+     "audio": "https://archive.org/details/prefaces_prologues_1201_librivox",
+     "works": [
+      {
+       "title": "Dedication of the Revolutions of the Heavenly Bodies",
+       "translator": "from the Harvard Classics",
+       "text": "https://www.gutenberg.org/ebooks/13182",
+       "audio": "https://librivox.org/prefaces-and-prologues-to-famous-books-by-various/",
+       "note": "One preface inside a larger collection. Look for Copernicus in the contents."
+      },
+      {
+       "title": "Novum Organum",
+       "translator": "edited by Joseph Devey",
+       "text": "https://www.gutenberg.org/ebooks/45988",
+       "audio": "",
+       "note": "LibriVox has no recording."
+      }
+     ]
     },
     {
      "week": "Week 12",
@@ -785,7 +1393,7 @@
      "semester": "Semester I",
      "author": "Michel de Montaigne",
      "title": "Essays (Essais)",
-     "translator": "Charles Cotton (Rev. W.C. Hazlitt)",
+     "translator": "Charles Cotton",
      "scope": "Selected Essays (Of Cannibals, Of Experience, That to Philosophize is to Learn to Die)",
      "focus": "Book I.31 (Of Cannibals), I.20 (To Philosophize is to Learn to Die), III.13 (Of Experience)",
      "about": "Renaissance skeptical humanism, cultural relativism, and the introspective search for self-knowledge.",
@@ -794,7 +1402,23 @@
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What does Montaigne's motto 'Que sais-je?' ('What do I know?') signify for the development of modern philosophical skepticism?",
      "text": "https://www.gutenberg.org/ebooks/3600",
-     "audio": "https://archive.org/details/essays_book1_1204_librivox"
+     "audio": "https://archive.org/details/essays_book1_1204_librivox",
+     "works": [
+      {
+       "title": "Essays, Book 1",
+       "translator": "Charles Cotton",
+       "text": "https://www.gutenberg.org/ebooks/3600",
+       "audio": "https://librivox.org/essays-book-1-by-michel-eyquem-de-montaigne/",
+       "note": "For \"Of Cannibals\" and \"That to Study Philosophy Is to Learn to Die\"."
+      },
+      {
+       "title": "Essays, Book 3",
+       "translator": "Charles Cotton",
+       "text": "https://www.gutenberg.org/ebooks/3600",
+       "audio": "https://librivox.org/essays-book-3-by-michel-eyquem-de-montaigne/",
+       "note": "For \"Of Experience\"."
+      }
+     ]
     },
     {
      "week": "Weeks 14 & 16",
@@ -810,8 +1434,24 @@
      "form": "both",
      "task": "Write it as a disputed question, two pages: \"It seems that…\" (the side you will answer, with its best reasons), \"On the contrary…\", \"I answer that…\" (your answer and its reasons, each with a short passage cited by book and line (or chapter and page)), then a reply to each objection.",
      "talk": "How does the dynamic between Don Quixote's idealism and Sancho Panza's earthy realism evolve throughout the novel?",
-     "text": "https://www.gutenberg.org/ebooks/996",
-     "audio": "https://archive.org/details/don_quixote_vol1_librivox"
+     "text": "https://www.gutenberg.org/ebooks/5921",
+     "audio": "https://archive.org/details/don_quixote_vol1_librivox",
+     "works": [
+      {
+       "title": "Don Quixote, volume 1",
+       "translator": "John Ormsby",
+       "text": "https://www.gutenberg.org/ebooks/5921",
+       "audio": "https://librivox.org/don-quixote-vol-1-by-miguel-de-cervantes-saavedra/",
+       "note": ""
+      },
+      {
+       "title": "Don Quixote, volume 2",
+       "translator": "John Ormsby",
+       "text": "https://www.gutenberg.org/ebooks/5946",
+       "audio": "https://librivox.org/don-quixote-vol-2-ormsby-translation-by-miguel-de-cervantes-saavedra/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 17-19",
@@ -819,7 +1459,7 @@
      "semester": "Semester II",
      "author": "William Shakespeare",
      "title": "A Midsummer Night's Dream & Coriolanus",
-     "translator": "Original Early Modern English",
+     "translator": "",
      "scope": "Full Plays",
      "focus": "Midsummer Night's Dream V.1.1–22 (The lunatic, the lover, and the poet); Coriolanus III.1 (Patricians vs Tribunes)",
      "about": "Romantic illusion and poetic imagination in Athens contrasted with patrician pride and civic revolt in Rome.",
@@ -828,7 +1468,23 @@
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "Why is Coriolanus unable to reconcile his aristocratic military virtue with the political compromises required in a republic?",
      "text": "https://www.gutenberg.org/ebooks/1514",
-     "audio": "https://archive.org/details/midsummer_nights_dream_0806_librivox"
+     "audio": "https://archive.org/details/midsummernightsdream3_1401_librivox",
+     "works": [
+      {
+       "title": "A Midsummer Night's Dream",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1514",
+       "audio": "https://librivox.org/a-midsummer-nights-dream-version-3-by-william-shakespeare/",
+       "note": ""
+      },
+      {
+       "title": "Coriolanus",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1535",
+       "audio": "https://librivox.org/coriolanus-by-william-shakespeare/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 20",
@@ -836,7 +1492,7 @@
      "semester": "Semester II",
      "author": "St. Teresa of Ávila",
      "title": "The Life of St. Teresa of Jesus (Autobiography)",
-     "translator": "David Lewis",
+     "translator": "John Dalton",
      "scope": "Full Work (Chapters 1–40; Core: Ch. 11–22 on Four Waters of Prayer)",
      "focus": "Chapters 11–22 (The Allegory of the Four Waters and Stages of Mental Prayer), Ch. 29 (Transverberation of the Heart)",
      "about": "Carmelite mystical autobiography on mental prayer, contemplation, and spiritual conversion.",
@@ -844,8 +1500,17 @@
      "form": "explain",
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Teresa reconcile intense personal mystical experiences with obedience to Church authority and active reform?",
-     "text": "https://www.gutenberg.org/ebooks/5600",
-     "audio": "https://archive.org/details/life_saint_teresa_2011_librivox"
+     "text": "https://books.google.com/books?id=3cUCAAAAQAAJ",
+     "audio": "https://archive.org/details/life_st_teresa_ab_librivox",
+     "works": [
+      {
+       "title": "The Life of St. Teresa of Jesus",
+       "translator": "John Dalton",
+       "text": "https://books.google.com/books?id=3cUCAAAAQAAJ",
+       "audio": "https://librivox.org/life-of-st-teresa-by-teresa-de-jesus/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 21-24",
@@ -853,7 +1518,7 @@
      "semester": "Semester II",
      "author": "William Shakespeare",
      "title": "Julius Caesar, Othello, & Henry V",
-     "translator": "Original Early Modern English",
+     "translator": "",
      "scope": "Full Plays",
      "focus": "Julius Caesar III.2 (Antony's Forum Speech); Othello III.3 (Iago's ensnarement); Henry V IV.3 (St. Crispin's Day Speech)",
      "about": "Political assassination, destructive jealousy, and sovereign kingship in Renaissance drama.",
@@ -862,7 +1527,30 @@
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Iago exploit Othello's noble simplicity and insecurities to turn his profound love into murderous jealousy?",
      "text": "https://www.gutenberg.org/ebooks/1522",
-     "audio": "https://archive.org/details/juliuscaesar_1002_librivox"
+     "audio": "https://archive.org/details/juliuscaesar_1605_librivox",
+     "works": [
+      {
+       "title": "Julius Caesar",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1522",
+       "audio": "https://librivox.org/julius-caesar-by-william-shakespeare-2/",
+       "note": ""
+      },
+      {
+       "title": "Othello",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1531",
+       "audio": "https://librivox.org/othello-by-william-shakespeare/",
+       "note": ""
+      },
+      {
+       "title": "Henry V",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/2253",
+       "audio": "https://librivox.org/henry-v-by-william-shakespeare/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 25",
@@ -879,7 +1567,23 @@
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Descartes use the argument of the melting wax in Meditation II to prove that the mind grasps truth through intellect rather than senses?",
      "text": "https://www.gutenberg.org/ebooks/59",
-     "audio": "https://archive.org/details/discourse_method_librivox"
+     "audio": "https://archive.org/details/discourse_method_librivox",
+     "works": [
+      {
+       "title": "Discourse on the Method",
+       "translator": "John Veitch",
+       "text": "https://www.gutenberg.org/ebooks/59",
+       "audio": "https://librivox.org/discourse-on-the-method-by-rene-descartes/",
+       "note": ""
+      },
+      {
+       "title": "Meditations on First Philosophy",
+       "translator": "John Veitch",
+       "text": "https://en.wikisource.org/wiki/Meditations_on_First_Philosophy",
+       "audio": "https://librivox.org/meditations-on-first-philosophy-by-rene-descartes/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 26",
@@ -887,7 +1591,7 @@
      "semester": "Semester II",
      "author": "Thomas Hobbes",
      "title": "Leviathan",
-     "translator": "Original English Text",
+     "translator": "",
      "scope": "Selected Chapters (Part I: Ch. 13–15; Part II: Ch. 17–21)",
      "focus": "Part I Ch. 13 (State of Nature: solitary, poor, nasty, brutish, and short), Ch. 14 (Laws of Nature); Part II Ch. 17 (Generation of Commonwealth)",
      "about": "The state of nature, social contract theory, and absolute sovereignty in the commonwealth.",
@@ -896,7 +1600,16 @@
      "task": "In two pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "Why must sovereign authority in the Leviathan be indivisible and absolute to prevent civil war?",
      "text": "https://www.gutenberg.org/ebooks/3207",
-     "audio": "https://archive.org/details/leviathan_1_2_0802_librivox"
+     "audio": "https://archive.org/details/leviathan_1_2_0802_librivox",
+     "works": [
+      {
+       "title": "Leviathan, Books 1 and 2",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/3207",
+       "audio": "https://librivox.org/leviathan-books-i-and-ii-by-thomas-hobbes/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 29-30",
@@ -904,7 +1617,7 @@
      "semester": "Semester II",
      "author": "John Milton",
      "title": "Paradise Lost",
-     "translator": "Original English Verse",
+     "translator": "",
      "scope": "Full Epic (Books I-XII; Core: Books I, II, IV, IX, XII)",
      "focus": "Book I.1–26 (Justify the ways of God to men), I.254–263 (Mind is its own place), IX.896–916 (Adam eats the fruit), XII.645–649 (Leaving Eden)",
      "about": "Epic treating Satan's celestial rebellion, the temptation in Eden, and the fall of humankind.",
@@ -912,8 +1625,17 @@
      "form": "define",
      "task": "In two pages: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page). Say where the author's meaning differs from ours today.",
      "talk": "How does Milton portray Satan in Books I and II, and why does Satan's grandeur gradually degenerate into petty deceit by Book IX?",
-     "text": "https://www.gutenberg.org/ebooks/20",
-     "audio": "https://archive.org/details/paradise_lost_08083_librivox"
+     "text": "https://www.gutenberg.org/ebooks/1745",
+     "audio": "https://archive.org/details/paradiselost_1411_librivox",
+     "works": [
+      {
+       "title": "Paradise Lost",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1745",
+       "audio": "https://librivox.org/paradise-lost-by-john-milton-2/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 31-32",
@@ -921,7 +1643,7 @@
      "semester": "Semester II",
      "author": "Blaise Pascal & William Shakespeare",
      "title": "Pensées & Romeo and Juliet",
-     "translator": "W.F. Trotter (Pascal)",
+     "translator": "W. F. Trotter",
      "scope": "Selected Thoughts / Full Play",
      "focus": "Pensées §72 (Disproportion of Man), §233 (The Wager), §277 (The heart has reasons of which reason knows nothing); Romeo and Juliet II.2 (Balcony Scene)",
      "about": "The misery and greatness of man without God, and the tragedy of the star-crossed lovers.",
@@ -930,7 +1652,23 @@
      "task": "In two pages: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page). Say where the author's meaning differs from ours today.",
      "talk": "How does Pascal analyze human beings as a paradox: a 'thinking reed' caught between the infinite and nothingness?",
      "text": "https://www.gutenberg.org/ebooks/18269",
-     "audio": "https://archive.org/details/pensees_0906_dx_librivox1"
+     "audio": "https://archive.org/details/pensees_0906_dx_librivox1",
+     "works": [
+      {
+       "title": "Pensées",
+       "translator": "W. F. Trotter",
+       "text": "https://www.gutenberg.org/ebooks/18269",
+       "audio": "https://librivox.org/pensees_by_blaise_pascal/",
+       "note": ""
+      },
+      {
+       "title": "Romeo and Juliet",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1513",
+       "audio": "https://librivox.org/romeo-and-juliet-version-2-by-william-shakespeare/",
+       "note": ""
+      }
+     ]
     }
    ]
   },
@@ -943,7 +1681,7 @@
      "semester": "Semester I",
      "author": "William Shakespeare",
      "title": "Hamlet, Macbeth, & King Lear",
-     "translator": "Original Early Modern English",
+     "translator": "",
      "scope": "Full Plays",
      "focus": "Hamlet III.1.56–88 (To be or not to be); Macbeth V.5.17–28 (Tomorrow and tomorrow); King Lear III.2.1–9 (Blow winds and crack your cheeks)",
      "about": "The pinnacle of Shakespearean tragedy: conscience, tyrannical ambition, and filial madness.",
@@ -952,7 +1690,30 @@
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Macbeth's vaulting ambition systematically erode his conscience, moral agency, and perception of time?",
      "text": "https://www.gutenberg.org/ebooks/1524",
-     "audio": "https://archive.org/details/hamlet_0911_librivox"
+     "audio": "https://archive.org/details/hamlet_0911_librivox",
+     "works": [
+      {
+       "title": "Hamlet",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1524",
+       "audio": "https://librivox.org/hamlet-by-william-shakespeare/",
+       "note": ""
+      },
+      {
+       "title": "Macbeth",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1533",
+       "audio": "https://librivox.org/the-tragedy-of-macbeth-by-william-shakespeare/",
+       "note": ""
+      },
+      {
+       "title": "King Lear",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1532",
+       "audio": "https://librivox.org/king-lear-by-william-shakespeare/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 4",
@@ -960,7 +1721,7 @@
      "semester": "Semester I",
      "author": "Molière & Jean Racine",
      "title": "Tartuffe & Phaedra",
-     "translator": "Curtis Hidden Page (Molière) / Robert Bruce Boswell (Racine)",
+     "translator": "Curtis Hidden Page / Robert Bruce Boswell",
      "scope": "Full Plays",
      "focus": "Tartuffe Act III Sc. 3 (Hypocrisy unmasked); Phaedra Act I Sc. 3 (Phaedra confesses her illicit love)",
      "about": "French neoclassical comedy on religious hypocrisy and tragic passion in ancient Greece.",
@@ -968,8 +1729,24 @@
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Racine adapt Greek tragedy to explore Christian concepts of inherited sin, guilt, and irresistible passion in Phaedra?",
-     "text": "https://www.gutenberg.org/ebooks/2848",
-     "audio": "https://archive.org/details/tartuffe_1206_librivox"
+     "text": "https://www.gutenberg.org/ebooks/2027",
+     "audio": "https://archive.org/details/tartuffe_1206_librivox",
+     "works": [
+      {
+       "title": "Tartuffe",
+       "translator": "Curtis Hidden Page",
+       "text": "https://www.gutenberg.org/ebooks/2027",
+       "audio": "https://librivox.org/tartuffe-by-moliere/",
+       "note": ""
+      },
+      {
+       "title": "Phaedra",
+       "translator": "Robert Bruce Boswell",
+       "text": "https://www.gutenberg.org/ebooks/1977",
+       "audio": "https://librivox.org/phaedra-by-jean-racine/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 5",
@@ -977,7 +1754,7 @@
      "semester": "Semester I",
      "author": "William Shakespeare",
      "title": "The Tempest",
-     "translator": "Original Early Modern English",
+     "translator": "",
      "scope": "Full Play",
      "focus": "Act IV Sc. 1.148–158 (We are such stuff as dreams are made on); Act V Sc. 1.20–30 (Rarer action is in virtue than in vengeance)",
      "about": "Prospero's magical island, reconciliation, forgiveness, and the renunciation of art.",
@@ -985,8 +1762,17 @@
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What does Prospero's abjuration of magic and breaking of his staff signify about the limits of human art and mastery?",
-     "text": "https://www.gutenberg.org/ebooks/1540",
-     "audio": "https://archive.org/details/tempest_1002_librivox"
+     "text": "https://www.gutenberg.org/ebooks/23042",
+     "audio": "https://archive.org/details/tempest_1002_librivox",
+     "works": [
+      {
+       "title": "The Tempest",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/23042",
+       "audio": "https://librivox.org/the-tempest-by-william-shakespeare/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 6",
@@ -994,7 +1780,7 @@
      "semester": "Semester I",
      "author": "Jonathan Swift",
      "title": "Gulliver's Travels",
-     "translator": "Original English Text",
+     "translator": "",
      "scope": "Full Novel (Core: Voyage to Lilliput & Voyage to the Houyhnhnms)",
      "focus": "Part I Ch. 4 (Big-Endians vs Little-Endians); Part IV Ch. 8–10 (The rational Houyhnhnms vs the brutish Yahoos)",
      "about": "Sharp satirical critique of human pride, politics, modern science, and misanthropy.",
@@ -1003,7 +1789,16 @@
      "task": "In two to three pages: the best case for each side, each with a short passage cited by book and line (or chapter and page); then say which is stronger and why. Then answer the strongest objection to your side.",
      "talk": "How does Swift use the pettiness of the Lilliputians to satirize European political factions and religious wars?",
      "text": "https://www.gutenberg.org/ebooks/829",
-     "audio": "https://archive.org/details/gulliver_ld_librivox"
+     "audio": "https://archive.org/details/gulliverstravelsvers3_2504_librivox",
+     "works": [
+      {
+       "title": "Gulliver's Travels",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/829",
+       "audio": "https://librivox.org/gullivers-travels-vers3-by-jonathan-swift/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 7-8",
@@ -1011,7 +1806,7 @@
      "semester": "Semester I",
      "author": "John Locke",
      "title": "Second Treatise of Government & Human Understanding",
-     "translator": "Original English Text",
+     "translator": "",
      "scope": "Selected Treatises (Second Treatise: Ch. 2, 5, 8, 9, 19)",
      "focus": "Second Treatise Ch. 2 (State of Nature & Natural Law), Ch. 5 (Property through Labor), Ch. 8 (Consent of the Governed)",
      "about": "Natural rights, private property, the consent of the governed, and constitutional limits on state power.",
@@ -1020,7 +1815,23 @@
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "Under what specific moral and political conditions do citizens have the legitimate right to dissolve an unjust government?",
      "text": "https://www.gutenberg.org/ebooks/7370",
-     "audio": "https://archive.org/details/two_treatises_0902_librivox"
+     "audio": "https://archive.org/details/two_treatises_0902_librivox",
+     "works": [
+      {
+       "title": "Second Treatise of Government",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/7370",
+       "audio": "https://librivox.org/two-treatises-of-civil-government-by-john-locke/",
+       "note": "The recording holds both treatises. Skip ahead to the second."
+      },
+      {
+       "title": "Essay Concerning Human Understanding, Book 1",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/10615",
+       "audio": "https://librivox.org/an-essay-concerning-humane-understanding-by-john-locke/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 9-10",
@@ -1028,7 +1839,7 @@
      "semester": "Semester I",
      "author": "James Boswell & David Hume",
      "title": "Life of Samuel Johnson & Enquiry Concerning Human Understanding",
-     "translator": "Original English Text",
+     "translator": "",
      "scope": "Selected Excerpts",
      "focus": "Hume Enquiry Section IV (Skeptical Doubts concerning the Operations of the Understanding), Section X (Of Miracles)",
      "about": "Celebrated literary biography and philosophical skepticism regarding causation, induction, and miracles.",
@@ -1036,8 +1847,24 @@
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What criteria does Hume establish in Section X for evaluating historical testimony regarding miracles?",
-     "text": "https://www.gutenberg.org/ebooks/9662",
-     "audio": "https://archive.org/details/life_of_samuel_johnson_vol_1_1211_librivox"
+     "text": "https://www.gutenberg.org/ebooks/8918",
+     "audio": "https://archive.org/details/life_of_samuel_johnson_vol1_0808_librivox1",
+     "works": [
+      {
+       "title": "The Life of Samuel Johnson, volume 1",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/8918",
+       "audio": "https://librivox.org/the-life-of-samuel-johnson-vol-1-by-james-boswell/",
+       "note": ""
+      },
+      {
+       "title": "An Enquiry Concerning Human Understanding",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/9662",
+       "audio": "https://librivox.org/an-enquiry-concerning-human-understanding-by-david-hume/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 11",
@@ -1045,7 +1872,7 @@
      "semester": "Semester I",
      "author": "Jean-Jacques Rousseau",
      "title": "The Social Contract & Discourse on Inequality",
-     "translator": "G.D.H. Cole",
+     "translator": "translator not named",
      "scope": "Selected Books (Social Contract: Books I & II; Discourse on Inequality: Part I)",
      "focus": "Social Contract Book I.1 (Man is born free, and everywhere he is in chains), Book I.6 (The Sovereign Body), Book II.3 (The General Will)",
      "about": "The general will, popular sovereignty, and the transition from the state of nature to civil society.",
@@ -1053,8 +1880,24 @@
      "form": "define",
      "task": "In two to three pages: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page). Say where the author's meaning differs from ours today.",
      "talk": "How does Rousseau distinguish the 'General Will' (volonté générale) from the mere 'Will of All' (volonté de tous)?",
-     "text": "https://www.gutenberg.org/ebooks/46333",
-     "audio": "https://archive.org/details/the_social_contract_1004_librivox"
+     "text": "https://archive.org/details/famousutopiasbe00andrgoog",
+     "audio": "https://archive.org/details/the_social_contract_1004_librivox",
+     "works": [
+      {
+       "title": "The Social Contract",
+       "translator": "translator not named",
+       "text": "https://archive.org/details/famousutopiasbe00andrgoog",
+       "audio": "https://librivox.org/the-social-contract-by-jean-jacques-rousseau/",
+       "note": ""
+      },
+      {
+       "title": "Discourse on Inequality",
+       "translator": "translator not named",
+       "text": "https://www.gutenberg.org/ebooks/11136",
+       "audio": "https://librivox.org/a-discourse-upon-the-origin-and-the-foundation-of-the-inequality-among-mankind-by-jean-jacques-rousseau/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 12 & 14",
@@ -1062,7 +1905,7 @@
      "semester": "Semester I",
      "author": "Founding Fathers & Alexis de Tocqueville",
      "title": "The Constitution, Federalist Papers, & Democracy in America",
-     "translator": "Henry Reeve (Tocqueville)",
+     "translator": "Henry Reeve",
      "scope": "Selected Papers & Chapters",
      "focus": "Federalist No. 10 (Factions & Large Republic), No. 51 (Checks & Balances); Democracy in America Vol. I Ch. 15 (Tyranny of the Majority)",
      "about": "Constitutional republicanism, separation of powers, and the civic character of American democracy.",
@@ -1070,8 +1913,38 @@
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What did Tocqueville identify as the unique dangers of 'soft despotism' and the 'tyranny of the majority' in democratic societies?",
-     "text": "https://www.gutenberg.org/ebooks/18",
-     "audio": "https://archive.org/details/federalist_0811_librivox"
+     "text": "https://www.archives.gov/founding-docs/constitution-transcript",
+     "audio": "https://archive.org/details/usconstitution_1610_librivox",
+     "works": [
+      {
+       "title": "The Constitution",
+       "translator": "",
+       "text": "https://www.archives.gov/founding-docs/constitution-transcript",
+       "audio": "https://librivox.org/united-states-constitution-and-amendments-by-united-states-government/",
+       "note": ""
+      },
+      {
+       "title": "The Federalist Papers",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/1404",
+       "audio": "https://librivox.org/the-federalist-papers-by-alexander-hamilton-john-jay-and-james-madison/",
+       "note": ""
+      },
+      {
+       "title": "Democracy in America, volume 1",
+       "translator": "Henry Reeve",
+       "text": "https://www.gutenberg.org/ebooks/815",
+       "audio": "https://librivox.org/democracy-in-america-vol-i-by-alexis-de-tocqueville/",
+       "note": ""
+      },
+      {
+       "title": "Democracy in America, volume 2",
+       "translator": "Henry Reeve",
+       "text": "https://www.gutenberg.org/ebooks/816",
+       "audio": "https://librivox.org/democracy-in-america-vol2-by-a-dtocqueville/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 17",
@@ -1079,7 +1952,7 @@
      "semester": "Semester II",
      "author": "Jane Austen",
      "title": "Emma",
-     "translator": "Original English Text",
+     "translator": "",
      "scope": "Full Novel (Volumes I-III)",
      "focus": "Vol. I Ch. 1 (Emma Woodhouse, handsome, clever, and rich), Vol. III Ch. 7 (Box Hill picnic insult), Vol. III Ch. 11 (Emma's self-knowledge)",
      "about": "Moral growth, self-delusion, social manners, and high Regency romance.",
@@ -1088,7 +1961,16 @@
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What role does Mr. Knightley play as both moral mentor and romantic partner in Emma's ethical maturity?",
      "text": "https://www.gutenberg.org/ebooks/158",
-     "audio": "https://archive.org/details/emma_solo_librivox"
+     "audio": "https://archive.org/details/emma_version_5_1002_librivox",
+     "works": [
+      {
+       "title": "Emma",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/158",
+       "audio": "https://librivox.org/emma-by-jane-austen-2/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 18",
@@ -1096,7 +1978,7 @@
      "semester": "Semester II",
      "author": "Immanuel Kant",
      "title": "Critique of Pure Reason & Metaphysics of Morals",
-     "translator": "J.M.D. Meiklejohn (Critique) / Thomas K. Abbott (Morals)",
+     "translator": "Thomas K. Abbott / J. M. D. Meiklejohn",
      "scope": "Selected Chapters (Groundwork: Sections I & II; Critique: Prefaces & Transcendental Aesthetic)",
      "focus": "Groundwork Section I (Good Will as only unconditional good), Section II (Categorical Imperative: Formula of Universal Law & Humanity as an End)",
      "about": "Transcendental idealism, the synthetic a priori, duty, and the Categorical Imperative.",
@@ -1104,8 +1986,24 @@
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "Why does Kant insist that rational beings must always be treated as ends in themselves and never merely as means?",
-     "text": "https://www.gutenberg.org/ebooks/4280",
-     "audio": "https://archive.org/details/critique_pure_reason_0709_librivox"
+     "text": "https://www.gutenberg.org/ebooks/5682",
+     "audio": "https://archive.org/details/principles_metaphysic_morals_1109_librivox",
+     "works": [
+      {
+       "title": "Groundwork of the Metaphysic of Morals",
+       "translator": "Thomas K. Abbott",
+       "text": "https://www.gutenberg.org/ebooks/5682",
+       "audio": "https://librivox.org/fundamental-principles-of-the-metaphysic-of-morals-by-immanuel-kant/",
+       "note": ""
+      },
+      {
+       "title": "The Critique of Pure Reason",
+       "translator": "J. M. D. Meiklejohn",
+       "text": "https://www.gutenberg.org/ebooks/4280",
+       "audio": "https://librivox.org/the-critique-of-pure-reason-by-immanuel-kant",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 19",
@@ -1113,7 +2011,7 @@
      "semester": "Semester II",
      "author": "Johann Wolfgang von Goethe",
      "title": "Faust (Part One)",
-     "translator": "Bayard Taylor (Verse)",
+     "translator": "Bayard Taylor",
      "scope": "Full Dramatic Poem (Part One)",
      "focus": "Prologue in Heaven (Pact between the Lord and Mephistopheles); Night Scene (Faust's despair); Gretchen's Tragedy (Dungeon Scene)",
      "about": "The modern scholar's tragic pact with Mephistopheles and the search for transcendent meaning.",
@@ -1122,7 +2020,16 @@
      "task": "In two to three pages: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page). Say where the author's meaning differs from ours today.",
      "talk": "How does Faust's insatiable striving (Streben) embody the modern romantic spirit and its moral perils?",
      "text": "https://www.gutenberg.org/ebooks/14591",
-     "audio": "https://archive.org/details/faust1_1012_librivox"
+     "audio": "https://archive.org/details/faust1_1111_librivox",
+     "works": [
+      {
+       "title": "Faust, Part One",
+       "translator": "Bayard Taylor",
+       "text": "https://www.gutenberg.org/ebooks/14591",
+       "audio": "https://librivox.org/faust-part-1-by-johann-wolfgang-von-goethe/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 20",
@@ -1130,7 +2037,7 @@
      "semester": "Semester II",
      "author": "G.W.F. Hegel",
      "title": "The Philosophy of History & Philosophy of Right",
-     "translator": "J. Sibree (History) / S.W. Dyde (Right)",
+     "translator": "J. Sibree",
      "scope": "Selected Introductions",
      "focus": "Philosophy of History: Introduction (World History as the progress of the consciousness of Freedom), The Cunning of Reason",
      "about": "Dialectical development of Freedom in world history, Sittlichkeit, and the modern constitutional state.",
@@ -1138,8 +2045,24 @@
      "form": "define",
      "task": "In two to three pages: define the idea in your own words first; then use your definition to answer the question, each with a short passage cited by book and line (or chapter and page). Say where the author's meaning differs from ours today.",
      "talk": "How does Hegel define the grand narrative of world history as the dialectical development of the consciousness of freedom?",
-     "text": "https://www.gutenberg.org/ebooks/39864",
-     "audio": "https://archive.org/details/intro_philosophy_history_dew_librivox"
+     "text": "https://www.marxists.org/reference/archive/hegel/works/hi/lectures.htm",
+     "audio": "https://archive.org/details/intro_philosophy_history_dew_librivox",
+     "works": [
+      {
+       "title": "Introduction to the Philosophy of History",
+       "translator": "J. Sibree",
+       "text": "https://www.marxists.org/reference/archive/hegel/works/hi/lectures.htm",
+       "audio": "https://librivox.org/introduction-to-the-philosophy-of-history-by-georg-wilhelm-freidreich-hegel/",
+       "note": ""
+      },
+      {
+       "title": "Philosophy of Right",
+       "translator": "",
+       "text": "",
+       "audio": "",
+       "note": "We have not found a clean free English text or a recording. Use a library copy."
+      }
+     ]
     },
     {
      "week": "Weeks 21-22",
@@ -1147,16 +2070,46 @@
      "semester": "Semester II",
      "author": "Leo Tolstoy",
      "title": "War and Peace",
-     "translator": "Louise & Aylmer Maude",
-     "scope": "Selected Books (Core: Vol. I Part 1; Vol. II Part 2; Vol. III Battle of Borodino; Epilogue on History)",
-     "focus": "Prince Andrei under the sky of Austerlitz (Vol. I Part 3); Pierre's conversion (Vol. IV); Epilogue on the forces of history",
+     "translator": "Louise and Aylmer Maude",
+     "scope": "Selected books (core: Books 1, 3 and 10, and the First Epilogue)",
+     "focus": "Prince Andrew under the sky at Austerlitz (Book 3); Borodino (Book 10); the First Epilogue",
      "about": "Napoleonic Russia, historical determinism, spiritual conversion, and national resilience.",
      "question": "How does Prince Andrei's contemplation of the sky at Austerlitz shatter his romantic illusions of military glory?",
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Tolstoy challenge the 'Great Man' theory of history through his portrayal of Napoleon and General Kutuzov?",
      "text": "https://www.gutenberg.org/ebooks/2600",
-     "audio": "https://archive.org/details/war_and_peace_01_librivox"
+     "audio": "https://archive.org/details/war_and_peace_01_librivox",
+     "works": [
+      {
+       "title": "War and Peace, Book 1",
+       "translator": "Louise and Aylmer Maude",
+       "text": "https://www.gutenberg.org/ebooks/2600",
+       "audio": "https://librivox.org/war-and-peace-book-01-by-leo-tolstoy/",
+       "note": "LibriVox has all 17 books as separate recordings. The text is the whole novel."
+      },
+      {
+       "title": "War and Peace, Book 3 (Austerlitz)",
+       "translator": "Louise and Aylmer Maude",
+       "text": "https://www.gutenberg.org/ebooks/2600",
+       "audio": "https://librivox.org/war-and-peace-book-03-by-leo-tolstoy/",
+       "note": ""
+      },
+      {
+       "title": "War and Peace, Book 10 (Borodino)",
+       "translator": "Louise and Aylmer Maude",
+       "text": "https://www.gutenberg.org/ebooks/2600",
+       "audio": "https://librivox.org/war-and-peace-book-10-by-leo-tolstoy/",
+       "note": ""
+      },
+      {
+       "title": "War and Peace, First Epilogue",
+       "translator": "Louise and Aylmer Maude",
+       "text": "https://www.gutenberg.org/ebooks/2600",
+       "audio": "https://librivox.org/war-and-peace-book-16-first-epilogue-1813-1820-by-leo-tolstoy/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 23-24",
@@ -1173,7 +2126,16 @@
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Father Zosima's teaching of universal responsibility ('Each of us is guilty before all for all') answer the Grand Inquisitor?",
      "text": "https://www.gutenberg.org/ebooks/28054",
-     "audio": "https://archive.org/details/brothers_karamazov_1002_librivox"
+     "audio": "https://archive.org/details/brothers_karamazov_v3_2002_librivox",
+     "works": [
+      {
+       "title": "The Brothers Karamazov",
+       "translator": "Constance Garnett",
+       "text": "https://www.gutenberg.org/ebooks/28054",
+       "audio": "https://librivox.org/brothers-karamazov-v3-by-fyodor-dostoyevsky/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 25",
@@ -1181,16 +2143,39 @@
      "semester": "Semester II",
      "author": "Adam Smith & Karl Marx",
      "title": "The Wealth of Nations & The Communist Manifesto",
-     "translator": "Samuel Moore (Manifesto)",
+     "translator": "Samuel Moore",
      "scope": "Selected Chapters / Full Pamphlet",
-     "focus": "Wealth of Nations Book I Ch. 1–2 (Division of labor & Invisible Hand); Communist Manifesto Section I (Bourgeois and Proletarians)",
+     "focus": "Wealth of Nations Book I Ch. 1–2 (Division of labor), Book IV Ch. 2 (the invisible hand); Communist Manifesto Section I (Bourgeois and Proletarians)",
      "about": "Classical free-market political economy contrasted with historical materialism and class struggle.",
      "question": "How does Adam Smith explain the coordination of social wealth through the division of labor and mutual self-interest?",
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Marx's historical materialism interpret all human history as the history of class struggles driven by economic relations?",
      "text": "https://www.gutenberg.org/ebooks/3300",
-     "audio": "https://archive.org/details/communist_manifesto_0811_librivox"
+     "audio": "https://archive.org/details/wealth_nations01_se",
+     "works": [
+      {
+       "title": "The Wealth of Nations, Book 1",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/3300",
+       "audio": "https://librivox.org/the-wealth-of-nations-book-1-by-adam-smith/",
+       "note": ""
+      },
+      {
+       "title": "The Wealth of Nations, Book 4",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/3300",
+       "audio": "https://librivox.org/the-wealth-of-nations-book-4-by-adam-smith/",
+       "note": "For the chapter on the invisible hand, Book 4, chapter 2."
+      },
+      {
+       "title": "The Communist Manifesto",
+       "translator": "Samuel Moore",
+       "text": "https://www.gutenberg.org/ebooks/61",
+       "audio": "https://librivox.org/the-communist-manifesto-by-karl-marx-and-friendrich-engels/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 26-27",
@@ -1198,7 +2183,7 @@
      "semester": "Semester II",
      "author": "Mark Twain",
      "title": "Adventures of Huckleberry Finn",
-     "translator": "Original English Text",
+     "translator": "",
      "scope": "Full Novel (Chapters 1–43)",
      "focus": "Chapter 16 (Huck's moral crisis on the raft), Chapter 31 (Huck decides: 'All right, then, I'll go to hell!')",
      "about": "Conscience versus social convention on the Mississippi River and the moral awakening of Huck Finn.",
@@ -1207,7 +2192,16 @@
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Twain use the river raft as a sanctuary of authentic human fellowship contrasted with the corrupt shore society?",
      "text": "https://www.gutenberg.org/ebooks/76",
-     "audio": "https://archive.org/details/huck_finn_librivox"
+     "audio": "https://archive.org/details/huck_finn_librivox",
+     "works": [
+      {
+       "title": "Adventures of Huckleberry Finn",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/76",
+       "audio": "https://librivox.org/the-adventures-of-huckleberry-finn-by-mark-twain/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Week 28",
@@ -1215,7 +2209,7 @@
      "semester": "Semester II",
      "author": "Abraham Lincoln & Henry David Thoreau",
      "title": "Gettysburg Address, Second Inaugural, & Civil Disobedience",
-     "translator": "Original English Text",
+     "translator": "",
      "scope": "Full Speeches & Essay",
      "focus": "Gettysburg Address (A new birth of freedom); Second Inaugural (With malice toward none); Civil Disobedience (That government is best which governs least)",
      "about": "Rebirth of American freedom, providential justice, and moral resistance to unjust state edicts.",
@@ -1223,8 +2217,31 @@
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What arguments does Thoreau make for individual conscience taking moral precedence over obedience to civil law?",
-     "text": "https://www.gutenberg.org/ebooks/71",
-     "audio": "https://archive.org/details/civil_disobedience_librivox"
+     "text": "https://www.gutenberg.org/ebooks/4",
+     "audio": "https://archive.org/details/gettysburg_johng_librivox",
+     "works": [
+      {
+       "title": "Gettysburg Address",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/4",
+       "audio": "https://librivox.org/the-gettysburg-address-by-abraham-lincoln-version-2/",
+       "note": ""
+      },
+      {
+       "title": "Second Inaugural Address",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/8",
+       "audio": "https://librivox.org/abraham-lincolns-inaugural-addresses-by-abraham-lincoln/",
+       "note": "The recording holds both of his inaugurals."
+      },
+      {
+       "title": "Civil Disobedience",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/71",
+       "audio": "https://librivox.org/civil-disobedience-by-henry-david-thoreau/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 30-31",
@@ -1232,16 +2249,32 @@
      "semester": "Semester II",
      "author": "Charles Darwin & Albert Einstein",
      "title": "The Origin of Species & Relativity",
-     "translator": "Robert W. Lawson (Einstein)",
+     "translator": "Robert W. Lawson",
      "scope": "Selected Chapters",
-     "focus": "Origin of Species Ch. 3 (Struggle for Existence), Ch. 4 (Natural Selection), Ch. 14 (Recapitulation & Entangled Bank); Relativity Part I",
+     "focus": "Origin of Species Ch. 3 (Struggle for Existence), Ch. 4 (Natural Selection), last chapter (Recapitulation & Entangled Bank); Relativity Part I",
      "about": "Evolutionary biology by natural selection and the physics of space-time relativity.",
      "question": "How does Darwin's concluding image of the 'entangled bank' present a unified, naturalistic vision of the diversity of life?",
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "How does Einstein's Special Theory of Relativity overturn classical Newtonian assumptions regarding absolute space and absolute time?",
-     "text": "https://www.gutenberg.org/ebooks/242",
-     "audio": "https://archive.org/details/origin_species_librivox"
+     "text": "https://www.gutenberg.org/ebooks/2009",
+     "audio": "https://archive.org/details/origin_species_librivox",
+     "works": [
+      {
+       "title": "The Origin of Species",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/2009",
+       "audio": "https://librivox.org/the-origin-of-species-by-charles-darwin/",
+       "note": ""
+      },
+      {
+       "title": "Relativity",
+       "translator": "Robert W. Lawson",
+       "text": "https://www.gutenberg.org/ebooks/5001",
+       "audio": "https://librivox.org/relativity-by-albert-einstein/",
+       "note": ""
+      }
+     ]
     },
     {
      "week": "Weeks 32-33",
@@ -1249,7 +2282,7 @@
      "semester": "Semester II",
      "author": "Willa Cather",
      "title": "My Ántonia",
-     "translator": "Original English Text",
+     "translator": "",
      "scope": "Full Novel (Books I-V)",
      "focus": "Book I (The Shimerdas on the prairie), Book II (The hired girls in Black Hawk), Book V (Cuzak's boys & the precious incommunicable past)",
      "about": "Pioneer prairie life in Nebraska, immigrant resilience, and the elegiac memory of youth.",
@@ -1257,8 +2290,17 @@
      "form": "explain",
      "task": "In two to three pages: your answer in one sentence first; then two or three reasons, each with a short passage cited by book and line (or chapter and page). End with the strongest objection and your reply.",
      "talk": "What does the final sentence ('Whatever we had missed, we possessed together the precious, the incommunicable past') reveal about memory and loss?",
-     "text": "https://www.gutenberg.org/ebooks/242",
-     "audio": "https://archive.org/details/antonia_0801_librivox1"
+     "text": "https://www.gutenberg.org/ebooks/19810",
+     "audio": "https://archive.org/details/antonia_0801_librivox1",
+     "works": [
+      {
+       "title": "My Ántonia",
+       "translator": "",
+       "text": "https://www.gutenberg.org/ebooks/19810",
+       "audio": "https://librivox.org/my-antonia-by-willa-cather/",
+       "note": ""
+      }
+     ]
     }
    ]
   }
