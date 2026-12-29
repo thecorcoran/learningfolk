@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://learningfolk.com/games/">
+<meta property="og:title" content="Guilt-free games · Learning Folk">
+<meta property="og:description" content="Free games for children, for fun and for learning. No ads and nothing to sign up for.">
+<meta property="og:image" content="https://learningfolk.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Guilt-free games · Learning Folk</title>
+<meta name="description" content="Free games for children, for fun and for learning. No ads and nothing to sign up for. Made at a kitchen table in Olympia, Washington.">
+<link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lf-app.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#5E5E5E,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);--slate:light-dark(#33566A,#9DBFD0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,18px)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:18px 0}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px;display:flex;align-items:center;gap:5px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--green);font-weight:400}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,54px);letter-spacing:-.012em}
+h2{font-size:clamp(25px,3.4vw,32px)}
+p{margin:0 0 14px;max-width:62ch}
+.lede{font-size:20px;line-height:1.5;margin:14px 0 0;max-width:38em}
+:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+
+.mast{padding:26px 0 8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 0}
+.pick span{margin-right:4px}
+.pick button{font:inherit;font-size:17px;color:var(--ink);background:none;border:1.5px solid light-dark(#8D8779,#7B7E82);border-radius:999px;padding:7px 18px;cursor:pointer}
+.pick button:hover{border-color:var(--green)}
+.pick button[aria-pressed=true]{background:#2F7D5B;border-color:#2F7D5B;color:#fff}
+section{padding-top:38px}
+.games{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:30px 26px}
+.games.fun li:first-child{grid-column:span 2}
+.games li[hidden]{display:none}
+.games a{display:block;color:inherit;text-decoration:none}
+.pic{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:var(--border)}
+.games.fun li:first-child .pic{aspect-ratio:auto;height:calc(290px*.68)}
+@media (min-width:661px){.games.fun li:first-child .pic{height:198px}}
+.pic img,.pic svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.games a:hover img,.games a:hover svg{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.pic img,.pic svg{transition:none}.games a:hover img,.games a:hover svg{transform:none}}
+.games b{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:23px;line-height:1.2;margin-top:12px}
+.games a:hover b{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.d{display:block;line-height:1.45;margin-top:4px}
+.m{display:block;font-size:16px;color:var(--muted);margin-top:4px}
+@media (max-width:660px){.games.fun li:first-child{grid-column:auto}.mast{padding-top:10px}}
+</style>
+<link rel="canonical" href="https://learningfolk.com/games/">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a>
+    <nav class="lf-menu" aria-label="Main"><a href="/games/" aria-current="true">Games</a><a href="/river/">The River</a><a href="/tools/">Learning Supports</a></nav>
+  </header>
+
+  <main>
+    <div class="mast">
+      <h1>Guilt-free games</h1>
+      <p class="lede">Some are for fun and some are for learning. All of them are free, with no ads and nothing to sign up for. I make them at our kitchen table in Olympia, Washington.</p>
+      <div class="pick" role="group" aria-label="Show games for an age" hidden><span>How old are you?</span><button type="button" data-a="" aria-pressed="true">Everyone</button><button type="button" data-a="a" aria-pressed="false">4–5</button><button type="button" data-a="b" aria-pressed="false">6–7</button><button type="button" data-a="c" aria-pressed="false">8–10</button><button type="button" data-a="d" aria-pressed="false">11 and up</button></div>
+    </div>
+    <section aria-labelledby="fun"><h2 id="fun">For fun</h2>
+    <ul class="games fun">
+      <li data-b="cd"><a href="/games/paul-bunyan/"><span class="pic"><img src="/games/img/paul-bunyan.jpg" width="640" height="400" alt="" loading="lazy"></span><b>Paul Bunyan: Timber Country</b><span class="d">Haul logs with Babe the Blue Ox before winter closes in.</span><span class="m">Ages 8 and up</span></a></li>
+      <li data-b="bcd"><a href="/reading/story-cave/"><span class="pic"><img src="/games/img/story-cave-shelf.webp" width="640" height="400" alt="" loading="lazy"></span><b>Story Cave</b><span class="d">Fifty-nine little adventures to read and solve. Then write your own.</span><span class="m">Ages 6 and up</span></a></li>
+      <li data-b="bcd"><a href="/games/mindgarden/"><span class="pic"><img src="/games/img/mindgarden.webp" width="640" height="400" alt="" loading="lazy"></span><b>MindGarden</b><span class="d">Eight puzzle games, from easy to very hard. No timers.</span><span class="m">Ages 6 and up</span></a></li>
+      <li data-b="d"><a href="/games/south-sound/"><span class="pic"><img src="/games/img/south-sound.webp" width="640" height="400" alt="" loading="lazy"></span><b>South Sound 1850</b><span class="d">Sail a skiff from Olympia to Sitka. You type what to do.</span><span class="m">Ages 11 and up</span></a></li>
+      <li data-b="d"><a href="/games/fort-ross/"><span class="pic"><img src="/games/img/fort-ross.jpg" width="640" height="400" alt="" loading="lazy"></span><b>Fort Ross: 1812</b><span class="d">Build a settlement on the California coast.</span><span class="m">Ages 11 and up · Needs a computer with a mouse</span></a></li>
+    </ul></section>
+    <section aria-labelledby="learn"><h2 id="learn">For learning</h2>
+    <ul class="games">
+      <li data-b="c"><a href="/number/fact-garden/"><span class="pic"><svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#EDE4D0"/><circle cx="40" cy="34" r="9" fill="#2F7D5B"/><circle cx="40" cy="34" r="3.4" fill="#E9B94A"/><circle cx="70" cy="34" r="9" fill="#C9BFA9"/><circle cx="100" cy="34" r="9" fill="#2F7D5B"/><circle cx="130" cy="34" r="9" fill="#2F7D5B"/><circle cx="130" cy="34" r="3.4" fill="#E9B94A"/><circle cx="160" cy="34" r="9" fill="#C9BFA9"/><circle cx="190" cy="34" r="9" fill="#C9BFA9"/><circle cx="220" cy="34" r="9" fill="#2F7D5B"/><circle cx="250" cy="34" r="9" fill="#2F7D5B"/><circle cx="250" cy="34" r="3.4" fill="#E9B94A"/><circle cx="280" cy="34" r="9" fill="#C9BFA9"/><circle cx="40" cy="60" r="9" fill="#2F7D5B"/><circle cx="70" cy="60" r="9" fill="#2F7D5B"/><circle cx="70" cy="60" r="3.4" fill="#E9B94A"/><circle cx="100" cy="60" r="9" fill="#C9BFA9"/><circle cx="130" cy="60" r="9" fill="#C9BFA9"/><circle cx="160" cy="60" r="9" fill="#2F7D5B"/><circle cx="190" cy="60" r="9" fill="#2F7D5B"/><circle cx="190" cy="60" r="3.4" fill="#E9B94A"/><circle cx="220" cy="60" r="9" fill="#C9BFA9"/><circle cx="250" cy="60" r="9" fill="#2F7D5B"/><circle cx="280" cy="60" r="9" fill="#2F7D5B"/><circle cx="280" cy="60" r="3.4" fill="#E9B94A"/><circle cx="40" cy="86" r="9" fill="#C9BFA9"/><circle cx="70" cy="86" r="9" fill="#C9BFA9"/><circle cx="100" cy="86" r="9" fill="#2F7D5B"/><circle cx="130" cy="86" r="9" fill="#2F7D5B"/><circle cx="130" cy="86" r="3.4" fill="#E9B94A"/><circle cx="160" cy="86" r="9" fill="#C9BFA9"/><circle cx="190" cy="86" r="9" fill="#2F7D5B"/><circle cx="220" cy="86" r="9" fill="#2F7D5B"/><circle cx="220" cy="86" r="3.4" fill="#E9B94A"/><circle cx="250" cy="86" r="9" fill="#C9BFA9"/><circle cx="280" cy="86" r="9" fill="#C9BFA9"/><circle cx="40" cy="112" r="9" fill="#2F7D5B"/><circle cx="70" cy="112" r="9" fill="#2F7D5B"/><circle cx="70" cy="112" r="3.4" fill="#E9B94A"/><circle cx="100" cy="112" r="9" fill="#C9BFA9"/><circle cx="130" cy="112" r="9" fill="#2F7D5B"/><circle cx="160" cy="112" r="9" fill="#2F7D5B"/><circle cx="160" cy="112" r="3.4" fill="#E9B94A"/><circle cx="190" cy="112" r="9" fill="#C9BFA9"/><circle cx="220" cy="112" r="9" fill="#C9BFA9"/><circle cx="250" cy="112" r="9" fill="#2F7D5B"/><circle cx="280" cy="112" r="9" fill="#2F7D5B"/><circle cx="280" cy="112" r="3.4" fill="#E9B94A"/><circle cx="40" cy="138" r="9" fill="#C9BFA9"/><circle cx="70" cy="138" r="9" fill="#2F7D5B"/><circle cx="100" cy="138" r="9" fill="#2F7D5B"/><circle cx="100" cy="138" r="3.4" fill="#E9B94A"/><circle cx="130" cy="138" r="9" fill="#C9BFA9"/><circle cx="160" cy="138" r="9" fill="#C9BFA9"/><circle cx="190" cy="138" r="9" fill="#2F7D5B"/><circle cx="220" cy="138" r="9" fill="#2F7D5B"/><circle cx="220" cy="138" r="3.4" fill="#E9B94A"/><circle cx="250" cy="138" r="9" fill="#C9BFA9"/><circle cx="280" cy="138" r="9" fill="#2F7D5B"/><circle cx="40" cy="164" r="9" fill="#2F7D5B"/><circle cx="40" cy="164" r="3.4" fill="#E9B94A"/><circle cx="70" cy="164" r="9" fill="#C9BFA9"/><circle cx="100" cy="164" r="9" fill="#C9BFA9"/><circle cx="130" cy="164" r="9" fill="#2F7D5B"/><circle cx="160" cy="164" r="9" fill="#2F7D5B"/><circle cx="160" cy="164" r="3.4" fill="#E9B94A"/><circle cx="190" cy="164" r="9" fill="#C9BFA9"/><circle cx="220" cy="164" r="9" fill="#2F7D5B"/><circle cx="250" cy="164" r="9" fill="#2F7D5B"/><circle cx="250" cy="164" r="3.4" fill="#E9B94A"/><circle cx="280" cy="164" r="9" fill="#C9BFA9"/></svg></span><b>Fact Garden</b><span class="d">Grow a garden with the times tables.</span><span class="m">Ages 8 to 10</span></a></li>
+      <li data-b="bc"><a href="/reading/word-castle/"><span class="pic"><svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#DDE7EA"/><rect x="62" y="146" width="46" height="34" rx="3" fill="#D8CDB8" stroke="#5B5348"/><text x="85" y="171" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">s</text><rect x="112" y="146" width="46" height="34" rx="3" fill="#CDBFA6" stroke="#5B5348"/><text x="135" y="171" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">t</text><rect x="162" y="146" width="46" height="34" rx="3" fill="#D8CDB8" stroke="#5B5348"/><text x="185" y="171" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">o</text><rect x="212" y="146" width="46" height="34" rx="3" fill="#CDBFA6" stroke="#5B5348"/><text x="235" y="171" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">n</text><rect x="87" y="108" width="46" height="34" rx="3" fill="#CDBFA6" stroke="#5B5348"/><text x="110" y="133" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">c</text><rect x="137" y="108" width="46" height="34" rx="3" fill="#D8CDB8" stroke="#5B5348"/><text x="160" y="133" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">a</text><rect x="187" y="108" width="46" height="34" rx="3" fill="#CDBFA6" stroke="#5B5348"/><text x="210" y="133" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">t</text><rect x="87" y="70" width="46" height="34" rx="3" fill="#D8CDB8" stroke="#5B5348"/><text x="110" y="95" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">t</text><rect x="187" y="70" width="46" height="34" rx="3" fill="#D8CDB8" stroke="#5B5348"/><text x="210" y="95" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">h</text><rect x="87" y="32" width="46" height="34" rx="3" fill="#CDBFA6" stroke="#5B5348"/><text x="110" y="57" font-size="22" font-family="Georgia,serif" text-anchor="middle" fill="#2B2B2B">e</text><path d="M210 70V36l24 9-24 9" fill="#9C3D2F" stroke="#5B5348"/></svg></span><b>Word Castle</b><span class="d">Hear a word, spell it, and set another stone.</span><span class="m">Ages 6 to 10</span></a></li>
+      <li data-b="bc"><a href="/writing/story-desk/"><span class="pic"><svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#5E7F6B"/><rect x="30" y="22" width="78" height="72" rx="4" fill="#FFFDF7" stroke="#5B5348" stroke-width="1.6"/><rect x="120" y="22" width="78" height="72" rx="4" fill="#FFFDF7" stroke="#5B5348" stroke-width="1.6"/><rect x="210" y="22" width="78" height="72" rx="4" fill="#FFFDF7" stroke="#5B5348" stroke-width="1.6"/><rect x="30" y="104" width="78" height="72" rx="4" fill="#FFFDF7" stroke="#5B5348" stroke-width="1.6"/><rect x="120" y="104" width="78" height="72" rx="4" fill="#FFFDF7" stroke="#5B5348" stroke-width="1.6"/><rect x="210" y="104" width="78" height="72" rx="4" fill="#FFFDF7" stroke="#5B5348" stroke-width="1.6"/><g fill="none" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M42 80l16-26 14 18 8-10 14 18"/><circle cx="92" cy="40" r="6"/><path d="M134 82c10-6 40-6 50 0M150 78V44l24 20h-24"/><path d="M226 80V56l18-14 18 14v24zM240 80V66h8v14"/><path d="M44 162c14-22 38-22 52 0M58 138l4-8M84 138l-4-8"/><path d="M134 160h54M148 160v-20h26v20"/><path d="M228 142c8 14 28 14 36 0"/></g></svg></span><b>Story Desk</b><span class="d">Draw a story, tell it, and print it as a book.</span><span class="m">Ages 6 to 10</span></a></li>
+      <li data-b="ab"><a href="/reading/sound-games/"><span class="pic"><svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#33566A"/><text x="160" y="72" font-size="40" font-family="Georgia,serif" text-anchor="middle" fill="#F6F1E7">cat</text><text x="106" y="124" font-size="40" font-family="Georgia,serif" text-anchor="middle" fill="#E9B94A">hat</text><text x="212" y="160" font-size="40" font-family="Georgia,serif" text-anchor="middle" fill="#F6F1E7">bat</text></svg></span><b>Sound Games</b><span class="d">Rhymes and word sounds to play out loud.</span><span class="m">Ages 4 to 7 · Play with a grown-up</span></a></li>
+      <li data-b="abc"><a href="/number/games/"><span class="pic"><svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#9C5A3C"/><g transform="translate(112 104) rotate(-10)"><rect x="-40" y="-40" width="80" height="80" rx="12" fill="#FFFDF7" stroke="#5B5348" stroke-width="2"/><circle cx="-22" cy="-22" r="7" fill="#2B2B2B"/><circle cx="22" cy="22" r="7" fill="#2B2B2B"/><circle cx="0" cy="0" r="7" fill="#2B2B2B"/><circle cx="-22" cy="22" r="7" fill="#2B2B2B"/><circle cx="22" cy="-22" r="7" fill="#2B2B2B"/></g><g transform="translate(212 98) rotate(14)"><rect x="-40" y="-40" width="80" height="80" rx="12" fill="#FFFDF7" stroke="#5B5348" stroke-width="2"/><circle cx="-22" cy="-22" r="7" fill="#2B2B2B"/><circle cx="22" cy="22" r="7" fill="#2B2B2B"/><circle cx="0" cy="0" r="7" fill="#2B2B2B"/></g></svg></span><b>Number Games</b><span class="d">Cards, dice and beans, at the table or in the car.</span><span class="m">Ages 4 to 10 · Play with a grown-up</span></a></li>
+    </ul></section>
+  </main>
+  <footer>
+    <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact</a></span>
+    <span><a href="/principles/">How it works</a> · <a href="/family/">Names and backup</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
+  </footer>
+</div>
+<script>
+(function () {
+  var box = document.querySelector('.pick'), KEY = 'learningfolk.age.v1'; box.hidden = false;
+  function show(a) {
+    box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a === a)); });
+    document.querySelectorAll('.games li').forEach(function (li) { li.hidden = !!a && li.dataset.b.indexOf(a) < 0; });
+    document.querySelectorAll('section').forEach(function (s) { s.hidden = !s.querySelector('li:not([hidden])'); });
+  }
+  box.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; show(b.dataset.a); try { localStorage.setItem('learningfolk.age.v1', b.dataset.a); } catch (x) {} };
+  try { var a = localStorage.getItem('learningfolk.age.v1'); if (a) show(a); } catch (x) {}
+})();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

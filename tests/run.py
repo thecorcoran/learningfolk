@@ -191,12 +191,22 @@ def browser_checks():
         ok(f'{len(links)} links resolve') if not broken else None
         ctx.close()
 
-        # The front page: every game shows, the age buttons sort them, and the choice is remembered
+        # The front page: three doors, in order
         ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
         pg.goto(B + '/'); pg.wait_for_timeout(400)
+        doors = [a.get_attribute('href') for a in pg.locator('.door').all()]
+        ok('the front page has its three doors') if doors == ['/games/', '/river/', '/tools/'] else fail(f'front page doors: {doors}')
+        # Great Books is for high school: a child still learning to read is never named or given a grade there
+        for stage, wstage, want in ((1, None, False), (5, None, False), (6, None, False), (6, 11, True)):
+            pg.evaluate("f => { localStorage.clear(); localStorage.setItem('lf-family', JSON.stringify(f)); }", {'version': 3, 'active': 'x', 'children': [{'id': 'x', 'name': 'Zelda', 'stage': stage, 'wstage': wstage, 'color': '#2F7D5B'}]})
+            pg.goto(B + '/writing/great-books/'); pg.wait_for_timeout(400); eye = pg.locator('.where .eyebrow').inner_text().lower()
+            ok(f'Great Books, reading stage {stage}, writing stage {wstage}: right heading') if ('zelda' in eye) == want else fail(f'Great Books at stage {stage}/{wstage} says "{eye}"')
+        pg.evaluate("localStorage.clear()")
+        # Games: every game shows, the age buttons sort them, and the choice is remembered
+        pg.goto(B + '/games/'); pg.wait_for_timeout(400)
         seen = lambda: pg.locator('.games li:visible b').all_inner_texts()
         every = seen()
-        ok(f'the front page shows {len(every)} games') if len(every) >= 10 else fail(f'front page shows {every}')
+        ok(f'Games shows {len(every)} games') if len(every) >= 10 else fail(f'Games shows {every}')
         pg.click('.pick button[data-a="a"]'); young = seen()
         ok('ages 4-5 see only games for them') if young and set(young) <= {'Sound Games', 'Number Games'} else fail(f'ages 4-5 see {young}')
         pg.reload(); pg.wait_for_timeout(300)
@@ -276,10 +286,10 @@ def browser_checks():
         # offline, after one visit
         ctx = br.new_context(); pg, log = watched(ctx)
         pg.goto(B + '/family/'); pg.evaluate(f"localStorage.setItem('lf-family', {json.dumps(json.dumps(FAMILY))})")
-        for path, want in (('/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'Grades and prices')):
+        for path, want in (('/', 'Learning Supports'), ('/games/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'Grades and prices')):
             pg.goto(B + path); pg.wait_for_timeout(1200); pg.reload(); pg.wait_for_timeout(800)
         ctx.set_offline(True)
-        for path, want in (('/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'Grades and prices')):
+        for path, want in (('/', 'Learning Supports'), ('/games/', 'Guilt-free games'), ('/number/fact-garden/', 'Fact Garden'), ('/river/', 'Grades and prices')):
             try:
                 pg.goto(B + path, timeout=10000); pg.wait_for_timeout(800)
                 ok(f'{path} opens offline') if want in pg.locator('body').inner_text() else fail(f'{path} did not open offline')

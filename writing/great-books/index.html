@@ -38,7 +38,7 @@ ol.all .done{color:var(--green)}ol.all .now{font-weight:700}
 <div class="wrap">
   <header class="top">
     <div class="brand"><a class="home" href="/writing/great-books/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Great <b>Books</b></a> <a class="maker" href="/tools/">from Learning Folk</a></div>
-    <nav class="lf-menu" aria-label="Main"><a href="/">Games</a><a href="/tools/" aria-current="true">Tools</a><a href="/river/">The River</a></nav>
+    <nav class="lf-menu" aria-label="Main"><a href="/games/">Games</a><a href="/river/">The River</a><a href="/tools/" aria-current="true">Learning Supports</a></nav>
   </header>
 
   <main id="app"><p>Loading the readings…</p></main>
@@ -48,14 +48,18 @@ ol.all .done{color:var(--green)}ol.all .now{font-weight:700}
 <script>
 'use strict';
 const KEY = 'learningfolk.greatbooks.v1';
-const LS = window.LFFamily ? LFFamily.storage() : localStorage;
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => new Date().toISOString().slice(0, 10);
-const kid = window.LFFamily ? LFFamily.active() : null;
-// writing stages 10-13 are grades 9-12
-const wst = kid ? (kid.stage <= 5 ? kid.stage : Math.max(6, kid.wstage || 6)) : 10;
+// These are high school readings. A child who is still learning to read is never named here, given a grade, or
+// given a saved place: the page then keeps one place for the house. A child is a student here once they are a
+// Reader and someone has chosen their year with the buttons (or their writing stage, 10-13, already says it).
+const active = window.LFFamily ? LFFamily.active() : null;
+const reader = active && active.stage >= 6 ? active : null;
+const LS = reader ? LFFamily.storage() : localStorage;
+const wst = reader ? Math.max(6, reader.wstage || 6) : 0;
 let S = (() => { try { return Object.assign({ grade: null, at: {}, done: {} }, JSON.parse(LS.getItem(KEY) || '{}')); } catch (e) { return { grade: null, at: {}, done: {} }; } })();
+const kid = () => reader && (wst >= 10 || S.grade) ? reader : null;
 const save = () => { try { LS.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let D = null, view = null, msg = '';
 const grade = () => S.grade || (wst >= 10 ? String(wst - 1) : '9');
@@ -102,9 +106,11 @@ function render() {
   const g = grade(), Y = D.grades[g], books = Y.books;
   const at = Math.min(S.at[g] || 0, books.length - 1), finished = (S.at[g] || 0) >= books.length;
   const shown = view != null ? view : at;
-  const note = kid && wst < 10 ? `<p class="note">${esc(kid.name)} is at writing stage ${wst}. The Great Books track begins in high school, at stage 10. You can look through it now.</p>`
-    : kid && kid.track === 'own' ? `<p class="note">${esc(kid.name)} is on your own high school track (in Our family), so this does not appear on Today. You can still use it.</p>` : '';
-  app.innerHTML = `<div class="where"><div><p class="eyebrow">${kid ? esc(kid.name) + ' · ' : ''}Grade ${esc(g)}</p><h1>${finished && view == null ? 'The year is done' : view == null ? 'The current reading' : 'Looking ahead'}</h1></div>
+  const k = kid(), named = k ? esc(k.name) + ' · Grade ' + esc(g) : 'High school · Grade ' + esc(g) + ' readings';
+  const note = k ? (k.track === 'own' ? `<p class="note">${esc(k.name)} is on your own high school track. You can still use this.</p>` : '')
+    : reader ? `<p class="note">These readings are for grades 9 to 12. If ${esc(reader.name)} is in high school, choose the year above, and the place is kept for ${esc(reader.name)}.</p>`
+    : `<p class="note">These readings are for high school, grades 9 to 12. Choose a year above to look through it.</p>`;
+  app.innerHTML = `<div class="where"><div><p class="eyebrow">${named}</p><h1>${finished && view == null ? 'The year is done' : view == null ? 'The current reading' : 'Looking ahead'}</h1></div>
       <div class="years" role="group" aria-label="Year">${['9', '10', '11', '12'].map(n => `<button data-g="${n}" aria-pressed="${n === g}">${n}</button>`).join('')}</div></div>
     ${note}<p class="lead">${esc(Y.title)}. One reading at a time; most take a week, some two to five. Read with the audio and a pencil, then in its last week talk it over at dinner and write.</p>
     ${S.seen ? '' : `<div class="note" id="about"><b>Where the reading comes from.</b> This is the four-year Great Books sequence of the Angelicum Academy. A family can follow it through <b>Angelicum Academy</b> itself, or on their own with our free <b>Great Books course</b>, a separate program with each text, a matching translation and a free recording (<a href="https://thecorcoran.github.io/GreatBooks/">Great Books at Home</a>). Either way, this page adds only Writing Folk's part: a question to talk over and one to write for each reading. Learning Folk is not connected with Angelicum Academy. <button class="quiet" id="seen">Got it</button></div>`}
@@ -123,7 +129,7 @@ function render() {
 }
 fetch('/writing/great-books/weeks.json').then(r => r.json()).then(d => { D = d; render(); })
   .catch(() => { app.innerHTML = '<p class="note">The readings could not be loaded. If you are offline, open this page once while online so it is saved on this device.</p>'; });
-if (window.LFFamily) LFFamily.chip({ onChange: () => location.reload() });
+if (window.LFFamily && LFFamily.children().some(c => c.stage >= 6)) LFFamily.chip({ onChange: () => location.reload() });
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
