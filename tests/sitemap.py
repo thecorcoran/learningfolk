@@ -13,7 +13,7 @@ rows = []
 for f in sorted(glob.glob('**/*.html', recursive=True)):
     s = open(f, encoding='utf-8').read()
     if f in SKIP or f.startswith('tests/') or 'noindex' in s or 'http-equiv="refresh"' in s: continue
-    url = SITE + re.sub(r'(^|/)index\.html$', r'\1', f)
+    url = SITE + re.sub(r'\.html$', '', re.sub(r'(^|/)index\.html$', r'\1', f))  # the site serves pages without .html
     rows.append((url, day(f)))
     if 'rel="canonical"' not in s and '</head>' in s:
         open(f, 'w', encoding='utf-8').write(s.replace('</head>', f'<link rel="canonical" href="{url}">\n</head>', 1))
