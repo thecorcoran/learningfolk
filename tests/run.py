@@ -223,14 +223,16 @@ def browser_checks():
         n = [pg.request.get(B + a.get_attribute('href')).status for a in pg.locator('#puzzles li a, #puzzles .acts a').all()]; ok('the puzzles and their answers are there to print') if len(n) == 22 and set(n) == {200} else fail(f'puzzles: {n}')
         t = pg.locator('#grades').inner_text(); ok('the River shows its prices') if (t.count('$39'), t.count('$99')) == (3, 1) else fail('River prices are wrong')
         ok('the library guide is there to print') if pg.request.get(B + pg.locator('#library a.btn').get_attribute('href')).status == 200 else fail('the library guide is missing')
-        # The library finder: a checked library, one not checked yet, another state, a slip of the finger
-        for zip_, want in (('98506', 'Timberland library'), ('98103', 'King County library'), ('98901', 'haven’t checked'), ('97201', 'only checked libraries in Washington'), ('98', 'five-digit')):
-            pg.fill('#zip', zip_); pg.click('#lib-f button'); pg.wait_for_timeout(250); got = pg.locator('#lib-out').inner_text()
+        # The library finder: Washington, other states, free and not, not checked yet, no such ZIP code, a slip of the finger
+        for zip_, want in (('98506', 'Timberland library'), ('98103', 'King County library'), ('90012', '25 black-and-white pages a day'), ('11215', 'didn’t find free printing'),
+                           ('80202', 'one visit covers'), ('57638', 'haven’t checked'), ('00000', 'don’t have that ZIP'), ('98', 'five-digit')):
+            pg.fill('#zip', zip_); pg.click('#lib-f button'); pg.wait_for_timeout(400); got = pg.locator('#lib-out').inner_text()
             ok(f'the library finder answers {zip_}') if want in got else fail(f'library finder, {zip_}: {got}')
-        near = json.load(open(os.path.join(ROOT, 'river', 'libraries.json')))['libs']
-        ids = pg.eval_on_selector_all('.libs tbody tr', 'a => a.map(r => r.dataset.lib)')
-        ok('every library in the table can be found by ZIP code') if ids and all(x in near for x in ids) else fail(f'library ids: {ids}')
-        pg.click('#library summary'); n = pg.locator('.libs tbody tr:visible').count(); ok('the River lists 12 libraries that print free') if n == 12 else fail(f'River: {n} libraries')
+        near = set()
+        for x in os.listdir(os.path.join(ROOT, 'river', 'near')): near |= set(json.load(open(os.path.join(ROOT, 'river', 'near', x)))['libs'])
+        ids = pg.eval_on_selector_all('.libs tbody tr', 'a => a.map(r => r.dataset.lib)') + list(json.load(open(os.path.join(ROOT, 'river', 'free-printing.json')))['libs'])
+        ok(f'all {len(ids)} checked libraries can be found by ZIP code') if len(ids) > 14 and all(x in near for x in ids) else fail(f'library ids not near any ZIP code: {[x for x in ids if x not in near]}')
+        pg.click('#library summary'); n = pg.locator('.libs tbody tr:visible').count(); ok('the River lists 14 libraries that print free') if n == 14 else fail(f'River: {n} libraries')
         pg.click('#grades  .want[data-g="Grade 8"]'); ok('asking about a grade fills in the form') if pg.input_value('#gr') == 'Grade 8' else fail('the grade was not filled in')
         # Tools that were part of the old programs still work alone
         pg.goto(B + '/number/games/'); pg.wait_for_timeout(400)

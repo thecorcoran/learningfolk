@@ -201,13 +201,13 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
   </section>
 
   <section id="library" aria-labelledby="lib-h">
-    <!-- The finder reads what each library prints free from the table below: change a row (its words, data-sides and data-per) and the finder changes too. Which libraries are near a ZIP code is in /river/libraries.json, made by build_libraries.py. -->
+    <!-- The finder reads what each library prints free from the table below: change a row (its words, data-sides and data-per) and the finder changes too. Libraries outside Washington are in /river/free-printing.json. Which libraries are near a ZIP code is in /river/near/, made by build_libraries.py. -->
     <h2 id="lib-h">Your library may print it free</h2>
     <p>Many public libraries give cardholders some free printing. In Grades 6 and up, ten questions on 8½ × 11 paper are 48 printed sides, and they last about a month. At several Washington libraries, one week’s allowance covers it.</p>
     <form id="lib-f" class="finder" hidden>
       <label for="zip">See what yours offers. Your ZIP code:</label>
       <div class="ask"><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" aria-describedby="zip-n"><button class="btn" type="submit">Look</button></div>
-      <p class="small" id="zip-n">Washington only, for now. Your ZIP code stays on this device.</p>
+      <p class="small" id="zip-n">Anywhere in the United States. Your browser looks up only the first two digits, and the rest stays on your device.</p>
       <div id="lib-out" aria-live="polite"></div>
     </form>
     <p><a class="btn" href="/river/files/River_Print_at_the_Library.pdf">Print the library guide, free</a></p>
@@ -218,7 +218,9 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
         <tbody>
           <tr data-lib="WA0060" data-sides="100" data-per="week"><th scope="row"><a href="https://krl.org/copy-print-fax">Kitsap Regional</a></th><td>$10 a week</td><td>100</td><td>Yes</td><td>Ask</td></tr>
           <tr data-lib="WA0066" data-sides="80" data-per="week"><th scope="row"><a href="https://www.scld.org/mobile-printing/">Spokane County</a></th><td>80 pages a week</td><td>80</td><td>Ask</td><td>Ask</td></tr>
+          <tr data-lib="WA0057" data-sides="70" data-per="week"><th scope="row"><a href="https://www.wcls.org/policy-and-procedure-manual-4-02-copying-and-printing-services-for-patrons-policy/">Whatcom County</a></th><td>$7 a week</td><td>70 or more</td><td>Ask</td><td>Ask</td></tr>
           <tr data-lib="WA0065" data-sides="70" data-per="week"><th scope="row"><a href="https://www.sno-isle.org/computers-printing/">Sno-Isle</a></th><td>$7 a week</td><td>70</td><td>Yes</td><td>Yes</td></tr>
+          <tr data-lib="WA0062" data-sides="" data-per="week"><th scope="row"><a href="https://ncwlibraries.org/">NCW Libraries</a></th><td>$5 a week</td><td>Ask</td><td>Ask</td><td>Ask</td></tr>
           <tr data-lib="WA0063" data-sides="50" data-per="week"><th scope="row"><a href="https://mypcls.org/visit-the-library/computers-technology/">Pierce County</a></th><td>$5 a week</td><td>50</td><td>No</td><td>No</td></tr>
           <tr data-lib="WA0068" data-sides="50" data-per="week"><th scope="row"><a href="https://tacomalibrary.org/printing">Tacoma</a></th><td>$5 a week</td><td>50</td><td>Yes</td><td>Yes</td></tr>
           <tr data-lib="WA0069" data-sides="200" data-per="month"><th scope="row"><a href="https://trl.org/printing">Timberland</a></th><td>$20 a month</td><td>200</td><td>Ask</td><td>Yes</td></tr>
@@ -362,55 +364,61 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
   $('grades').onclick = function (e) { var a = e.target.closest('.want'); if (a) $('gr').value = a.dataset.g; };
 
 
-  // The library finder. The ZIP code is looked up in a file from this site and goes nowhere.
-  var lf = $('lib-f'), lo = $('lib-out'), LIB = null;
+  // The library finder. Only the first two digits of the ZIP code are asked for (one file each in /river/near/).
+  var lf = $('lib-f'), lo = $('lib-out'), FREE = null, NEAR = {}, TEN = 48; // printed sides in ten questions, Grades 6 and up, on 8½ × 11
   lf.hidden = false;
   function add(p, tag, text, href) { var e = document.createElement(tag); if (text) e.textContent = text; if (href) e.href = href; p.appendChild(e); return e; }
   function enough(sides, per) {
-    var ten = 48; // printed sides in ten questions, Grades 6 and up, on 8½ × 11
-    if (sides >= ten) return sides > 2 * ten ? 'Ten questions take 48, so that covers a month of math with plenty left over.' : 'Ten questions take 48, so one ' + per + '’s allowance covers them.';
-    var w = Math.ceil(ten / sides);
-    return w <= 4 ? 'Print ten questions over ' + w + ' weeks. They last about a month, so you’d keep up.' : 'Ten questions would take ' + w + ' weeks to print free, and they last about a month. You’d pay for a few pages.';
+    if (!sides) return 'Ask how many pages that is. Ten questions take 48.';
+    if (sides >= TEN) return per === 'day' ? 'Ten questions take 48, so one visit covers them.'
+      : sides > 2 * TEN ? 'Ten questions take 48, so that covers a month of math with plenty left over.' : 'Ten questions take 48, so one ' + per + '’s allowance covers them.';
+    var n = Math.ceil(TEN / sides);
+    if (per === 'day') return n <= 5 ? 'Ten questions take 48, so ' + n + ' visits cover them, and they last about a month.' : 'Ten questions take 48, so you could print a question or so at each visit.';
+    return n <= 4 ? 'Print ten questions over ' + n + ' weeks. They last about a month, so you’d keep up.' : 'Ten questions would take ' + n + ' weeks to print free, and they last about a month. You’d pay for a few pages.';
   }
   function askThem(p, name) {
     var q = add(p, 'p'); q.className = 'askthem';
     add(q, 'b', 'What to ask: '); q.appendChild(document.createTextNode('“How much can I print free with a card? Does each side count as a page? Do you print on 8½\u00a0×\u00a014 or 11\u00a0×\u00a017?” '));
     var t = add(p, 'p'); add(t, 'a', 'Tell me what they say', '/contact/#library=' + encodeURIComponent(name || '')); t.appendChild(document.createTextNode(', and I’ll add it here for the next family.'));
   }
-  function look(zip) {
+  function look(zip, near) {
     lo.textContent = '';
-    if (!/^\d{5}$/.test(zip)) { add(lo, 'p', 'Please type a five-digit ZIP code.'); return; }
-    var ids = LIB.zips[zip];
-    if (!ids) {
-      var wa = +zip >= 98001 && +zip <= 99403;
-      add(lo, 'p', wa ? 'I don’t have that ZIP code. Try one next to it, or ask your library.' : 'I’ve only checked libraries in Washington so far. Yours may well print free too, so it’s worth asking.');
-      askThem(lo); return;
-    }
-    var ul = add(lo, 'ul'), unknown = ''; ul.className = 'near';
+    var ids = near && near.zips[zip];
+    if (!ids) { add(lo, 'p', 'I don’t have that ZIP code. Try one next to it, or ask your library.'); askThem(lo); return; }
+    var ul = add(lo, 'ul'), ask = '', known = false; ul.className = 'near';
     ids.forEach(function (id) {
-      var li = add(ul, 'li'), row = document.querySelector('.libs tr[data-lib="' + id + '"]'), L = LIB.libs[id];
+      var li = add(ul, 'li'), row = document.querySelector('.libs tr[data-lib="' + id + '"]'), F = FREE.libs[id], L = near.libs[id], p;
       if (row) {
-        var a = row.querySelector('a'), c = row.querySelectorAll('td');
-        add(add(li, 'h3'), 'a', a.textContent + ' library', a.href);
-        add(li, 'p').innerHTML = '<b>' + c[0].textContent + ' free with a card</b>' + (/^\$/.test(c[0].textContent) ? ', about ' + row.dataset.sides + ' sides. ' : '. ') + enough(+row.dataset.sides, row.dataset.per);
+        known = true;
+        var a = row.querySelector('a'), c = row.querySelectorAll('td'), sides = +row.dataset.sides, dollars = c[0].textContent.charAt(0) === '$';
+        add(add(li, 'h3'), 'a', a.textContent + (/Librar/.test(a.textContent) ? '' : ' library'), a.href);
+        p = add(li, 'p'); add(p, 'b', c[0].textContent + ' free with a card');
+        p.appendChild(document.createTextNode((dollars && sides ? ', about ' + sides + ' sides. ' : '. ') + enough(sides, row.dataset.per)));
         var say = function (t) { return { Yes: 'yes', No: 'no', Ask: 'ask them', 'Yes*': 'yes, from a library computer' }[t] || t; };
         add(li, 'p', '8½\u00a0×\u00a014: ' + say(c[2].textContent) + '. 11\u00a0×\u00a017: ' + say(c[3].textContent) + '.').className = 'small';
+      } else if (F) {
+        known = true;
+        add(add(li, 'h3'), 'a', L[0], F.url); p = add(li, 'p');
+        if (F.say) {
+          add(p, 'b', F.say); p.appendChild(document.createTextNode((/[$¢]/.test(F.say) && F.sides ? ', about ' + F.sides + ' sides. ' : '. ') + enough(F.sides, F.per)));
+        } else p.textContent = 'I didn’t find free printing here. ' + (F.cost ? 'It’s ' + F.cost + ', so ten questions would be about ' + F.ten + '.' : 'It charges for printing, so ask what a page costs.');
       } else {
-        add(li, 'h3', L[0]); unknown = unknown || L[0];
-        var p = add(li, 'p', 'I haven’t checked what this one prints free. ');
+        add(li, 'h3', L[0]); ask = ask || L[0];
+        p = add(li, 'p', 'I haven’t checked what this one prints free. ');
         if (L[1]) { p.appendChild(document.createTextNode('Call and ask: ')); add(p, 'a', L[1], 'tel:+1' + L[1].replace(/-/g, '')); }
       }
     });
-    var known = ids.some(function (id) { return document.querySelector('.libs tr[data-lib="' + id + '"]'); });
-    var note = (known ? 'Checked December 2026, and libraries change these, so look before you go. ' : '') + (ids.length > 1 ? 'Ask which of these will give you a card.' : '');
+    var note = (known ? 'Checked on the library’s website, December 2026. Libraries change these, so look before you go. ' : '') + (ids.length > 1 ? 'Ask which of these will give you a card.' : '');
     if (note) { var np = add(lo, 'p', note); np.className = 'small'; np.style.marginTop = '14px'; }
-    if (unknown) askThem(lo, unknown);
+    if (ask) askThem(lo, ask);
   }
+  function get(u) { return fetch(u).then(function (r) { if (r.status === 404) return null; if (!r.ok) throw 0; return r.json(); }); }
   lf.onsubmit = function (e) {
-    e.preventDefault(); var zip = $('zip').value.trim().slice(0, 5);
-    if (LIB) return look(zip);
-    fetch('/river/libraries.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { LIB = d; look(zip); })
-      .catch(function () { lo.textContent = 'The list didn’t load. The table below has the same libraries.'; });
+    e.preventDefault(); var zip = $('zip').value.trim().slice(0, 5), two = zip.slice(0, 2);
+    if (!/^\d{5}$/.test(zip)) { lo.textContent = ''; add(lo, 'p', 'Please type a five-digit ZIP code.'); return; }
+    Promise.all([FREE || get('/river/free-printing.json'), NEAR[two] || get('/river/near/' + two + '.json')])
+      .then(function (d) { FREE = d[0]; NEAR[two] = d[1]; look(zip, d[1]); })
+      .catch(function () { lo.textContent = 'The list didn’t load. Please try again when you’re online.'; });
   };
 
   var f = $('f'), out = $('out'), go = $('go');
