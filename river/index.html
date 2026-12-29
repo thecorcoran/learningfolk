@@ -210,6 +210,7 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
       <p class="small" id="zip-n">Anywhere in the United States. Your browser looks up only the first two digits, and the rest stays on your device.</p>
       <div id="lib-out" aria-live="polite"></div>
     </form>
+    <p id="lib-more">We’re always adding more libraries. If yours isn’t checked yet, search the web for its name and “printing.” Or <a href="mailto:jon@learningfolk.com?subject=Free%20printing%20at%20my%20library&amp;body=My%20library%3A%20%0AFree%20printing%20with%20a%20card%3A%20%0APaper%20sizes%20they%20print%3A%20">email us what you know about your library</a>.</p>
     <p><a class="btn" href="/river/files/River_Print_at_the_Library.pdf">Print the library guide, free</a></p>
     <p class="small">One page to take with you: the printer settings, which paper sizes each library has, and how far its free printing goes.</p>
     <details><summary>Free printing at Washington libraries</summary>
@@ -405,7 +406,8 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
       } else {
         add(li, 'h3', L[0]); ask = ask || L[0];
         p = add(li, 'p', 'I haven’t checked what this one prints free. ');
-        if (L[1]) { p.appendChild(document.createTextNode('Call and ask: ')); add(p, 'a', L[1], 'tel:+1' + L[1].replace(/-/g, '')); }
+        if (L[1]) { p.appendChild(document.createTextNode('Call and ask: ')); add(p, 'a', L[1], 'tel:+1' + L[1].replace(/-/g, '')); p.appendChild(document.createTextNode('. ')); }
+        add(p, 'a', 'Search for its printing page', 'https://duckduckgo.com/?q=' + encodeURIComponent(L[0] + ' ' + id.slice(0, 2) + ' printing'));
       }
     });
     var note = (known ? 'Checked on the library’s website, December 2026. Libraries change these, so look before you go. ' : '') + (ids.length > 1 ? 'Ask which of these will give you a card.' : '');
