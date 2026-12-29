@@ -191,11 +191,13 @@ def browser_checks():
         ok(f'{len(links)} links resolve') if not broken else None
         ctx.close()
 
-        # The front page: three doors, in order
+        # The front page: the River first, with its sheets, then the games, then Learning Supports
         ctx = br.new_context(service_workers='block'); pg, log = watched(ctx)
         pg.goto(B + '/'); pg.wait_for_timeout(400)
-        doors = [a.get_attribute('href') for a in pg.locator('.door').all()]
-        ok('the front page has its three doors') if doors == ['/games/', '/river/', '/tools/'] else fail(f'front page doors: {doors}')
+        order = [h.get_attribute('id') for h in pg.locator('main h1, main h2').all()]
+        ok('the front page leads with the River, then games, then supports') if order == ['river-h', 'games-h', 'helps-h', 'maker-h'] else fail(f'front page order: {order}')
+        n = pg.locator('.sheets img').count()
+        ok('the front page shows six more River sheets') if n == 6 else fail(f'front page shows {n} River sheets')
         # Great Books is for high school: a child still learning to read is never named or given a grade there
         for stage, wstage, want in ((1, None, False), (5, None, False), (6, None, False), (6, 11, True)):
             pg.evaluate("f => { localStorage.clear(); localStorage.setItem('lf-family', JSON.stringify(f)); }", {'version': 3, 'active': 'x', 'children': [{'id': 'x', 'name': 'Zelda', 'stage': stage, 'wstage': wstage, 'color': '#2F7D5B'}]})

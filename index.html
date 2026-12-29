@@ -6,11 +6,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://learningfolk.com/">
 <meta property="og:title" content="Learning Folk">
-<meta property="og:description" content="Games, a math course on paper for grades 3 to 12, and learning supports for the family. No ads and nothing to sign up for.">
-<meta property="og:image" content="https://learningfolk.com/img/share-home.jpg">
+<meta property="og:description" content="Math on paper for grades 3 to 12, one real question at a time. Free samples, free games and learning supports.">
+<meta property="og:image" content="https://learningfolk.com/img/share-home-river.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<title>Learning Folk · Games, math on paper and learning supports</title>
-<meta name="description" content="Guilt-free games, The River (mathematics on paper for grades 3 to 12), and learning supports for families. Made at a kitchen table in Olympia, Washington.">
+<title>Learning Folk · The River, math on paper for grades 3–12, and free games</title>
+<meta name="description" content="The River is a math course on paper for grades 3 to 12, one real question at a time. Free samples, guilt-free games and learning supports for families.">
 <link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/lf-app.css">
 <style>
@@ -32,29 +32,47 @@ p{margin:0 0 14px;max-width:62ch}
 :focus-visible{outline:3px solid var(--slate);outline-offset:3px}
 footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
 
-.gate{display:grid;grid-template-columns:1fr minmax(0,1.05fr);gap:20px 52px;align-items:center;padding:22px 0 44px}
-.gate img{display:block;width:100%;height:auto}
-@media (prefers-color-scheme:dark){.gate img{filter:invert(.92)}}
-.gate .lede{margin-top:18px}
-.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 30px}
-.doors li{display:flex;flex-direction:column}
-.doors .door{display:block;color:inherit;text-decoration:none}
-.look{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--border)}
-.look img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.look.page{background:#fff;border:1px solid var(--border)}
-.look.page img{object-position:50% 0}
-.look.books{background:#9C5A3C;padding:7% 0}
-.look.books img{object-fit:contain;filter:invert(1) brightness(1.6)}
-.doors .door:hover img{transform:scale(1.03)}
-@media (prefers-reduced-motion:reduce){.look img{transition:none}.doors .door:hover img{transform:none}}
-.doors h2{margin:16px 0 6px;font-size:27px}
-.doors .door:hover h2{color:var(--green);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.doors p{margin:0}
-.some{margin-top:10px;font-size:17px;line-height:1.75}
-.some a{white-space:nowrap}
+.river{padding:14px 0 0}
+.river .name{margin:0 0 10px;font-size:17px;color:var(--slate)}
+.river h1{max-width:17em}
+.acts{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin:22px 0 0}
+.btn{display:inline-block;background:var(--green);color:light-dark(#FFFFFF,#14201A);text-decoration:none;border:2px solid var(--green);border-radius:8px;padding:10px 20px;font-size:18px;line-height:1.3}
+.btn.quiet{background:none;color:var(--green)}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+.big{margin:32px 0 0}
+.shot{display:block;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:6px}
+.shot img{display:block;width:100%;height:auto}
+figcaption{margin-top:10px;font-size:16px;color:var(--muted)}
+.sheets{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+.sheets a,.games a{display:block;color:inherit;text-decoration:none}
+.sheets b,.games b{display:block;margin:12px 0 2px;font:400 21px/1.25 Georgia,"Times New Roman",serif}
+.sheets a:hover b,.games a:hover b{color:var(--green);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sheets a>span:last-child,.games a>span:last-child{display:block;font-size:16.5px;line-height:1.45;color:var(--muted)}
+.below{margin-top:68px;border-top:1px solid var(--border);padding-top:34px}
+.below>p{margin:8px 0 0}
+.games{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.pic{display:block;aspect-ratio:8/5;overflow:hidden;border-radius:6px;background:var(--border)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.below>p.more{margin-top:22px}
+.helps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.helps li{border-top:1px solid var(--border);padding:13px 0}
+.helps a{font:400 20px/1.3 Georgia,"Times New Roman",serif}
+.helps span{display:block;font-size:16.5px;color:var(--muted)}
+.maker{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:center}
+.maker img{display:block;width:100%;height:auto}
+.maker p{margin:10px 0 0}
+@media (prefers-color-scheme:dark){.maker img{filter:invert(.92)}}
 @media (max-width:760px){
-  .gate{grid-template-columns:1fr;gap:18px;padding:6px 0 34px}.gate img{max-width:330px;order:-1}
-  .doors{grid-template-columns:1fr}.look{aspect-ratio:16/9}}
+  .river{padding-top:4px}
+  .big{margin-top:26px}
+  .big .shot{max-height:430px}
+  /* on a phone the sheets sit in one row you slide, so the games are not far below */
+  .sheets{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:max(4vw,18px);margin:30px calc(-1*max(4vw,18px)) 0;padding:0 max(4vw,18px) 10px}
+  .sheets li{flex:0 0 82%;scroll-snap-align:start}
+  .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .helps{grid-template-columns:1fr}
+  .below{margin-top:48px;padding-top:28px}
+  .maker{grid-template-columns:1fr;gap:14px}.maker img{max-width:220px}}
 </style>
 <link rel="canonical" href="https://learningfolk.com/">
 </head>
@@ -62,26 +80,63 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 <div class="wrap">
   <header class="top">
     <a class="brand" href="/">Learning <b>Folk</b></a>
-    <nav class="lf-menu" aria-label="Main"><a href="/games/">Games</a><a href="/river/">The River</a><a href="/tools/">Learning Supports</a></nav>
+    <nav class="lf-menu" aria-label="Main"><a href="/river/">The River</a><a href="/games/">Games</a><a href="/tools/">Learning Supports</a></nav>
   </header>
 
   <main>
-    <div class="gate">
-      <div><h1>Made for our children, and for yours</h1>
-      <p class="lede">I’m Jon, a teacher and a father in Olympia, Washington. I make games, math and other learning things at our kitchen table. There are no ads, and nothing to sign up for.</p></div>
-      <img src="/img/logo-720.png" width="720" height="464" alt="An ink painting: an arch over a tall fir, a seedling, and young trees growing from an old stump">
-    </div>
-    <ul class="doors">
-      <li><a class="door" href="/games/"><span class="look"><img src="/games/img/paul-bunyan.jpg" width="800" height="500" alt=""></span><h2>Games</h2></a>
-        <p>Guilt-free, for fun and for learning. Ages 4 and up. All free.</p>
-        <p class="some"><a href="/games/paul-bunyan/">Paul Bunyan</a>, <a href="/reading/story-cave/">Story Cave</a>, <a href="/games/mindgarden/">MindGarden</a>, <a href="/number/fact-garden/">Fact Garden</a></p></li>
-      <li><a class="door" href="/river/"><span class="look page"><img src="/river/img/question-1-today.webp" width="900" height="1435" alt=""></span><h2>The River: Mathematics, grades 3–12</h2></a>
-        <p>A math course on paper. One real question at a time, worked by hand, with a book of answers for the parent.</p>
-        <p class="some"><a href="/river/#sample">Print a sample, free</a>, <a href="/river/#full-year">Grades and prices</a>, <a href="/river/#puzzles">Free puzzles</a></p></li>
-      <li><a class="door" href="/tools/"><span class="look books"><img src="/img/ink/library-after-dark.png" width="160" height="160" alt=""></span><h2>Learning Supports</h2></a>
-        <p>Things that help a family read, write and plan the week, from first letter sounds through high school. All free.</p>
-        <p class="some"><a href="/little-books/">Little Books</a>, <a href="/writing/handwriting/">Handwriting Sheets</a>, <a href="/reading/read-to-me/">Read to Me</a>, <a href="/writing/great-books/">Great Books</a></p></li>
-    </ul>
+    <section class="river" aria-labelledby="river-h">
+      <p class="name">The River: Mathematics, grades 3–12</p>
+      <h1 id="river-h">Math on paper, one real question at a time</h1>
+      <p class="lede">You print it, and your child works it by hand. Each question has a short reading, a worked example and room to think. A parent book gives you every answer.</p>
+      <p class="acts"><a class="btn" href="/river/#sample">Print a sample, free</a> <a class="btn quiet" href="/river/">See the whole course</a> <a href="/river/#full-year">Grades and prices</a></p>
+      <figure class="big">
+        <a class="shot" href="/river/"><picture>
+          <source media="(max-width:760px)" srcset="/river/img/question-1-today.webp" width="900" height="1435">
+          <img src="/river/img/question-1-front.webp" width="1870" height="1210" alt="A question sheet, How many times does a fraction fit? The left column explains and works an example with a drawn bar. The other columns leave room for the child to work five problems.">
+        </picture></a>
+        <figcaption>The first question of Grade 6.</figcaption>
+      </figure>
+      <ul class="sheets" aria-label="More sheets from the River">
+        <li><a href="/river/#younger"><span class="shot"><img src="/river/img/grade-3-sheep.webp" width="1100" height="850" alt="A Grade 3 sheet: Did all the sheep come home? Six sheep are matched to pebbles, and two pebbles are left over."></span><b>Did all the sheep come home?</b><span>Grade 3 begins with a shepherd who cannot count.</span></a></li>
+        <li><a href="/river/#sample"><span class="shot"><img src="/river/img/grade-6-flip.webp" width="1100" height="850" alt="A Grade 6 sheet: Why does flip and multiply work? A reading and a worked example sit beside room to work."></span><b>Why does “flip and multiply” work?</b><span>Grade 6. Most of us learned the rule and never the reason.</span></a></li>
+        <li><a href="/river/#how"><span class="shot"><img src="/river/img/grade-6-timeline.webp" width="1100" height="850" alt="A timeline of dividing by fractions, from Babylon about 1800 BC to Fannie Farmer in 1896."></span><b>Who worked this out?</b><span>Every ten questions show where the idea came from.</span></a></li>
+        <li><a href="/river/files/River_Grade6_Decade1_Parent_Notes.pdf"><span class="shot"><img src="/river/img/parent-notes.webp" width="1100" height="850" alt="A page of the parent notes for Question 1, with the point of the lesson, its history, what to watch for, and worked answers."></span><b>The notes for you</b><span>What the question is for, where children stumble, and the answers.</span></a></li>
+        <li><a href="/river/#puzzles"><span class="shot"><img src="/river/img/puzzle-snail.webp" width="1100" height="850" alt="A puzzle sheet: The snail in the well, with a drawing of a well thirty feet deep."></span><b>The snail in the well</b><span>One of a hundred old puzzles, all free.</span></a></li>
+        <li><a href="/river/#drawing"><span class="shot"><img src="/river/img/drawing-fox.webp" width="1100" height="850" alt="A drawing sheet: a fox made of straight lines on a grid of dots, with empty dots beside it to copy it."></span><b>Copy the fox</b><span>First Drawings, for ages 4 to 9. Also free.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="below" aria-labelledby="games-h">
+      <h2 id="games-h">Guilt-free games</h2>
+      <p>For fun and for learning. All of them are free.</p>
+      <ul class="games">
+        <li><a href="/games/paul-bunyan/"><span class="pic"><img src="/games/img/paul-bunyan.jpg" width="640" height="400" alt="" loading="lazy"></span><b>Paul Bunyan</b><span>Haul logs with Babe the Blue Ox. Ages 8 and up.</span></a></li>
+        <li><a href="/reading/story-cave/"><span class="pic"><img src="/games/img/story-cave-shelf.webp" width="640" height="400" alt="" loading="lazy"></span><b>Story Cave</b><span>Little adventures to read and solve. Ages 6 and up.</span></a></li>
+        <li><a href="/games/mindgarden/"><span class="pic"><img src="/games/img/mindgarden.webp" width="640" height="400" alt="" loading="lazy"></span><b>MindGarden</b><span>Eight puzzle games, no timers. Ages 6 and up.</span></a></li>
+        <li><a href="/games/south-sound/"><span class="pic"><img src="/games/img/south-sound.webp" width="640" height="400" alt="" loading="lazy"></span><b>South Sound 1850</b><span>Sail a skiff from Olympia to Sitka. Ages 11 and up.</span></a></li>
+      </ul>
+      <p class="more"><a href="/games/">All the games, by age</a></p>
+    </section>
+
+    <section class="below" aria-labelledby="helps-h">
+      <h2 id="helps-h">Learning Supports</h2>
+      <p>Things that help a family read, write and plan the week. Also free.</p>
+      <ul class="helps">
+        <li><a href="/little-books/">Little Books</a><span>Eight pages on one sheet. Print, fold, read.</span></li>
+        <li><a href="/reading/read-to-me/">Read to Me</a><span>Fables, fairy tales and poems to read aloud.</span></li>
+        <li><a href="/writing/handwriting/">Handwriting Sheets</a><span>Say the sound while you write the letter.</span></li>
+        <li><a href="/writing/great-books/">Great Books</a><span>A reading a week for high school, to talk over at dinner.</span></li>
+        <li><a href="/writing/story-desk/">Story Desk</a><span>Draw a story, tell it, and print it as a little book.</span></li>
+        <li><a href="/week/">On The Frig</a><span>Plan the week and print it for the refrigerator door.</span></li>
+      </ul>
+      <p class="more"><a href="/tools/">All the learning supports</a></p>
+    </section>
+
+    <section class="below maker" aria-labelledby="maker-h">
+      <img src="/img/logo-720.png" width="720" height="464" loading="lazy" alt="An ink painting: an arch over a tall fir, a seedling, and young trees growing from an old stump">
+      <div><h2 id="maker-h">Made for our children, and for yours</h2>
+      <p>I’m Jon, a teacher and a father in Olympia, Washington. I make these things at our kitchen table. There are no ads, and nothing to sign up for.</p></div>
+    </section>
   </main>
   <footer>
     <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact</a></span>
