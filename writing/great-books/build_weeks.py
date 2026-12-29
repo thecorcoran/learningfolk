@@ -67,7 +67,7 @@ for grade, g in data.items():
         if not qs: continue
         pick = sorted(range(len(qs)), key=lambda i: ORDER[form(qs[i])])[0]
         f = form(qs[pick])
-        books.append({'week': b['week'], 'weeks': span(b['week']), 'semester': b.get('semester', ''), 'author': b['author'], 'title': b['title'],
+        books.append({'id': b['id'], 'week': b['week'], 'weeks': span(b['week']), 'semester': b.get('semester', ''), 'author': b['author'], 'title': b['title'],
                       'translator': b.get('translator', ''), 'scope': b.get('scope', ''), 'focus': b.get('citationRef', ''),
                       'about': b.get('desc', ''), 'question': qs[pick], 'form': f, 'task': task(grade, f),
                       'talk': qs[1 - pick] if len(qs) > 1 else '', 'text': b.get('textUrl', ''),

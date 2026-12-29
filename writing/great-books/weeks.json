@@ -5,6 +5,7 @@
    "title": "9th Grade: The Ancient Greeks (Semesters I & II)",
    "books": [
     {
+     "id": "theogony-prometheus-bound",
      "week": "Week 1",
      "weeks": 1,
      "semester": "Semester I",
@@ -38,6 +39,7 @@
      ]
     },
     {
+     "id": "the-iliad",
      "week": "Weeks 2-3",
      "weeks": 2,
      "semester": "Semester I",
@@ -64,6 +66,7 @@
      ]
     },
     {
+     "id": "the-odyssey",
      "week": "Weeks 4-5",
      "weeks": 2,
      "semester": "Semester I",
@@ -90,6 +93,7 @@
      ]
     },
     {
+     "id": "the-oresteia-agamemnon-libation-bearers",
      "week": "Week 6",
      "weeks": 1,
      "semester": "Semester I",
@@ -116,6 +120,7 @@
      ]
     },
     {
+     "id": "the-trojan-women-alcestis",
      "week": "Week 7",
      "weeks": 1,
      "semester": "Semester I",
@@ -149,6 +154,7 @@
      ]
     },
     {
+     "id": "aesops-fables",
      "week": "Week 8",
      "weeks": 1,
      "semester": "Semester I",
@@ -175,6 +181,7 @@
      ]
     },
     {
+     "id": "oedipus-rex-oedipus-at-colonus",
      "week": "Week 9",
      "weeks": 1,
      "semester": "Semester I",
@@ -208,6 +215,7 @@
      ]
     },
     {
+     "id": "antigone-hippolytus",
      "week": "Week 10",
      "weeks": 1,
      "semester": "Semester I",
@@ -241,6 +249,7 @@
      ]
     },
     {
+     "id": "the-histories",
      "week": "Weeks 11-14",
      "weeks": 4,
      "semester": "Semester I",
@@ -274,6 +283,7 @@
      ]
     },
     {
+     "id": "greek-lives-lycurgus-solon-pericles-alci",
      "week": "Week 15",
      "weeks": 1,
      "semester": "Semester I",
@@ -314,6 +324,7 @@
      ]
     },
     {
+     "id": "medea-the-bacchae",
      "week": "Week 16",
      "weeks": 1,
      "semester": "Semester I",
@@ -347,6 +358,7 @@
      ]
     },
     {
+     "id": "the-peloponnesian-war",
      "week": "Weeks 18-19",
      "weeks": 2,
      "semester": "Semester II",
@@ -373,6 +385,7 @@
      ]
     },
     {
+     "id": "fragments-heraclitus-parmenides-anaxagor",
      "week": "Week 20",
      "weeks": 1,
      "semester": "Semester II",
@@ -399,6 +412,7 @@
      ]
     },
     {
+     "id": "ion-meno-gorgias",
      "week": "Weeks 21-22",
      "weeks": 2,
      "semester": "Semester II",
@@ -439,6 +453,7 @@
      ]
     },
     {
+     "id": "the-republic",
      "week": "Weeks 23-24",
      "weeks": 2,
      "semester": "Semester II",
@@ -465,6 +480,7 @@
      ]
     },
     {
+     "id": "symposium",
      "week": "Week 25",
      "weeks": 1,
      "semester": "Semester II",
@@ -491,6 +507,7 @@
      ]
     },
     {
+     "id": "trial-death-of-socrates-apology-euthyphr",
      "week": "Weeks 26-27",
      "weeks": 2,
      "semester": "Semester II",
@@ -538,6 +555,7 @@
      ]
     },
     {
+     "id": "poetics-nicomachean-ethics-on-the-soul",
      "week": "Weeks 28-29",
      "weeks": 2,
      "semester": "Semester II",
@@ -578,6 +596,7 @@
      ]
     },
     {
+     "id": "lives-aristides-alexander-the-great",
      "week": "Week 31",
      "weeks": 1,
      "semester": "Semester II",
@@ -611,6 +630,7 @@
      ]
     },
     {
+     "id": "the-oath-ancient-medicine-elements",
      "week": "Weeks 32-33",
      "weeks": 2,
      "semester": "Semester II",
@@ -656,6 +676,7 @@
    "title": "10th Grade: Ancient Romans & Early Middle Ages",
    "books": [
     {
+     "id": "the-aeneid",
      "week": "Weeks 1-2",
      "weeks": 2,
      "semester": "Semester I",
@@ -682,6 +703,7 @@
      ]
     },
     {
+     "id": "history-of-rome-ab-urbe-condita",
      "week": "Weeks 3-4",
      "weeks": 2,
      "semester": "Semester I",
@@ -708,6 +730,7 @@
      ]
     },
     {
+     "id": "roman-lives-romulus-numa-pompilius-corio",
      "week": "Week 5",
      "weeks": 1,
      "semester": "Semester I",
@@ -748,6 +771,7 @@
      ]
     },
     {
+     "id": "the-conquest-of-gaul-commentaries",
      "week": "Week 6",
      "weeks": 1,
      "semester": "Semester I",
@@ -774,6 +798,7 @@
      ]
     },
     {
+     "id": "late-republic-lives-cato-the-younger-ant",
      "week": "Week 7",
      "weeks": 1,
      "semester": "Semester I",
@@ -807,6 +832,7 @@
      ]
     },
     {
+     "id": "on-duties-de-officiis-on-friendship-lael",
      "week": "Week 8",
      "weeks": 1,
      "semester": "Semester I",
@@ -840,6 +866,7 @@
      ]
     },
     {
+     "id": "the-annals-of-imperial-rome",
      "week": "Week 9",
      "weeks": 1,
      "semester": "Semester I",
@@ -873,6 +900,7 @@
      ]
     },
     {
+     "id": "on-the-nature-of-things-de-rerum-natura",
      "week": "Week 10",
      "weeks": 1,
      "semester": "Semester I",
@@ -899,6 +927,7 @@
      ]
     },
     {
+     "id": "discourses-meditations",
      "week": "Week 11",
      "weeks": 1,
      "semester": "Semester I",
@@ -932,6 +961,7 @@
      ]
     },
     {
+     "id": "almagest-natural-faculties-the-enneads",
      "week": "Weeks 12-14",
      "weeks": 3,
      "semester": "Semester I",
@@ -972,6 +1002,7 @@
      ]
     },
     {
+     "id": "the-new-testament-the-apocalypse-of-st-j",
      "week": "Weeks 17-18",
      "weeks": 2,
      "semester": "Semester II",
@@ -998,6 +1029,7 @@
      ]
     },
     {
+     "id": "the-confessions",
      "week": "Weeks 19-20",
      "weeks": 2,
      "semester": "Semester II",
@@ -1024,6 +1056,7 @@
      ]
     },
     {
+     "id": "the-consolation-of-philosophy",
      "week": "Week 21",
      "weeks": 1,
      "semester": "Semester II",
@@ -1050,6 +1083,7 @@
      ]
     },
     {
+     "id": "the-city-of-god-de-civitate-dei",
      "week": "Weeks 22-23",
      "weeks": 2,
      "semester": "Semester II",
@@ -1076,6 +1110,7 @@
      ]
     },
     {
+     "id": "the-quran-selected-surahs",
      "week": "Week 24",
      "weeks": 1,
      "semester": "Semester II",
@@ -1102,6 +1137,7 @@
      ]
     },
     {
+     "id": "ecclesiastical-history-of-the-english-pe",
      "week": "Week 25",
      "weeks": 1,
      "semester": "Semester II",
@@ -1128,6 +1164,7 @@
      ]
     },
     {
+     "id": "sir-gawain-and-the-green-knight-sir-gala",
      "week": "Week 26",
      "weeks": 1,
      "semester": "Semester II",
@@ -1161,6 +1198,7 @@
      ]
     },
     {
+     "id": "the-imitation-of-christ",
      "week": "Week 28",
      "weeks": 1,
      "semester": "Semester II",
@@ -1187,6 +1225,7 @@
      ]
     },
     {
+     "id": "the-divine-comedy-inferno-purgatorio-par",
      "week": "Weeks 30-32",
      "weeks": 3,
      "semester": "Semester II",
@@ -1218,6 +1257,7 @@
    "title": "11th Grade: Middle Ages & Renaissance to Enlightenment",
    "books": [
     {
+     "id": "the-canterbury-tales",
      "week": "Weeks 1-2",
      "weeks": 2,
      "semester": "Semester I",
@@ -1244,6 +1284,7 @@
      ]
     },
     {
+     "id": "summa-theologiae-treatise-on-god-treatis",
      "week": "Weeks 3-7",
      "weeks": 5,
      "semester": "Semester I",
@@ -1277,6 +1318,7 @@
      ]
     },
     {
+     "id": "the-prince-il-principe",
      "week": "Week 8",
      "weeks": 1,
      "semester": "Semester I",
@@ -1303,6 +1345,7 @@
      ]
     },
     {
+     "id": "utopia",
      "week": "Week 9",
      "weeks": 1,
      "semester": "Semester I",
@@ -1329,6 +1372,7 @@
      ]
     },
     {
+     "id": "the-praise-of-folly-moriae-encomium",
      "week": "Week 10",
      "weeks": 1,
      "semester": "Semester I",
@@ -1355,6 +1399,7 @@
      ]
     },
     {
+     "id": "revolutions-of-heavenly-spheres-novum-or",
      "week": "Week 11",
      "weeks": 1,
      "semester": "Semester I",
@@ -1388,6 +1433,7 @@
      ]
     },
     {
+     "id": "essays-essais",
      "week": "Week 12",
      "weeks": 1,
      "semester": "Semester I",
@@ -1421,6 +1467,7 @@
      ]
     },
     {
+     "id": "don-quixote-parts-i-ii",
      "week": "Weeks 14 & 16",
      "weeks": 2,
      "semester": "Semesters I & II",
@@ -1454,6 +1501,7 @@
      ]
     },
     {
+     "id": "a-midsummer-nights-dream-coriolanus",
      "week": "Weeks 17-19",
      "weeks": 3,
      "semester": "Semester II",
@@ -1487,6 +1535,7 @@
      ]
     },
     {
+     "id": "the-life-of-st-teresa-of-jesus-autobiogr",
      "week": "Week 20",
      "weeks": 1,
      "semester": "Semester II",
@@ -1513,6 +1562,7 @@
      ]
     },
     {
+     "id": "julius-caesar-othello-henry-v",
      "week": "Weeks 21-24",
      "weeks": 4,
      "semester": "Semester II",
@@ -1553,6 +1603,7 @@
      ]
     },
     {
+     "id": "discourse-on-method-meditations-on-first",
      "week": "Week 25",
      "weeks": 1,
      "semester": "Semester II",
@@ -1586,6 +1637,7 @@
      ]
     },
     {
+     "id": "leviathan",
      "week": "Week 26",
      "weeks": 1,
      "semester": "Semester II",
@@ -1612,6 +1664,7 @@
      ]
     },
     {
+     "id": "paradise-lost",
      "week": "Weeks 29-30",
      "weeks": 2,
      "semester": "Semester II",
@@ -1638,6 +1691,7 @@
      ]
     },
     {
+     "id": "pensees-romeo-and-juliet",
      "week": "Weeks 31-32",
      "weeks": 2,
      "semester": "Semester II",
@@ -1676,6 +1730,7 @@
    "title": "12th Grade: Enlightenment to the Modern Era",
    "books": [
     {
+     "id": "hamlet-macbeth-king-lear",
      "week": "Weeks 1-3",
      "weeks": 3,
      "semester": "Semester I",
@@ -1716,6 +1771,7 @@
      ]
     },
     {
+     "id": "tartuffe-phaedra",
      "week": "Week 4",
      "weeks": 1,
      "semester": "Semester I",
@@ -1749,6 +1805,7 @@
      ]
     },
     {
+     "id": "the-tempest",
      "week": "Week 5",
      "weeks": 1,
      "semester": "Semester I",
@@ -1775,6 +1832,7 @@
      ]
     },
     {
+     "id": "gullivers-travels",
      "week": "Week 6",
      "weeks": 1,
      "semester": "Semester I",
@@ -1801,6 +1859,7 @@
      ]
     },
     {
+     "id": "second-treatise-of-government-human-unde",
      "week": "Weeks 7-8",
      "weeks": 2,
      "semester": "Semester I",
@@ -1834,6 +1893,7 @@
      ]
     },
     {
+     "id": "life-of-samuel-johnson-enquiry-concernin",
      "week": "Weeks 9-10",
      "weeks": 2,
      "semester": "Semester I",
@@ -1867,6 +1927,7 @@
      ]
     },
     {
+     "id": "the-social-contract-discourse-on-inequal",
      "week": "Week 11",
      "weeks": 1,
      "semester": "Semester I",
@@ -1900,6 +1961,7 @@
      ]
     },
     {
+     "id": "the-constitution-federalist-papers-democ",
      "week": "Weeks 12 & 14",
      "weeks": 2,
      "semester": "Semester I",
@@ -1947,6 +2009,7 @@
      ]
     },
     {
+     "id": "emma",
      "week": "Week 17",
      "weeks": 1,
      "semester": "Semester II",
@@ -1973,6 +2036,7 @@
      ]
     },
     {
+     "id": "critique-of-pure-reason-metaphysics-of-m",
      "week": "Week 18",
      "weeks": 1,
      "semester": "Semester II",
@@ -2006,6 +2070,7 @@
      ]
     },
     {
+     "id": "faust-part-one",
      "week": "Week 19",
      "weeks": 1,
      "semester": "Semester II",
@@ -2032,6 +2097,7 @@
      ]
     },
     {
+     "id": "the-philosophy-of-history-philosophy-of",
      "week": "Week 20",
      "weeks": 1,
      "semester": "Semester II",
@@ -2065,6 +2131,7 @@
      ]
     },
     {
+     "id": "war-and-peace",
      "week": "Weeks 21-22",
      "weeks": 2,
      "semester": "Semester II",
@@ -2112,6 +2179,7 @@
      ]
     },
     {
+     "id": "the-brothers-karamazov",
      "week": "Weeks 23-24",
      "weeks": 2,
      "semester": "Semester II",
@@ -2138,6 +2206,7 @@
      ]
     },
     {
+     "id": "the-wealth-of-nations-the-communist-mani",
      "week": "Week 25",
      "weeks": 1,
      "semester": "Semester II",
@@ -2178,6 +2247,7 @@
      ]
     },
     {
+     "id": "adventures-of-huckleberry-finn",
      "week": "Weeks 26-27",
      "weeks": 2,
      "semester": "Semester II",
@@ -2204,6 +2274,7 @@
      ]
     },
     {
+     "id": "gettysburg-address-second-inaugural-civi",
      "week": "Week 28",
      "weeks": 1,
      "semester": "Semester II",
@@ -2244,6 +2315,7 @@
      ]
     },
     {
+     "id": "the-origin-of-species-relativity",
      "week": "Weeks 30-31",
      "weeks": 2,
      "semester": "Semester II",
@@ -2277,6 +2349,7 @@
      ]
     },
     {
+     "id": "my-antonia",
      "week": "Weeks 32-33",
      "weeks": 2,
      "semester": "Semester II",
