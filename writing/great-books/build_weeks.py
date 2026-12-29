@@ -49,6 +49,15 @@ def task(grade, f):
         return f'In {n}: define the idea in your own words first; then use your definition to answer the question, {cite}.' + (' Say where the author\'s meaning differs from ours today.' if grade in ('11', '12') else '')
     return f'In {n}: your answer in one sentence first; then two or three reasons, {cite}.' + (' End with the strongest objection and your reply.' if grade in ('10', '11', '12') else '')
 
+def works(b):
+    """Every work in the reading, each with its own translator, text and recording."""
+    out = []
+    for w in b.get('works') or []:
+        a = w.get('audio') or {}
+        out.append({'title': w['title'], 'translator': w.get('translator', ''), 'text': w.get('textUrl', ''),
+                    'audio': a.get('url', ''), 'note': w.get('note', '')})
+    return out
+
 ORDER = {'both': 0, 'compare': 1, 'define': 2, 'explain': 3}
 out = {'source': 'github.com/thecorcoran/GreatBooks', 'grades': {}}
 for grade, g in data.items():
@@ -62,7 +71,7 @@ for grade, g in data.items():
                       'translator': b.get('translator', ''), 'scope': b.get('scope', ''), 'focus': b.get('citationRef', ''),
                       'about': b.get('desc', ''), 'question': qs[pick], 'form': f, 'task': task(grade, f),
                       'talk': qs[1 - pick] if len(qs) > 1 else '', 'text': b.get('textUrl', ''),
-                      'audio': (b.get('audio') or {}).get('archiveUrl', '')})
+                      'audio': (b.get('audio') or {}).get('archiveUrl', ''), 'works': works(b)})
     out['grades'][grade] = {'title': g['title'], 'books': books}
 path = os.path.join(HERE, 'weeks.json')
 json.dump(out, open(path, 'w'), ensure_ascii=False, indent=1)
