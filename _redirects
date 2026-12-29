@@ -15,10 +15,8 @@
 /reading/handwriting/*  /writing/handwriting/:splat  301
 
 # Learning Folk became games, tools and the River (Dec 2026). The old program pages go to the nearest thing that stayed.
-/kids           /                        301
-/kids/*         /                        301
-/games          /                        301
-/games/         /                        301
+/kids           /games/                  301
+/kids/*         /games/                  301
 /parents        /tools/                  301
 /parents/*      /tools/                  301
 /home           /tools/                  301
