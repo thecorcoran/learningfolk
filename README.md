@@ -4,6 +4,8 @@ The site at **learningfolk.com**, served by Cloudflare (a Worker connected to th
 
 **What it is now (Dec 2026):** three doors, and nothing that calls itself a program. `/` is the games, sorted by age. `/tools/` is things for a family to read, write and make with. `/river/` is the Curriculum of the River, math on paper for grades 3 to 12, the one thing for sale (each `<li>` in `#grades` has `data-price` and `data-buy`; put the checkout link in `data-buy` and its Buy button appears). The free samples, A Hundred Puzzles, the 2027 Challenge and the charter are in `/river/files/`; their sources are in the MS-Math repository, branch `river-print-ready`.
 
+After adding, moving or removing a page, run `python3 tests/sitemap.py`. It rebuilds `sitemap.xml`, which `robots.txt` points search engines to.
+
 The notes below were written when Reading, Writing and Number Folk were programs. Their tools still work as described, but the program pages (Today, Try a day, the lesson tables) are gone and forward to `/tools/`.
 
 - `/reading/` is **Reading Folk**, the learning-to-read program: the five-stage path plus Read to Me, Sound Games, Read It Again, Stage Check and First Real Books. Story Desk and Handwriting Sheets are shared with Writing Folk, which now holds them.
