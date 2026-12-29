@@ -4,6 +4,8 @@ The site at **learningfolk.com**, served by Cloudflare (a Worker connected to th
 
 **What it is now (Dec 2026):** a front page that leads with the River, and nothing that calls itself a program. `/` shows the River first, with pictures of its sheets (`/river/img/`, made from the sample PDFs), then the games, then Learning Supports. `/games/` is the games, sorted by age. `/tools/` is **Learning Supports**, things for a family to read, write and make with. `/river/` is the Curriculum of the River, math on paper for grades 3 to 12, the one thing for sale (each `<li>` in `#grades` has `data-price` and `data-buy`; put the checkout link in `data-buy` and its Buy button appears). The free samples, A Hundred Puzzles, the 2027 Challenge and the charter are in `/river/files/`; their sources are in the MS-Math repository, branch `river-print-ready`.
 
+The River page's library finder takes a Washington ZIP code. `river/libraries.json` (made by `river/build_libraries.py` from the federal library survey) says which libraries are near it; what each prints free is checked by hand and lives only in the table on the page. To add a library, add a table row with its `data-lib` id from that file, `data-sides` and `data-per`.
+
 After adding, moving or removing a page, run `python3 tests/sitemap.py`. It rebuilds `sitemap.xml`, which `robots.txt` points search engines to.
 
 The notes below were written when Reading, Writing and Number Folk were programs. Their tools still work as described, but the program pages (Today, Try a day, the lesson tables) are gone and forward to `/tools/`.
