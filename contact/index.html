@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="/lf-app.css">
 <style>
 /* VOICE: a teacher-parent's note at the bottom of a letter: plain and glad to hear from you.
-   IDEA: a letter to a real person; your own email if the form cannot send.
-   LAYOUT: who reads it; the form (what about, name, email for a reply, the message); where it goes; the address itself. */
+   IDEA: a letter to a real person.
+   LAYOUT: who reads it; the form (what about, name, email for a reply, the message); where it goes. */
 .brand b{color:var(--green)}
 form .field{max-width:640px}
 textarea{min-height:180px;resize:vertical}
@@ -19,7 +19,6 @@ textarea{min-height:180px;resize:vertical}
 .topics label{border:2px solid var(--border);border-radius:999px;padding:5px 14px;background:#fff;cursor:pointer;font-size:16px}
 .topics label:has(input:checked){border-color:var(--green);background:var(--green-soft)}
 .topics input{position:absolute;opacity:0;pointer-events:none}
-.addr{font:400 24px Georgia,serif}
 </style>
 <link rel="canonical" href="https://learningfolk.com/contact/">
 </head>
@@ -53,13 +52,11 @@ textarea{min-height:180px;resize:vertical}
       </form>
       <p class="lead" style="font-size:15px;margin:12px 0 0">Your note goes to Jon's inbox through Formspree, a small form service; only what you type here is sent. Nothing about your children goes with it: Learning Folk keeps no record of your family anywhere but your own device. If something is not working, it helps to say which page and which device.</p>
     </div>
-    <div class="card"><h2>Or write directly</h2><p class="addr"><a href="mailto:jon@learningfolk.com">jon@learningfolk.com</a></p><p style="margin:0">Replies come from Jon himself.</p></div>
   </main>
   <footer>Learning Folk · Olympia, Washington · <a href="/">Home</a></footer>
 </div>
 <script>
 'use strict';
-const TO = 'jon@learningfolk.com';
 const $ = id => document.getElementById(id);
 const f = $('f'), out = $('out'), go = $('go');
 if (document.referrer) { try { const r = new URL(document.referrer); if (r.origin === location.origin) $('pg').value = r.pathname; } catch (e) {} }
@@ -69,27 +66,19 @@ if (location.hash.startsWith('#library=')) {
   document.querySelector('input[value="Something else"]').checked = true;
   $('msg').value = 'My library: ' + lib + '\nFree printing with a card: \nPaper sizes they print: ';
 }
-function mailLink(topic) {
-  const body = $('msg').value.trim() + ($('nm').value.trim() ? '\n\n' + $('nm').value.trim() : '');
-  return 'mailto:' + TO + '?subject=' + encodeURIComponent('Learning Folk: ' + topic) + '&body=' + encodeURIComponent(body);
-}
-function fallback(topic, why) {
-  out.textContent = why + ' ';
-  const a = document.createElement('a'); a.href = mailLink(topic); a.textContent = 'Send it from your own email instead';
-  out.appendChild(a); out.appendChild(document.createTextNode('. Your words are still here.'));
-}
+function fallback(why) { out.textContent = why + ' Your words are still here, so please try again in a little while.'; }
 f.onsubmit = async e => {
   e.preventDefault();
   if (!$('msg').value.trim()) { $('msg').focus(); return; }
   const topic = (document.querySelector('input[name=topic]:checked') || {}).value || 'A note';
   $('subj').value = 'Learning Folk: ' + topic;
-  if (!navigator.onLine) { fallback(topic, 'You seem to be offline, so this cannot go yet.'); return; }
+  if (!navigator.onLine) { fallback('You seem to be offline, so this cannot go yet.'); return; }
   go.disabled = true; out.textContent = 'Sending...';
   try {
     const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
     if (r.ok) { f.reset(); out.textContent = 'Thank you. Your note is on its way to Jon.'; }
-    else fallback(topic, 'That did not go through.');
-  } catch (err) { fallback(topic, 'That did not go through.'); }
+    else fallback('That did not go through.');
+  } catch (err) { fallback('That did not go through.'); }
   go.disabled = false;
 };
 </script>

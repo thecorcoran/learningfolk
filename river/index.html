@@ -210,7 +210,7 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
       <p class="small" id="zip-n">Anywhere in the United States. Your browser looks up only the first two digits, and the rest stays on your device.</p>
       <div id="lib-out" aria-live="polite"></div>
     </form>
-    <p id="lib-more">We’re always adding more libraries. If yours isn’t checked yet, search the web for its name and “printing.” Or <a href="mailto:jon@learningfolk.com?subject=Free%20printing%20at%20my%20library&amp;body=My%20library%3A%20%0AFree%20printing%20with%20a%20card%3A%20%0APaper%20sizes%20they%20print%3A%20">email us what you know about your library</a>.</p>
+    <p id="lib-more">We’re always adding more libraries. If yours isn’t checked yet, search the web for its name and “printing.” Or <a href="/contact/#library=">tell us what you know about your library</a>.</p>
     <p><a class="btn" href="/river/files/River_Print_at_the_Library.pdf">Print the library guide, free</a></p>
     <p class="small">One page to take with you: the printer settings, which paper sizes each library has, and how far its free printing goes.</p>
     <details><summary>Free printing at Washington libraries</summary>
@@ -424,12 +424,7 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
   };
 
   var f = $('f'), out = $('out'), go = $('go');
-  function fail() {
-    out.textContent = 'That did not go through. Your words are still here. ';
-    var a = document.createElement('a');
-    a.href = 'mailto:jon@learningfolk.com?subject=' + encodeURIComponent('The River: ' + $('gr').value) + '&body=' + encodeURIComponent($('msg').value);
-    a.textContent = 'Send it from your own email instead.'; out.appendChild(a);
-  }
+  function fail() { out.textContent = 'That did not go through. Your words are still here, so please try again in a minute.'; }
   f.onsubmit = function (e) {
     e.preventDefault(); go.disabled = true; out.textContent = 'Sending…';
     fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
