@@ -121,7 +121,7 @@ section h2{margin-bottom:12px}
     e.preventDefault(); go.disabled = true; out.textContent = 'Sending…';
     fetch(t.action, { method: 'POST', body: new FormData(t), headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw 0; t.reset(); out.textContent = 'Thank you. We’ll check it and add it to the list.'; })
-      .catch(function () { out.textContent = 'That did not go through. Your words are still here, so please try again in a minute.'; })
+      .catch(function () { out.textContent = 'That did not go through. Your words are still here, so please try again in a minute, or write to jon@learningfolk.com.'; })
       .then(function () { go.disabled = false; });
   };
 })();

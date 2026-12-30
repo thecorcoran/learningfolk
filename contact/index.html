@@ -19,6 +19,7 @@ textarea{min-height:180px;resize:vertical}
 .topics label{border:2px solid var(--border);border-radius:999px;padding:5px 14px;background:#fff;cursor:pointer;font-size:16px}
 .topics label:has(input:checked){border-color:var(--green);background:var(--green-soft)}
 .topics input{position:absolute;opacity:0;pointer-events:none}
+.addr{font:400 24px Georgia,serif;overflow-wrap:anywhere}
 </style>
 <link rel="canonical" href="https://learningfolk.com/contact/">
 </head>
@@ -52,6 +53,7 @@ textarea{min-height:180px;resize:vertical}
       </form>
       <p class="lead" style="font-size:15px;margin:12px 0 0">Your note goes to Jon's inbox through Formspree, a small form service; only what you type here is sent. Nothing about your children goes with it: Learning Folk keeps no record of your family anywhere but your own device. If something is not working, it helps to say which page and which device.</p>
     </div>
+    <div class="card"><h2>Or write directly</h2><p class="addr"><a href="mailto:jon@learningfolk.com">jon@learningfolk.com</a></p><p style="margin:0">Replies come from Jon himself.</p></div>
   </main>
   <footer>Learning Folk · Olympia, Washington · <a href="/">Home</a></footer>
 </div>
@@ -60,7 +62,11 @@ textarea{min-height:180px;resize:vertical}
 const $ = id => document.getElementById(id);
 const f = $('f'), out = $('out'), go = $('go');
 if (document.referrer) { try { const r = new URL(document.referrer); if (r.origin === location.origin) $('pg').value = r.pathname; } catch (e) {} }
-function fallback(why) { out.textContent = why + ' Your words are still here, so please try again in a little while.'; }
+function fallback(why) {
+  out.textContent = why + ' Your words are still here. Try again in a little while, or write to ';
+  const a = document.createElement('a'); a.href = 'mailto:jon@learningfolk.com?subject=Learning%20Folk&body=' + encodeURIComponent($('msg').value.trim()); a.textContent = 'jon@learningfolk.com';
+  out.appendChild(a); out.appendChild(document.createTextNode('.'));
+}
 f.onsubmit = async e => {
   e.preventDefault();
   if (!$('msg').value.trim()) { $('msg').focus(); return; }

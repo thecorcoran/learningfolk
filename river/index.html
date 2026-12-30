@@ -357,7 +357,7 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 
 
   var f = $('f'), out = $('out'), go = $('go');
-  function fail() { out.textContent = 'That did not go through. Your words are still here, so please try again in a minute.'; }
+  function fail() { out.textContent = 'That did not go through. Your words are still here, so please try again in a minute, or write to jon@learningfolk.com.'; }
   f.onsubmit = function (e) {
     e.preventDefault(); go.disabled = true; out.textContent = 'Sending…';
     fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
