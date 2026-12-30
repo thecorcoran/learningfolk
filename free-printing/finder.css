@@ -1,0 +1,14 @@
+/* The library finder and its answers, on /free-printing/ and the River page */
+.finder{margin:22px 0 26px;background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--slate);padding:24px clamp(16px,4vw,30px)}
+.finder label{display:block;font-weight:700;margin-bottom:8px}
+.finder .ask{display:flex;gap:10px;margin-bottom:8px}
+.finder input{width:8.5em;font:inherit;font-size:20px;color:inherit;background:var(--surface);border:1.5px solid light-dark(#8D8779,#7B7E82);border-radius:10px;padding:10px 12px}
+.finder .btn{width:auto}
+.finder .small{font-size:16px;color:var(--muted)}
+.near{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--border)}
+.near li{padding:16px 0;border-bottom:1px solid var(--border)}
+.near h3{margin:0 0 4px;font-size:22px}
+.near p{margin:0 0 4px}
+.finder a[href^=tel]{white-space:nowrap}
+.finder .note{margin-top:14px}
+.finder .askthem{margin:20px 0 0}

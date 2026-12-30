@@ -60,12 +60,6 @@ textarea{min-height:180px;resize:vertical}
 const $ = id => document.getElementById(id);
 const f = $('f'), out = $('out'), go = $('go');
 if (document.referrer) { try { const r = new URL(document.referrer); if (r.origin === location.origin) $('pg').value = r.pathname; } catch (e) {} }
-// From the River's library finder: a few lines ready to fill in
-if (location.hash.startsWith('#library=')) {
-  let lib = ''; try { lib = decodeURIComponent(location.hash.slice(9)).slice(0, 80); } catch (e) {}
-  document.querySelector('input[value="Something else"]').checked = true;
-  $('msg').value = 'My library: ' + lib + '\nFree printing with a card: \nPaper sizes they print: ';
-}
 function fallback(why) { out.textContent = why + ' Your words are still here, so please try again in a little while.'; }
 f.onsubmit = async e => {
   e.preventDefault();

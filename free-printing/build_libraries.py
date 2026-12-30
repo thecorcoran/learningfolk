@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Makes river/near/00.json to 99.json: which public libraries are near each US ZIP code, one file for each
+"""Makes free-printing/near/00.json to 99.json: which public libraries are near each US ZIP code, one file for each
 first two digits (so a family's browser asks for two digits, never the whole ZIP code).
 
     pip install zipcodes
-    python river/build_libraries.py PLS_FY23_AE_pud23i.csv pls_fy23_outlet_pud23i.csv
+    python free-printing/build_libraries.py PLS_FY23_AE_pud23i.csv pls_fy23_outlet_pud23i.csv
 
 The two CSV files are the federal Public Libraries Survey (public domain), from
 https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls
-What each library prints free is NOT here. It is checked by hand: Washington in the table in river/index.html
-(each row's data-lib is the library's id in these files), everywhere else in river/free-printing.json.
+What each library prints free is NOT here. It is checked by hand and lives in
+free-printing/libraries.json, by the library's id in these files.
 """
 import csv, json, math, os, re, shutil, sys
 from collections import defaultdict

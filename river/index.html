@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/reading/read-to-me/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/lf-app.css">
+<link rel="stylesheet" href="/free-printing/finder.css">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
@@ -94,16 +95,6 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 .libs thead th{color:var(--slate);font-size:16px;vertical-align:bottom}.libs th:nth-child(n+3),.libs td:nth-child(n+3){text-align:center}.libs th:last-child,.libs td:last-child{padding-right:0}
 @media (max-width:760px){.libs{font-size:16px}.libs th,.libs td{padding-right:8px}.libs thead th{font-size:14px}}
 @media (max-width:760px){.sizes{grid-template-columns:1fr;gap:38px}}
-.finder{margin:22px 0 26px}
-.finder label{display:block;font-weight:700;margin-bottom:8px}
-.finder .ask{display:flex;gap:10px;margin-bottom:8px}
-.finder input{width:8.5em;font:inherit;font-size:20px;color:inherit;background:var(--surface);border:1.5px solid light-dark(#8D8779,#7B7E82);border-radius:10px;padding:10px 12px}
-.finder .btn{width:auto}
-.near{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--border)}
-.near li{padding:16px 0;border-bottom:1px solid var(--border)}
-.near h3{margin:0 0 4px}.near p{margin:0 0 4px}
-.finder a[href^=tel]{white-space:nowrap}
-.finder .askthem{margin:20px 0 0}
 </style>
 </head>
 <body>
@@ -201,16 +192,16 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
   </section>
 
   <section id="library" aria-labelledby="lib-h">
-    <!-- The finder reads what each library prints free from the table below: change a row (its words, data-sides and data-per) and the finder changes too. Libraries outside Washington are in /river/free-printing.json. Which libraries are near a ZIP code is in /river/near/, made by build_libraries.py. -->
+    <!-- The finder is /free-printing/finder.js, and its list is /free-printing/libraries.json. This table repeats the Washington libraries from that list: change both (the tests compare them). -->
     <h2 id="lib-h">Your library may print it free</h2>
     <p>Many public libraries give cardholders some free printing. In Grades 6 and up, ten questions on 8½ × 11 paper are 48 printed sides, and they last about a month. At several Washington libraries, one week’s allowance covers it.</p>
-    <form id="lib-f" class="finder" hidden>
+    <form id="lib-f" class="finder" data-ten hidden>
       <label for="zip">See what yours offers. Your ZIP code:</label>
       <div class="ask"><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" aria-describedby="zip-n"><button class="btn" type="submit">Look</button></div>
       <p class="small" id="zip-n">Anywhere in the United States. Your browser looks up only the first two digits, and the rest stays on your device.</p>
       <div id="lib-out" aria-live="polite"></div>
     </form>
-    <p id="lib-more">We’re always adding more libraries. If yours isn’t checked yet, search the web for its name and “printing.” Or <a href="/contact/#library=">tell us what you know about your library</a>.</p>
+    <p id="lib-more">We’re always adding more libraries. If yours isn’t checked yet, search the web for its name and “printing.” Or <a href="/free-printing/#library=">tell us what you know about your library</a>.</p>
     <p><a class="btn" href="/river/files/River_Print_at_the_Library.pdf">Print the library guide, free</a></p>
     <p class="small">One page to take with you: the printer settings, which paper sizes each library has, and how far its free printing goes.</p>
     <details><summary>Free printing at Washington libraries</summary>
@@ -365,64 +356,6 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
   $('grades').onclick = function (e) { var a = e.target.closest('.want'); if (a) $('gr').value = a.dataset.g; };
 
 
-  // The library finder. Only the first two digits of the ZIP code are asked for (one file each in /river/near/).
-  var lf = $('lib-f'), lo = $('lib-out'), FREE = null, NEAR = {}, TEN = 48; // printed sides in ten questions, Grades 6 and up, on 8½ × 11
-  lf.hidden = false;
-  function add(p, tag, text, href) { var e = document.createElement(tag); if (text) e.textContent = text; if (href) e.href = href; p.appendChild(e); return e; }
-  function enough(sides, per) {
-    if (!sides) return 'Ask how many pages that is. Ten questions take 48.';
-    if (sides >= TEN) return per === 'day' ? 'Ten questions take 48, so one visit covers them.'
-      : sides > 2 * TEN ? 'Ten questions take 48, so that covers a month of math with plenty left over.' : 'Ten questions take 48, so one ' + per + '’s allowance covers them.';
-    var n = Math.ceil(TEN / sides);
-    if (per === 'day') return n <= 5 ? 'Ten questions take 48, so ' + n + ' visits cover them, and they last about a month.' : 'Ten questions take 48, so you could print a question or so at each visit.';
-    return n <= 4 ? 'Print ten questions over ' + n + ' weeks. They last about a month, so you’d keep up.' : 'Ten questions would take ' + n + ' weeks to print free, and they last about a month. You’d pay for a few pages.';
-  }
-  function askThem(p, name) {
-    var q = add(p, 'p'); q.className = 'askthem';
-    add(q, 'b', 'What to ask: '); q.appendChild(document.createTextNode('“How much can I print free with a card? Does each side count as a page? Do you print on 8½\u00a0×\u00a014 or 11\u00a0×\u00a017?” '));
-    var t = add(p, 'p'); add(t, 'a', 'Tell me what they say', '/contact/#library=' + encodeURIComponent(name || '')); t.appendChild(document.createTextNode(', and I’ll add it here for the next family.'));
-  }
-  function look(zip, near) {
-    lo.textContent = '';
-    var ids = near && near.zips[zip];
-    if (!ids) { add(lo, 'p', 'I don’t have that ZIP code. Try one next to it, or ask your library.'); askThem(lo); return; }
-    var ul = add(lo, 'ul'), ask = '', known = false; ul.className = 'near';
-    ids.forEach(function (id) {
-      var li = add(ul, 'li'), row = document.querySelector('.libs tr[data-lib="' + id + '"]'), F = FREE.libs[id], L = near.libs[id], p;
-      if (row) {
-        known = true;
-        var a = row.querySelector('a'), c = row.querySelectorAll('td'), sides = +row.dataset.sides, dollars = c[0].textContent.charAt(0) === '$';
-        add(add(li, 'h3'), 'a', a.textContent + (/Librar/.test(a.textContent) ? '' : ' library'), a.href);
-        p = add(li, 'p'); add(p, 'b', c[0].textContent + ' free with a card');
-        p.appendChild(document.createTextNode((dollars && sides ? ', about ' + sides + ' sides. ' : '. ') + enough(sides, row.dataset.per)));
-        var say = function (t) { return { Yes: 'yes', No: 'no', Ask: 'ask them', 'Yes*': 'yes, from a library computer' }[t] || t; };
-        add(li, 'p', '8½\u00a0×\u00a014: ' + say(c[2].textContent) + '. 11\u00a0×\u00a017: ' + say(c[3].textContent) + '.').className = 'small';
-      } else if (F) {
-        known = true;
-        add(add(li, 'h3'), 'a', L[0], F.url); p = add(li, 'p');
-        if (F.say) {
-          add(p, 'b', F.say); p.appendChild(document.createTextNode((/[$¢]/.test(F.say) && F.sides ? ', about ' + F.sides + ' sides. ' : '. ') + enough(F.sides, F.per)));
-        } else p.textContent = 'I didn’t find free printing here. ' + (F.cost ? 'It’s ' + F.cost + ', so ten questions would be about ' + F.ten + '.' : 'It charges for printing, so ask what a page costs.');
-      } else {
-        add(li, 'h3', L[0]); ask = ask || L[0];
-        p = add(li, 'p', 'I haven’t checked what this one prints free. ');
-        if (L[1]) { p.appendChild(document.createTextNode('Call and ask: ')); add(p, 'a', L[1], 'tel:+1' + L[1].replace(/-/g, '')); p.appendChild(document.createTextNode('. ')); }
-        add(p, 'a', 'Search for its printing page', 'https://duckduckgo.com/?q=' + encodeURIComponent(L[0] + ' ' + id.slice(0, 2) + ' printing'));
-      }
-    });
-    var note = (known ? 'Checked on the library’s website, December 2026. Libraries change these, so look before you go. ' : '') + (ids.length > 1 ? 'Ask which of these will give you a card.' : '');
-    if (note) { var np = add(lo, 'p', note); np.className = 'small'; np.style.marginTop = '14px'; }
-    if (ask) askThem(lo, ask);
-  }
-  function get(u) { return fetch(u).then(function (r) { if (r.status === 404) return null; if (!r.ok) throw 0; return r.json(); }); }
-  lf.onsubmit = function (e) {
-    e.preventDefault(); var zip = $('zip').value.trim().slice(0, 5), two = zip.slice(0, 2);
-    if (!/^\d{5}$/.test(zip)) { lo.textContent = ''; add(lo, 'p', 'Please type a five-digit ZIP code.'); return; }
-    Promise.all([FREE || get('/river/free-printing.json'), NEAR[two] || get('/river/near/' + two + '.json')])
-      .then(function (d) { FREE = d[0]; NEAR[two] = d[1]; look(zip, d[1]); })
-      .catch(function () { lo.textContent = 'The list didn’t load. Please try again when you’re online.'; });
-  };
-
   var f = $('f'), out = $('out'), go = $('go');
   function fail() { out.textContent = 'That did not go through. Your words are still here, so please try again in a minute.'; }
   f.onsubmit = function (e) {
@@ -434,5 +367,6 @@ footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;di
 })();
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+<script src="/free-printing/finder.js"></script>
 </body>
 </html>

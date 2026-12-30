@@ -228,10 +228,24 @@ def browser_checks():
                            ('80202', 'one visit covers'), ('57638', 'haven’t checked'), ('00000', 'don’t have that ZIP'), ('98', 'five-digit')):
             pg.fill('#zip', zip_); pg.click('#lib-f button'); pg.wait_for_timeout(400); got = pg.locator('#lib-out').inner_text()
             ok(f'the library finder answers {zip_}') if want in got else fail(f'library finder, {zip_}: {got}')
-        near = set()
-        for x in os.listdir(os.path.join(ROOT, 'river', 'near')): near |= set(json.load(open(os.path.join(ROOT, 'river', 'near', x)))['libs'])
-        ids = pg.eval_on_selector_all('.libs tbody tr', 'a => a.map(r => r.dataset.lib)') + list(json.load(open(os.path.join(ROOT, 'river', 'free-printing.json')))['libs'])
-        ok(f'all {len(ids)} checked libraries can be found by ZIP code') if len(ids) > 14 and all(x in near for x in ids) else fail(f'library ids not near any ZIP code: {[x for x in ids if x not in near]}')
+        near = set(); D = os.path.join(ROOT, 'free-printing')
+        for x in os.listdir(os.path.join(D, 'near')): near |= set(json.load(open(os.path.join(D, 'near', x)))['libs'])
+        libs = json.load(open(os.path.join(D, 'libraries.json')))['libs']
+        ok(f'all {len(libs)} checked libraries can be found by ZIP code') if libs and all(x in near for x in libs) else fail(f'library ids not near any ZIP code: {[x for x in libs if x not in near]}')
+        for i, sides, per, *cells in pg.eval_on_selector_all('.libs tbody tr', 'a => a.map(r => [r.dataset.lib, r.dataset.sides, r.dataset.per, ...[...r.cells].map(c => c.textContent)])'):
+            v = libs.get(i, {}); same = [str(v.get('sides') or ''), v.get('per'), v.get('legal'), v.get('tabloid')] == [sides, per, cells[3], cells[4]] and v['say'].split()[0] == cells[1].split()[0]
+            if not same: fail(f'the River table and libraries.json disagree about {cells[0]}')
+        # /free-printing/: the same finder without the math, the count, and a form that carries the library's name (nothing is really sent)
+        pf = ctx.new_page(); sent = []
+        pf.route('https://formspree.io/**', lambda r: (sent.append(r.request.post_data), r.fulfill(status=200, body='{}', headers={'access-control-allow-origin': '*'})))
+        pf.goto(B + '/free-printing/'); pf.fill('#zip', '57638'); pf.click('#lib-f button'); pf.click('.tell'); pf.wait_for_timeout(200)
+        ok('the free printing form knows the library') if pf.input_value('#t-lib') == 'Lemmon Public Library' and pf.input_value('#t-zip') == '57638' else fail('free printing form: ' + pf.input_value('#t-lib'))
+        pf.fill('#t-free', '5 pages a day'); pf.click('#t-go'); pf.wait_for_timeout(300)
+        ok('the free printing form sends') if len(sent) == 1 and 'Lemmon' in sent[0] and 'Thank you' in pf.inner_text('#out') else fail('the free printing form did not send')
+        pf.fill('#zip', '90012'); pf.click('#lib-f button'); pf.wait_for_timeout(300); got = pf.inner_text('#lib-out')
+        ok('free printing answers without the River') if '25 black-and-white pages a day' in got and 'en questions' not in got else fail('free printing: ' + got)
+        ok('the count of checked libraries is right') if pf.inner_text('#n-checked') == str(len(libs)) else fail('free printing: change #n-checked to ' + str(len(libs)))
+        pf.close()
         pg.click('#library summary'); n = pg.locator('.libs tbody tr:visible').count(); ok('the River lists 14 libraries that print free') if n == 14 else fail(f'River: {n} libraries')
         pg.click('#grades  .want[data-g="Grade 8"]'); ok('asking about a grade fills in the form') if pg.input_value('#gr') == 'Grade 8' else fail('the grade was not filled in')
         # Tools that were part of the old programs still work alone

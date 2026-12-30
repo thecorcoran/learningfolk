@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free printing at your library · Learning Folk</title>
+<meta name="description" content="Many public libraries print some pages free. Type your ZIP code to see what the libraries near you offer, anywhere in the United States.">
+<link rel="icon" href="/writing/story-desk/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lf-app.css">
+<link rel="stylesheet" href="/free-printing/finder.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F1E7,#1F2022);--surface:light-dark(#FFFFFF,#2A2C2E);--ink:light-dark(#2B2B2B,#F1EFE8);
+  --muted:light-dark(#5E5E5E,#B8B5AC);--border:light-dark(#DDD5C7,#3E4145);--green:light-dark(#2F7D5B,#5FB088);--slate:light-dark(#33566A,#9DBFD0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible","Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,18px)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:18px 0}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px;display:flex;align-items:center;gap:5px;color:var(--ink);text-decoration:none}
+.brand b{color:var(--green);font-weight:400}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,54px);letter-spacing:-.012em}
+h2{font-size:clamp(25px,3.4vw,32px)}
+p{margin:0 0 14px;max-width:62ch}
+.lede{font-size:20px;line-height:1.5;margin:14px 0 0;max-width:38em}
+:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+footer{margin-top:64px;border-top:1px solid var(--border);padding:22px 0 34px;display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:16px;color:var(--muted)}
+
+.head{padding:26px 0 0}
+section{padding-top:44px}
+section h2{margin-bottom:12px}
+.main{max-width:720px}
+.btn{display:inline-block;font:inherit;font-weight:700;background:var(--green);color:light-dark(#FFFFFF,#14201A);border:0;border-radius:10px;padding:12px 24px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.tips{margin:0;padding-left:1.2em}.tips li{margin:0 0 8px}
+.small{font-size:16px;color:var(--muted)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;margin-bottom:5px}
+.field input,.field textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1.5px solid light-dark(#8D8779,#7B7E82);border-radius:10px;padding:10px 12px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:0 16px}
+.off{position:absolute;left:-9999px}
+#out{margin:12px 0 0}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+<link rel="canonical" href="https://learningfolk.com/free-printing/">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img class="lf-logo" src="/img/logo-240.png" width="56" height="36" alt="">Learning <b>Folk</b></a>
+    <nav class="lf-menu" aria-label="Main"><a href="/games/">Games</a><a href="/river/">The River</a><a href="/tools/">Learning Supports</a></nav>
+  </header>
+
+  <main class="main">
+    <div class="head"><h1>Free printing at your library</h1>
+    <p class="lede">Many public libraries print some pages free, every day or every week. Type your ZIP code to see what the ones near you offer.</p></div>
+    <form id="lib-f" class="finder" hidden>
+      <label for="zip">Your ZIP code:</label>
+      <div class="ask"><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" aria-describedby="zip-n"><button class="btn" type="submit">Look</button></div>
+      <p class="small" id="zip-n">Anywhere in the United States. Your browser looks up only the first two digits, and the rest stays on your device.</p>
+      <div id="lib-out" aria-live="polite"></div>
+    </form>
+    <noscript><p>The finder needs JavaScript. You can still call your library and ask how much it prints free.</p></noscript>
+    <p>We’re always adding more libraries. There are about 9,200 library systems in the country, and we’ve checked <span id="n-checked">85</span> so far. If yours isn’t checked yet, search the web for its name and “printing,” or <a href="#tell">tell us what you know</a>.</p>
+
+    <section aria-labelledby="go-h"><h2 id="go-h">Before you go</h2>
+      <ul class="tips">
+        <li>Bring your library card. Most free printing needs one.</li>
+        <li>Ask for black and white. Color uses up the free pages faster.</li>
+        <li>Ask if each side counts as a page. At most libraries it does.</li>
+        <li>Ask if you can send the pages from home, so they’re waiting when you get there.</li>
+      </ul>
+    </section>
+
+    <section id="tell" aria-labelledby="tell-h"><h2 id="tell-h">Tell us about your library</h2>
+      <p>Tell us what it prints free, or if something here is wrong. We’ll check it and add it for the next family.</p>
+      <form id="t" action="https://formspree.io/f/mqadvwvo" method="POST">
+        <input type="hidden" name="_subject" value="Learning Folk: a library">
+        <input type="hidden" name="site" value="learningfolk.com">
+        <input type="hidden" name="page" value="/free-printing/">
+        <p class="off" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <div class="two">
+          <div class="field"><label for="t-lib">Your library</label><input id="t-lib" name="library" required maxlength="120"></div>
+          <div class="field"><label for="t-zip">Its town or ZIP code</label><input id="t-zip" name="town" maxlength="60"></div>
+        </div>
+        <div class="field"><label for="t-free">What does it print free?</label><textarea id="t-free" name="free_printing" rows="3" required placeholder="10 pages a day with a card"></textarea></div>
+        <div class="field"><label for="t-url">Its web page about printing, if you have it</label><input id="t-url" name="web_page" type="text" inputmode="url" maxlength="300"></div>
+        <div class="field"><label for="t-em">Your email, if you’d like a reply</label><input id="t-em" name="email" type="email" autocomplete="email"></div>
+        <button class="btn" type="submit" id="t-go">Send</button>
+        <p id="out" role="status"></p>
+        <p class="small">This goes to Jon’s inbox through Formspree, a small form service. Only what you type here is sent.</p>
+      </form>
+    </section>
+
+    <section aria-labelledby="print-h"><h2 id="print-h">Something to print</h2>
+      <p>These are ours, and they’re free: <a href="/little-books/">Little Books</a> to fold and read, <a href="/writing/handwriting/">Handwriting Sheets</a>, <a href="/river/#puzzles">a hundred puzzles</a>, and <a href="/river/#sample">a sample of the River</a>, our math course on paper.</p>
+    </section>
+  </main>
+  <footer>
+    <span>Learning Folk · Olympia, Washington · <a href="/contact/">Contact</a></span>
+    <span><a href="/principles/">How it works</a> · <a href="/family/">Names and backup</a> · <a href="https://thecorcoran.github.io/">More of Jon's work</a></span>
+  </footer>
+</div>
+<script src="/free-printing/finder.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); }, t = $('t'), out = $('out'), go = $('t-go');
+  // "Tell us what they say" in the finder's answer, here or on the River page, brings the library's name along
+  function named() {
+    if (location.hash.indexOf('#library=') !== 0) return;
+    var n = ''; try { n = decodeURIComponent(location.hash.slice(9)).slice(0, 120); } catch (e) {}
+    if (n) $('t-lib').value = n;
+    if (!$('t-zip').value) $('t-zip').value = $('zip').value.trim();
+    $('tell').scrollIntoView(); (n ? $('t-free') : $('t-lib')).focus({ preventScroll: true });
+    history.replaceState(null, '', location.pathname + '#tell');
+  }
+  addEventListener('hashchange', named); named();
+  t.onsubmit = function (e) {
+    e.preventDefault(); go.disabled = true; out.textContent = 'Sending…';
+    fetch(t.action, { method: 'POST', body: new FormData(t), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw 0; t.reset(); out.textContent = 'Thank you. We’ll check it and add it to the list.'; })
+      .catch(function () { out.textContent = 'That did not go through. Your words are still here, so please try again in a minute.'; })
+      .then(function () { go.disabled = false; });
+  };
+})();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>
